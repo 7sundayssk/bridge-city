@@ -1,4 +1,4 @@
-// The Shop, at Seven Sundays (B at the door). What the cash is for: rides you keep, paint, and counter goods.
+// The Shop, inside Seven Sundays (src/world/store.js is the room). What the cash is for: rides you keep, paint, and counter goods.
 import {createCarMesh} from '../vehicles/models.js'
 import {Vehicle,boxContact} from '../vehicles/physics.js'
 
@@ -45,7 +45,7 @@ export class Shop {
     for(const k in RIDES) if(RIDES[k].paint&&PAINTS.some(p=>p[0]===s?.paint?.[k])) this.paint[k]=s.paint[k]
     ctx.truck.color=RED
     if(this.ride!=='pickup'||this.paint.pickup) this.bring(this.ride)
-    ctx.events.on('shop',()=>{if(!ctx.menuOpen) ctx.hud.open('shop')})
+    ctx.events.on('shop',part=>{this.part=part;if(!ctx.menuOpen) ctx.hud.open('shop')})
     ctx.events.on('pause',e=>this.show(e.mode==='shop'))
     if(typeof document==='undefined') return
     const root=this.root=document.createElement('div')
@@ -98,7 +98,7 @@ export class Shop {
   show(open) {
     if(!this.root||this.root.hidden===!open) return
     this.root.hidden=!open
-    if(open) {this.draw('');this.root.querySelector('.goods').scrollTop=0}
+    if(open) {this.draw('');const g=this.root.querySelector('.goods'),h=g.querySelector(`[data-part="${this.part}"]`);g.scrollTop=h?h.offsetTop-g.offsetTop:0}
   }
   draw(said) {
     if(!this.root) return
@@ -112,11 +112,11 @@ export class Shop {
       return `<div class="row"><div>${name}<small>${short>0?`Need ${money(short)} more.`:note}</small></div>${button(key)}</div>`
     }
     $('.wallet').textContent=money(this.cash)
-    $('.goods').innerHTML='<h3 class="tag">Rides you keep</h3>'+Object.entries(RIDES).map(([k,r])=>row('ride '+k,r.name,r.note)).join('')
+    $('.goods').innerHTML='<h3 class="tag" data-part="rides">Rides you keep</h3>'+Object.entries(RIDES).map(([k,r])=>row('ride '+k,r.name,r.note)).join('')
       +`<h3 class="tag">Paint · ${money(PAINT)}</h3>`+(RIDES[kind].paint
         ?'<div class="paints">'+PAINTS.map(([c,n])=>{const o=this.offer('paint',c);return `<button data-buy="paint ${c}" style="--c:${c}" title="${n}" aria-label="${n}" aria-pressed="${this.ctx.truck.color===c}" ${o.no||this.cash<o.price?'disabled':''}></button>`}).join('')+'</div>'
         :'<div class="row"><small>This ride keeps its own colours.</small></div>')
-      +'<h3 class="tag">At the counter</h3>'
+      +'<h3 class="tag" data-part="counter">At the counter</h3>'
       +row('fix','Fix and fetch','Repairs your ride and brings it to the door.')
       +row('vico','Cold Vi-Co','Full health. Full legs.')
       +row('donuts','Donuts for the cops',money(DONUTS)+' a star. They stop looking for you.')

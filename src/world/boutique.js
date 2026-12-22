@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {fitOut} from './store.js';
 // Seven Sundays, 249 2nd Ave S: two storeys of charcoal panel, tall glass, white lettering. Sits on the real OSM wall.
 export function buildBoutique(world){
   const b=world.d.bld.find(b=>b.id==='w467673365');if(!b)return null;const a=[-220.3,411],r=b.ring;let i=0,bd=1e9;r.forEach((p,k)=>{const q=r[(k+1)%r.length],d=Math.min(Math.hypot(p[0]-a[0],p[1]-a[1]),Math.hypot(q[0]-a[0],q[1]-a[1]));const nx=q[1]-p[1];if(nx>6&&d<bd){bd=d;i=k}});
@@ -9,7 +10,7 @@ export function buildBoutique(world){
   // ground floor: charcoal piers, black sills, white-framed double door in the middle
   for(const x of[-W/2+.17,-1.35,1.35,W/2-.17])box(x,1.0,.2,.34,4.6,.42,pan);box(0,3.62,.24,W,.92,.5,band);box(0,4.1,.27,W+.04,.06,.58,dark);
   for(const sg of[-1,1]){const x=sg*(1.52+(W/2-.34-1.52)/2),w=W/2-.34-1.52;box(x,.16,.2,w,.9,.32,dark);box(x,3.12,.24,w,.08,.12,dark);for(const u of[-.5,0,.5])box(x+u*w*.98,1.86,.24,.055,2.5,.12,dark);const g=new THREE.Mesh(new THREE.PlaneGeometry(w,2.55),gls);g.position.set(x,1.88,.26);G.add(g)}
-  for(const sg of[-1,1]){box(sg*.62,.06,.2,1.04,.12,.09,white);box(sg*.62,2.43,.2,1.04,.11,.09,white);for(const u of[.1,1.13])box(sg*u,1.24,.2,.1,2.48,.09,white);box(sg*.2,1.12,.27,.035,.62,.035,dark);const g=new THREE.Mesh(new THREE.PlaneGeometry(1,2.3),gls);g.position.set(sg*.62,1.24,.2);G.add(g)}box(0,2.86,.18,2.4,.72,.08,dark);
+  const leaf=[-1,1].map(sg=>{const l=new THREE.Group();l.position.set(sg*1.18,0,.2);G.add(l);const put=(x,...a)=>{const o=box(x-sg*1.18,...a);o.position.z-=.2;l.add(o)};put(sg*.62,.06,.2,1.04,.12,.09,white);put(sg*.62,2.43,.2,1.04,.11,.09,white);for(const u of[.1,1.13])put(sg*u,1.24,.2,.1,2.48,.09,white);put(sg*.2,1.12,.27,.035,.62,.035,dark);const g=new THREE.Mesh(new THREE.PlaneGeometry(1,2.3),gls);g.position.set(-sg*.56,1.24,0);l.add(g);return l});box(0,2.86,.18,2.4,.72,.08,dark);
   // upper storey: joined panels, two wide windows
   const up=H-4.13,y0=4.13,wy=y0+up*.5,wh=Math.min(1.75,up*.52);for(const[y,h]of[[y0+(wy-wh/2-y0)/2,wy-wh/2-y0],[(wy+wh/2+H)/2,H-wy-wh/2]]){const n=6;for(let k=0;k<n;k++)box((k-(n-1)/2)*W/n,y,.17,W/n-.022,h-.022,.36,pan)}
   for(const x of[-W/2+.45,0,W/2-.45])box(x,wy,.17,.86,wh,.36,pan);for(const sg of[-1,1]){const x=sg*(W/4-.01),w=W/2-1.3;box(x,wy,.02,w,wh,.05,dark);const g=new THREE.Mesh(new THREE.PlaneGeometry(w,wh),new THREE.MeshStandardMaterial({color:0x26323a,roughness:.07,metalness:.55,envMapIntensity:1.5}));g.position.set(x,wy,.06);G.add(g);for(const u of[-.33,0,.33])box(x+u*w,wy,.1,.05,wh,.08,dark)}
@@ -22,4 +23,6 @@ export function buildBoutique(world){
   const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const inside=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.18,roughness:.25});const pane=new THREE.Mesh(new THREE.PlaneGeometry(W-.3,3.1),inside);pane.position.set(0,1.6,.04);G.add(pane);
   // lettering
   const lc=document.createElement('canvas');lc.width=1024;lc.height=128;const l=lc.getContext('2d');l.fillStyle='#f7f6f2';l.font='600 78px "Helvetica Neue",Arial,sans-serif';l.textAlign='center';l.textBaseline='middle';try{l.letterSpacing='16px'}catch{}l.fillText('SEVEN SUNDAYS',512,68);const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=8;const sign=new THREE.Mesh(new THREE.PlaneGeometry(5.8,.725),new THREE.MeshStandardMaterial({map:lt,emissiveMap:lt,emissive:0xffffff,emissiveIntensity:.12,transparent:true,roughness:.6}));sign.position.set(0,3.64,.505);G.add(sign);
+  // the wall behind the shopfront is left out of the building mesh, so the room shows through the glass
+  b.gap=[i,c-W/2,c+W/2,3.9];G.userData.pane=pane;G.userData.leaf=leaf;fitOut(G,world,b);
   G.userData.night=n=>{inside.emissiveIntensity=.24+n*.95;sign.material.emissiveIntensity=.12+n*1.3};G.userData.door=[G.position.x+nx*2.2,G.position.z+nz*2.2,Math.atan2(nx,-nz)];return G}

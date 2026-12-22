@@ -218,10 +218,12 @@ export class Missions {
       m.children[2].rotation.y+=dt*1.5
     }
     if(!this.active && this.failed && input.pressed('retry')) return this.retry()
-    if(distance(pos,this.places.home)<15 && !player.vehicle) {
-      this.prompt='V  /  Change outfit    ·    B  /  Shop'
-      if(input.pressed('outfit')) { events.emit('outfit'); return }
-      if(input.pressed('shop')) { events.emit('shop'); return }
+    const at=!player.vehicle && this.ctx.vis.shop?.userData.station(pos)
+    if(at) {
+      this.prompt=at.label
+      if(input.pressed(at.key)) { if(at.key==='outfit') this.ctx.vis.shop.userData.mirror(player); events.emit(at.key,at.part); return }
+    } else if(distance(pos,this.places.home)<15 && !player.vehicle && !this.ctx.world.room?.inside(pos.x,pos.z)) {
+      this.prompt='Shop inside. Walk in the door'
     }
     if(!this.active) {
       let near=null,range=14

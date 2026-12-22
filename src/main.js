@@ -42,7 +42,7 @@ async function boot(){
   const ctx=window.__game={THREE,post,scene,camera,renderer,world,events:new Events(),rng:mulberry(306),settings,time:0,night:0,hour:settings.hour,timeOfDay:settings.hour,lines:{peds:PEDS,dj:DJ},paused:false,menuOpen:false};
   let vis={};
   const buildVisuals=async()=>{
-    for(const o of vis.objs||[])scene.remove(o);vis.buildings?.dispose();vis.ground?.dispose();if(vis.sky){scene.remove(vis.sky.sun,vis.sky.sun.target,vis.sky.hemi,vis.sky.dome)}
+    for(const o of vis.objs||[])scene.remove(o);vis.buildings?.dispose();vis.ground?.dispose();vis.shop?.userData.dispose();if(vis.sky){scene.remove(vis.sky.sun,vis.sky.sun.target,vis.sky.hemi,vis.sky.dome)}
     world.props.length=0;world.pgrid.m.clear();for(const b of city.bld)b.hero=false;world.broken=[];
     const opt={season:settings.season,quality:settings.quality,renderer};
     await step('Hanging the prairie sky',24);const sky=new Sky(scene,renderer,opt);sky.set(settings.hour);const water=new Water(world,sky,opt);
@@ -104,7 +104,7 @@ async function boot(){
     if(free){camera.position.set(free[0],free[1],free[2]);camera.lookAt(free[3],free[4],free[5]);camera.fov=free[6]||55;camera.updateProjectionMatrix()}
     const p=free?{x:free[0],y:world.terrain(free[0],free[2]),z:free[2]}:ctx.menuOpen&&!ctx.creating?camera.position:(ctx.player.vehicle?.pos||ctx.player.pos);const T=ctx.time;
     vis.ground.update(p.x,p.z,1);vis.buildings.stream(p.x,p.z,1);for(const f of vis.far)f[0].visible=Math.hypot(f[1]-p.x,f[2]-p.z)<4800;vis.scatter.update(p,dt,ctx.night,T);vis.water.update(T);vis.sky.update(p,T);
-    const v=ctx.player.vehicle;head.intensity=v&&ctx.night>.25?260*ctx.night:0;if(head.intensity){const s=Math.sin(v.heading),c=Math.cos(v.heading);head.position.set(v.pos.x+s*2,v.pos.y+.95,v.pos.z-c*2);head.target.position.set(v.pos.x+s*24,v.pos.y-.4,v.pos.z-c*24)}v?.mesh?.userData?.setHeadlights?.(ctx.night>.25);
+    const v=ctx.player.vehicle;head.intensity=v&&ctx.night>.25?260*ctx.night:0;if(head.intensity){const s=Math.sin(v.heading),c=Math.cos(v.heading);head.position.set(v.pos.x+s*2,v.pos.y+.95,v.pos.z-c*2);head.target.position.set(v.pos.x+s*24,v.pos.y-.4,v.pos.z-c*24)}v?.mesh?.userData?.setHeadlights?.(ctx.night>.25);vis.shop?.userData.update(ctx,dt,head);
     ctx.audio.update(dt);ctx.hud.update(dt);
     post.render(scene,camera,ctx.night);
     fps+=(1/Math.max(raw,.001)-fps)*.05;ctx.fps=fps;if(!forced&&fps<34&&ctx.time>8){slow+=raw;if(slow>4){slow=0;const pr=renderer.getPixelRatio();if(pr>.75)renderer.setPixelRatio(pr*.85)}}else slow=0;

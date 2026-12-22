@@ -56,7 +56,8 @@ export class Buildings{
     if(lk.st!==undefined)st=lk.st;if(lk.col)col=lk.col;if(lk.fh)fh=lk.fh;const code=pack(st,lk.mt||0,lk.wl||0,lk.sc||0,lk.tr||0);b.lk=lk;
     const pitched=(b.k===0||b.k===1||b.k===5)&&ar<900;const top=y0+b.h;
     for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length],L=Math.hypot(c[0]-a[0],c[1]-a[1]);if(L<.05)continue;const fr=i===b.front?1:b.k===3&&L>5&&this.nearRoad(a,c,!core)?.5:0;const s=[code,sd,fr,fh];const v0=base-y0;
-      B.quad([c[0],base,c[1]],[a[0],base,a[1]],[a[0],top,a[1]],[c[0],top,c[1]],col,s,[[L,v0,L,b.h],[0,v0,L,b.h],[0,b.h,L,b.h],[L,b.h,L,b.h]])
+      const wall=(u0,u1,v0,v1)=>{const p=u=>[a[0]+(c[0]-a[0])*u/L,a[1]+(c[1]-a[1])*u/L],q0=p(u0),q1=p(u1);B.quad([q1[0],y0+v0,q1[1]],[q0[0],y0+v0,q0[1]],[q0[0],y0+v1,q0[1]],[q1[0],y0+v1,q1[1]],col,s,[[u1,v0,L,b.h],[u0,v0,L,b.h],[u0,v1,L,b.h],[u1,v1,L,b.h]])};
+      if(b.gap?.[0]===i){const[,g0,g1,gh]=b.gap;wall(0,g0,v0,b.h);wall(g1,L,v0,b.h);wall(g0,g1,gh,b.h)}else wall(0,L,v0,b.h);
       if(!this.lo&&fr>0&&L>3&&(st===3||st===4||st===6))this.dress(B,b,a,c,L,y0,top,col,lk,fr);
       if(i===b.gf)this.garage(B,b,a,c,L,y0,top,col,sd,h2,h3)}
     if(lk.man||lk.bay)this.extras(B,b,y0,top,col,lk,sd);

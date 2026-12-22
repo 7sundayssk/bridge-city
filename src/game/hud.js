@@ -33,7 +33,7 @@ const markup=`
 <strong>Space</strong> Jump / handbrake　 <strong>E / F</strong> Enter or exit<br>
 <strong>Drag / mouse</strong> Look　 <strong>Click / X</strong> Punch　 <strong>C</strong> Camera<br>
 <strong>Q / R</strong> Radio　 <strong>H</strong> Horn　 <strong>T</strong> Phone &amp; time<br>
-<strong>G</strong> Interact　 <strong>V</strong> Outfit, <strong>B</strong> Shop at Seven Sundays　 <strong>Y</strong> Retry<br>
+<strong>G</strong> Interact　 <strong>V</strong> Outfit, <strong>B</strong> Shop, inside Seven Sundays　 <strong>Y</strong> Retry<br>
 <strong>M</strong> City map　 <strong>Esc / P</strong> Pause<br>
 <strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact · triggers drive · bumpers tune · Start pause</div>
 <div class="actions"><button class="primary resume">Resume</button><button class="openmap">City map</button><button class="retry">Retry job</button></div>
@@ -381,7 +381,7 @@ export class HUD {
     u.place.style.opacity=this.time<this.placeUntil?'1':'0'
     const prompt=this.ctx.net?.prompt || missions?.prompt || (!car && !player.transition && traffic?.nearestEnterable?.(p,3.6)?'E  —  Get in':'')
     u.prompt.hidden=!prompt;set(u.prompt,this.touch?touchText(prompt):prompt)
-    this.ui.styleButton.hidden=this.ui.shopButton.hidden=!prompt.includes('Change outfit')
+    this.ui.styleButton.hidden=!prompt.includes('Change outfit');this.ui.shopButton.hidden=!prompt.includes('B  /')
     this.ui.retryButton.hidden=!missions?.failed
     if(this.wasDriving!==!!car) {
       this.wasDriving=!!car

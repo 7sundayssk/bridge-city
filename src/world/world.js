@@ -115,7 +115,7 @@ export class World{
     const y0=y===undefined?this.terrain(p.x,p.z):y;
     const dk=this.deckAt(p.x,p.z,r+.6),on=dk&&y0>dk.y-2.2;
     if(on&&!dk.s.deck.rail){const lim=dk.half-r-.35;if(Math.abs(dk.lat)>lim){const s=dk.s;let dx=s.bx-s.ax,dz=s.bz-s.az;const L=Math.hypot(dx,dz);dx/=L;dz/=L;const near=this.terrain(p.x,p.z)>dk.y-1;const sg=Math.sign(dk.lat);if(!near)push(dz*sg,-dx*sg,Math.abs(dk.lat)-lim,'building')}}
-    if(!on)for(let pass=0;pass<2;pass++)for(const i of this.bgrid.box(p.x-r,p.x+r,p.z-r,p.z+r,this._bl?(this._bl.length=0,this._bl):this._bl=[])){const b=this.d.bld[i];if(b.nosolid||y0>b.top-.3)continue;if(p.x<b.box[0]-r||p.x>b.box[1]+r||p.z<b.box[2]-r||p.z>b.box[3]+r)continue;
+    if(!on)for(let pass=0;pass<2;pass++)for(const i of this.bgrid.box(p.x-r,p.x+r,p.z-r,p.z+r,this._bl?(this._bl.length=0,this._bl):this._bl=[])){const b=this.d.bld[i];if(b.nosolid||y0>b.top-.3||this.room?.b===b&&this.room.hold(p,r,push))continue;if(p.x<b.box[0]-r||p.x>b.box[1]+r||p.z<b.box[2]-r||p.z>b.box[3]+r)continue;
       const R=b.ring;let bd=1e9,bx=0,bz=0;const ins=inRing(p.x,p.z,R);
       for(let k=0,j=R.length-1;k<R.length;j=k++){const a=R[j],c=R[k],dx=c[0]-a[0],dz=c[1]-a[1],L=dx*dx+dz*dz;if(L<1e-6)continue;let t=((p.x-a[0])*dx+(p.z-a[1])*dz)/L;t=t<0?0:t>1?1:t;const qx=a[0]+dx*t,qz=a[1]+dz*t,q=Math.hypot(p.x-qx,p.z-qz);if(q<bd){bd=q;bx=qx;bz=qz}}
       if(ins||bd<r){let nx=p.x-bx,nz=p.z-bz;const l=Math.hypot(nx,nz)||1;nx/=l;nz/=l;if(ins){nx=-nx;nz=-nz}push(nx,nz,ins?bd+r:r-bd,'building')}}
@@ -124,7 +124,8 @@ export class World{
     return hit}
   raycast(ax,ay,az,bx,by,bz){
     let best=1;const l=this.bgrid.box(Math.min(ax,bx),Math.max(ax,bx),Math.min(az,bz),Math.max(az,bz));const dx=bx-ax,dz=bz-az;
-    for(const i of l){const b=this.d.bld[i];if(b.nosolid&&!b.hero)continue;const R=b.ring;for(let k=0,j=R.length-1;k<R.length;j=k++){const p=R[j],q=R[k],ex=q[0]-p[0],ez=q[1]-p[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;const t=((p[0]-ax)*ez-(p[1]-az)*ex)/den,u=((p[0]-ax)*dz-(p[1]-az)*dx)/den;if(t>0&&t<best&&u>=0&&u<=1&&ay+(by-ay)*t<b.top)best=t}}
+    for(const i of l){const b=this.d.bld[i];if(b.nosolid&&!b.hero)continue;const R=b.ring;for(let k=0,j=R.length-1;k<R.length;j=k++){const p=R[j],q=R[k],ex=q[0]-p[0],ez=q[1]-p[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;const t=((p[0]-ax)*ez-(p[1]-az)*ex)/den,u=((p[0]-ax)*dz-(p[1]-az)*dx)/den;if(t>0&&t<best&&u>=0&&u<=1&&ay+(by-ay)*t<b.top&&!(this.room?.b===b&&this.room.open(ax+dx*t,ay+(by-ay)*t,az+dz*t)))best=t}
+      if(this.room?.b===b)best=this.room.ray(ax,ay,az,bx,by,bz,best)}
     return best}
   makeMinimap(S=.34){const B=this.bounds,W=Math.ceil((B.maxX-B.minX)*S),H=Math.ceil((B.maxZ-B.minZ)*S);const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.setTransform(S,0,0,S,-B.minX*S,-B.minZ*S);
     const poly=(r)=>{g.beginPath();r.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()};
