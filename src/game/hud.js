@@ -14,7 +14,7 @@ const markup=`
   <div class="touch"><div data-control="look" class="look"></div><div class="stick" data-control="stick"><i></i></div>
   <div class="bank"><button data-control="sprint">Run</button><button data-control="jump">Jump</button><button data-control="enter">Enter</button>
   <button data-control="action">Punch</button><button data-control="interact">Use</button><button data-control="camera">View</button>
-  <button data-control="radio">Radio</button><button data-control="outfit" hidden>Style</button><button data-control="retry" hidden>Retry</button></div>
+  <button data-control="radio">Radio</button><button data-control="outfit" hidden>Style</button><button data-control="shop" hidden>Shop</button><button data-control="retry" hidden>Retry</button></div>
   <button class="touchmenu" data-control="pause">Ⅱ</button></div>
   <div class="cinema" hidden><b></b><div class="tag"></div></div>
 </div>
@@ -33,7 +33,7 @@ const markup=`
 <strong>Space</strong> Jump / handbrake　 <strong>E / F</strong> Enter or exit<br>
 <strong>Drag / mouse</strong> Look　 <strong>Click / X</strong> Punch　 <strong>C</strong> Camera<br>
 <strong>Q / R</strong> Radio　 <strong>H</strong> Horn　 <strong>T</strong> Phone &amp; time<br>
-<strong>G</strong> Interact　 <strong>V</strong> Outfit at Seven Sundays　 <strong>Y</strong> Retry<br>
+<strong>G</strong> Interact　 <strong>V</strong> Outfit, <strong>B</strong> Shop at Seven Sundays　 <strong>Y</strong> Retry<br>
 <strong>M</strong> City map　 <strong>Esc / P</strong> Pause<br>
 <strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact · triggers drive · bumpers tune · Start pause</div>
 <div class="actions"><button class="primary resume">Resume</button><button class="openmap">City map</button><button class="retry">Retry job</button></div>
@@ -53,7 +53,7 @@ function badge(g,x,y,r,color,diamond) {
   else g.arc(x,y,r,0,Math.PI*2)
   g.fillStyle=color;g.fill();g.lineWidth=1.8;g.strokeStyle=ink;g.stroke()
 }
-const touchText=s=>s.replace('G  /  ','Use  ·  ').replace('V  /  ','Style  ·  ').replace('Y  /  ','').replace(/E  [\/—]  /,'Enter  ·  ')
+const touchText=s=>s.replace('G  /  ','Use  ·  ').replace('V  /  ','Style  ·  ').replace('B  /  ','').replace('Y  /  ','').replace(/E  [\/—]  /,'Enter  ·  ')
 const police_busy=c=>(c.police?.level??0)>0||!!c.missions?.active
 export class HUD {
   constructor(ctx) {
@@ -96,6 +96,7 @@ export class HUD {
     for(const el of root.querySelectorAll('[class]')) for(const k of el.classList) this.ui[k]=el
     this.ui.kmh=this.$('.speed b')
     this.ui.styleButton=this.$('[data-control=outfit]')
+    this.ui.shopButton=this.$('[data-control=shop]')
     this.ui.retryButton=this.$('[data-control=retry]')
     this.ui.mini.onclick=()=>this.open('map')
     this.ui.resume.onclick=()=>this.open('play')
@@ -380,7 +381,7 @@ export class HUD {
     u.place.style.opacity=this.time<this.placeUntil?'1':'0'
     const prompt=this.ctx.net?.prompt || missions?.prompt || (!car && !player.transition && traffic?.nearestEnterable?.(p,3.6)?'E  —  Get in':'')
     u.prompt.hidden=!prompt;set(u.prompt,this.touch?touchText(prompt):prompt)
-    this.ui.styleButton.hidden=!prompt.includes('Change outfit')
+    this.ui.styleButton.hidden=this.ui.shopButton.hidden=!prompt.includes('Change outfit')
     this.ui.retryButton.hidden=!missions?.failed
     if(this.wasDriving!==!!car) {
       this.wasDriving=!!car

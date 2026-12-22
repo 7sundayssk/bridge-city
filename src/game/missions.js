@@ -219,8 +219,9 @@ export class Missions {
     }
     if(!this.active && this.failed && input.pressed('retry')) return this.retry()
     if(distance(pos,this.places.home)<15 && !player.vehicle) {
-      this.prompt='V  /  Change outfit'
+      this.prompt='V  /  Change outfit    ·    B  /  Shop'
       if(input.pressed('outfit')) { events.emit('outfit'); return }
+      if(input.pressed('shop')) { events.emit('shop'); return }
     }
     if(!this.active) {
       let near=null,range=14

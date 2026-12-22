@@ -3,7 +3,7 @@ const keys = {
   KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',
   ShiftLeft:'sprint',ShiftRight:'sprint',Space:'jump',KeyE:'enter',KeyF:'enter',
   KeyQ:'radioPrev',KeyR:'radio',KeyH:'horn',KeyC:'camera',KeyM:'map',
-  KeyT:'phone',Escape:'pause',KeyG:'interact',KeyV:'outfit',KeyY:'retry',
+  KeyB:'shop',KeyT:'phone',Escape:'pause',KeyG:'interact',KeyV:'outfit',KeyY:'retry',
   KeyX:'action',Enter:'confirm',KeyP:'pause'
 }
 const buttons=['jump','enter','action','interact','radioPrev','radio','brake','gas','phone','pause','sprint','horn','forward','back','left','right','map','camera']

@@ -20,6 +20,7 @@ import {Police} from './game/police.js';
 import {Missions} from './game/missions.js';
 import {Input} from './game/input.js';
 import {showMenu} from './game/menu.js';
+import {Shop} from './game/shop.js';
 import {buildBoutique} from './world/boutique.js';
 import {PEDS,DJ} from './lines.js';
 import {Post} from './render/post.js';
@@ -60,7 +61,7 @@ async function boot(){
     // step out on the curb, never on the road or inside something
     {const free=(x,z)=>{const k=world.surfaceAt(x,z);if(k==='road'||k==='water'||k==='lane')return false;for(const[u,v]of[[3,0],[-3,0],[0,3],[0,-3]])if(world.surfaceAt(x+u,z+v)==='road')return false;const y=world.heightAt(x,z);return!world.collide({x,y,z},.6,y)};let hit=free(...c);for(let r=2;r<=70&&!hit;r+=2)for(let a=0;a<20&&!hit;a++){const x=c[0]+Math.cos(a*.31416)*r,z=c[1]+Math.sin(a*.31416)*r;if(free(x,z)){c=[x,z];hit=true}}}
     const hp=ctx.player.health;ctx.player.respawn(...c);ctx.player.health=hp;settle(...c);const t=ctx.truck,q=world.nearestEdge(...c);if(t&&q){const s=q.edge.pts,k=Math.min(s.length-1,1),h=Math.atan2(s[k][0]-s[0][0],-(s[k][1]-s[0][1]));let L=0,m=[c[0],c[1]];const T=Math.max(6,Math.min(q.edge.len-6,q.t+9));for(let i=1;i<s.length;i++){const l=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]);if(L+l>=T){const f=(T-L)/l,dx=(s[i][0]-s[i-1][0])/l,dz=(s[i][1]-s[i-1][1])/l,o=Math.max(1.6,q.edge.half-1.3);m=[s[i-1][0]+dx*l*f-dz*o,s[i-1][1]+dz*l*f+dx*o,Math.atan2(dx,-dz)];break}L+=l}if(t!==ctx.player.vehicle&&!t.wrecked){t.pos.set(m[0],world.heightAt(m[0],m[1]),m[1]);t.heading=m[2]??h;t.speed=0;t.vel.set(0,0,0);t._prev?.copy(t.pos);t._angle=t.heading;t._ground?.();t.grounded=true;t.render?.()}}
-    ctx.followCam.started=false;ctx.hud?.toast(world.streetName(...c)||world.placeName(...c),'The cab dropped you off. Your truck came along.')};
+    ctx.followCam.started=false;ctx.hud?.toast(world.streetName(...c)||world.placeName(...c),'The cab dropped you off. Your ride came along.')};
   setHour(settings.hour);
   await step('Waking up the locals',80);
   const lk=store.get('bridge.city.look.1');settings.look={...DEFAULT_LOOK};
@@ -72,7 +73,7 @@ async function boot(){
   await step('Starting the block heaters',86);
   ctx.traffic=new Traffic(ctx);const truck=ctx.truck=new Vehicle(ctx,createCarMesh('pickup','#7d1f1c'),'pickup',...at(pickP.half-1.25,-6.5),Math.atan2(pickP.dx,-pickP.dz));scene.add(truck.mesh);ctx.traffic.bodies?.push?.(truck);ctx.truckOwned=true;
   ctx.peds=new Peds(ctx);await step('Tuning the radio',92);
-  ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);
+  ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.shop=new Shop(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);
   const head=new THREE.SpotLight(0xfff0d2,0,70,.52,.55,1.1);head.target.position.set(0,0,-20);scene.add(head,head.target);
   await step('Painting your block',96);settle(ctx.player.pos.x,ctx.player.pos.z);
   // --- events

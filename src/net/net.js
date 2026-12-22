@@ -101,8 +101,9 @@ export class Net {
     for(let i=0;free.length<=slot&&i<60;i++) {const [x,z]=ctx.curb(2.3,(i%2?1:-1)*Math.ceil(i/2)*1.2),y=ctx.world.heightAt(x,z);if(!ctx.world.collide({x,y,z},.55,y)) free.push([x,z])}
     ctx.spawnPoint=free[slot]??ctx.spawnPoint
     if(!ctx.player.vehicle&&!ctx.player.transition) {ctx.player.heading=ctx.curbHeading;ctx.player.respawn(...ctx.spawnPoint);ctx.followCam.started=false}
+    if([ctx.player.vehicle,ctx.player.transition].includes(ctx.truck)) return
+    if(ctx.truck.kind!=='pickup') ctx.shop.bring('pickup')
     const t=ctx.truck
-    if(ctx.player.vehicle===t||ctx.player.transition===t) return
     const mesh=createCarMesh('pickup',this.color),[x,z]=ctx.curb(-1.25,-8-7*row);ctx.scene.remove(t.mesh);ctx.scene.add(mesh)
     t.mesh=mesh;t.color=this.color;t.health=100;t.engineOn=true;t.sinking=false;t.pos.set(x,ctx.world.heightAt(x,z),z);t.heading=ctx.curbHeading;t.speed=t.steer=0;t.vel.set(0,0,0);t._prev.copy(t.pos);t._angle=t.heading;t._ground();t.grounded=true;t.render(1)
     this.car=t
