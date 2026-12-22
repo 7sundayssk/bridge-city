@@ -35,7 +35,7 @@ const markup=`
 <strong>Q / R</strong> Radio　 <strong>H</strong> Horn　 <strong>T</strong> Phone &amp; time<br>
 <strong>G</strong> Interact　 <strong>V</strong> Outfit, <strong>B</strong> Shop, inside Seven Sundays　 <strong>Y</strong> Retry<br>
 <strong>M</strong> City map　 <strong>Esc / P</strong> Pause<br>
-<strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact · triggers drive · bumpers tune · Start pause</div>
+<strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact · triggers drive · bumpers tune · View map · Start pause</div>
 <div class="actions"><button class="primary resume">Resume</button><button class="openmap">City map</button><button class="retry">Retry job</button></div>
 <p class="credit">Streets, buildings and business names © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles on AWS, incl. data © Government of Canada. Fan-made city; the people and jobs are invented.</p>
 </section></div>`

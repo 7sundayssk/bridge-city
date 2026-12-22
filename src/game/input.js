@@ -6,7 +6,7 @@ const keys = {
   KeyB:'shop',KeyT:'phone',Escape:'pause',KeyG:'interact',KeyV:'outfit',KeyY:'retry',
   KeyX:'action',Enter:'confirm',KeyP:'pause'
 }
-const buttons=['jump','enter','action','interact','radioPrev','radio','brake','gas','phone','pause','sprint','horn','forward','back','left','right','map','camera']
+const buttons=['jump','enter','action','interact','radioPrev','radio','brake','gas','map','pause','sprint','horn','forward','back','left','right','phone','camera']
 const pulses=['jump','action','enter','horn','interact']
 const actions=[...new Set([...Object.values(keys),'gas','brake'])]
 const dead=v=>Math.abs(v)>.16 ? Math.sign(v)*(Math.abs(v)-.16)/.84 : 0

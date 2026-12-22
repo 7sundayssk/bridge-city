@@ -298,6 +298,8 @@ pads[0].buttons[9].pressed=false
 input.setBlocked(false);input.update()
 assert.ok(input.moveX>.5 && input.moveY===1 && input.lookX>0 && input.lookY<0)
 pads[0].buttons[0].pressed=true;input.update();assert.ok(input.handbrake&&input.pressed('jump'))
+pads[0].buttons[8].pressed=true;input.update();assert.ok(input.pressed('map')&&!input.pressed('phone'),'View opens the map')
+pads[0].buttons[8].pressed=false;input.update()
 console.log('Gamepad axes, held Start debounce and jump/handbrake passed')
 
 let stopped=0
