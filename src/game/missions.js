@@ -221,7 +221,9 @@ export class Missions {
     const at=!player.vehicle && this.ctx.vis.shop?.userData.station(pos)
     if(at) {
       this.prompt=at.label
-      if(input.pressed(at.key)) { if(at.key==='outfit') this.ctx.vis.shop.userData.mirror(player); events.emit(at.key,at.part); return }
+      // On a controller Y does what the sign says, unless a job wants it right here.
+      const job=this.active && this.target && distance(pos,this.target)<=8
+      if(input.pressed(at.key) || input.padUsed && !job && input.pressed('interact')) { if(at.key==='outfit') this.ctx.vis.shop.userData.mirror(player); events.emit(at.key,at.part); return }
     } else if(distance(pos,this.places.home)<15 && !player.vehicle && !this.ctx.world.room?.inside(pos.x,pos.z)) {
       this.prompt='Shop inside. Walk in the door'
     }
@@ -231,7 +233,7 @@ export class Missions {
         const d=distance(pos,b)
         if(d<range) {near=b;range=d}
       }
-      if(near) {
+      if(near && !(at && input.padUsed)) {
         this.prompt='G  /  '+near.name+(this.prompt?'    ·    '+this.prompt:'')
         if(input.pressed('interact')) this.start(near.job)
       } else if(this.failed && !this.prompt) this.prompt='Y  /  Retry '+this.failed.name

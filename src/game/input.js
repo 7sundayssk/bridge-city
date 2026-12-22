@@ -19,6 +19,7 @@ export class Input {
     this.pending=new Set()
     this.frame=new Set()
     this.pad=new Set()
+    this.mute=new Set()
     this.listeners=[]
     this.reset()
     if(typeof document==='undefined') return
@@ -82,6 +83,8 @@ export class Input {
   }
   setBlocked(state) {
     this.blocked=state
+    // The A or B that closed a screen must not also jump or grab a car.
+    if(!state) this.mute=new Set([...this.pad].filter(i=>i<4))
     this.reset(true)
     if(state && typeof document!=='undefined' && document.pointerLockElement) document.exitPointerLock?.()
   }
@@ -96,13 +99,16 @@ export class Input {
     let pads
     try {pads=globalThis.navigator?.getGamepads?.()} catch {}
     let pad=null
+    if(this.held.size) this.padUsed=false
     if(pads) for(let i=0;i<pads.length;i++) if(pads[i]?.connected!==false && pads[i]) {pad=pads[i];break}
+    this.device=pad
+    if(pad?.buttons.some(b=>b?.pressed) || pad?.axes.some(dead)) this.padUsed=true
     for(let i=0;i<buttons.length;i++) {
       const a=buttons[i], b=pad?.buttons[i]
       if(b?.pressed) {
         if(!this.pad.has(i)) this.frame.add(a)
-        this.pad.add(i); this[a]=true
-      } else this.pad.delete(i)
+        this.pad.add(i); if(!this.mute.has(i)) this[a]=true
+      } else {this.pad.delete(i);this.mute.delete(i)}
     }
     if(this.blocked || this.ctx.menuOpen) {
       for(const a of actions) if(a!=='pause' && a!=='map' && a!=='phone') {

@@ -35,7 +35,7 @@ const markup=`
 <strong>Q / R</strong> Radio　 <strong>H</strong> Horn　 <strong>T</strong> Phone &amp; time<br>
 <strong>G</strong> Interact　 <strong>V</strong> Outfit, <strong>B</strong> Shop, inside Seven Sundays　 <strong>Y</strong> Retry<br>
 <strong>M</strong> City map　 <strong>Esc / P</strong> Pause<br>
-<strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact · triggers drive · bumpers tune · View map · Start pause</div>
+<strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact, shop, outfit · triggers drive · bumpers tune · View map · Start pause</div>
 <div class="actions"><button class="primary resume">Resume</button><button class="openmap">City map</button><button class="retry">Retry job</button></div>
 <p class="credit">Streets, buildings and business names © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles on AWS, incl. data © Government of Canada. Fan-made city; the people and jobs are invented.</p>
 </section></div>`
@@ -54,6 +54,7 @@ function badge(g,x,y,r,color,diamond) {
   g.fillStyle=color;g.fill();g.lineWidth=1.8;g.strokeStyle=ink;g.stroke()
 }
 const touchText=s=>s.replace('G  /  ','Use  ·  ').replace('V  /  ','Style  ·  ').replace('B  /  ','').replace('Y  /  ','').replace(/E  [\/—]  /,'Enter  ·  ')
+const padText=s=>s.replace(/\b([GVBE])  ([\/—])/g,(m,k,d)=>(k==='E'?'B':'Y')+'  '+d)
 const police_busy=c=>(c.police?.level??0)>0||!!c.missions?.active
 export class HUD {
   constructor(ctx) {
@@ -380,7 +381,7 @@ export class HUD {
     }
     u.place.style.opacity=this.time<this.placeUntil?'1':'0'
     const prompt=this.ctx.net?.prompt || missions?.prompt || (!car && !player.transition && traffic?.nearestEnterable?.(p,3.6)?'E  —  Get in':'')
-    u.prompt.hidden=!prompt;set(u.prompt,this.touch?touchText(prompt):prompt)
+    u.prompt.hidden=!prompt;set(u.prompt,this.touch?touchText(prompt):this.ctx.input?.padUsed?padText(prompt):prompt)
     this.ui.styleButton.hidden=!prompt.includes('Change outfit');this.ui.shopButton.hidden=!prompt.includes('B  /')
     this.ui.retryButton.hidden=!missions?.failed
     if(this.wasDriving!==!!car) {

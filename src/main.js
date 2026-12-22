@@ -21,6 +21,7 @@ import {Missions} from './game/missions.js';
 import {Input} from './game/input.js';
 import {showMenu} from './game/menu.js';
 import {Shop} from './game/shop.js';
+import {PadNav} from './game/pad-nav.js';
 import {buildBoutique} from './world/boutique.js';
 import {PEDS,DJ} from './lines.js';
 import {Post} from './render/post.js';
@@ -73,7 +74,7 @@ async function boot(){
   await step('Starting the block heaters',86);
   ctx.traffic=new Traffic(ctx);const truck=ctx.truck=new Vehicle(ctx,createCarMesh('pickup','#7d1f1c'),'pickup',...at(pickP.half-1.25,-6.5),Math.atan2(pickP.dx,-pickP.dz));scene.add(truck.mesh);ctx.traffic.bodies?.push?.(truck);ctx.truckOwned=true;
   ctx.peds=new Peds(ctx);await step('Tuning the radio',92);
-  ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.shop=new Shop(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);
+  ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.shop=new Shop(ctx);ctx.padNav=new PadNav(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);
   const head=new THREE.SpotLight(0xfff0d2,0,70,.52,.55,1.1);head.target.position.set(0,0,-20);scene.add(head,head.target);
   await step('Painting your block',96);settle(ctx.player.pos.x,ctx.player.pos.z);
   // --- events
@@ -89,7 +90,7 @@ async function boot(){
     const free=ctx.free;let dt=forced||Math.min(.05,(now-last)/1000);const raw=(now-last)/1000;last=now;if(ctx.busy)return;ctx.realTime=(ctx.realTime||0)+dt;
     if(ko){ko.t-=dt;if(!ctx.net.on)dt*=.35;if(ko.t<=0){const k=ko;ko=null;const e=world.nearestEdge(...k.place);const c=k.place;ctx.player.respawn(c[0],c[1]);ctx.police.clear?.();settle(c[0],c[1])}}
     const live=!ctx.paused&&!ctx.menuOpen;
-    ctx.input.update(dt);ctx.net.before(dt);
+    ctx.input.update(dt);ctx.padNav.update(dt);ctx.net.before(dt);
     if(live){
       ctx.time+=dt;world.time=ctx.time;acc+=dt;if(acc>1){setHour(ctx.net.hour??ctx.hour+acc/75);acc=0}
       const v=ctx.player.vehicle;if(v)world.breakVel=v.vel;
