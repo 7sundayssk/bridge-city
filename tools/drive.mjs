@@ -1,0 +1,25 @@
+// Autopilot road test: follows the in-game route with the real truck physics, drawing off. node tools/drive.mjs x0,z0 x1,z1 [x,z ...]
+import {chromium} from 'playwright-core';import http from 'http';import {readFileSync} from 'fs';
+const html=readFileSync('out/index.html');const srv=http.createServer((q,s)=>{s.setHeader('content-type','text/html');s.end(html)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
+const p=await b.newPage({viewport:{width:320,height:180}});const errs=new Map();const er=t=>errs.set(t.slice(0,300),(errs.get(t.slice(0,300))||0)+1);p.on('console',m=>m.type()==='error'&&er(m.text()));p.on('pageerror',e=>er('PAGEERR '+e.stack));
+await p.goto(`http://127.0.0.1:${srv.address().port}/?auto&manual&q=low`);await p.waitForFunction('window.__game?.ready',null,{timeout:90000});
+const pts=process.argv.slice(2).map(s=>s.split(',').map(Number));
+const out=await p.evaluate(async(pts)=>{const g=__game,P=g.player,W=g.world,R=[];g.renderer.render=()=>{};g.vis.ground.update=()=>{};g.vis.buildings.stream=()=>{};g.vis.scatter.fill=()=>{};g.vis.scatter.nearSigns=()=>{};g.traffic.update=()=>{};for(const v of[...g.traffic.cars,...g.traffic.parked])v.pos.set(-1500,0,1200);g.peds.update=()=>{};g.police.update=()=>{};g.hud.update=()=>{};
+ let T=performance.now();const t0=T;const key=c=>{dispatchEvent(new KeyboardEvent('keydown',{code:c}));T+=50;g.tick(T,.05);dispatchEvent(new KeyboardEvent('keyup',{code:c}));T+=50;g.tick(T,.05)};
+ const v=g.truck,H=[];g.events.on('crash',e=>H.push([Math.round(v.pos.x),Math.round(v.pos.z),+(e.force||0).toFixed(1),W.streetName(v.pos.x,v.pos.z)]));
+ for(let leg=0;leg+1<pts.length;leg++){const[a,c]=[pts[leg],pts[leg+1]];const e=W.nearestEdge(...a);
+  const s=e.edge.pts;v.heading=Math.atan2(s[1][0]-s[0][0],-(s[1][1]-s[0][1]));const y=W.heightAt(...a);v.pos.set(a[0],y,a[1]);v.vel.set(0,0,0);v.speed=0;v.health=100;v._prev.copy(v.pos);v._ground();v.grounded=true;
+  if(P.vehicle!==v){P.pos.set(a[0]+2,y,a[1]);for(let i=0;i<4&&!P.vehicle;i++){key('KeyE');for(let k=0;k<26;k++){T+=50;g.tick(T,.05)}}}
+  g.hud.setWaypoint(...c);const r=g.hud.route.map(q=>[q.x,q.z]);const metres=Math.round(g.hud.metres);if(r.length<2){R.push('NO ROUTE '+a+' -> '+c);continue}
+  if(r.length>1){v.heading=Math.atan2(r[1][0]-r[0][0],-(r[1][1]-r[0][1]));v.pos.set(r[0][0],W.heightAt(...r[0]),r[0][1]);v._prev.copy(v.pos);v._ground()}
+  // keep-right path, resampled every 4 m
+  const q=[];for(let i=1;i<r.length;i++){const[x0,z0]=r[i-1],[x1,z1]=r[i],L=Math.hypot(x1-x0,z1-z0);if(L<.5)continue;const dx=(x1-x0)/L,dz=(z1-z0)/L;for(let d=0;d<L;d+=4){const x=x0+dx*d,z=z0+dz*d;let o=0;const ne=W.nearestEdge(x,z);if(ne&&ne.edge.rev>=0)o=Math.min(ne.edge.half*.45,3.4);q.push([x-dz*o,z+dx*o])}}
+  let i=0,ax=0,ay=0;const up=g.input.update.bind(g.input);g.input.update=dt=>{up(dt);g.input.moveX=ax;g.input.moveY=ay};let py=v.pos.y,bump=[],stuck=0,stuckAt=[],secs=0,seen=[],top=0,air=0,hp=v.health;H.length=0;
+  while(i<q.length-3&&secs<1500){let bd=1e9,bi=i;for(let k=i;k<Math.min(q.length,i+14);k++){const d=Math.hypot(q[k][0]-v.pos.x,q[k][1]-v.pos.z);if(d<bd){bd=d;bi=k}}i=bi;const sp=Math.abs(v.speed);const look=Math.min(q.length-1,i+Math.round(2+sp*.13)),far=Math.min(q.length-1,i+Math.round(4+sp*.75));
+   const ang=(k)=>{let d=Math.atan2(q[k][0]-v.pos.x,-(q[k][1]-v.pos.z))-v.heading;while(d>Math.PI)d-=6.28318;while(d<-Math.PI)d+=6.28318;return d};const A=ang(look),B=Math.abs(ang(far));const want=Math.max(4.5,(B>.9?5:B>.45?8:B>.2?13:22));
+   ax=Math.max(-1,Math.min(1,A*2.4));ay=sp<want?1:sp>want+2?-1:0;if(stuck>40){ay=-1;ax=-ax;if(stuck>80)stuck=0}T+=50;g.tick(T,.05);secs+=.05;const dy=Math.abs(v.pos.y-py);if(dy>.05+Math.abs(v.speed)*.05*.16)bump.push([Math.round(v.pos.x),Math.round(v.pos.z),+dy.toFixed(2),W.streetName(v.pos.x,v.pos.z)]);py=v.pos.y;if(sp<.6&&secs>3){stuck++;if(stuck===30)stuckAt.push([Math.round(v.pos.x),Math.round(v.pos.z),W.streetName(v.pos.x,v.pos.z)])}else if(stuck<=40)stuck=0;top=Math.max(top,sp);if(!v.grounded)air++;const n=W.placeName(v.pos.x,v.pos.z);if(seen[seen.length-1]!==n)seen.push(n)}
+  g.input.update=up;const near=(l)=>{const o=[];for(const h of l)if(!o.some(k=>Math.hypot(k[0]-h[0],k[1]-h[1])<25))o.push(h);return o};
+  R.push(`${i>=q.length-3?'ARRIVED':'DID NOT ARRIVE at '+Math.round(v.pos.x)+','+Math.round(v.pos.z)} ${metres} m in ${Math.round(secs)} s, top ${Math.round(top*3.6)} km/h, health ${Math.round(v.health)} (from ${Math.round(hp)}), air ticks ${air}\n  through ${seen.join(' > ')}\n  crashes ${H.length} ${JSON.stringify(near(H).slice(0,14))}\n  bumps ${bump.length} ${JSON.stringify(near(bump).slice(0,14))}\n  stuck ${JSON.stringify(stuckAt.slice(0,10))}`)}
+ R.push('page time '+Math.round((performance.now()-t0)/1000)+'s');return R.join('\n')},pts);
+console.log(out);for(const[k,n]of errs)console.log('ERR x'+n,k);await b.close();srv.close();

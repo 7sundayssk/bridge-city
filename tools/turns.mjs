@@ -1,0 +1,5 @@
+// Lists the cross streets along a road, in driving order, with which side they are on. node tools/turns.mjs "McOrmond Drive" x0 z0 x1 z1
+import {readFileSync} from 'fs';import {gunzipSync} from 'zlib';import {decodeFile} from '../src/core/data.js';import {World} from '../src/world/world.js';
+const w=new World(decodeFile(gunzipSync(readFileSync('data/city.bin.gz'))));const [road,...n]=process.argv.slice(2);const [x0,z0,x1,z1]=n.map(Number);const G=w.graph,L=Math.hypot(x1-x0,z1-z0),dx=(x1-x0)/L,dz=(z1-z0)/L;const rows=[];
+for(const q of G.nodes){const all=[...new Set([...q.out,...q.inc])].map(i=>G.edges[i]);if(!all.some(e=>e.name===road))continue;const s=(q.x-x0)*dx+(q.z-z0)*dz;if(s<-60||s>L+60)continue;for(const e of all){if(e.name===road||e.a!==q.id)continue;const p=e.pts[Math.min(1,e.pts.length-1)];const side=(p[0]-q.x)*-dz+(p[1]-q.z)*dx;rows.push([Math.round(s),q.signal?'SIGNAL':q.stop?'stop':'',side>0?'right':'left',e.name||'(ramp/unnamed)',Math.round(q.x),Math.round(q.z),w.placeName(p[0]+(p[0]-q.x)*8,p[1]+(p[1]-q.z)*8)])}}
+rows.sort((a,b)=>a[0]-b[0]);for(const r of rows)console.log(r.join('  '));

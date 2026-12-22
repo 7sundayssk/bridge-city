@@ -1,0 +1,90 @@
+hoods [('Greystone Heights', [2686, 3949, 908, 1698]), ('Grosvenor Park', [1825, 2687, 911, 1694]), ('Brighton', [5859, 8366, -670, 1699]), ('College Park East', [5126, 6991, 417, 1699]), ('College Park', [3712, 5237, 74, 1707]), ('Sutherland Industrial', [4308, 5859, -1439, 462]), ('Central Business District', [-563, 788, -439, 886]), ('Nutana', [-1024, 1062, 59, 1713]), ('Sutherland', [3358, 4446, -2342, 213]), ('Forest Grove', [4310, 5615, -2341, -437]), ('Arbor Creek', [5236, 7444, -1175, 417]), ('Erindale', [5446, 6998, -1811, -532]), ('Willowgrove', [6572, 8699, -2990, -670]), ('University Heights Urban Centre', [5065, 6587, -2361, -1534]), ('King George', [-2192, -780, 942, 1782]), ('West Industrial', [-2996, -1383, 424, 1702]), ('Riversdale', [-1737, -460, 77, 949]), ('Pleasant Hill', [-2993, -1149, 75, 1434]), ('City Park', [-166, 1350, -1544, -112]), ('Caswell Hill', [-1324, -559, -1543, 79]), ('Mayfair', [-1371, -552, -2770, -1543]), ('Westmount', [-2195, -1317, -1314, 81]), ('Husdson Bay Park', [-3001, -1323, -2467, -1088]), ('North Park', [270, 1738, -2590, -1524]), ('Richmond Heights', [946, 1782, -3116, -2203]), ('River Heights', [993, 3527, -4215, -2659]), ('Lawson Heights Urban Centre', [1190, 3048, -4800, -3980]), ('Lawson Heights', [2141, 3849, -5208, -3983]), ('Silverwood Heights', [1413, 4013, -6658, -4795]), ('Kelsey-Woodlawn', [-563, 1044, -3116, -1525]), ('North Industrial', [-568, 1293, -4790, -2783]), ('Hudson Bay Industrial', [-598, 1598, -6399, -4782]), ('Marquis Industrial', [-628, 3605, -8852, -6392]), ('Agriplace', [-2031, -593, -8029, -5877]), ('Central Industrial', [-562, 270, -1544, -365]), ('Airport Business Area', [-2958, -549, -4403, -1959]), ('Silverspring', [4311, 5359, -4483, -2133]), ('Evergreen', [5353, 7563, -5014, -3448]), ('Aspen Ridge', [6710, 9916, -6402, -4617]), ('U of S Lands Management Area', [982, 3712, -2602, 129]), ('U of S Lands South Management Area', [1865, 3948, 33, 915]), ('U of S Lands North Management Area', [1961, 4312, -4796, -2204])]
+grid (972, 1321) dem range 466.22668994798823 519.2034221393251 river cells 37417 river elev pct [468.99927815 469.         469.00141397]
+land pct [ 4.90471387 17.17266779 31.90302637 40.58203185 44.95744455]
+  overpass ['Warman Subdivision', 'Warman Subdivision'] crossings 3 lower [30.0, 30.0, 30.0] ends dem [30.0, 30.0] deck 35.9
+  overpass ['Warman Subdivision', 'Warman Subdivision'] crossings 7 lower [29.7, 29.5, 29.4, 30.0] ends dem [30.3, 29.2] deck 36.1
+  overpass ['Yellowhead Route'] crossings 1 lower [27.0] ends dem [27.0, 27.0] deck 32.9
+  overpass ['Circle Drive'] crossings 2 lower [30.0, 30.0] ends dem [30.0, 30.0] deck 35.9
+  overpass ['Circle Drive'] crossings 2 lower [30.0, 30.0] ends dem [30.0, 30.0] deck 35.9
+  span ['Circle Drive'] river ends [6.9, 10.8]
+  span ['Circle Drive'] river ends [10.5, 7.3]
+  overpass ['51st Street Overpass'] crossings 3 lower [28.9, 28.9, 29.0] ends dem [28.8, 29.0] deck 34.9
+  overpass ['Warman Road'] crossings 5 lower [29.6, 29.3, 29.2, 29.7] ends dem [29.0, 29.9] deck 35.6
+  overpass ['51st Street Overpass'] crossings 4 lower [28.9, 29.0, 28.9, 29.0] ends dem [29.0, 28.9] deck 34.9
+  overpass ['Warman Road'] crossings 5 lower [29.7, 29.5, 29.3, 29.8] ends dem [29.0, 30.0] deck 35.8
+  overpass ['Preston Avenue'] crossings 4 lower [23.0, 23.0, 22.9, 22.9] ends dem [23.1, 22.9] deck 28.9
+  overpass ['Preston Avenue'] crossings 4 lower [23.0, 23.1, 23.0, 23.0] ends dem [23.0, 23.2] deck 29.0
+  overpass ['McOrmond Drive'] crossings 3 lower [39.0, 39.1, 39.0] ends dem [39.0, 39.5] deck 45.0
+  overpass ['McOrmond Drive'] crossings 3 lower [39.2, 39.1, 39.0] ends dem [39.7, 39.0] deck 45.1
+  overpass ['motorway_link', 'Circle Drive'] crossings 6 lower [41.0, 41.0, 41.0, 41.0] ends dem [40.9, 40.9, 41.0] deck 46.9
+  overpass ['motorway_link', 'Circle Drive', 'Circle Drive'] crossings 3 lower [41.1, 41.1, 41.1] ends dem [41.2, 41.2, 41.1] deck 47.0
+  overpass ['108 Street West'] crossings 2 lower [37.0, 37.0] ends dem [37.0, 37.0] deck 42.9
+  overpass ['CPKC Sutherland Subdivision'] crossings 4 lower [26.6, 26.9, 26.4, 26.4] ends dem [26.7, 27.1] deck 32.8
+  overpass ['McKercher Drive'] crossings 3 lower [40.0, 40.0, 40.0] ends dem [40.0, 40.0] deck 45.9
+  overpass ['McKercher Drive'] crossings 3 lower [40.0, 40.0, 40.0] ends dem [40.0, 40.0] deck 45.9
+  overpass ['College Drive'] crossings 3 lower [41.0, 41.0, 41.0] ends dem [41.0, 41.0] deck 47.4
+  overpass ['College Drive'] crossings 3 lower [41.0, 41.0, 41.0] ends dem [41.0, 41.0] deck 47.4
+  overpass ['Circle Drive'] crossings 3 lower [43.7, 43.7, 43.7] ends dem [43.6, 43.9] deck 49.6
+  overpass ['Circle Drive'] crossings 2 lower [43.3, 43.3] ends dem [43.1, 43.4] deck 49.2
+  raised cells 4934 max 7.2
+decks 53 free nodes 50 206
+4319940 University Bridge [19.9, 9.0] terrain [19.9, 9.0] half 4.5
+4319948 Broadway Avenue [21.4, 6.0] terrain [21.4, 6.0] half 4.5
+4332886 Idylwyld Freeway [7.5, 9.9] terrain [7.5, 8.7] half 6.4
+4333723 Idylwyld Freeway [10.0, 9.8, 9.4] terrain [7.5, 4.2, -3.2] half 4.5
+4399841 None [9.9, 9.9] terrain [8.7, 9.7] half 2.7
+4410044 Idylwyld Freeway [11.2, 11.0, 10.9, 10.8] terrain [11.1, 11.0, 11.0, 11.0] half 4.5
+4410045 Idylwyld Freeway [11.4, 11.2] terrain [11.4, 11.1] half 4.5
+4410046 Idylwyld Freeway [9.9, 10.0, 10.2, 10.4, 10.6, 10.8] terrain [8.7, 9.5, 10.8, 11.0, 11.0, 11.0] half 4.5
+4410047 Idylwyld Freeway [11.1, 11.3] terrain [11.0, 11.3] half 4.5
+4411530 Sutherland Subdivision [11.5, 14.8] terrain [11.5, 14.8] half 2
+4411534 Sutherland Subdivision [17.7, 17.6] terrain [17.7, 17.6] half 2
+4447374 Idylwyld Freeway [10.8, 10.6, 10.4] terrain [11.0, 11.0, 10.8] half 4.5
+4447375 Idylwyld Freeway [10.4, 10.3, 10.0] terrain [10.8, 10.3, 7.5] half 4.5
+4447376 Idylwyld Freeway [10.8, 10.9, 11.1] terrain [11.0, 11.0, 11.0] half 4.5
+4447380 None [9.8, 9.7, 9.6, 9.5, 9.4] terrain [7.1, 5.1, -0.9, -3.2, -3.2] half 4.5
+132501102 Idylwyld Freeway [9.4, 7.6] terrain [-3.2, 7.6] half 6.4
+174978686 None [9.9, 10.1, 10.2, 10.3, 10.4, 10.5] terrain [9.7, 11.0, 11.0, 10.8, 10.5, 10.5] half 7.8
+256402002 Broadway Avenue [6.0, 21.6] terrain [6.0, 21.6] half 4.5
+277744016 University Bridge [9.1, 10.6, 20.1] terrain [9.1, 4.4, 20.1] half 4.5
+285832947 None [10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.1, 9.8] terrain [10.8, 10.8, 10.9, 11.0, 11.0, 11.0, 10.6, 7.1] half 2.9
+630123772 Traffic Bridge [12.1, 4.2] terrain [7.1, 4.2] half 4.5
+667926000 Traffic Bridge [14.2, 13.4] terrain [14.2, 12.2] half 4.5
+667926003 Traffic Bridge [13.4, 12.1] terrain [12.2, 7.1] half 5.9
+4333501 Circle Drive [49.2, 49.2] terrain [49.2, 49.2] half 4.5
+4333503 Circle Drive [49.6, 49.6] terrain [49.6, 49.6] half 4.5
+4411518 College Drive [47.4, 47.4] terrain [46.4, 47.2] half 4.5
+4411520 College Drive [47.4, 47.4] terrain [47.4, 47.3] half 4.5
+4421779 McKercher Drive [45.9, 45.9] terrain [45.9, 44.8] half 4.5
+4421782 McKercher Drive [45.9, 45.9] terrain [45.0, 45.9] half 4.5
+165550542 Circle Drive [46.9, 46.9, 46.9, 46.9] terrain [46.4, 41.0, 41.0, 45.6] half 6.4
+165550543 Circle Drive [47.0, 47.0, 47.0, 47.0] terrain [44.7, 41.1, 41.1, 41.2] half 6.4
+165551187 CPKC Sutherland Subdivision [32.8, 32.8, 32.8] terrain [31.4, 26.5, 32.8] half 2
+165551210 108 Street West [42.9, 42.9] terrain [42.9, 42.9] half 4.5
+1341266293 Circle Drive [47.0, 47.0] terrain [41.2, 45.8] half 4.5
+1341266294 None [47.0, 47.0] terrain [41.2, 45.8] half 2.7
+1341280251 None [46.9, 46.9, 46.9] terrain [41.0, 41.7, 45.5] half 2.7
+641043881 McOrmond Drive [45.1, 45.1, 45.1] terrain [45.1, 45.1, 45.1] half 8.2
+666352925 McOrmond Drive [45.0, 45.0] terrain [45.0, 45.1] half 8.2
+4323704 Preston Avenue [29.0, 29.0] terrain [26.3, 26.0] half 8.2
+4323713 Preston Avenue [28.9, 28.9] terrain [26.0, 26.4] half 4.5
+4323728 Warman Road [35.8, 35.8] terrain [34.3, 34.8] half 8.2
+4331690 51st Street Overpass [34.9, 34.9] terrain [34.9, 34.9] half 4.5
+4369797 Warman Road [35.6, 35.6] terrain [34.3, 34.5] half 6.4
+23439989 Warman Subdivision [36.1, 36.1] terrain [29.8, 31.7] half 2
+23487386 51st Street Overpass [34.9, 34.9] terrain [34.9, 34.9] half 4.5
+23591033 Warman Subdivision [35.9, 35.9] terrain [35.9, 30.0] half 2
+165531292 Circle Drive [10.5, 10.2, 10.0, 9.7, 9.4, 8.9, 8.5, 8.0, 7.3] terrain [10.5, 7.6, 4.9, 2.4, -2.7, -3.2, -3.2, -3.2, 7.3] half 6.4
+165531294 Circle Drive [6.9, 7.4, 7.9, 8.6, 9.1, 9.5, 10.2, 10.4, 10.8] terrain [6.9, -3.2, -3.2, -3.2, -3.2, -2.2, 5.2, 7.5, 10.8] half 6.4
+165531304 Circle Drive [35.9, 35.9] terrain [35.9, 35.5] half 6.4
+165531305 Circle Drive [35.9, 35.9] terrain [35.5, 35.7] half 6.4
+165531570 Yellowhead Route [32.9, 32.9, 32.9, 32.9, 32.9] terrain [32.9, 29.6, 27.0, 28.5, 32.9] half 2.7
+1384703823 Warman Subdivision [36.1, 36.1] terrain [35.1, 29.8] half 2
+1384784401 Warman Subdivision [35.9, 35.9] terrain [30.0, 35.9] half 2
+graph 3804 5593 km 714.7
+signals 387 stops 48
+walk 14427 20160
+buildings 41369 Counter({0: 29398, 1: 8849, 3: 2180, 2: 421, 7: 309, 6: 117, 4: 57, 5: 38}) pts 264547
+ponds 40
+trees 1710 lamps 1282 bus 309 poi 1141 [('shop', 451), ('restaurant', 114), ('fast_food', 96), ('office', 66), ('school', 46), ('cafe', 42), ('place_of_worship', 40), ('fuel', 24), ('hotel', 24), ('bank', 22), ('bar', 17), ('dentist', 17)] land 1055
+json 5558 KB heights gz 224 KB total gz 2116 KB in 71 s

@@ -1,0 +1,7 @@
+// Scans every traffic lane in the city (one car every 7.5 m) for solid things in the way, with the real street furniture placed.
+import {chromium} from 'playwright-core';import http from 'http';import {readFileSync} from 'fs';
+const html=readFileSync('out/index.html');const srv=http.createServer((q,s)=>{s.setHeader('content-type','text/html');s.end(html)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
+const p=await b.newPage({viewport:{width:320,height:180}});await p.goto(`http://127.0.0.1:${srv.address().port}/?auto&manual&q=low`);await p.waitForFunction('window.__game?.ready',null,{timeout:90000});
+console.log(await p.evaluate(()=>{const g=__game,W=g.world,S=g.traffic.slots,O=[],K={};let n=0;const q={x:0,y:0,z:0};for(const s of S){n++;const e=s.lane.edge;q.x=s.x;q.z=s.z;const y=q.y=W.heightAt(s.x,s.z,e.bridge?1e4:undefined);const h=W.collide(q,.95,y);if(!h)continue;const t=h.kind==='prop'?'prop:'+(W.props[h.prop]?.type||'?'):h.kind;K[t]=(K[t]||0)+1;if(!O.some(o=>Math.hypot(o[0]-s.x,o[1]-s.z)<30))O.push([Math.round(s.x),Math.round(s.z),t,e.name||e.cls,W.placeName(s.x,s.z)])}
+ return JSON.stringify({slots:n,blocked:K,places:O.length})+'\n'+O.sort((a,b)=>(a[2]==='edge')-(b[2]==='edge')).slice(0,30).map(o=>o.join(' | ')).join('\n')}));await b.close();srv.close();
