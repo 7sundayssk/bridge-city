@@ -5,15 +5,16 @@ import {L} from '../tex.js';
 import * as P from './parts.js';
 const{hex,mul3,mix3,wbox,panel,clamp}=P,DK=.62; // rooms are dimmer than the street
 export function themeOf(spec,bays,sg){const s=((spec.name||'')+' '+(sg||[]).map(q=>q.text).join(' ')+' '+(spec.use||'')).toLowerCase();
+  if(/cloth|apparel|wear|boutique|fashion|sunday|shoe|denim|thread|bridal|sport|skate/.test(s))return'clothes';
   if(/pub|beer|brew|tap|lounge|saloon|wine|cocktail/.test(s))return'bar';if(/caf|coffee|bistro|restaur|kitchen|pizza|grill|tea|baker|deli|sushi|noodle|diner|burger|ramen|taco|eat|food|flint|bon temps|shelter|curry|pho/.test(s))return'food';
-  if(/hair|barber|braid|tattoo|spa|nail|salon|beaut|studio/.test(s))return'salon';if(/bank|law|realt|insur|clinic|dental|office|consult|tower|building|centre|court|account|travel|immigr|physio/.test(s))return'office';
-  if(/cloth|apparel|wear|boutique|fashion|sunday|shoe|denim|thread|bridal|sport|skate/.test(s))return'clothes';return null}
+  if(/hair|barber|braid|tattoo|spa|nail|salon|beaut|studio/.test(s))return'salon';if(/bank|law|realt|insur|clinic|dental|office|consult|tower|court|account|travel|immigr|physio/.test(s))return'office';
+  return sg?.length?'any':null}
 const GOODS=['#e9e4d8','#2c3a4f','#8c3b33','#3f5a49','#c9a86a','#1f2023','#b9b5ad','#6b7f8f','#d7c3a3','#7c5a68'].map(hex);
-export function shopRoom(g,w,o){const{s0,s1,fl,ceil,D,r=Math.random}=o,W=s1-s0,H=ceil-fl,th=o.theme||['goods','clothes','office','food'][r()*4|0],dark=th==='bar'||r()<.18;const pal=dark?['#3b3733','#2d3438','#4a3a2f']:['#d9cfbf','#cfcbc2','#c4b8a4','#b4bab4','#ddd6c8'];
+export function shopRoom(g,w,o){const{s0,s1,fl,ceil,D,r=Math.random}=o,W=s1-s0,H=ceil-fl,th=o.theme==='any'?r()<.6?'goods':'office':o.theme||['goods','clothes','office','food'][r()*4|0],dark=th==='bar'||r()<.18;const pal=dark?['#3b3733','#2d3438','#4a3a2f']:['#d9cfbf','#cfcbc2','#c4b8a4','#b4bab4','#ddd6c8'];
   const wl=mul3(o.wall?hex(o.wall):hex(pal[r()*pal.length|0]),DK),pt=(s,y,d)=>w.p(s,fl+y,-d),m=(l,c,gl=.035)=>g.m(l,c,gl,0),cl=dark?hex('#1d1c1b'):mul3(hex('#cfccc4'),DK);
   const bx=(a,b,y0,y1,d0,d1,f=15)=>wbox(g,w,a,b,fl+y0,fl+y1,-d1,-d0,f);
   // shell: back, sides, floor, ceiling. The inner face of the street wall keeps the sun out where there is no glass
-  m(L.limeplaster,wl,.05);panel(g,w,s0,s1,fl,ceil,-D);const sd=(s,h)=>{const rc=(o.recess||[]).find(q=>Math.abs((h>0?q[1]:q[0])-s)<.3),d0=.12+(rc?rc[2]:0);g.q(pt(s,0,h>0?D:d0),pt(s,0,h>0?d0:D),pt(s,H,h>0?d0:D),pt(s,H,h>0?D:d0),h>0?w.r:w.nl,0,0,D-d0,H)};sd(s0,1);sd(s1,-1);
+  m(L.limeplaster,wl,.05);panel(g,w,s0,s1,fl,ceil,-D);const sd=(s,h)=>{const rc=(o.recess||[]).find(q=>Math.abs((h>0?q[1]:q[0])-s)<.3),d0=.12+(rc?rc[2]:0);g.q(pt(s,0,h>0?D:d0),pt(s,0,h>0?d0:D),pt(s,H,h>0?d0:D),pt(s,H,h>0?D:d0),h>0?w.r:w.nl,0,0,D-d0,H)};if(!o.openL)sd(s0,1);if(!o.openR)sd(s1,-1);
   const fm=o.floor?P.lum(hex(o.floor))>.3?L.tile:L.woodfloor:th==='office'?L.carpet:th==='food'&&r()<.5?L.tile:L.woodfloor,fc=mul3(o.floor?hex(o.floor):hex(fm===L.carpet?'#5a5f66':fm===L.tile?'#a79f92':['#8a6a48','#6d4f38','#a58460'][r()*3|0]),DK+.1);
   let s=s0;for(const q of[...(o.recess||[]),[s1,s1,0]]){m(fm,fc,.03);if(q[0]-s>.05)g.q(pt(s,.015,.1),pt(q[0],.015,.1),pt(q[0],.015,D),pt(s,.015,D),[0,1,0],s,0,q[0],D);if(q[1]>q[0])g.q(pt(q[0],.015,q[2]+.03),pt(q[1],.015,q[2]+.03),pt(q[1],.015,D),pt(q[0],.015,D),[0,1,0],q[0],q[2],q[1],D);m(L.plain,cl,.05);if(q[0]-s>.05)g.q(pt(s,H,.1),pt(q[0],H,.1),pt(q[0],H,D),pt(s,H,D),[0,-1,0]);if(q[1]>q[0])g.q(pt(q[0],H,q[2]),pt(q[1],H,q[2]),pt(q[1],H,D),pt(q[0],H,D),[0,-1,0]);s=q[1]}
   {m(L.plain,wl,0);const I=[-w.nx,0,-w.nz],F=(a,b,c,e)=>{if(b-a>.03&&e-c>.03)g.q(w.p(b,c,-.2),w.p(a,c,-.2),w.p(a,e,-.2),w.p(b,e,-.2),I)};let a=s0;for(const f of[...o.front].sort((p,q)=>p[0]-q[0])){F(a,f[0],fl,ceil);F(f[0],f[1],f[3],ceil);F(f[0],f[1],fl,f[2]);a=f[1]}F(a,s1,fl,ceil)}
