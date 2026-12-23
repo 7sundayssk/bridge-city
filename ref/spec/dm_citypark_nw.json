@@ -15,7 +15,8 @@
 "w": 2.4,
 "d": 1.6,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -95,7 +96,8 @@
 "w": 5.5,
 "d": 1.8,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -237,7 +239,8 @@
 "w": 3,
 "d": 1.4,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -410,8 +413,7 @@
 "w": 2.4,
 "h": 1.6,
 "sill": 0.8,
-"mull": 3,
-"bay": true
+"mull": 3
 },
 {
 "type": "blank",
@@ -532,7 +534,8 @@
 "w": 2.6,
 "d": 1.4,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -803,7 +806,8 @@
 "w": 6,
 "d": 1.8,
 "cover": true,
-"posts": 4
+"posts": 4,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -1033,7 +1037,8 @@
 "w": 1.8,
 "d": 1.4,
 "cover": false,
-"posts": 0
+"posts": 0,
+"style": "deck"
 }
 },
 "wall": {
@@ -1101,7 +1106,8 @@
 "w": 3,
 "d": 1.6,
 "cover": false,
-"posts": 0
+"posts": 0,
+"style": "deck"
 }
 },
 "wall": {
@@ -1169,7 +1175,8 @@
 "w": 5.5,
 "d": 1.6,
 "cover": true,
-"posts": 3
+"posts": 3,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -1380,7 +1387,8 @@
 "w": 1.8,
 "d": 1.2,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -1683,7 +1691,8 @@
 "w": 6,
 "d": 1.8,
 "cover": true,
-"posts": 3
+"posts": 3,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -1807,7 +1816,8 @@
 "w": 3.5,
 "d": 1.6,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "enclosed"
 }
 },
 "wall": {
@@ -1974,7 +1984,8 @@
 "w": 4,
 "d": 1.6,
 "cover": true,
-"posts": 3
+"posts": 3,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -2097,7 +2108,8 @@
 "w": 2,
 "d": 1.4,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -2165,7 +2177,8 @@
 "w": 2.2,
 "d": 1.6,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -2643,7 +2656,8 @@
 "w": 7,
 "d": 2,
 "cover": true,
-"posts": 0
+"posts": 0,
+"style": "enclosed"
 }
 },
 "wall": {
@@ -2909,7 +2923,8 @@
 "w": 4,
 "d": 1.6,
 "cover": true,
-"posts": 3
+"posts": 3,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -2985,7 +3000,8 @@
 "w": 3.6,
 "d": 1.6,
 "cover": false,
-"posts": 0
+"posts": 0,
+"style": "deck"
 }
 },
 "wall": {
@@ -3114,7 +3130,8 @@
 "w": 7,
 "d": 2,
 "cover": true,
-"posts": 4
+"posts": 4,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -3478,7 +3495,8 @@
 "w": 4.5,
 "d": 2,
 "cover": false,
-"posts": 0
+"posts": 0,
+"style": "deck"
 }
 },
 "wall": {
@@ -3960,7 +3978,8 @@
 "w": 2.4,
 "d": 1.6,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "enclosed"
 }
 },
 "wall": {
@@ -4090,7 +4109,8 @@
 "w": 2.2,
 "d": 1.2,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -4151,7 +4171,8 @@
 "w": 2,
 "d": 1.2,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -4407,7 +4428,8 @@
 "w": 4,
 "d": 1.8,
 "cover": true,
-"posts": 3
+"posts": 3,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -4547,7 +4569,8 @@
 "w": 4.5,
 "d": 1.8,
 "cover": true,
-"posts": 0
+"posts": 0,
+"style": "enclosed"
 }
 },
 "wall": {
@@ -4620,7 +4643,8 @@
 "w": 5,
 "d": 1.8,
 "cover": true,
-"posts": 3
+"posts": 3,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -4810,7 +4834,8 @@
 "w": 2.4,
 "d": 1.5,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -4871,7 +4896,8 @@
 "w": 8,
 "d": 2.2,
 "cover": true,
-"posts": 4
+"posts": 4,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -5071,7 +5097,8 @@
 "w": 5,
 "d": 2,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -5766,7 +5793,8 @@
 "w": 2,
 "d": 1.2,
 "cover": true,
-"posts": 2
+"posts": 2,
+"style": "open_veranda"
 }
 },
 "wall": {
@@ -5872,5 +5900,739 @@
 }
 ],
 "notes": "long low white corner house, dark grey roof, wide eaves"
+},
+"w1419571268": {
+"name": "938 3rd Ave N",
+"addr": "938 3rd Ave N",
+"seen": true,
+"storeys": 2,
+"height": 10.5,
+"roof": {
+"type": "shed",
+"mat": "shingle",
+"col": "#6f665c",
+"pitch": 14,
+"parapet": 0
+},
+"wall": {
+"mat": "brick",
+"col": "#8a6249"
+},
+"trim": "#3a332e",
+"faces": [
+{
+"dir": "E",
+"street": "3rd Avenue North",
+"ground": {
+"h": 4.5,
+"mat": "brick",
+"col": "#8a6249",
+"bays": [
+{
+"type": "recess",
+"w": 3.5,
+"depth": 2.5,
+"door": "glass",
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 5
+},
+{
+"type": "shop",
+"w": 5,
+"knee": 0,
+"mull": 4,
+"transom": true,
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 3
+},
+{
+"type": "shop",
+"w": 1.8,
+"knee": 0,
+"mull": 1,
+"transom": true,
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 2.5
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 4,
+"mat": "brick",
+"col": "#8a6249",
+"win": {
+"type": "fixed",
+"n": 2,
+"w": 3,
+"h": 3.4,
+"sill": 0,
+"frame": "#3a332e"
+}
+}
+],
+"signs": [],
+"extras": []
+},
+{
+"dir": "S",
+"street": "parking lot",
+"ground": {
+"h": 4.5,
+"mat": "brick",
+"col": "#8a6249",
+"bays": [
+{
+"type": "blank",
+"w": 3
+},
+{
+"type": "shop",
+"w": 1.8,
+"knee": 0,
+"mull": 1,
+"transom": true,
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 3
+},
+{
+"type": "shop",
+"w": 3.5,
+"knee": 0,
+"mull": 3,
+"transom": true,
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 5
+},
+{
+"type": "recess",
+"w": 3.5,
+"depth": 2.5,
+"door": "glass",
+"frame": "#3a332e"
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 4,
+"mat": "brick",
+"col": "#8a6249",
+"win": {
+"type": "fixed",
+"n": 2,
+"w": 1.8,
+"h": 3.4,
+"sill": 0,
+"frame": "#3a332e"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "landmark shape: the roof planes fall from about 10.5 m at the far corners to about 4.5 m over the glass entry on the south-east corner; tall dark glass strips run floor to roof. Map height 18 is wrong. Picture from May 2017"
+},
+"w521003290": {
+"name": "1102 3rd Ave N",
+"addr": "1102 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 5.4,
+"roof": {
+"type": "mansard",
+"mat": "metal",
+"col": "#c0322f",
+"pitch": 35
+},
+"wall": {
+"mat": "stucco",
+"col": "#d9d7d0"
+},
+"trim": "#c0322f",
+"faces": [
+{
+"dir": "S",
+"street": "Lauriston Street",
+"ground": {
+"h": 3.6,
+"mat": "stucco",
+"col": "#d9d7d0",
+"bays": [
+{
+"type": "blank",
+"w": 1.5
+},
+{
+"type": "shop",
+"w": 4,
+"knee": 0.6,
+"mull": 3,
+"transom": false,
+"frame": "#3b3b3b"
+},
+{
+"type": "door",
+"w": 1
+},
+{
+"type": "shop",
+"w": 5,
+"knee": 0.6,
+"mull": 4,
+"transom": false,
+"frame": "#3b3b3b"
+},
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "door",
+"w": 1
+},
+{
+"type": "shop",
+"w": 5,
+"knee": 0.6,
+"mull": 4,
+"transom": false,
+"frame": "#3b3b3b"
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+},
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3.6,
+"mat": "stucco",
+"col": "#d9d7d0",
+"bays": [
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "window",
+"w": 2.4,
+"h": 2,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 1.5
+},
+{
+"type": "window",
+"w": 4,
+"h": 2,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "window",
+"w": 5,
+"h": 2,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": [
+"ramp"
+]
+}
+],
+"notes": "low strip of shops with a bright red metal roof skirt all round, big picture panels in the 3rd Ave windows, railed ramp; a billboard on a post stands at the Lauriston corner. Shop signs not read"
+},
+"w517102346": {
+"name": "939 4th Ave N",
+"addr": "939 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.6,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.5,
+"cornice": "metalcap",
+"corniceCol": "#3a2a2a"
+},
+"wall": {
+"mat": "stucco",
+"col": "#7c2f2f"
+},
+"trim": "#2c2b2c",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3.8,
+"mat": "stucco",
+"col": "#7c2f2f",
+"bays": [
+{
+"type": "blank",
+"w": 1.6
+},
+{
+"type": "window",
+"w": 3.6,
+"h": 1.7,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.7
+},
+{
+"type": "window",
+"w": 3.4,
+"h": 1.7,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.1
+},
+{
+"type": "pier",
+"w": 0.7,
+"mat": "panel",
+"col": "#2f5fb0"
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "dark red one-storey office, two dark window strips, door on the east end beside a tall blue sign panel (words not read)"
+},
+"w517103276": {
+"addr": "Duchess St at 4th Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.7,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "none"
+},
+"wall": {
+"mat": "stucco",
+"col": "#c9c2b2"
+},
+"trim": "#4a4a4c",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3.6,
+"mat": "stucco",
+"col": "#c9c2b2",
+"bays": [
+{
+"type": "window",
+"w": 1,
+"h": 1.8,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 2
+},
+{
+"type": "window",
+"w": 1,
+"h": 1.8,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 2
+},
+{
+"type": "door",
+"w": 1.1
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 3.4,
+"mat": "stucco",
+"col": "#c9c2b2",
+"win": {
+"type": "fixed",
+"n": 3,
+"w": 1,
+"h": 1.8,
+"sill": 0.8,
+"frame": "#4a4a4c"
+}
+}
+],
+"signs": [],
+"awnings": [
+{
+"x": 0.12,
+"w": 1.3,
+"y": 6.4,
+"h": 0.6,
+"out": 0.6,
+"shape": "dome",
+"col": "#4a4a4c",
+"text": ""
+},
+{
+"x": 0.5,
+"w": 1.3,
+"y": 6.4,
+"h": 0.6,
+"out": 0.6,
+"shape": "dome",
+"col": "#4a4a4c",
+"text": ""
+},
+{
+"x": 0.86,
+"w": 1.3,
+"y": 6.4,
+"h": 0.6,
+"out": 0.6,
+"shape": "dome",
+"col": "#4a4a4c",
+"text": ""
+}
+],
+"extras": []
+}
+],
+"notes": "cream two-storey box set back behind parking, small dark rounded awnings over the front windows, three small windows on the west side wall"
+},
+"w517104617": {
+"addr": "Duchess St east of 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 5.2,
+"roof": {
+"type": "barrel",
+"mat": "metal",
+"col": "#2f2f31",
+"parapet": 0
+},
+"wall": {
+"mat": "stucco",
+"col": "#c26a35"
+},
+"trim": "#2f2f31",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3.4,
+"mat": "stucco",
+"col": "#c26a35",
+"bays": [
+{
+"type": "shop",
+"w": 3,
+"knee": 0.6,
+"mull": 2,
+"transom": false,
+"frame": "#2f2f31"
+},
+{
+"type": "door",
+"w": 1.1
+},
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "shop",
+"w": 4,
+"knee": 0.6,
+"mull": 3,
+"transom": false,
+"frame": "#2f2f31"
+},
+{
+"type": "blank",
+"w": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"awnings": [
+{
+"x": 0.18,
+"w": 3.6,
+"y": 2.9,
+"h": 1.1,
+"out": 1.2,
+"shape": "slope",
+"col": "#7a2a2c",
+"text": ""
+}
+],
+"extras": []
+}
+],
+"notes": "orange shopfront under a low black curved front, dark red awning on the west half; sign words not read, only the west half was in view"
+},
+"w517098072": {
+"addr": "Duchess St",
+"seen": true,
+"storeys": 2,
+"height": 7.7,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "none"
+},
+"wall": {
+"mat": "stucco",
+"col": "#b3a57c"
+},
+"trim": "#e6e1cf",
+"faces": [],
+"notes": "only the blank tan east wall was seen, behind trees; the Duchess front is not known"
+},
+"w517099606": {
+"addr": "Duchess St",
+"seen": true,
+"storeys": 1,
+"height": 4.6,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 36,
+"mat": "shingle",
+"col": "#5a564c"
+},
+"wall": {
+"mat": "stucco",
+"col": "#a59a5c"
+},
+"trim": "#efece0",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#a59a5c",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "small olive-yellow gable cottage behind a white picket fence"
+},
+"w517100615": {
+"addr": "Duchess St",
+"seen": true,
+"storeys": 1,
+"height": 4.6,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 36,
+"mat": "shingle",
+"col": "#5a564c"
+},
+"wall": {
+"mat": "stucco",
+"col": "#b98f4e"
+},
+"trim": "#efece0",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#b98f4e",
+"bays": [
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "small tan-yellow cottage mostly behind a tree, white picket fence"
+},
+"w515240791": {
+"addr": "3rd Ave N at Lauriston St",
+"seen": false,
+"storeys": 1,
+"height": 4.8,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 22,
+"mat": "shingle",
+"col": "#7d7468"
+},
+"wall": {
+"mat": "siding",
+"col": "#cfcabd"
+},
+"trim": "#f0eee6",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#cfcabd",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 3.0
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 3.0
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "a low one-storey pale house with a grey-brown gable roof stands about here behind trees; the match to this id is unsure, and the map says 7.8 m"
+},
+"w544575639": {
+"name": "StorageMart",
+"addr": "Duchess St west of 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 8,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.3,
+"cornice": "none"
+},
+"wall": {
+"mat": "ribbed",
+"col": "#4b4d52"
+},
+"trim": "#3a3b3f",
+"faces": [],
+"notes": "only the long blank dark grey east wall was seen across the parking lot from 3rd Ave (May 2017 picture); about 8 m high, the map says 5. Other sides not known"
 }
 }
