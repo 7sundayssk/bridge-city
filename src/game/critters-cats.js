@@ -7,7 +7,7 @@ import {wrap,clamp,place} from './critters-rig.js';
 const {sin,cos,atan2,hypot,min,max,abs,PI,random}=Math,V3=THREE.Vector3;
 const aim=new V3(),q={x:0,y:0,z:0},M=new THREE.Matrix4(),rnd=(a,b)=>a+random()*(b-a);
 // ROAM = share of the cats that wander anywhere near you. The rest stay at the hangouts: butcher's yard, gnome garden, the bandshell park.
-const ROAM=.58,HANGOUTS=[['butcher',30],['garden',28],['vimy',34]].map(([k,r])=>({x:PLACES[k].x,z:PLACES[k].z,r}));
+const ROAM=.58,HANGOUTS=[['butcher',30],['garden',28],['vimy',34]].filter(([k])=>PLACES[k]).map(([k,r])=>({x:PLACES[k].x,z:PLACES[k].z,r}));
 const REST=['sit','sit','lick','lick','loaf','sleep','stand'];
 // Every cat is a small state machine: rest, wander, hunt, carry, sulk, visit, flee, tumble. Beckett's own cat adds follow and ride.
 const UM=new THREE.Matrix4(),US=new THREE.Vector3();
