@@ -1,4 +1,5 @@
-import * as THREE from 'three'
+import * as THREE from 'three/webgpu'
+import {uniform,uv,vec3,fract,time} from 'three/tsl'
 import MISSIONS,{PLACES} from './missions-data.js'
 import {route,snap} from './roads.js'
 import {createCarMesh} from '../vehicles/models.js'
@@ -12,11 +13,10 @@ export function beacon() {
   const ring=new THREE.Mesh(new THREE.RingGeometry(2.65,3,48),mat)
   ring.rotation.x=-Math.PI/2
   const geo=new THREE.CylinderGeometry(.65,2.75,8,32,1,true)
-  const column=new THREE.Mesh(geo,new THREE.ShaderMaterial({
-    transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
-    vertexShader:'varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    uniforms:{near:{value:1}},fragmentShader:'uniform float near;varying vec2 v; void main(){gl_FragColor=vec4(1.,.58,.16,.3*near*pow(1.-v.y,2.));}'
-  }))
+  const near=uniform(1),glow=new THREE.MeshBasicNodeMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending})
+  const rise=fract(uv().y.mul(3).sub(time.mul(.35))),v=uv().y.oneMinus()
+  glow.colorNode=vec3(1.6,.86,.26).mul(near).mul(v.mul(v)).mul(rise.mul(rise).mul(.35).add(.3));glow.uniforms={near}
+  const column=new THREE.Mesh(geo,glow)
   column.position.y=4
   const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.62),mat)
   gem.position.y=3
