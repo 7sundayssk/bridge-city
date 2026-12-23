@@ -39,6 +39,6 @@ export class Far{
     const c0=tn.rgb.mul(tn.rgb).toVar();const grime=smoothstep(0,5,fuv.y).mul(.22).add(.78);const wall=c0.mul(mix(grime,float(1),roof)).toVar();
     const glass=mix(vec3(.035,.045,.052),c0.mul(.35),is(3)).mul(mix(h.mul(.9).add(.55),float(1),far));
     let col=mix(wall,glass,w);const sn=smoothstep(.45,.8,normalWorldGeometry.y).mul(U.snow);col=mix(col,vec3(.78,.82,.88),sn);m.colorNode=col;m.roughnessNode=mix(mix(float(.88),float(.35),U.wet.mul(roof)),float(.12),w);m.metalnessNode=w.mul(mix(float(.35),float(.6),is(3)));
-    const litc=mix(vec3(1,.62,.30),vec3(1,.86,.66),fract(h.mul(7.3))),lit=mix(step(.66,h),float(.34),far);m.emissiveNode=litc.mul(w).mul(mix(lit,float(1),gf)).mul(U.night).mul(1.5);return m}
+    const litc=mix(vec3(1,.62,.30),vec3(1,.86,.66),fract(h.mul(7.3))),lit=mix(step(.7,h),float(.27),far);m.emissiveNode=litc.mul(w).mul(mix(lit,float(1),gf)).mul(U.night).mul(1.05);return m}
   dispose(){for(const t of this.tiles.values())this.drop(t);this.mat.dispose();this.mask.dispose()}
 }
