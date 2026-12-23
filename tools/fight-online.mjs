@@ -15,7 +15,7 @@ try {
   await W(1500);await B.evaluate(([x,z])=>{const p=__game.player;p.stun=0;p.respawn(x+1.4,z)},at);await W(600)
   await A.keyboard.press('KeyK');await until(B,'!!__game.duel.offer');console.log('ok  K sends the challenge:',await B.evaluate('__game.duel.prompt'))
   await B.keyboard.press('KeyK');await until(A,"__game.duel.view?.state==='fight'");await until(B,"__game.duel.view?.state==='fight'")
-  assert.equal(await A.evaluate('document.querySelector(".bc.net").hidden'),true);console.log('ok  both are in the ring, lobby panel is out of the way')
+  assert.equal(await A.evaluate('document.querySelector(".bc.net").hidden'),true);assert.deepEqual([await A.evaluate('__game.duel.names.join()'),await B.evaluate('__game.duel.names.join()')],['Ana,Ben','Ana,Ben']);assert.ok(await B.evaluate(`${other}.char.look.socks&&${other}.char.look.topBadge==='7'`));console.log('ok  both are in the ring, lobby panel is out of the way')
   await A.keyboard.down('KeyD');await B.keyboard.down('KeyA');await W(900);await A.keyboard.up('KeyD');await B.keyboard.up('KeyA');for(let i=0;i<4;i++){await A.keyboard.press('KeyJ',{delay:50});await W(180)}
   const hp=p=>p.evaluate('__game.duel.view.f.map(a=>a.hp)');let ha,hb,n=0;do{await W(400);[ha,hb]=await Promise.all([hp(A),hp(B)])}while((String(ha)!==String(hb)||Math.min(...ha)===100)&&++n<20);assert.deepEqual(ha,hb);assert.ok(Math.min(...ha)<100);console.log('ok  both screens agree on the score',ha)
   await A.screenshot({path:'shots/fight-online.jpg',type:'jpeg'})

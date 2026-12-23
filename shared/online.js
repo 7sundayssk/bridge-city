@@ -22,9 +22,9 @@ export function cleanLook(l = {}) {
     hairStyle: pick(l.hairStyle, ['short','fade','messy','long','bun','buzz','bald','cowlick'], 'fade'), hairColor: hex(l.hairColor, '#35251f'),
     beard: pick(l.beard, ['none','stubble','short','full'], 'none'), beardColor: hex(l.beardColor, '#442e24'),
     hat: pick(l.hat, ['none','cap','toque','trucker'], 'none'), hatColor: hex(l.hatColor, '#263b32'), glasses: pick(l.glasses, ['none','clear','shades'], 'none'),
-    top: pick(l.top, ['hoodie','tee','jacket','parka','plaid','jersey'], 'hoodie'), topColor: hex(l.topColor, '#f4eddb'), topText: cleanText(l.topText, 16),
+    top: pick(l.top, ['hoodie','tee','jacket','parka','plaid','jersey'], 'hoodie'), topColor: hex(l.topColor, '#f4eddb'), topText: cleanText(l.topText, 16), topBadge: /^\d{1,2}$/.test(l.topBadge) ? String(l.topBadge) : '',
     bottom: pick(l.bottom, ['jeans','joggers','shorts','cargo'], 'jeans'), bottomColor: hex(l.bottomColor, '#415979'),
-    shoes: pick(l.shoes, ['sneakers','boots'], 'sneakers'), shoeColor: hex(l.shoeColor, '#faf8ef')
+    shoes: pick(l.shoes, ['sneakers','boots'], 'sneakers'), shoeColor: hex(l.shoeColor, '#faf8ef'), socks: hex(l.socks, '')
   }
 }
 

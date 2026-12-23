@@ -103,7 +103,7 @@ export class Duel {
     if(this.listing)this.shut();this.dismiss()
     this.active=true;this.bouts=0;this.rival=rival;this.host=host;this.level=level;this.zoom=0;this.fov=ctx.camera.fov;this.keys.clear()
     ctx.input.setBlocked(true);this.arena??=new Arena(ctx.renderer)
-    const mine={...ctx.player.look},other=rival?rival.look??{...BECKETT,name:rival.name}:look
+    const mine={...ctx.player.look,...(ctx.net?.on&&{name:ctx.net.me})},other=rival?rival.look??{...BECKETT,name:rival.name}:look
     this.me=host?0:1;this.names=host?[mine.name,rival?.name??other.name]:[rival.name,mine.name];this.looks=host?[mine,other]:[other,mine]
     this.arena.cast(this.looks);this.begin()
     this.wide=[innerWidth,innerHeight]
