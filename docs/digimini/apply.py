@@ -48,3 +48,5 @@ _p=os.path.join(T,'src/g2/cars/geo.js');_s=open(_p).read();_a="export const V = 
 if 'V.sub' not in _s and 'V.sub(' in open(os.path.join(T,'src/g2/cars/body.js')).read():
     if _a in _s:open(_p,'w').write(_s.replace(_a,_a+"\nV.sub = (a, b) => a.map((v, i) => v - b[i]); V.cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; V.norm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };",1));print('ok car vector helpers')
     else:print('DOES NOT FIT cars/geo.js V helpers')
+
+cut('tools/smoke-people.mjs',"getImageData(){return {data:pixels};}",",putImageData(){}","getImageData(){return {data:pixels};},putImageData(){},...Object.fromEntries('save restore beginPath closePath moveTo lineTo rect arc ellipse clip fill stroke translate rotate scale setTransform clearRect quadraticCurveTo bezierCurveTo setLineDash strokeText strokeRect'.split(' ').map(k=>[k,()=>{}])),createRadialGradient:()=>({addColorStop(){}}),createLinearGradient:()=>({addColorStop(){}}),measureText:t=>({width:String(t).length*20})",'fake canvas in smoke-people')
