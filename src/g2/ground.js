@@ -10,12 +10,15 @@ import {groundMaterial} from './ground-mat.js';
 const ROOT=2048,LEAF=32;
 export class Ground{
   constructor(world,opt){this.w=world;this.season=opt.season;this.winter=opt.season==='winter';this.q=opt.q??{low:0,medium:1,high:2}[opt.quality]??2;this.r=opt.renderer||globalThis.__game?.renderer;
-    this.group=new THREE.Group();this.group.name='ground';this.index();
+    this.group=new THREE.Group();this.group.name='ground';this.river();this.index();
     this.road=new RoadField(world);this.fields=new Fields(world,this.r,this.q);
     const s=world.streets.find(s=>s.name==='21st Street East')||world.streets[0];this.angle=Math.atan2(s.pts[1][1]-s.pts[0][1],s.pts[1][0]-s.pts[0][0]);
     this.mat=groundMaterial(this.fields,{q:this.q,winter:this.winter,angle:this.angle});
     this.K=[.42,.62,.75][this.q];this.live=new Map();this.tick=0;this.roots=[];const b=world.bounds;for(let z=b.minZ;z<b.maxZ;z+=ROOT)for(let x=b.minX;x<b.maxX;x+=ROOT)this.roots.push(this.node(x,z,ROOT));
     for(const n of this.roots)this.make(n);this.show=new Set()}
+  // the city map calls everything inside the downtown ring pavement; east of Spadina it is really river park
+  river(){const w=this.w,d=w.d;if(d.riverPark)return;d.riverPark=true;const o=[];for(const[a,b]of[[71,1],[70,0],[1105,1],[437,1],[436,0],[209,1],[207,1]]){const s=w.streets.find(s=>s.id===a);if(!s)return;const p=b?[...s.pts].reverse():s.pts;for(let i=1;i<p.length;i++){const q=p[i-1],r=p[i],l=Math.hypot(r[0]-q[0],r[1]-q[1])||1,h=s.half+2.6;o.push([(q[0]+r[0])/2-(r[1]-q[1])/l*h,(q[1]+r[1])/2+(r[0]-q[0])/l*h])}}
+    const l={k:1,name:'Meewasin river park',ring:[...o,[800,-90],[800,420],[300,760],[120,690]]};l.box=ringBox(l.ring);d.land.push(l);w.lgrid.add(d.land.length-1,...l.box)}
   // which streets are where, how wide the crossing is at each end, which ones have corner bulbs and nose-in stalls (scatter and signals read these too)
   index(){const w=this.w,d=w.d,deg=w.graph.nodes.map(()=>[]);w.streets.forEach(s=>{deg[s.a].push(s);deg[s.b].push(s)});this.deg=deg;const tr=(n,s)=>deg[n].length<3?0:Math.max(...deg[n].filter(o=>o!==s).map(o=>o.half))+1.2;
     w.streets.forEach(s=>{s.tA=tr(s.a,s);s.tB=tr(s.b,s);s.box=ringBox(s.pts);const p=s.pts,q=p[p.length-1];s.core=inRing(p[0][0],p[0][1],CORE)&&inRing(q[0],q[1],CORE);

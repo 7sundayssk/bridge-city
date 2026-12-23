@@ -69,10 +69,11 @@ export function buildTile(F,size,ox,oz,winter){
   const gT=(x,z)=>{const h=max(4,c);return[(T(x+h,z)-T(x-h,z)+T(x+2*h,z)-T(x-2*h,z))/(6*h),(T(x,z+h)-T(x,z-h)+T(x,z+2*h)-T(x,z-2*h))/(6*h)]};
   const crestAt=(x,z)=>{if(!crest)return 0;const i=min(d.nx-1,max(0,Math.round((x-B.minX)/cs))),j=min(d.nz-1,max(0,Math.round((z-B.minZ)/cs)));return crest[j*d.nx+i]/127};
   const G=(k,A2)=>[(A2[k+1]-A2[k-1])/(2*c),(A2[k+M]-A2[k-M])/(2*c)];
+  const wetAt=(x,z,y)=>{if(y<-.3)return 1;if(y>2.7)return 0;for(let r=5;r<16;r+=5)for(let a=0;a<6.2;a+=1.05)if(w.isWater(x+Math.cos(a)*r,z+Math.sin(a)*r))return 1;return 0};
   const vid=new Int32Array(A).fill(-1),SL=new Float32Array(A*2);
   for(let j=1;j<=N+1;j++)for(let i=1;i<=N+1;i++){const k=j*M+i,x=cx(i-1),z=cz(j-1),g=gT(x,z);SL[k*2]=g[0];SL[k*2+1]=g[1];let gx=g[0],gz=g[1];
     if(cut){if(E[k]>0){const t=E[k]>2.6?0:1-E[k]/2.6,q=G(k,E);gx+=.0915*t*q[0];gz+=.0915*t*q[1]}else if(D[k]>0){const q=G(k,D);gx-=max(-.12,min(.12,q[0]));gz-=max(-.12,min(.12,q[1]))}}
-    vid[k]=push(x,Y[k]-D[k],z,-gx,1,-gz,cut?E[k]:99,U[k],V[k],I[k],0,D[k]>0&&E[k]<0?D[k]/EDGE:0,(cb&&inCore(x,z)?1:0)+W[k]*.98,cut&&E[k]>0?PK[k]:crestAt(x,z))}
+    vid[k]=push(x,Y[k]-D[k],z,-gx,1,-gz,cut?E[k]:99,U[k],V[k],cut&&E[k]>0?I[k]:wetAt(x,z,Y[k]),0,D[k]>0&&E[k]<0?D[k]/EDGE:0,(cb&&inCore(x,z)?1:0)+W[k]*.98,cut&&E[k]>0?PK[k]:crestAt(x,z))}
   const iso=new Map(),near=c<=1.01,KS=near?5:c<=2.01?3:2,sel=KS===5?[0,1,2,3,4]:KS===3?[0,2,4]:[0,4];
   const isoAt=(a,b)=>{const key=a<b?a*A+b:b*A+a;let q=iso.get(key);if(q)return q;const f=E[a]/(E[a]-E[b]),L=(S,s=1,o=0)=>S[a*s+o]+(S[b*s+o]-S[a*s+o])*f;const ia=a%M-1,ja=floor(a/M)-1,ib=b%M-1,jb=floor(b/M)-1;
     const x=cx(ia)+(cx(ib)-cx(ia))*f,z=cz(ja)+(cz(jb)-cz(ja))*f,y=L(Y);const ga=G(a,E),gb=G(b,E);let gx=ga[0]+(gb[0]-ga[0])*f,gz=ga[1]+(gb[1]-ga[1])*f;const gl=hypot(gx,gz)||1;gx/=gl;gz/=gl;
@@ -82,7 +83,7 @@ export function buildTile(F,size,ox,oz,winter){
     q={o,n,s,x,z,gx,gz,y,dr,v,it,sx,sz,co,w:-1};iso.set(key,q);return q};
   const tri=(a,b,e)=>Ix.push(a,b,e);
   const windrow=(q)=>{if(q.w>=0)return q.w;const n=noise2(q.x*.31+7,q.z*.31),n2=noise2(q.x*1.3,q.z*1.3+9),base=q.co>=1?.10:.21;let h=base*(.35+1.25*n)*(.75+.5*n2)*(1-sm(.02,.09,q.dr))*(1-.75*q.it);q.h=h;q.w=P.length/3;
-    for(let m=0;m<WO.length;m++){const wob=1+.5*(noise2(q.x*2.1+m*7.7,q.z*2.1)-.5),o=WO[m]*(.55+h*1.9)*(m&&m<6?wob:1),y=q.y-(o>0?prof(o):0)+WY[m]*h*(m&&m<6?.7+.6*noise2(q.x*3.3+m*3.1,q.z*3.3+m*5):1),sl=(WY[min(6,m+1)]-WY[max(0,m-1)])*h/((WO[min(6,m+1)]-WO[max(0,m-1)])*(.55+h*1.9));push(q.x+q.gx*o,y,q.z+q.gz*o,-sl*q.gx-q.sx,1,-sl*q.gz-q.sz,o,h,q.v,q.it,5,0,q.co,0)}return q.w};
+    for(let m=0;m<WO.length;m++){const wob=1+.5*(noise2(q.x*2.1+m*7.7,q.z*2.1)-.5),wd=(.55+h*1.9)*min(1,.12+h/.1),o=WO[m]*wd*(m&&m<6?wob:1),y=q.y-(o>0?prof(o):0)+WY[m]*h*(m&&m<6?.7+.6*noise2(q.x*3.3+m*3.1,q.z*3.3+m*5):1),sl=(WY[min(6,m+1)]-WY[max(0,m-1)])*h/((WO[min(6,m+1)]-WO[max(0,m-1)])*wd)*(m&&m<6?1:.25);push(q.x+q.gx*o,y,q.z+q.gz*o,-sl*q.gx-q.sx,1,-sl*q.gz-q.sz,o,h,q.v,q.it,5,0,q.co,0)}return q.w};
   const strip=(a,b)=>{const fl=(b.z-a.z)*a.gx-(b.x-a.x)*a.gz>0;for(let k=0;k<KS-1;k++){const p=a.s+k,q=b.s+k;fl?(tri(p,q,q+1),tri(p,q+1,p+1)):(tri(p,q+1,q),tri(p,p+1,q+1))}
     if(winter&&c<=2.01){const p0=windrow(a),q0=windrow(b);if(a.h+b.h>.05)for(let k=0;k<WO.length-1;k++){const p=p0+k,q=q0+k;fl?(tri(p,q,q+1),tri(p,q+1,p+1)):(tri(p,q+1,q),tri(p,p+1,q+1))}}};
   const clip=(a,b,e)=>{const s=(E[a]>0?1:0)+(E[b]>0?1:0)+(E[e]>0?1:0);if(s===0||s===3){tri(vid[a],vid[b],vid[e]);return}
@@ -93,8 +94,21 @@ export function buildTile(F,size,ox,oz,winter){
   const deep=cut?.3+c*.1:c*.35,low=new Map(),dn=i=>{let q=low.get(i);if(q===undefined){q=P.length/3;for(let k=0;k<3;k++){P.push(P[i*3+k]-(k===1?deep:0));Nn.push(Nn[i*3+k])}for(let k=0;k<4;k++){R.push(R[i*4+k]);X.push(X[i*4+k])}low.set(i,q)}return q};
   const sk=(a,b)=>{const p=dn(a),q=dn(b);tri(a,b,q);tri(a,q,p)};const edge=(a,b)=>{if(cut&&any&&E[a]>0!==E[b]>0){const q=isoAt(a,b),ia=E[a]>0;sk(vid[a],ia?q.n:q.o);sk(ia?q.o:q.n,vid[b])}else sk(vid[a],vid[b])};
   for(let i=1;i<=N;i++){edge(M+i+1,M+i);edge((N+1)*M+i,(N+1)*M+i+1);edge(i*M+1,(i+1)*M+1);edge((i+1)*M+N+1,i*M+N+1)}
+  if(near)track(F,{ox,oz,size,push,tri,T});
   if(near&&any)details(F,{ox,oz,size,cuts,push,tri,T,winter,P,Ix,X});
   return{P:new Float32Array(P),N:new Float32Array(Nn),R:new Float32Array(R),X:new Uint8Array(X),I:P.length/3>65535?new Uint32Array(Ix):new Uint16Array(Ix)}}
+// ---------------------------------------------------------------- railway: ties and two steel rails on the ballast
+function track(F,{ox,oz,size,push,tri,T}){const w=F.w;if(!w.gR)return;const quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d)};
+  for(const i of w.gR.box(ox,ox+size,oz,oz+size)){const p=w.gRl[i].pts;let L=0,nt=.3;for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j],l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l,own=(x,z)=>x>=ox&&x<ox+size&&z>=oz&&z<oz+size;
+      if(max(a[0],b[0])<ox-2||min(a[0],b[0])>ox+size+2||max(a[1],b[1])<oz-2||min(a[1],b[1])>oz+size+2){L+=l;while(nt<L)nt+=.61;continue}
+      const at=(t,o,y,nx,ny,nz,u,v,k)=>push(a[0]+dx*t-dz*o,y,a[1]+dz*t+dx*o,nx,ny,nz,u,v,L+t,0,k,0,0,0);
+      // rails sink flush where a street or a walk crosses
+      const flush=t=>{const x=a[0]+dx*t,z=a[1]+dz*t;let k=F.e(x,z)+.9;for(const q of w.gP.at(x,z)){const s=w.d.paths[q];for(let m=1;m<s.pts.length;m++){const f=s.pts[m-1],g=s.pts[m],X=g[0]-f[0],Z=g[1]-f[1],D=X*X+Z*Z||1,u=max(0,min(1,((x-f[0])*X+(z-f[1])*Z)/D));k=max(k,s.half+.5-hypot(x-f[0]-X*u,z-f[1]-Z*u))}}return k},lift=t=>.012+.178*sm(0,2.2,-flush(t)),e=t=>flush(t)>-1.7;
+      for(;nt<L+l;nt+=.61){const t=nt-L,x=a[0]+dx*t,z=a[1]+dz*t;if(!own(x,z)||e(t))continue;const y=T(x,z)+.045,k=(hash(nt*7.1+i)-.5)*.05,h=.115,H=1.3+k;const q=(s,o,yy,n)=>at(t+s*h,o+k,yy,n===1?dx*s:0,n===2?1:.15,n===1?dz*s:0,o,n===2?0:-.1,7);quad(q(-1,-H,y,2),q(-1,H,y,2),q(1,H,y,2),q(1,-H,y,2));for(const s of[-1,1]){const A=q(s,-H,y,1),B=q(s,H,y,1),C=q(s,H,y-.12,1),D=q(s,-H,y-.12,1);s>0?quad(A,B,C,D):quad(A,D,C,B)}}
+      const st=max(1,ceil(l/2)),Y=t=>T(a[0]+dx*t,a[1]+dz*t);for(let k=0;k<st;k++){const t0=l*k/st,t1=l*(k+1)/st,tm=(t0+t1)/2;if(!own(a[0]+dx*tm,a[1]+dz*tm))continue;const l0=lift(t0),l1=lift(t1),lo=l0,y0=Y(t0),y1=Y(t1)+l1-l0;
+        for(const g of[-.7525,.7525]){const r=(o0,h0,o1,h1,nx,ny)=>{const n=[-dz*nx,ny,dx*nx],A=at(t0,g+o0,y0+h0,...n,o0,h0-lo,6),B=at(t1,g+o0,y1+h0,...n,o0,h0-lo,6),C=at(t1,g+o1,y1+h1,...n,o1,h1-lo,6),D=at(t0,g+o1,y0+h1,...n,o1,h1-lo,6);quad(A,D,C,B)};
+          r(-.036,lo,.036,lo,0,1);r(.036,lo,.036,lo-.045,1,.1);r(-.036,lo-.045,-.036,lo,-1,.1);r(.036,lo-.045,.012,lo-.06,.6,-.2);r(-.012,lo-.06,-.036,lo-.045,-.6,-.2);r(.012,lo-.06,.012,lo-.15,1,0);r(-.012,lo-.15,-.012,lo-.06,-1,0);r(.012,lo-.15,.07,lo-.175,.4,.9);r(-.07,lo-.175,-.012,lo-.15,-.4,.9)}}
+      L+=l}}}
 // ---------------------------------------------------------------- iron and tactile plates, laid on the finished surface
 function details(F,t){const{ox,oz,size,cuts,push,tri,T,winter,P,Ix,X}=t,w=F.w,own=(x,z)=>x>=ox&&x<ox+size&&z>=oz&&z<oz+size;
   // height of the finished mesh at a point (triangles sorted into 2 m boxes once)
