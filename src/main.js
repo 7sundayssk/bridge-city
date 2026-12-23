@@ -28,10 +28,12 @@ import {Shop} from './game/shop.js';
 import {PadNav} from './game/pad-nav.js';
 import {buildBoutique} from './world/boutique.js';
 import {PEDS,DJ} from './lines.js';
-import {Post} from './render/post.js';
 import {Net} from './net/net.js';
 import {School} from './world/school.js';
 import {Critters} from './game/critters.js';import {Quests} from './game/quests.js';
+// graphics 2
+import {Engine} from './g2/engine.js';import {U,ENV} from './g2/env.js';
+import * as gTex from './g2/tex.js';import * as gMat from './g2/mat.js';import * as gSky from './g2/sky.js';import * as gGround from './g2/ground.js';import * as gArch from './g2/arch/index.js';import * as gScatter from './g2/scatter.js';import * as gWater from './g2/water.js';import * as gLights from './g2/citylights.js';import * as gFx from './g2/fx.js';import * as gClub from './g2/stores/clubhouse.js';
 const Q=new URLSearchParams(location.search);const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const HOME={x:-207,z:398,h:-.5};
@@ -41,29 +43,30 @@ async function boot(){
   const saved=store.get('bridge.city.settings')||{};const mobile=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&innerWidth<1100;
   const qm={low:'low',medium:'medium',high:'high'};const settings={season:Q.get('season')||saved.season||'summer',quality:qm[Q.get('q')||saved.quality]||(mobile?'low':'medium'),hour:+(Q.get('hour')??saved.hour??18.6),volume:saved.volume??.7,cars:[Q.get('cars'),saved.cars].find(c=>c&&Object.hasOwn(CARS,c))||'normal',sensitivity:saved.sensitivity??1,look:null};
   await step('Unfolding the map of Saskatoon',6);
-  const renderer=new THREE.WebGLRenderer({antialias:settings.quality!=='low',powerPreference:'high-performance',preserveDrawingBuffer:Q.has('shot')});renderer.setPixelRatio(Math.min(devicePixelRatio,settings.quality==='low'?1:settings.quality==='high'?2:1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=settings.quality!=='low';renderer.shadowMap.type=THREE.PCFShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;$('app').appendChild(renderer.domElement);
-  const post=new Post(renderer,settings.quality);renderer.info.autoReset=true;
-  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.12,9000);
-  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+  ENV.quality={low:0,medium:1,high:2}[settings.quality];ENV.season=settings.season;
+  const engine=await new Engine({quality:ENV.quality,webgl:Q.has('webgl'),fixed:Q.has('fixed')}).init();const {renderer,scene,camera}=engine;$('app').appendChild(renderer.domElement);
+  // old callers (house, fight ring, duel) draw any scene through here
+  const post={on:true,get info(){return engine.info},render:(s,c,n,look)=>engine.render(s,c,ctx.dt||.016,look)};
+  await step('Unpacking brick, stone and asphalt',10);await gTex.loadTextures?.(ENV.quality);gMat.materials?.();
   const city=await loadCity();await step(`Surveying ${city.nodes.length.toLocaleString()} intersections`,16);const world=new World(city);world.makeMinimap();installRamps(world);/* RAMPS */
   Home.clearLot(world); // HOUSE
-  const ctx=window.__game={THREE,post,scene,camera,renderer,world,events:new Events(),rng:mulberry(306),settings,time:0,night:0,hour:settings.hour,timeOfDay:settings.hour,lines:{peds:PEDS,dj:DJ},paused:false,menuOpen:false};
-  let vis={};
+  const ctx=window.__game={THREE,engine,post,scene,camera,renderer,world,events:new Events(),rng:mulberry(306),settings,time:0,night:0,hour:settings.hour,timeOfDay:settings.hour,lines:{peds:PEDS,dj:DJ},paused:false,menuOpen:false};
+  let vis={};const soft=(n,f,d)=>{try{return f()}catch(e){console.error('g2 '+n,e);return d}};const idle=()=>({group:new THREE.Group(),fill(){},nearSigns(){},update(){},stream(){},wet(){},link(){},dispose(){},todo:0});
   const buildVisuals=async()=>{
-    for(const o of vis.objs||[])scene.remove(o);vis.buildings?.dispose();vis.ground?.dispose();vis.shop?.userData.dispose();if(vis.sky){scene.remove(vis.sky.sun,vis.sky.sun.target,vis.sky.hemi,vis.sky.dome)}
+    for(const o of vis.objs||[])scene.remove(o);vis.buildings?.dispose();vis.ground?.dispose();vis.shop?.userData.dispose();vis.club?.userData.dispose?.();vis.scatter?.dispose?.();vis.lights?.dispose?.();vis.fx?.dispose?.();if(vis.sky?.dispose)vis.sky.dispose();else if(vis.sky){scene.remove(vis.sky.sun,vis.sky.sun.target,vis.sky.hemi,vis.sky.dome)}
     world.props.length=0;world.pgrid.m.clear();for(const b of city.bld)b.hero=false;world.broken=[];
-    const opt={season:settings.season,quality:settings.quality,renderer};
-    await step('Hanging the prairie sky',24);const sky=new Sky(scene,renderer,opt);sky.set(settings.hour);const water=new Water(world,sky,opt);
-    await step(`Paving ${Math.round(world.streets.reduce((s,e)=>s+e.len,0)/1000)} km of streets`,32);const ground=new Ground(world,opt);
-    await step(`Raising ${city.bld.length.toLocaleString()} buildings`,46);const hero=new Set(LANDMARKS.flatMap(l=>l.osm));const buildings=new Buildings(world,opt,hero);buildings.link(sky.u);
+    ENV.season=settings.season;U.snow.value=settings.season==='winter'?1:0;const opt={season:settings.season,quality:settings.quality,q:ENV.quality,renderer,engine};
+    await step('Hanging the prairie sky',24);const sky=new(gSky.Sky||Sky)(scene,renderer,opt,engine);sky.set(settings.hour);const water=soft('water',()=>new(gWater.Water||Water)(world,sky,opt),{mesh:new THREE.Group(),update(){}});
+    await step(`Paving ${Math.round(world.streets.reduce((s,e)=>s+e.len,0)/1000)} km of streets`,32);const ground=soft('ground',()=>new(gGround.Ground||Ground)(world,opt),idle());
+    await step(`Raising ${city.bld.length.toLocaleString()} buildings`,46);const hero=new Set(LANDMARKS.flatMap(l=>l.osm));const buildings=soft('buildings',()=>new(gArch.Buildings||Buildings)(world,opt,hero),idle());buildings.link(sky.u);
     await step('Laying stone at the Bessborough',58);const marks=new THREE.Group();marks.name='landmarks';for(const l of LANDMARKS){try{const g=l.build({season:settings.season,THREE});let y=1e9,n=0,s=0;const b=city.bld.find(b=>l.osm.includes(b.id));if(b){y=b.y0}else y=world.terrain(l.x,l.z);g.position.y=y;g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}o.updateMatrix();o.matrixAutoUpdate=false});marks.add(g)}catch(e){console.error('landmark',l.key,e)}}
     await step('Spanning the river',66);const bridges=buildBridges(world,opt);
-    await step('Planting the boulevard elms',72);const scatter=new Scatter(world,opt);const out=outskirts(world,settings.season);
+    await step('Planting the boulevard elms',72);const scatter=soft('scatter',()=>new(gScatter.Scatter||Scatter)(world,opt),idle());const out=(gWater.outskirts||outskirts)(world,settings.season);
     const far=marks.children.map(g=>{const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3());return[g,c.x,c.z]});
-    const shop=buildBoutique(world);const objs=[shop,ground.group,buildings.group,marks,bridges,scatter.group,water.mesh,out,buildPonds(world,settings.season)];scene.add(...objs);vis={shop,sky,water,ground,buildings,marks,scatter,objs,far};ctx.vis=vis;
+    const shop=buildBoutique(world);const club=gClub.buildClubhouse?soft('club',()=>gClub.buildClubhouse(world)):null;const lights=gLights.CityLights?soft('lights',()=>new gLights.CityLights(world,scene,opt)):null;const fx=gFx.FX?soft('fx',()=>new gFx.FX(world,scene,opt)):null;const objs=[shop,...club?[club]:[],ground.group,buildings.group,marks,bridges,scatter.group,water.mesh,out,(gWater.buildPonds||buildPonds)(world,settings.season)];scene.add(...objs);vis={shop,club,lights,fx,sky,water,ground,buildings,marks,scatter,objs,far};ctx.vis=vis;
   };
   await buildVisuals();
-  const setHour=h=>{ctx.hour=ctx.timeOfDay=settings.hour=(h+24)%24;vis.sky.set(ctx.hour);ctx.night=vis.sky.night;vis.buildings.update(ctx.night);vis.shop?.userData.night(ctx.night);for(const m of landmarkMaterials)if(m.userData.nightGlow)m.emissiveIntensity=ctx.night*1.1};world.setTime=setHour;world.setSeason=async s=>{if(s===settings.season)return;settings.season=s;store.set('bridge.city.settings',{...settings,look:undefined});$('load').hidden=false;ctx.busy=true;await buildVisuals();setHour(ctx.hour);settle(ctx.player.pos.x,ctx.player.pos.z);$('load').hidden=true;ctx.busy=false};
+  const setHour=h=>{ctx.hour=ctx.timeOfDay=settings.hour=(h+24)%24;vis.sky.set(ctx.hour);ctx.night=vis.sky.night;vis.buildings.update(ctx.night);vis.shop?.userData.night(ctx.night);vis.club?.userData.night?.(ctx.night);for(const m of landmarkMaterials)if(m.userData.nightGlow)m.emissiveIntensity=ctx.night*1.1};world.setTime=setHour;world.setSeason=async s=>{if(s===settings.season)return;settings.season=s;store.set('bridge.city.settings',{...settings,look:undefined});$('load').hidden=false;ctx.busy=true;await buildVisuals();setHour(ctx.hour);settle(ctx.player.pos.x,ctx.player.pos.z);$('load').hidden=true;ctx.busy=false};
   const settle=ctx.settle=(x,z)=>{vis.ground.update(x,z,30);vis.scatter.fill(x,z);vis.scatter.nearSigns(x,z);do vis.buildings.stream(x,z,9);while(vis.buildings.todo)};
   ctx.cab=(x,z)=>{const e=world.nearestEdge(x,z);let c=[x,z];if(e){let a=0;const p=e.edge.pts;{let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);const m=Math.min(L/2,26);e.t=Math.max(m,Math.min(L-m,e.t))}for(let i=1;i<p.length;i++){const L=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(a+L>=e.t||i===p.length-1){const f=Math.min(1,(e.t-a)/(L||1)),dx=(p[i][0]-p[i-1][0])/(L||1),dz=(p[i][1]-p[i-1][1])/(L||1),o=e.edge.half+1.4;c=[p[i-1][0]+(p[i][0]-p[i-1][0])*f-dz*o,p[i-1][1]+(p[i][1]-p[i-1][1])*f+dx*o];break}a+=L}}
     // step out on the curb, never on the road or inside something
@@ -96,9 +99,9 @@ async function boot(){
   ev.on('knockout',()=>down('knockout',ctx.net.on?14:4.2,[470,-560]));ctx.revive=()=>{if(ko?.kind!=='knockout')return false;ko=null;ctx.player.health=50;return true};ev.on('booked',()=>down('booked',4.2,ctx.spawnPoint));
   ev.on('creator',e=>{ctx.creating=e.open});
   // --- loop
-  let last=performance.now(),fps=60,slow=0,acc=0;const cine={t:0};const lookAt=new THREE.Vector3();ctx.free=Q.get('cam')?.split(',').map(Number);
+  let last=performance.now(),fps=60,acc=0;const cine={t:0};const lookAt=new THREE.Vector3();ctx.free=Q.get('cam')?.split(',').map(Number);
   const loop=ctx.tick=(now,forced)=>{
-    const free=ctx.free;let dt=forced||Math.min(.05,(now-last)/1000);const raw=(now-last)/1000;last=now;if(ctx.busy)return;ctx.realTime=(ctx.realTime||0)+dt;
+    const free=ctx.free;let dt=forced||Math.min(.05,(now-last)/1000);ctx.dt=dt;const raw=(now-last)/1000;last=now;if(ctx.busy)return;ctx.realTime=(ctx.realTime||0)+dt;
     ctx.rivals.update(dt);if(ctx.duel.active){ctx.net.before(dt);ctx.duel.frame(dt);ctx.net.after(dt);ctx.audio.update(dt);return}
     if(ko){ko.t-=dt;if(!ctx.net.on)dt*=.35;if(ko.t<=0){const k=ko;ko=null;const e=world.nearestEdge(...k.place);const c=k.place;ctx.player.respawn(c[0],c[1]);ctx.critters.swarm.respawned();ctx.police.clear?.();settle(c[0],c[1])}}
     const live=!ctx.paused&&!ctx.menuOpen;
@@ -119,10 +122,10 @@ async function boot(){
     if(free){camera.position.set(free[0],free[1],free[2]);camera.lookAt(free[3],free[4],free[5]);camera.fov=free[6]||55;camera.updateProjectionMatrix()}
     const p=free?{x:free[0],y:world.terrain(free[0],free[2]),z:free[2]}:ctx.menuOpen&&!ctx.creating?camera.position:(ctx.player.vehicle?.pos||ctx.player.pos);const T=ctx.time;
     vis.ground.update(p.x,p.z,1);vis.buildings.stream(p.x,p.z,1);for(const f of vis.far)f[0].visible=Math.hypot(f[1]-p.x,f[2]-p.z)<4800;vis.scatter.update(p,dt,ctx.night,T);vis.water.update(T);vis.sky.update(p,T);
-    const v=ctx.player.vehicle;head.intensity=v&&ctx.night>.25?260*ctx.night:0;if(head.intensity){const s=Math.sin(v.heading),c=Math.cos(v.heading);head.position.set(v.pos.x+s*2,v.pos.y+.95,v.pos.z-c*2);head.target.position.set(v.pos.x+s*24,v.pos.y-.4,v.pos.z-c*24)}v?.mesh?.userData?.setHeadlights?.(ctx.night>.25);vis.shop?.userData.update(ctx,dt,head);
+    const v=ctx.player.vehicle;head.intensity=v&&ctx.night>.25?260*ctx.night:0;if(head.intensity){const s=Math.sin(v.heading),c=Math.cos(v.heading);head.position.set(v.pos.x+s*2,v.pos.y+.95,v.pos.z-c*2);head.target.position.set(v.pos.x+s*24,v.pos.y-.4,v.pos.z-c*24)}v?.mesh?.userData?.setHeadlights?.(ctx.night>.25);vis.shop?.userData.update(ctx,dt,head);vis.club?.userData.update?.(ctx,dt,head);U.time.value=T;vis.lights?.update(camera,dt);vis.fx?.update(dt,camera);
     ctx.audio.update(dt);ctx.hud.update(dt);
-    post.sky=vis.sky;vis.ground.wet(ctx.hour,ctx.night);post.render(scene,camera,ctx.night);
-    fps+=(1/Math.max(raw,.001)-fps)*.05;ctx.fps=fps;if(!forced&&fps<34&&ctx.time>8){slow+=raw;if(slow>4){slow=0;const pr=renderer.getPixelRatio();if(pr>.75)renderer.setPixelRatio(pr*.85)}}else slow=0;
+    vis.ground.wet(ctx.hour,ctx.night);engine.main.speedFx.value=v&&live?Math.min(1,Math.max(0,(Math.abs(v.speed)-8)/30)):0;engine.render(scene,camera,forced||Math.min(.25,raw));
+    fps+=(1/Math.max(raw,.001)-fps)*.05;ctx.fps=fps;
   };
   await step('Saskatoon is ready',100);
   if(Q.has('auto')||ctx.free){ctx.player.setLook({...BECKETT,...(lk||{}),faceImage:null})}else ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onStart:l=>{ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}});

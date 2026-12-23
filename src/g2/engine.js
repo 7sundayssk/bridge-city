@@ -1,25 +1,43 @@
-// Renderer, post chain, sun/sky light, quality scaling. The look (exposure, grade, shafts...) comes from sky.js through setLook().
+// Renderer, post chains, sun light, quality scaling. The look (exposure, grade, shafts...) comes from sky.js through setLook().
+// Engine owns the canvas and one View per scene. The city is engine.main; the house, the fight ring and so on get their own View on first render.
 import * as THREE from 'three/webgpu';
 import {Fn,If,Loop,pass,mrt,output,context,normalView,velocity,vec2,vec3,vec4,mix,uniform,uv,screenUV,screenCoordinate,smoothstep,step,float,int,length,dot,luminance,texture,rtt,exp,log2,pow,max,min,abs,clamp,fract,sin,floor,interleavedGradientNoise,sRGBTransferOETF,time} from 'three/tsl';
 import {ao} from 'three/addons/tsl/display/GTAONode.js';import {sss} from 'three/addons/tsl/display/SSSNode.js';import {traa} from 'three/addons/tsl/display/TRAANode.js';import {bloom} from 'three/addons/tsl/display/BloomNode.js';
 import {CSMShadowNode} from 'three/addons/csm/CSMShadowNode.js';
 const LW=vec3(.2126,.7152,.0722),V3=()=>new THREE.Vector3();
 export class Engine{
-  constructor(canvas,opt){this.canvas=canvas;this.opt=opt;this.quality=opt.quality;this.speedFx=uniform(0);this.flash=uniform(0);this.vig=uniform(1);this.scale=1;this.acc=0;this.n=0;this.fps=60;
-    // look: written by setLook()
-    this.u={exposure:uniform(1),contrast:uniform(1.1),sat:uniform(1.1),lo:uniform(V3().set(1,1,1)),hi:uniform(V3().set(1,1,1)),shaft:uniform(0),flare:uniform(0),key:uniform(.3),sunUV:uniform(new THREE.Vector2(.5,.5)),sunOn:uniform(0),sunCol:uniform(V3().set(1,.8,.6)),aspect:uniform(1.78),dt:uniform(1),frame:uniform(0),blur:uniform(0)}}
+  constructor(opt){this.opt=opt;this.quality=opt.quality;this.scale=1;this.acc=0;this.n=0;this.fps=60;this.views=new Map();this.info={}}
   async init(){
-    const r=this.renderer=new THREE.WebGPURenderer({canvas:this.canvas,antialias:false,forceWebGL:!!this.opt.webgl,powerPreference:'high-performance'});
-    r.toneMapping=THREE.NoToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;await r.init();
-    this.camera=new THREE.PerspectiveCamera(55,1,.15,9000);this.scene=new THREE.Scene();this.isGPU=!!r.backend.isWebGPUBackend;
+    const r=this.renderer=new THREE.WebGPURenderer({antialias:false,forceWebGL:!!this.opt.webgl,powerPreference:'high-performance'});
+    r.toneMapping=THREE.NoToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.info.autoReset=false;await r.init();
+    this.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.12,9000);this.scene=new THREE.Scene();this.isGPU=!!r.backend.isWebGPUBackend;
     const L=this.sun=new THREE.DirectionalLight(0xffffff,1);L.castShadow=true;const m=[1024,2048,2048][this.quality];L.shadow.mapSize.set(m,m);L.shadow.camera.near=1;L.shadow.camera.far=900;L.shadow.bias=-.0002;L.shadow.normalBias=.06;L.shadow.radius=2;
-    this.maxPR=Math.min(devicePixelRatio||1,[.8,1.1,1.5][this.quality]);this.resize();addEventListener('resize',()=>this.resize());this.post();return this}
-  resize(){const w=innerWidth,h=innerHeight;let pr=this.maxPR*this.scale;const cap=[1.0e6,2.1e6,3.7e6][this.quality];pr=Math.min(pr,Math.sqrt(cap/(w*h)));this.renderer.setPixelRatio(pr);this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.u.aspect.value=w/h;this.camera.updateProjectionMatrix()}
+    this.maxPR=Math.min(devicePixelRatio||1,[.8,1.1,1.5][this.quality]);this.resize();addEventListener('resize',()=>this.resize());
+    this.main=new View(this,this.scene,this.camera,L);this.views.set(this.scene,this.main);return this}
+  resize(){const w=innerWidth,h=innerHeight;let pr=this.maxPR*this.scale;const cap=[1.0e6,2.1e6,3.7e6][this.quality];pr=Math.min(pr,Math.sqrt(cap/(w*h)));this.renderer.setPixelRatio(pr);this.renderer.setSize(w,h,false);const s=this.renderer.domElement.style;s.width=w+'px';s.height=h+'px';for(const v of[{camera:this.camera},...this.views.values()]){v.camera.aspect=w/h;v.camera.updateProjectionMatrix();if(v.u)v.u.aspect.value=w/h}}
+  // sun or moon. Safe to call every frame: only the first call builds the shadow cascades.
   sunLight(dir,color,intensity){
-    const L=this.sun;L.color.set(color);L.intensity=intensity;L.position.copy(dir).multiplyScalar(300);this.sunDir=dir.clone().normalize();
-    if(this.csm){this.csm.dispose();L.shadow.shadowNode=null}
+    const L=this.sun;L.color.set(color);L.intensity=intensity;L.position.copy(dir).multiplyScalar(300);(this.sunDir||(this.sunDir=V3())).copy(dir).normalize();if(this.csm)return;
     const c=this.csm=new CSMShadowNode(L,{cascades:this.quality?3:2,maxFar:this.quality?340:160,mode:'practical',lightMargin:220});c.fade=true;L.shadow.shadowNode=c;this.scene.add(L,L.target)}
-  setLook(k){const u=this.u;u.exposure.value=k.exposure;u.contrast.value=k.contrast;u.sat.value=k.sat;u.lo.value.set(...k.lo);u.hi.value.set(...k.hi);u.shaft.value=k.shaft;u.flare.value=k.flare;u.key.value=k.key;u.sunCol.value.set(...k.tint);this.bl.strength.value=k.bloom;this.bl.threshold.value=k.bloomT;this.adapt=0}
+  setLook(k){this.main.setLook(k)}
+  // any scene, any camera. look: optional setLook values for scenes with their own light
+  render(scene,camera,dt,look){let v=this.views.get(scene);if(!v){v=new View(this,scene,scene===this.scene?this.camera:new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.05,2000),null);this.views.set(scene,v);v.setLook({...PLAIN,...look})}
+    if(camera!==v.camera){camera.updateMatrixWorld();const c=v.camera;c.near=camera.near;c.far=camera.far;c.fov=camera.fov;c.aspect=camera.aspect;c.updateProjectionMatrix();camera.matrixWorld.decompose(c.position,c.quaternion,c.scale);c.layers.mask=camera.layers.mask}
+    this.renderer.info.reset();v.render(dt);const i=this.renderer.info.render;this.info={calls:i.drawCalls,tris:i.triangles,scale:+this.scale.toFixed(2)};this.pace(dt)}
+  drop(scene){const v=this.views.get(scene);if(v&&v!==this.main){v.dispose();this.views.delete(scene)}}
+  pace(dt){this.n++;this.acc+=dt;if(this.acc>1){this.fps=this.n/this.acc;this.n=this.acc=0;if(!this.opt.fixed){const s=this.scale,f=this.fps,T=this.goal=f>(this.goal||60)*1.06?60:this.goal||60;
+      // two drops that bought nothing: the browser is capped (battery saver, 30 Hz) or the CPU is the limit, so give the sharpness back
+      if(f<T*.8&&s>.55){if(this.drops>=2&&f<this.from.f*1.06){this.goal=f;this.scale=this.from.s;this.drops=0}else{if(!this.drops)this.from={f,s};this.drops=(this.drops||0)+1;this.scale=Math.max(.55,s*.88)}}
+      else{this.drops=0;if(f>T*.975&&s<1&&!(this.hold>0)){this.scale=Math.min(1,s*1.06);this.hold=6}}
+      this.hold=(this.hold||0)-1;if(s!==this.scale)this.resize()}}}
+}
+const PLAIN={exposure:1,contrast:1.05,sat:1.04,lo:[.97,1,1.05],hi:[1.02,1,.97],bloom:.08,bloomT:2.4,shaft:0,flare:0,key:.3,tint:[1,.9,.8]};
+export class View{
+  constructor(e,scene,camera,sun){this.e=e;this.renderer=e.renderer;this.quality=e.quality;this.scene=scene;this.camera=camera;this.sun=sun;this.speedFx=uniform(0);this.flash=uniform(0);this.vig=uniform(1);
+    // look: written by setLook()
+    this.u={exposure:uniform(1),contrast:uniform(1.1),sat:uniform(1.1),lo:uniform(V3().set(1,1,1)),hi:uniform(V3().set(1,1,1)),shaft:uniform(0),flare:uniform(0),key:uniform(.3),sunUV:uniform(new THREE.Vector2(.5,.5)),sunOn:uniform(0),sunCol:uniform(V3().set(1,.8,.6)),aspect:uniform(innerWidth/innerHeight),dt:uniform(1),frame:uniform(0),blur:uniform(0)};this.post()}
+  dispose(){this.pl.dispose?.();for(const m of this.mt)m.dispose()}
+  setLook(k){const u=this.u;u.exposure.value=k.exposure;u.contrast.value=k.contrast;u.sat.value=k.sat;u.lo.value.set(...k.lo);u.hi.value.set(...k.hi);u.shaft.value=k.shaft;u.flare.value=k.flare;u.key.value=k.key;u.sunCol.value.set(...k.tint);this.bl.strength.value=k.bloom;this.bl.threshold.value=k.bloomT}
   post(){
     const {scene,camera,renderer,u}=this;const q=this.quality;const pl=this.pl=new THREE.RenderPipeline(renderer);pl.outputColorTransform=false;
     // see-through things (snowflakes, spray, glows) must leave the surface data under them alone, or blur and AO smear along them
@@ -32,7 +50,7 @@ export class Engine{
       const a=this.ao=ao(dep,sp.getTextureNode('normal'),camera);a.resolutionScale=.5;a.useTemporalFiltering=true;a.radius.value=1.15;a.thickness.value=1.4;a.scale.value=1.35;a.samples.value=q>1?16:12;
       const back=screenUV.sub(velocity.mul(vec2(.5,-.5))),aT=texture(a.getTextureNode().value);const cx={ao:Fn(()=>{const p=back.toVar(),e=vec2(1.5).div(vec2(aT.size(0))).toVar();return aT.sample(p.add(e.mul(vec2(.5,.17)))).r.add(aT.sample(p.add(e.mul(vec2(-.17,.5)))).r).add(aT.sample(p.add(e.mul(vec2(-.5,-.17)))).r).add(aT.sample(p.add(e.mul(vec2(.17,-.5)))).r).mul(.25)})()};
       hold=hold.add(a.getTextureNode().r);
-      if(q>1){const c=this.sss=sss(dep,camera,this.sun);c.resolutionScale=.5;c.useTemporalFiltering=true;c.maxDistance.value=.55;c.thickness.value=.16;c.quality.value=.35;c.shadowIntensity.value=.85;const cT=texture(c.getTextureNode().value);cx.shadow=cT.sample(back).r;cx.shadowLight=this.sun;hold=hold.add(c.getTextureNode().r)}
+      if(q>1&&this.sun){const c=this.sss=sss(dep,camera,this.sun);c.resolutionScale=.5;c.useTemporalFiltering=true;c.maxDistance.value=.55;c.thickness.value=.16;c.quality.value=.35;c.shadowIntensity.value=.85;const cT=texture(c.getTextureNode().value);cx.shadow=cT.sample(back).r;cx.shadowLight=this.sun;hold=hold.add(c.getTextureNode().r)}
       sp.contextNode=context(cx)}
     let c=col.rgb.add(hold.mul(1e-9));
     // light shafts: march from the pixel to the sun and count open sky
@@ -65,15 +83,10 @@ export class Engine{
       // grain, strongest in the mid tones; also hides banding in the sky
       const n=fract(sin(dot(floor(screenCoordinate.xy).add(fract(u.frame.mul(.6180339)).mul(311)),vec2(12.9898,78.233))).mul(43758.5453)).sub(.5),lm=dot(o,LW);
       const s=sRGBTransferOETF(clamp(o,0,1)).add(n.mul(mix(float(.012),float(.026),smoothstep(0,.12,lm).mul(smoothstep(1,.3,lm)))));return vec4(s.add(this.flash),1)})()}
-  render(dt){const u=this.u;if(this.sunDir){const v=this._v||(this._v=V3()),cam=this.camera;cam.updateMatrixWorld();v.copy(this.sunDir).transformDirection(cam.matrixWorldInverse);const z=-v.z;if(z>.05){const e=cam.projectionMatrix.elements,x=v.x*e[0]/z,y=v.y*e[5]/z;u.sunUV.value.set(x*.5+.5,.5-y*.5);const o=Math.max(Math.abs(x),Math.abs(y));u.sunOn.value=Math.max(0,Math.min(1,(1.7-o)/.6))}else u.sunOn.value=0}
+  render(dt){const u=this.u,sd=this.sun&&this.e.sunDir;if(sd){const v=this._v||(this._v=V3()),cam=this.camera;cam.updateMatrixWorld();v.copy(sd).transformDirection(cam.matrixWorldInverse);const z=-v.z;if(z>.05){const e=cam.projectionMatrix.elements,x=v.x*e[0]/z,y=v.y*e[5]/z;u.sunUV.value.set(x*.5+.5,.5-y*.5);const o=Math.max(Math.abs(x),Math.abs(y));u.sunOn.value=Math.max(0,Math.min(1,(1.7-o)/.6))}else u.sunOn.value=0}
     u.frame.value=(u.frame.value+1)%64;u.blur.value=this.speedFx.value*.8*Math.min(1,.0167/Math.max(dt,.004));this.pl.render();
     // meter the finished frame for the next one
-    const[a,b]=this.mt;this.mIn.value=this.taa.getTextureNode().value;this.mPrev.value=a.texture;u.dt.value=this.adapt<8?1:1-Math.exp(-dt*1.6);this.adapt=(this.adapt||0)+1;const r=this.renderer,pr=r.getRenderTarget();r.setRenderTarget(b);this.mq.render(r);r.setRenderTarget(pr);this.mOut.value=b.texture;this.mt=[b,a];
-    this.n++;this.acc+=dt;if(this.acc>1){this.fps=this.n/this.acc;this.n=this.acc=0;if(!this.opt.fixed){const s=this.scale,f=this.fps,T=this.goal=f>(this.goal||60)*1.06?60:this.goal||60;
-      // two drops that bought nothing: the browser is capped (battery saver, 30 Hz) or the CPU is the limit, so give the sharpness back
-      if(f<T*.8&&s>.55){if(this.drops>=2&&f<this.from.f*1.06){this.goal=f;this.scale=this.from.s;this.drops=0}else{if(!this.drops)this.from={f,s};this.drops=(this.drops||0)+1;this.scale=Math.max(.55,s*.88)}}
-      else{this.drops=0;if(f>T*.975&&s<1&&!(this.hold>0)){this.scale=Math.min(1,s*1.06);this.hold=6}}
-      this.hold=(this.hold||0)-1;if(s!==this.scale)this.resize()}}}
+    const[a,b]=this.mt;this.mIn.value=this.taa.getTextureNode().value;this.mPrev.value=a.texture;u.dt.value=this.adapt<8?1:1-Math.exp(-dt*1.6);this.adapt=(this.adapt||0)+1;const r=this.renderer,pr=r.getRenderTarget();r.setRenderTarget(b);this.mq.render(r);r.setRenderTarget(pr);this.mOut.value=b.texture;this.mt=[b,a];}
 }
 // film curve: straight mid tones, a real toe for deep blacks, a long shoulder for highlights
 const film=x=>{const m=.20,l0=.10,S1=m+l0,C2=1/(1-S1);const w0=float(1).sub(smoothstep(0,m,x)),w2=step(S1,x),w1=float(1).sub(w0).sub(w2);const T=pow(max(x,vec3(1e-6)).div(m),vec3(1.28)).mul(m),S=float(1).sub(exp(x.sub(S1).mul(-C2)).mul(1-S1));return T.mul(w0).add(x.mul(w1)).add(S.mul(w2))};
