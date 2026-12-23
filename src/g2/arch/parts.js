@@ -58,7 +58,9 @@ export function reveal(g,w,h,d,bottom=true,o=0){const{s0,s1,y0,y1}=h,a=y0-g.gy;c
   if(h.rise>0){const A=archPts(h);for(let i=0;i<A.length-1;i++){const p=A[i],q=A[i+1],c=[(s0+s1)/2-(p[0]+q[0])/2,-(p[1]-y1+h.rise+.4)];g.q(w.p(p[0],p[1],o-d),w.p(q[0],q[1],o-d),w.p(q[0],q[1],o),w.p(p[0],p[1],o),[w.rx*c[0],c[1],w.rz*c[0]],p[0],0,q[0],d)}}else g.q(w.p(s0,y1,o-d),w.p(s1,y1,o-d),w.p(s1,y1,o),w.p(s0,y1,o),DN,s0,0,s1,d)}
 // one sheet of glass (the room behind is drawn by M.arch). u0..v1 = this pane's share of the whole opening, give all panes of one opening the same seed.
 // kind 'shop' | 'work' | 'home' picks the room, lit > 0 = always lit at night, clear 1 = see-through .. 0 = mirror-like office glass
-export function glass(g,w,s0,s1,y0,y1,o,{lit=0,seed=.5,kind='work',tint=[1,1,1],clear=.65,u0=0,v0=0,u1=1,v1=1}={}){if(s1-s0<.01||y1-y0<.01)return;const sd=g.seed;g.m(L.glass,tint,lit,clear);g.seed=Geo.room(kind,seed);g.pane(w.p(s0,y0,o),w.p(s1,y0,o),w.p(s1,y1,o),w.p(s0,y1,o),w.n,u0,v0,u1,v1);g.seed=sd}
+// GLASS.fn = (w,s0,s1,y0,y1,o) takes every pane while it is set: see-through glass in front of a room that is really there
+export const GLASS={fn:null};
+export function glass(g,w,s0,s1,y0,y1,o,{lit=0,seed=.5,kind='work',tint=[1,1,1],clear=.65,u0=0,v0=0,u1=1,v1=1}={}){if(s1-s0<.01||y1-y0<.01)return;if(GLASS.fn)return GLASS.fn(w,s0,s1,y0,y1,o);const sd=g.seed;g.m(L.glass,tint,lit,clear);g.seed=Geo.room(kind,seed);g.pane(w.p(s0,y0,o),w.p(s1,y0,o),w.p(s1,y1,o),w.p(s0,y1,o),w.n,u0,v0,u1,v1);g.seed=sd}
 // panes that share one opening: returns pane(s0,s1,y0,y1,o)
 export const panes=(g,w,h,o={})=>{const W=h.s1-h.s0,H=h.y1-h.y0;return(a,b,c,e,q)=>glass(g,w,a,b,c,e,q,{...o,u0:(a-h.s0)/W,u1:(b-h.s0)/W,v0:(c-h.y0)/H,v1:(e-h.y0)/H})};
 export const FR={alum:hex('#b4b7b8'),black:hex('#1d1e20'),white:hex('#e6e4dd'),bronze:hex('#3a2f27'),wood:hex('#6b4a2e')};
