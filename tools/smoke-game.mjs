@@ -89,8 +89,9 @@ if(existsSync(baked)){
   city=new World(decodeFile(gunzipSync(readFileSync(baked))))
 }
 const game=context(city??grid()),m=game.missions
-assert.equal(jobs.filter(j=>j.side).length,5);assert.equal(jobs.length,13)
+assert.equal(jobs.filter(j=>j.side).length,8);assert.equal(jobs.length,16)
 assert.ok(Math.abs(PLACES.home.x+223.46)<1)
+const played=j=>j.id==='birds'||j.steps.some(s=>s.type==='quest')
 let routes=0,steps=0,done=0
 game.events.on('missionDone',()=>done++)
 const vehicle={pos:game.player.pos,speed:18,heading:0,kind:'taxi',engineOn:true}
@@ -100,7 +101,7 @@ assert.equal(game.police.level,1);game.police.clear()
 function teleport(p) {game.player.pos.set(p.x,game.world.heightAt(p.x,p.z,1e4),p.z)}
 m.start('race');m.remaining=.02;m.update(.05)
 assert.ok(m.failed);assert.ok(m.retry());m.finish()
-for(const job of jobs){if(job.id==='birds')continue; // played in tools/critters.mjs job
+for(const job of jobs){if(played(job))continue; // played by bots in tools/critters.mjs job and tools/quests.mjs
   teleport(m.places[job.start])
   assert.ok(m.start(job.id))
   let ticks=0,prev=null
@@ -124,7 +125,7 @@ for(const job of jobs){if(job.id==='birds')continue; // played in tools/critters
   }
   assert.ok(!m.failed && !m.active,job.name+' stalled')
 }
-assert.equal(done,12);assert.equal(m.cash,jobs.filter(j=>j.id!=='birds').reduce((sum,j)=>sum+j.reward,0))
+assert.equal(done,12);assert.equal(m.cash,jobs.filter(j=>!played(j)).reduce((sum,j)=>sum+j.reward,0))
 assert.equal(new Missions(game).cash,m.cash)
 console.log(done,'jobs,',steps,'steps,',routes,'nontrivial initial city routes, $'+m.cash,'saved, timeout/retry passed')
 

@@ -130,6 +130,7 @@ export class Missions {
       this.navigate(null)
       this.ctx.events.emit('crime',{type:'parade',severity:s.level,...this.ctx.player.pos})
     } else if(s.type==='race') return this.gate()
+    else if(s.type==='quest') return this.ctx.quests.begin(s)
     else if(s.type==='hunt') {
       this.navigate({name:'Birds',kind:'follow',x:this.ctx.player.pos.x,z:this.ctx.player.pos.z})
       this.ctx.hud?.clearWaypoint?.('mission')
@@ -255,6 +256,12 @@ export class Missions {
       return
     }
     if(s.type==='follow') return this.follow(dt,pos)
+    if(s.type==='quest') {
+      const q=this.ctx.quests
+      this.prompt=q.prompt
+      if(q.now.done) {q.now.done=false;this.next()}
+      return
+    }
     if(s.type==='hunt') {
       const job=this.ctx.critters.job
       this.prompt=job.prompt

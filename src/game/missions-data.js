@@ -13,6 +13,11 @@ export const PLACES=Object.fromEntries(Object.entries(locations).map(([key,[name
   [key,{name,x:(lon+106.662)*Math.cos(52.13*Math.PI/180)*111320,z:-(lat-52.13)*111320}]))
 // An invented shop on the grass by Willowgrove Square. In metres, and not moved to the nearest road.
 PLACES.butcher={name:'The Wobbly Cleaver',x:7151,z:-1986,exact:true}
+// Three quests that are not driving (quests.js). Open grass, checked with tools/spots.mjs.
+PLACES.garden={name:'Gnome Sweet Gnome',x:517,z:-462,exact:true}
+PLACES.moose={name:'Moose Trouble',x:1057,z:-1296,exact:true}
+PLACES.saucer={name:'Something Landed Here',x:6891,z:-1946,exact:true}
+const quest=(q,round,time,name)=>({type:'quest',q,round,time,name})
 const talk=(at,line)=>({type:'talk',at,line})
 const go=(at,text)=>({type:'goto',at,text})
 const get=(at,text,line)=>({type:'collect',at,text,line})
@@ -77,6 +82,18 @@ const jobs=[
   ['birds','Birds for the Butcher','butcher',350,[
     talk('butcher','Orsen — I need birds. LIVE birds. Do not ask why. Take Zigzag, the cat with the tail like a bad road.'),
     hunt(1,150,'Catch four sparrows.'),hunt(2,170,'Catch five pigeons.'),hunt(3,170,'Hug the goose.'),
-    deliver('butcher','Walk Old Thunderhonk back to the Wobbly Cleaver.','Orsen — EAT them? Eat THEM? I am a vegetarian!')]]
+    deliver('butcher','Walk Old Thunderhonk back to the Wobbly Cleaver.','Orsen — EAT them? Eat THEM? I am a vegetarian!')]],
+  ['gnomes','Nobody Move','garden',400,[
+    talk('garden','Fenwick — My gnomes got out again. They only move when you are not looking, so for heaven’s sake do not look.'),
+    quest('gnomes',1,170,'Gnomes'),quest('gnomes',2,170,'Gnomes'),quest('gnomes',3,200,'Big Gnorman'),
+    deliver('garden','Go and see Mrs. Fenwick about the photo.','Fenwick — Everybody is in it. Even the one behind you. Keep him, dear. He has already decided.')]],
+  ['moose','The Moose Is Loose','moose',450,[
+    talk('moose','Pearl — First day as a game warden. There is a moose, his name is Kevin, and he is wearing my laundry.'),
+    quest('moose',1,220,'Kevin'),quest('moose',2,200,'Kevin'),quest('moose',3,150,'Hay bales'),
+    deliver('moose','Take Kevin back to Pearl.','Pearl — Ducklings! He took the laundry to keep them WARM. Oh, Kevin. Well, he is not leaving you now.')]],
+  ['saucer','Captain Margaret','saucer',600,[
+    talk('saucer','Blorp — Howdy, bud. I learned English off the farm report. She’s in the ditch and the crew’s all over the field. Can ya fly?'),
+    quest('saucer',1,170,'Sky rings'),quest('saucer',2,300,'Cows'),quest('saucer',3,200,'Margaret'),
+    deliver('saucer','Park beside Blorp.','Blorp — Margaret says keep the ship. She says you park better than me. Moo means goodbye. It also means everything else.')]]
 ]
 export default jobs.map(([id,name,start,reward,steps],i)=>({id,name,start,reward,steps,side:i>=8}))

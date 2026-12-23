@@ -484,7 +484,13 @@ function build(l,low) {
   geo.computeVertexNormals();
   const N=geo.attributes.normal,va=new THREE.Vector3(),vb=new THREE.Vector3();
   for(let i=0;i<seams.length;i+=2){va.fromBufferAttribute(N,seams[i]).add(vb.fromBufferAttribute(N,seams[i+1])).normalize();N.setXYZ(seams[i],va.x,va.y,va.z);N.setXYZ(seams[i+1],va.x,va.y,va.z)}
-  const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.81,map:texture});
+  const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.74,map:texture});
+  material.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vBp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBp=position;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vBp;').replace('#include <color_fragment>',`#include <color_fragment>
+{float px=fwidth(vBp.y);float k=1.-smoothstep(.0012,.0045,px);float w=sin(vBp.y*1500.)*sin((vBp.x+vBp.z)*1500.);float sk=smoothstep(.10,.26,diffuseColor.r-diffuseColor.b)*step(diffuseColor.b,diffuseColor.g)*step(diffuseColor.g,diffuseColor.r);diffuseColor.rgb*=1.+w*.10*k*(1.-sk);}`)
+     .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+{float f=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.2);reflectedLight.indirectDiffuse+=diffuseColor.rgb*f*(.35+irradiance*.35);}`)};
+  material.customProgramCacheKey=()=>'person2';
   const mesh=new THREE.SkinnedMesh(geo,material);
   mesh.name=l.name; mesh.castShadow=!low;mesh.receiveShadow=true;
   mesh.add(bones.root); mesh.updateMatrixWorld(true);

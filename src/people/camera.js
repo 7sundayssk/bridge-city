@@ -21,7 +21,7 @@ export class FollowCam {
     return this.mode;
   }
   update(dt){
-    const {ctx,anchor,eye,target}=this,{camera,world,input,player:p}=ctx,v=p.vehicle,car=!!v;
+    const {ctx,anchor,eye,target}=this,{camera,world,input,player:p}=ctx,v=p.vehicle,car=!!v,m=p.mount;
     if(input.pressed?.('camera'))this.cycle();
     const pos=p.transition&&!p.onFoot?p.pos:v?.pos??p.pos,heading=v?.heading??p.heading,speed=Math.abs(v?.speed??p.speed??0);
     const first=!this.started, fade=first?1:1-exp(-dt/.22);
@@ -34,7 +34,7 @@ export class FollowCam {
       this.orbit=car?1.14:1.83;
     }else this.orbit=Math.max(0,this.orbit-dt);
     const hood=this.mode==='hood',cinema=this.mode==='cinematic', far=this.mode==='far';
-    if(!this.orbit&&(car||cinema||(!input.moveX&&!(input.moveY<0)))){
+    if(!this.orbit&&(car||m||cinema||(!input.moveX&&!(input.moveY<0)))){
       const offset=cinema?.82+.32*sin(this.time*.29):0;
       const lag=car?.22:speed>.22?.48:1.36;
       this.yaw+=delta(heading+offset-this.yaw)*(1-exp(-dt/lag));
@@ -43,13 +43,13 @@ export class FollowCam {
     this.yaw=delta(this.yaw);
     const ratio=clamp(speed/(80/3.6),0,1),spec=v?.spec??v?.mesh?.userData?.spec;
     const length=spec?.length??4.5, height=spec?.height??1.55;
-    const base=car?clamp(length*1.27,spec?.ride?4.1:5.5,9):p.look?.kid?2.75:3.4;
+    const base=car?clamp(length*1.27,spec?.ride?4.1:5.5,9):m?m.cam[0]+speed*.10:p.look?.kid?2.75:3.4;
     const back=hood?(car?-length*.25:-.23):base*(far?1.42:cinema?1.57:1);
-    const tall=Math.max(0,height-2),focus=car?(hood?height*.85:1.09+tall*.75):p.swimming?1.27:(p.look?.height??1.82)*(hood?.94:.76);
-    const up=hood?0:(car?2.3+tall*1.3-focus:.48)+(far?.8:cinema?.29:0);
+    const tall=Math.max(0,height-2),focus=car?(hood?height*.85:1.09+tall*.75):m?m.cam[1]:p.swimming?1.27:(p.look?.height??1.82)*(hood?.94:.76);
+    const up=hood?0:(car?2.3+tall*1.3-focus:m?m.cam[2]:.48)+(far?.8:cinema?.29:0);
     const lead=car?(3+ratio*4):hood?3:.72;
     this.back+=(back-this.back)*fade;this.up+=(up-this.up)*fade;
-    this.lead+=(lead-this.lead)*fade;this.side+=((car||hood?0:.44)-this.side)*fade;
+    this.lead+=(lead-this.lead)*fade;this.side+=((car||hood||m?0:.44)-this.side)*fade;
     // Follow the door traversal without a one-frame lateral jump to the
     // chassis centre. Keep a tiny positional lag only during a mode change.
     const switching=Math.abs(this.blend-(car?1:0))>.015;

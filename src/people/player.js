@@ -53,7 +53,7 @@ export class Player {
   }
   respawn(x,z){
     if(this.vehicle)this.release(this.vehicle);
-    this.vehicle=this.transition=null;this.onFoot=true;this.grounded=true;this.swimming=false;
+    this.vehicle=this.transition=this.mount=null;this.onFoot=true;this.grounded=true;this.swimming=false;
     this.health=this.stamina=100;this.exhausted=false;this.speed=this.attack=this.stun=this.comboWindow=0;
     this.vel.set(0,0,0);this.pos.set(x,this.ctx.world.heightAt(x,z),z);
     this.anim.air=this.anim.land=this.anim.speed=0;
@@ -191,7 +191,8 @@ export class Player {
     const enter=this.press('enter'),jump=this.press('jump'),action=this.press('action');
     if(this.health<=0){if(ctx.net?.on)this.anim.elapsed=Math.min(this.anim.elapsed,1.9);this.pose(dt,'ragdoll',0,0);return;}
     if(enter&&!this.transition&&!(this.stun>0)){
-      if(this.onFoot)ctx.net?.use()||this.enter(ctx.traffic?.nearestEnterable?.(p,3.6));
+      if(this.mount)this.mount.off();
+      else if(this.onFoot){if(!ctx.net?.use()&&!ctx.quests?.tryMount(this))this.enter(ctx.traffic?.nearestEnterable?.(p,3.6));}
       else this.exit();
     }
     if(this.transition){this.approach(dt);return;}
@@ -212,6 +213,7 @@ export class Player {
       if(v.health<=0)this.damage(100);
       return;
     }
+    if(this.mount){ctx.quests.drive(dt,this);return;}
     const dazed=this.stun>0;if(dazed)this.stun-=dt;
     let x=dazed?0:input.moveX||0,y=dazed?0:input.moveY||0;
     const mag=hypot(x,y),amount=Math.min(1,mag);
@@ -223,7 +225,7 @@ export class Player {
     yaw??=0;
     const dx=x*cos(yaw)+y*sin(yaw),dz=x*sin(yaw)-y*cos(yaw);
     const sprint=input.sprint&&!this.exhausted&&amount>.4&&!this.swimming;
-    this.stamina=clamp(this.stamina+(sprint?-16:10)*dt,0,100);
+    this.stamina=clamp(this.stamina+(sprint?-16*(this.lungs??1):10)*dt,0,100);
     if(!this.stamina)this.exhausted=true;else if(this.stamina>20)this.exhausted=false;
     const walk=input.walk||amount<=.55;
     const target=this.swimming?2.15*amount:sprint?7.2:walk?1.7*Math.min(1,amount*2):1.7+2.5*(amount-.55)/.45;

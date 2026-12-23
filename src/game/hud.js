@@ -2,6 +2,7 @@ import css from './hud-style.js'
 import {route} from './roads.js'
 import {showMenu} from './menu.js'
 import {PLACES} from './missions-data.js'
+import {PRIZES} from './prizes.js'
 const markup=`
 <div class="play">
   <div class="stats glass"><div class="stars"></div><div class="tag search"></div><span class="clock"></span><span class="cash"></span></div>
@@ -33,7 +34,7 @@ const markup=`
 <div class="controls"><strong>WASD / arrows</strong> Move or drive　 <strong>Shift</strong> Sprint<br>
 <strong>Space</strong> Jump / handbrake　 <strong>E / F</strong> Enter or exit<br>
 <strong>Drag / mouse</strong> Look　 <strong>Click / X</strong> Punch　 <strong>C</strong> Camera<br>
-<strong>Q / R</strong> Radio　 <strong>H</strong> Horn　 <strong>T</strong> Phone &amp; time<br>
+<strong>Q / R</strong> Radio　 <strong>H</strong> Horn / whistle　 <strong>T</strong> Phone &amp; time<br>
 <strong>G</strong> Interact　 <strong>V</strong> Outfit, <strong>B</strong> Shop, inside Seven Sundays　 <strong>Y</strong> Retry<br>
 <strong>K</strong> Fight: challenge a player or spar　 <strong>M</strong> City map　 <strong>Esc / P</strong> Pause<br>
 <strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact, shop, outfit · triggers drive · bumpers tune · View map · Start pause</div>
@@ -79,7 +80,7 @@ export class HUD {
     on('missionStart',e=>this.toast(e.name,e.side?'Side job':'Story'))
     on('missionDone',e=>{
       if(!this.root) return
-      set(this.$('.pass strong'),e.name);set(this.$('.pass span'),'+ $'+e.reward);this.flash('pass',4)
+      set(this.$('.pass strong'),e.name);set(this.$('.pass span'),'+ $'+e.reward+(PRIZES[e.id]?'  and  '+PRIZES[e.id].name:''));this.flash('pass',4)
     })
     for(const name of ['booked','knockout']) on(name,e=>{
       if(!this.root) return
@@ -383,8 +384,8 @@ export class HUD {
       set(u.street,street);set(u.area,area);this.lastArea=area;this.lastStreet=street;this.placeUntil=this.time+4.5
     }
     u.place.style.opacity=this.time<this.placeUntil?'1':'0'
-    const job=this.ctx.net?.prompt || missions?.prompt,rival=this.ctx.duel?.prompt||''
-    const prompt=job?(rival?rival+'    ·    '+job:job):rival || (!car && !player.transition && traffic?.nearestEnterable?.(p,3.6)?'E  —  Get in':'')
+    const job=this.ctx.net?.prompt || missions?.prompt||this.ctx.quests?.hint,rival=this.ctx.duel?.prompt||''
+    const prompt=job?(rival?rival+'    ·    '+job:job):rival || (!car && !player.mount && !player.transition && traffic?.nearestEnterable?.(p,3.6)?'E  —  Get in':'')
     u.prompt.hidden=!prompt;set(u.prompt,this.touch?touchText(prompt):this.ctx.input?.padUsed?padText(prompt):prompt)
     this.ui.styleButton.hidden=!prompt.includes('Change outfit');this.ui.shopButton.hidden=!prompt.includes('B  /')
     this.ui.retryButton.hidden=!missions?.failed

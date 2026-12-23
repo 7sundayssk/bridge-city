@@ -10,7 +10,7 @@ export class Sky{
       void main(){vec3 d=normalize(vD);float y=max(d.y,0.);float s=max(dot(d,uSun),0.);vec3 col=mix(uHor,uZen,pow(smoothstep(0.,.75,y),.62));
       float az=max(dot(normalize(d.xz+1e-5),normalize(uSun.xz+1e-5)),0.);col=mix(col,uGlow,exp(-y*7.)*(.25+.75*pow(az,3.))*.85*(1.-uNight*.8));
       col+=uSunC*(pow(s,900.)*14.+pow(s,60.)*.35+pow(s,8.)*.16)*step(-.08,uSun.y);
-      if(d.y>.015){vec2 p=d.xz/(d.y+.12);float f=fbm(p*1.25+uT*.006);float g=fbm(p*3.1-uT*.004+7.);float k=smoothstep(.60-uCl*.26,.80-uCl*.2,f*.76+g*.3);float th=fbm(p*1.25+uSun.xz*.22+uT*.006);vec3 cc=mix(uClC,uClD,smoothstep(.35,.8,th))+uSunC*pow(s,6.)*.35;col=mix(col,cc,k*smoothstep(.015,.16,d.y)*.92);
+      if(d.y>.015){vec2 p=d.xz/(d.y+.12);float f=fbm(p*1.25+uT*.006);float g=fbm(p*3.1-uT*.004+7.);float k=smoothstep(.60-uCl*.26,.80-uCl*.2,f*.76+g*.3);float th=fbm(p*1.25+uSun.xz*.22+uT*.006);float th2=fbm(p*2.3+uSun.xz*.30+uT*.006);vec3 cc=mix(uClC*1.12,uClD*.92,smoothstep(.34,.78,th*.72+th2*.30))+uSunC*(pow(s,6.)*.45+pow(s,40.)*.8*(1.-k));col=mix(col,cc,k*smoothstep(.015,.16,d.y)*.92);
         if(uNight>.1){vec2 q=floor(d.xz/(d.y+.3)*170.);float st=step(.9968,hs(q))*hs(q+3.);col+=st*uNight*(1.-k)*vec3(.9,.95,1.);
           float a=fbm(vec2(atan(d.x,-d.z)*2.4,uT*.02));float cur=exp(-pow((d.y-.28-a*.18)*7.,2.))*smoothstep(.2,.9,-d.z);float ray=.6+.4*sin(atan(d.x,-d.z)*70.+a*18.+uT*.3);col+=cur*ray*uNight*mix(vec3(.10,.62,.36),vec3(.35,.2,.55),smoothstep(.3,.6,d.y))*.42;}}
       gl_FragColor=vec4(col,1.);
@@ -18,7 +18,7 @@ export class Sky{
       #include <colorspace_fragment>
       }`});
     this.dome=new THREE.Mesh(new THREE.SphereGeometry(10,48,24),this.mat);this.dome.frustumCulled=false;this.dome.renderOrder=-10;scene.add(this.dome);
-    this.sun=new THREE.DirectionalLight(0xffffff,3);this.sun.castShadow=opt.quality!=='low';const S=4096;this.sun.shadow.mapSize.set(S,S);const k=this.sun.shadow.camera;this.R=opt.quality==='high'?170:140;k.left=k.bottom=-this.R;k.right=k.top=this.R;k.near=10;k.far=620;this.sun.shadow.bias=-.0002;this.sun.shadow.normalBias=.22;this.sun.shadow.radius=1.6;scene.add(this.sun,this.sun.target);
+    this.sun=new THREE.DirectionalLight(0xffffff,3);this.sun.castShadow=opt.quality!=='low';const S=4096;this.sun.shadow.mapSize.set(S,S);const k=this.sun.shadow.camera;this.R=opt.quality==='high'?132:124;k.left=k.bottom=-this.R;k.right=k.top=this.R;k.near=10;k.far=620;this.sun.shadow.bias=-.0002;this.sun.shadow.normalBias=.22;this.sun.shadow.radius=1.15;scene.add(this.sun,this.sun.target);
     this.hemi=new THREE.HemisphereLight(0xbcd4ee,0x6d6450,1);scene.add(this.hemi);scene.fog=new THREE.FogExp2(0xcfdde6,.00042);
     this.pm=new THREE.PMREMGenerator(renderer);this.es=new THREE.Scene();this.ed=new THREE.Mesh(this.dome.geometry,this.mat);this.ed.frustumCulled=false;this.es.add(this.ed);this.envH=-99;
   }
@@ -26,13 +26,13 @@ export class Sky{
     this.hour=hour;const win=this.season==='winter';const dec=(win?-23.2:21)*Math.PI/180,lat=52.13*Math.PI/180,ha=(hour-13.1)*15*Math.PI/180;
     const sy=Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha);const el=Math.asin(sy);const az=Math.atan2(-Math.cos(dec)*Math.sin(ha),Math.sin(dec)*Math.cos(lat)-Math.cos(dec)*Math.sin(lat)*Math.cos(ha));
     this.dir.set(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el));const e=el*57.3;
-    const day=THREE.MathUtils.smoothstep(e,-7,14),gold=Math.exp(-Math.pow((e-3)/8.5,2)),n=1-THREE.MathUtils.smoothstep(e,-9,1);this.night=n;const U=this.u;
+    const day=THREE.MathUtils.smoothstep(e,-7,14),gold=Math.exp(-Math.pow((e-3)/8.5,2)),n=1-THREE.MathUtils.smoothstep(e,-9,1);this.night=n;this.gold=gold*(1-n);const U=this.u;
     U.uZen.value.copy(lerpC(lerpC(c('#050a18'),c(win?'#5f93c4':'#1c5cae'),day),c('#4a5f94'),gold*.55));U.uHor.value.copy(lerpC(lerpC(c('#101a2c'),c(win?'#dde7ee':'#c4dcea'),day),c('#eeb27e'),gold*.62));U.uGlow.value.copy(lerpC(lerpC(c('#1a2236'),c('#e8eef0'),day),c('#ff9347'),gold));
     U.uSunC.value.copy(lerpC(c('#fff3dd'),c('#ff9a4d'),gold)).multiplyScalar(Math.max(0,1-n*1.4));U.uNight.value=n;U.uClC.value.copy(lerpC(lerpC(c('#141b2a'),c('#ffffff'),day),c('#ffc08f'),gold*.8));U.uClD.value.copy(lerpC(lerpC(c('#0b101b'),c('#9fb2c2'),day),c('#8a6680'),gold*.8));U.uCl.value=win?.62:.46;
-    const up=Math.max(0,Math.min(1,(e+1.5)/9));if(e>-1.5){this.sun.color.copy(lerpC(c('#fff0da'),c('#ff9d5a'),gold*.85));this.sun.intensity=5.4*up;this.lightDir=this.dir}else{this.sun.color.set('#7f9ad0');this.sun.intensity=1.05*n;this.lightDir=(this._m||(this._m=new THREE.Vector3())).set(-.45,.78,-.35).normalize()}
-    this.hemi.color.copy(lerpC(lerpC(c('#33456e'),c('#cfdcea'),day),c('#e6cdb8'),gold*.55));this.hemi.groundColor.copy(lerpC(c('#2a2624'),c(win?'#c9d2dc':'#7a7058'),day));this.hemi.intensity=.42+day*.28+n*2;
-    this.scene.fog.color.copy(U.uHor.value).lerp(U.uGlow.value,.22);this.scene.fog.density=win?.0007:.00046;this.r.toneMappingExposure=1.36+n*.3;
-    if(Math.abs(this.envH-hour)>.2){this.envH=hour;const old=this.rt;this.rt=this.pm.fromScene(this.es,0,.1,60);this.scene.environment=this.rt.texture;this.scene.environmentIntensity=.62;old?.dispose()}
+    const up=Math.max(0,Math.min(1,(e+1.5)/9));if(e>-1.5){this.sun.color.copy(lerpC(c('#fff0da'),c('#ff9d5a'),gold*.85));this.sun.intensity=6.9*up;this.lightDir=this.dir}else{this.sun.color.set('#7f9ad0');this.sun.intensity=1.05*n;this.lightDir=(this._m||(this._m=new THREE.Vector3())).set(-.45,.78,-.35).normalize()}
+    this.hemi.color.copy(lerpC(lerpC(c('#33456e'),c('#cfdcea'),day),c('#e6cdb8'),gold*.55));this.hemi.groundColor.copy(lerpC(c('#2a2624'),c(win?'#c9d2dc':'#7a7058'),day));this.hemi.intensity=.36+day*.06+n*1.7;
+    this.scene.fog.color.copy(U.uHor.value).lerp(U.uGlow.value,.22);this.scene.fog.density=win?.00046:.00026;this.r.toneMappingExposure=1.44+n*.22;
+    if(Math.abs(this.envH-hour)>.2){this.envH=hour;const old=this.rt;this.rt=this.pm.fromScene(this.es,0,.1,60);this.scene.environment=this.rt.texture;this.scene.environmentIntensity=.50;old?.dispose()}
   }
   update(p,t){this.u.uT.value=t;const S=this.R*2/this.sun.shadow.mapSize.x;const l=this.lightDir;const x=Math.round(p.x/S/8)*S*8,z=Math.round(p.z/S/8)*S*8;this.sun.target.position.set(x,p.y,z);this.sun.position.set(x+l.x*300,p.y+l.y*300,z+l.z*300)}
 }
