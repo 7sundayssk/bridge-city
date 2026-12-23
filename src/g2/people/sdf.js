@@ -63,13 +63,13 @@ export function simplify(m,target,{w=null,agg=7,lock=null}={}){
 
 // Sparse-ish grid field for hair: clumps are splatted one by one; each cell remembers strand direction and root-to-tip position of its nearest clump.
 export class Field{
- constructor(mn,mx,h){this.mn=mn;this.h=h;this.n=[0,1,2].map(i=>Math.ceil((mx[i]-mn[i])/h)+2);const N=this.n[0]*this.n[1]*this.n[2];this.F=new Float32Array(N).fill(1);this.near=new Float32Array(N).fill(1);this.D=new Float32Array(N*3);this.T=new Float32Array(N);this.S=new Float32Array(N)}
+ constructor(mn,mx,h){this.mn=mn;this.h=h;this.n=[0,1,2].map(i=>Math.ceil((mx[i]-mn[i])/h)+2);const N=this.n[0]*this.n[1]*this.n[2];this.F=new Float32Array(N).fill(1);this.near=new Float32Array(N).fill(1);this.D=new Float32Array(N*3);this.T=new Float32Array(N);this.S=new Float32Array(N);this.C=new Float32Array(N*3)}
  // pts: [x,y,z,r]
- clump(pts,{k=.004,seed=0}={}){const{h,mn,n,F,D,T,S,near}=this;let L=0;const len=[0];for(let i=1;i<pts.length;i++){L+=hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1],pts[i][2]-pts[i-1][2]);len.push(L)}
+ clump(pts,{k=.004,seed=0}={}){const{h,mn,n,F,D,T,S,C,near}=this;let L=0;const len=[0];for(let i=1;i<pts.length;i++){L+=hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1],pts[i][2]-pts[i-1][2]);len.push(L)}
   if(!this.sb){this.sb=new Float32Array(F.length).fill(9);this.si=new Uint8Array(F.length);this.st=new Float32Array(F.length)}const{sb,si,st}=this,hit=[];
   for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],R=max(A[3],B[3])+k+h*2.6,lo=[0,1,2].map(a=>max(0,floor((min(A[a],B[a])-R-mn[a])/h))),hi=[0,1,2].map(a=>min(n[a]-1,Math.ceil((max(A[a],B[a])+R-mn[a])/h))),dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2],dd=dx*dx+dy*dy+dz*dz+1e-12;
    for(let c=lo[2];c<=hi[2];c++)for(let b=lo[1];b<=hi[1];b++)for(let a=lo[0];a<=hi[0];a++){const x=mn[0]+a*h-A[0],y=mn[1]+b*h-A[1],z=mn[2]+c*h-A[2],q=cl((x*dx+y*dy+z*dz)/dd),d=hypot(x-dx*q,y-dy*q,z-dz*q)-mix(A[3],B[3],q),o=a+n[0]*(b+n[1]*c);if(d<sb[o]){if(sb[o]===9)hit.push(o);sb[o]=d;si[o]=i;st[o]=q}}}
-  for(const o of hit){const best=sb[o],bi=si[o],bt=st[o];sb[o]=9;if(best<near[o]){near[o]=best;const A=pts[bi-1],B=pts[bi],A0=pts[bi-2]||A,B1=pts[bi+1]||B;let ux=mix(B[0]-A0[0],B1[0]-A[0],bt),uy=mix(B[1]-A0[1],B1[1]-A[1],bt),uz=mix(B[2]-A0[2],B1[2]-A[2],bt);const l=hypot(ux,uy,uz)||1;D[o*3]=ux/l;D[o*3+1]=uy/l;D[o*3+2]=uz/l;T[o]=mix(len[bi-1],len[bi],bt)/L;S[o]=seed}
+  for(const o of hit){const best=sb[o],bi=si[o],bt=st[o];sb[o]=9;if(best<near[o]){near[o]=best;const A=pts[bi-1],B=pts[bi],A0=pts[bi-2]||A,B1=pts[bi+1]||B;let ux=mix(B[0]-A0[0],B1[0]-A[0],bt),uy=mix(B[1]-A0[1],B1[1]-A[1],bt),uz=mix(B[2]-A0[2],B1[2]-A[2],bt);const l=hypot(ux,uy,uz)||1;D[o*3]=ux/l;D[o*3+1]=uy/l;D[o*3+2]=uz/l;T[o]=mix(len[bi-1],len[bi],bt)/L;S[o]=seed;for(let a=0;a<3;a++)C[o*3+a]=mix(A[a],B[a],bt)}
    F[o]=smin(F[o],best,k)}}
  // union with a plain function (scalp cap); dir(x,y,z) gives its strand direction
  solid(f,dir,{k=.006}={}){const{h,mn,n,F,D,T,near}=this;for(let c=0;c<n[2];c++)for(let b=0;b<n[1];b++)for(let a=0;a<n[0];a++){const x=mn[0]+a*h,y=mn[1]+b*h,z=mn[2]+c*h,d=f(x,y,z);if(d>.05){continue}const o=a+n[0]*(b+n[1]*c);if(d<near[o]){near[o]=d;const u=dir(x,y,z);D[o*3]=u[0];D[o*3+1]=u[1];D[o*3+2]=u[2];T[o]=.3;this.S[o]=.5}F[o]=smin(F[o],d,k)}}

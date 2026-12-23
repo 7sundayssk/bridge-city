@@ -11,29 +11,29 @@ const self=readFileSync(new URL(import.meta.url),'utf8');
 const body=(p,t0,t1,o={})=>({p,t0,t1,...o});
 const LIST={};const add=(n,fn,dep)=>LIST[n]={fn,dep:H(src[0],src[1],...dep.map(i=>src[i]),self,o2s(fn))},o2s=f=>f.toString();
 const one=(n,list)=>list.map(q=>({name:n,...q}));
-for(const k of['m','f','k'])add('head_'+k,()=>one('head_'+k,[{p:{f:head(FACE[k]),mn:[-.13,1.43,-.13],mx:[.13,1.84,.15],h:.0030,dense:DENSE,at:(x,y,z,a,b,c,o)=>{const h=ss(1.50,1.60,y),n=ss(1.45,1.53,y);o.w.push([B.head,h],[B.neck,(1-h)*n],[B.chest,(1-h)*(1-n)]);o.uv=[x,y];o.p0=z;o.p1=0;o.fold=0;o.zone=0}},t0:5600,t1:420,e:.0011,e1:.004,w:(x,y,z)=>(z>.045&&y>1.6&&y<1.715?7:1)*(abs(x)>.062&&abs(y-1.68)<.045&&z<.02?3.5:1)*(y<1.55?.35:1),w1:(x,y,z)=>z>.05&&y>1.6&&y<1.71?4:1}]),[2]);
+for(const k of['m','f','k'])add('head_'+k,()=>one('head_'+k,[{p:{f:head(FACE[k]),mn:[-.13,1.43,-.13],mx:[.13,1.84,.15],h:.0030,dense:DENSE,at:(x,y,z,a,b,c,o)=>{const h=ss(1.50,1.60,y),n=ss(1.45,1.53,y);o.w.push([B.head,h],[B.neck,(1-h)*n],[B.chest,(1-h)*(1-n)]);o.uv=[x,y];o.p0=z;o.p1=0;o.fold=0;o.zone=0}},t0:6400,t1:420,e:.0011,e1:.004,w:(x,y,z)=>(z>.045&&y>1.6&&y<1.715?7:1)*(z>.04&&abs(y-1.689)<.016?2.2:1)*(abs(x)>.062&&abs(y-1.68)<.045&&z<.02?3.5:1)*(y<1.55?.35:1),w1:(x,y,z)=>z>.05&&y>1.6&&y<1.71?4:1}]),[2]);
 for(const t of Object.keys(Bd.TOP))add('top_'+t,()=>Bd.top(t).map((p,i)=>({name:'top_'+t,sub:p.name||'body',p,t0:i?(p.name==='hood'?900:p.name==='fur'?900:420):3000,t1:i?(p.name==='hood'?110:90):430,e:p.name==='fur'?.002:.0022,e1:.007})),[3]);
 for(const t of Object.keys(Bd.LEGS))add('leg_'+t,()=>Bd.bottom(t).map(p=>({name:'leg_'+t,p,t0:t==='shorts'?1500:2500,t1:t==='shorts'?220:330,e:.0022,e1:.007})),[3]);
 add('skin_leg',()=>one('skin_leg',[{p:Bd.legSkin(),t0:900,t1:130,e:.002,e1:.006}]),[3]);add('skin_arm',()=>one('skin_arm',[{p:Bd.foreSkin(),t0:800,t1:110,e:.002,e1:.006}]),[3]);
 add('hand',()=>one('hand',[{p:Bd.hand(false),t0:1250,t1:110,e:.0011,e1:.004}]),[3]);add('mitt',()=>one('mitt',[{p:Bd.hand(true),t0:520,t1:90,e:.0018,e1:.005}]),[3]);
 add('shoe_sneakers',()=>one('shoe_sneakers',[{p:Bd.shoe(false),t0:950,t1:110,e:.0010,e1:.004}]),[3]);add('shoe_boots',()=>one('shoe_boots',[{p:Bd.shoe(true),t0:1050,t1:120,e:.0010,e1:.004}]),[3]);
-const HT={buzz:[900,170],short:[2600,330],fade:[2600,330],messy:[3200,400],cowlick:[3000,400],curls:[3800,420],long:[3400,460],bun:[2600,340],ponytail:[2900,380]};
+const HT={buzz:[900,170],short:[3000,330],fade:[2800,330],messy:[3200,400],cowlick:[3000,400],curls:[5200,480],long:[3400,460],bun:[2600,340],ponytail:[2900,380]};
 for(const t of Object.keys(HT))add('hair_'+t,()=>{const F=Hr.HAIR[t]();return[{name:'hair_'+t,field:F,t0:HT[t][0],t1:HT[t][1],long:t==='long'||t==='ponytail'}]},[2,4]);
 for(const k of['m','f','k'])add('brow_'+k,()=>[{name:'brow_'+k,field:Hr.brows(k),t0:240,t1:40}],[2,4]);
 for(const t of['short','full','moustache'])add('beard_'+t,()=>[{name:'beard_'+t,field:Hr.beard(t),t0:t==='moustache'?460:1100,t1:t==='moustache'?50:150}],[2,4]);
-for(const t of['cap','trucker','toque'])add('hat_'+t,()=>(t==='toque'?Hr.HATS.toque():Hr.HATS.cap(t==='trucker')).map((p,i)=>({name:'hat_'+t,sub:p.name||'body',p,t0:i?(p.name==='pom'?420:320):900,t1:i?60:170,e:.0014,e1:.005})),[4]);
+for(const t of['cap','trucker','toque'])add('hat_'+t,()=>(t==='toque'?Hr.HATS.toque():Hr.HATS.cap(t==='trucker')).map((p,i)=>({name:'hat_'+t,sub:p.name||'body',p,t0:i?(p.name==='pom'?420:460):1000,t1:i?60:170,e:.0014,e1:.005})),[4]);
 add('glasses',()=>[{name:'glasses',p:Hr.GLASSES.frame(false),t0:640,t1:120,e:.0007,e1:.001},{name:'glasses',sub:'lens',p:Hr.GLASSES.lens(),t0:160,t1:40,e:.0007,e1:.001}],[4]);
 
 const oct=(x,y,z)=>{const l=abs(x)+abs(y)+abs(z)||1;x/=l;y/=l;if(z<0){const a=(1-abs(y))*(x<0?-1:1),b=(1-abs(x))*(y<0?-1:1);x=a;y=b}return[x,y]};
 function finish(d,lod){const f=d.p?d.p.f:d.field.f(),h=d.p?d.p.h:d.field.h;let m=d.p?polygonize(f,d.p.mn,d.p.mx,h,d.p.dense||null):(d.mesh||=d.field.mesh());m=simplify(m,lod?d.t1:d.t0,{w:(lod?d.w1:d.w)||null});
  if(d.p&&d.p.cull){const I=[];for(let i=0;i<m.idx.length;i+=3){let c=0;for(let k=0;k<3;k++){const v=m.idx[i+k]*3;c+=d.p.cull(m.pos[v],m.pos[v+1],m.pos[v+2])?1:0}if(c<3)I.push(m.idx[i],m.idx[i+1],m.idx[i+2])}m.idx=Int32Array.from(I)}
- const N=normals(f,m,(lod?d.e1:d.e)||(lod?h*2:h*1.1)),P=m.pos,V=[],map=new Map(),idx=[];
+ const N=normals(f,m,(lod?d.e1:d.e)||(lod?h*2:h*1.7)),P=m.pos,V=[],map=new Map(),idx=[];
  const ao=(x,y,z,a,b,c)=>{let o=0,k=1;for(const q of[.006,.014,.03,.055]){o+=max(0,q-f(x+a*q,y+b*q,z+c*q))/q*k*.42;k*=.72}return min(1,max(0,1-o))};
- const vert=(v,zone,wrap)=>{const x=P[v*3],y=P[v*3+1],z=P[v*3+2],a=N[v*3],b=N[v*3+1],c=N[v*3+2],o={w:[],force:zone,uv:[0,0],p0:0,p1:-1,fold:0,zone:0,seed:0};
-  if(d.field){const F=d.field,g=k=>F.at(F.D,x,y,z,3,k),D=[g(0),g(1),g(2)],l=hypot(...D)||1;o.uv=[-D[0]/l,D[1]/l];o.p0=-D[2]/l;o.p1=F.at(F.T,x,y,z);o.fold=F.at(F.S,x,y,z);if(d.long)Hr.hairW(y,o.w)}
+ const vert=(v,zone,wrap)=>{const x=P[v*3],y=P[v*3+1],z=P[v*3+2],a=N[v*3],b=N[v*3+1],c=N[v*3+2],c0=c,o={w:[],force:zone,uv:[0,0],p0:0,p1:-1,fold:0,zone:0,seed:0};
+  if(d.field){const F=d.field,g=k=>F.at(F.D,x,y,z,3,k),D=[g(0),g(1),g(2)],l=hypot(...D)||1;o.uv=[-D[0]/l,D[1]/l];o.p0=-D[2]/l;o.p1=F.at(F.T,x,y,z);o.fold=F.at(F.S,x,y,z);{const c=[0,1,2].map(k=>F.at(F.C,x,y,z,3,k)),bx=b*D[2]-c0*D[1],by=c0*D[0]-a*D[2],bz=a*D[1]-b*D[0],q=hypot(bx,by,bz)||1;const U=c[1]>.5?((x-c[0])*bx+(y-c[1])*by+(z-c[2])*bz)/q:((Math.atan2(x,z)*.08+1)%.03)-.015;o.lat=Math.round(max(0,min(255,(U/.034+.5)*255)))}if(d.long)Hr.hairW(y,o.w)}
   else{d.p.at(x,y,z,a,b,c,o);if(wrap)o.uv=[o.uv[0]+wrap*o.per,o.uv[1]];if(o.dir){o.uv=[-o.dir[0],o.dir[1]];o.p0=-o.dir[2]}}
   let W=new Map();for(const[i,k]of o.w)if(k>0)W.set(i,(W.get(i)||0)+k);W=[...W].sort((p,q)=>q[1]-p[1]).slice(0,4);const s=W.reduce((t,q)=>t+q[1],0)||1;
-  return{x:-x,y,z:-z,n:oct(-a,b,-c),uv:o.uv,p0:o.p0,p1:o.p1,fold:o.fold,zone:zone??o.zone,ao:ao(x,y,z,a,b,c),w:W.map(q=>[q[0],q[1]/s])}};
+  return{x:-x,y,z:-z,n:oct(-a,b,-c),uv:o.uv,p0:o.p0,p1:o.p1,fold:o.fold,zone:o.lat??zone??o.zone,ao:ao(x,y,z,a,b,c),w:W.map(q=>[q[0],q[1]/s])}};
  for(let i=0;i<m.idx.length;i+=3){const t=[m.idx[i],m.idx[i+1],m.idx[i+2]];let zone,U=[0,0,0];if(d.p){const c=[0,0,0],n=[0,0,0];for(const v of t)for(let k=0;k<3;k++){c[k]+=P[v*3+k]/3;n[k]+=N[v*3+k]/3}const o={w:[],uv:[0,0]};d.p.at(...c,...n,o);zone=o.zone;if(o.per&&!o.dir){for(let k=0;k<3;k++){const q={w:[],uv:[0,0],force:zone},v=t[k];d.p.at(P[v*3],P[v*3+1],P[v*3+2],N[v*3],N[v*3+1],N[v*3+2],q);U[k]=q.uv[0]<o.uv[0]-o.per/2?1:q.uv[0]>o.uv[0]+o.per/2?-1:0}}}
   t.forEach((v,k)=>{const key=v+'_'+zone+'_'+U[k];let j=map.get(key);if(j===undefined){j=V.length;map.set(key,j);V.push(vert(v,zone,U[k]))}idx.push(j)})}
  // pack

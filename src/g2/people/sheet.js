@@ -1,7 +1,7 @@
 // Textures for people, all made here at first use: `sheet` = garment trims (seams, pockets, stitching, zips) and face make-up maps, `detail` = cloth, denim, skin grain, `grain` = hair noise, `prints` = lettering, badges, photos.
 import * as THREE from 'three/webgpu';
 import {ENV} from '../env.js';
-export const FACES={m:{my:1.6265,mw:.0250,smile:.0034,lip:1,ey:1.6900,ex:.0335,w:.0182,h:.0076},f:{my:1.6270,mw:.0235,smile:.0044,lip:1.32,ey:1.6890,ex:.0335,w:.0190,h:.0088},k:{my:1.6240,mw:.0270,smile:.0066,lip:.85,ey:1.6830,ex:.0355,w:.0219,h:.0112}};
+export const FACES={m:{my:1.6265,mw:.0250,smile:.0034,lip:1,ey:1.6900,ex:.0335,w:.0182,h:.0076},f:{my:1.6270,mw:.0232,smile:.0044,lip:1.50,ey:1.6885,ex:.0338,w:.0200,h:.0098},k:{my:1.6240,mw:.0270,smile:.0066,lip:.85,ey:1.6830,ex:.0355,w:.0219,h:.0112}};
 export const TILES=['crew','hoodie','tee','jersey','plaid','jacket','parka','blank','jeans','cargo','joggers','shorts'];
 export const COLS=6,TW=1/6,CW=2048,CH=2560,TH=512/CH,FY=2048/CH;
 export const TOPR=[.56,.66,.90],LEGR=[.68,.08,.98];                       // width, lowest y, height covered by a tile
@@ -47,11 +47,9 @@ function paint(g,n,back,i){const leg=TILES.indexOf(n)>7,[w,y0,h]=leg?LEGR:TOPR,c
  const dot=(x,y,r,s)=>{g.beginPath();g.arc(X(x),Y(y),r/1000*sx,0,7);g.fillStyle=s;g.fill()},btn=(x,y,r=5.5,m=255)=>{dot(x,y,r+1.6,col(100,78,0));dot(x,y,r,col(190,132,m));dot(x,y,r*.45,col(150,96,m))};
  const patch=(P,s=col(150,126,0))=>{path(P);g.closePath();g.fillStyle=s;g.fill();seam([...P,P[0]],2.2)};
  const cord=(P)=>{line(P,8.5,col(112,92,0));line(P,5.2,col(196,134,128));line(P,1.6,col(220,146,128))};
- if(!leg&&n!=='blank'){both([[.205,1.29],[.150,1.33,.146,1.47]],P=>{seam(P,2.4);if(n==='tee'||n==='plaid'||n==='jersey')st(off(P,-.006,0))})} // armholes
  if(n==='crew'&&!back){line([[-.026,1.452],[0,1.420],[.026,1.452]],2.6,col(96,92,0));line([[-.026,1.456],[0,1.424],[.026,1.456]],1.8,col(150,122,0),[3,2])}
  if((n==='crew'||n==='hoodie')&&back)seam([[-.15,1.436],[0,1.425,.15,1.436]],2);
- if(n==='tee'||n==='jersey'){const y=n==='tee'?.886:.846;line([[-.27,y],[.27,y]],2,col(104,108,0));st([[-.27,y+.003],[.27,y+.003]]);if(!back){st([[-.082,1.476],[-.060,1.418,0,1.414],[.060,1.418,.082,1.476]])}}
- if(n==='jersey')both([[0,1.400],[.10,1.410,.20,1.385]],P=>seam(P,2.4));
+ if(n==='tee'||n==='jersey'){const y=n==='tee'?.886:.846;line([[-.27,y],[.27,y]],2,col(104,108,0));st([[-.27,y+.003],[.27,y+.003]]);}
  if(n==='hoodie'&&!back){both([[.030,1.442],[.034,1.36,.028,1.268]],cord);both([[.028,1.270],[.028,1.250]],P=>line(P,6,col(200,128,255)));for(const s of[1,-1]){dot(s*.030,1.447,5.5,col(180,126,255));dot(s*.030,1.447,2.6,col(70,50,0))}
   both([[.127,.985],[.127,1.045],[.074,1.150],[0,1.150]],P=>st(off(P,-.004,-.004)))}
  if(n==='plaid'){st([[-.28,.880],[.28,.880]]);if(back)seam([[-.19,1.372],[0,1.366,.19,1.372]],2.6);else{line([[.0155,.80],[.0155,1.50]],2.6,col(92,84,0));st([[-.013,.80],[-.013,1.5]]);st([[.011,.80],[.011,1.5]]);for(let y=.915;y<1.47;y+=.088)btn(0,y,5.2,200);

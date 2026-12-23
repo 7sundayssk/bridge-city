@@ -47,7 +47,7 @@ export const HAIR={
   for(const[x,y,l,q]of[[.10,.55,.062,.0092],[-.12,.45,.050,.0078],[.30,.30,.046,.0070]])grow(F,scalp(2.6+x,1.25),{len:l,r:q,lift:2,flow:[x*3,.4,-.2],grav:.040,seed:q*99,k:.0024,tip:.06,bend:(p,t)=>[.10*t,0,.04]});return F},
  curls(){const F=new Field([-.165,1.60,-.19],[.165,1.915,.145],.0032),r=rnd(3);cap0(F,.0100,.006,down);
   for(const[az,el,a,b,c]of roots(330,51,-.62,1.55)){const p=scalp(az,el),h=hairline(...p,-.003);if(h<.002)continue;const top=ss(1.72,1.79,p[1]);
-   grow(F,p,{n:16,len:mix(.050,.078,top)*(.8+.45*a),r:.0072*(.85+.35*b),lift:1.0,flow:[(b-.5)*1.1,(c-.5)*.5,(a-.5)*1.1],grav:.15,seed:a,wave:[.0095,2.1+c,b*6.28],hug:1.1,k:.0022,tip:.55,tp:3})}return F},
+   grow(F,p,{n:16,len:mix(.050,.078,top)*(.8+.45*a),r:.0086*(.85+.35*b),lift:1.0,flow:[(b-.5)*1.1,(c-.5)*.5,(a-.5)*1.1],grav:.15,seed:a,wave:[.0095,2.1+c,b*6.28],hug:1.0,k:.0034,tip:.72,tp:3})}return F},
  long(){const F=new Field([-.165,1.300,-.215],[.165,1.880,.165],.0036),r=rnd(8),pt=.012;cap0(F,.0085,.005,(x,y,z)=>[x>pt?1:-1,-.6,z<0?-.6:.1]);
   const lay=(az,el,q)=>{const p=scalp(az,el),fr=ss(-.01,.05,p[2]),sd=(p[0]>pt?1:-1)*(fr<.2&&p[1]<1.79?.35+7*abs(p[0]):1),[a,b,c]=q;grow(F,p,{n:20,len:mix(.42,.37,fr)+.05*a-(p[1]-1.73)*.2-(1.80-p[1])*.6*0-ss(1.78,1.66,p[1])*.09,r:.0132*(.85+.3*b),lift:.10,flow:[sd*.85,.02,mix(-.60,.12,fr)],grav:.20,seed:a,wave:[.0060,2.1+.7*c,a*2.5+sd],hug:.85,out:.0045,k:.0042,tip:.30,tp:2.6,body:1,
     bend:(q2,t)=>{const o=[q2[0],0,q2[2]+.02],l=hypot(...o)||1,y=q2[1];let k=0,bz=0;if(y<1.70&&y>1.56){k=-.045*sd*(abs(q2[0])>.076?1:0);if(fr<.5)bz=-.030}if(y<1.52)k+=.018*sd*(fr>.5?-.3:1);const f=.10*ss(.80,1,t);return[k-(o[0]/l)*f*.7,0,bz+(fr>.5&&q2[2]<.075&&y<1.60?.030:0)-(o[2]/l)*f*.4]}})};
@@ -64,7 +64,7 @@ export const HAIR={
   return F}};
 // ---- brows, moustache, beard. zOn finds the skin
 const skinZ=(f,x,y,z0=.125)=>{let z=z0;for(let i=0;i<60;i++){const d=f(x,y,z);if(abs(d)<.00005)break;z-=d*.8}return z};
-export function brows(k){const P=FACE[k],f=face(P,{ears:false}),F=new Field([-.075,1.69,.02],[.075,1.745,.115],.0013),r=rnd(14),thick=k==='m'?1:k==='f'?.55:.95;
+export function brows(k){const P=FACE[k],f=face(P,{ears:false}),F=new Field([-.075,1.69,.02],[.075,1.745,.115],.0013),r=rnd(14),thick=k==='m'?.82:k==='f'?.46:.80;
  for(const s of[1,-1])for(let i=0;i<22;i++){const u=i/21,arch=k==='f'?.0052:k==='k'?.0075:.0036,x=.0130+.0405*u,y=P.browy+.0008+arch*sin(PI*min(1,u*.82+.10))-.0040*u*u+(r()-.5)*.0022*thick,th=(.0031*thick)*(.62+.55*sin(PI*min(1,u*.75+.22)))*(u>.8?mix(1,.35,(u-.8)/.2):1),L=.0085+.003*r(),pts=[];
   for(let j=0;j<=4;j++){const t=j/4,X=x+L*t*(u<.12?.35:1),Y=y+(u<.25?.0050:.0014)*t*(1-u)-.0012*u*t,z=skinZ(f,s*X,Y);pts.push([s*X,Y,z+.0008+.0006*sin(PI*t),th*(1-.6*t*t)])}F.clump(pts,{k:.0010,seed:r()})}return F}
 const jawMask=(P,x,y,z)=>{const ax=abs(x),q=ss(.075,.020,z);return min(y-1.560,(1.6480+.030*q+ (ax>.062?.02:0))-y)};
@@ -79,14 +79,14 @@ export function beard(kind,k='m'){const P=FACE[k],f=face(P,{ears:false}),full=ki
 const SK=(x,y,z,o)=>ell(x,y-1.7340,z+.0135,R[0]+o,R[1]+o,R[2]+o);
 export const HATS={
  // brim: +Z. rim height falls to the back
- cap(tr){const rim=(z)=>1.7480+.10*0-(z<0?.010*ss(0,-.09,z):0),f=(x,y,z)=>{const q=ss(1.80,1.845,y);let d=ell(x,y-1.7380,z+.0120,.0905,tr?.1080:.1000,.1125);if(tr&&z>.0)d-=.004*ss(0,.06,z);d-=.0011*0;const an=atan2(x,z+.012),sn=abs(((an/(PI/3)+.5)%1+1)%1-.5);d+=.0011*gs(sn,0,.030)*ss(1.755,1.765,y);d=smax(d,rim(z)-y,.004);d=smax(d,-SK(x,y,z,.0065),.003);return d};
-  const by=(x,z)=>1.7535-1.65*x*x-.16*(z-.09)-1.1*(max(0,z-.09))**2,brim=(x,y,z)=>{const t=(z-.075)/.105,w=.0860*sqrt(max(.0001,1-pow(cl(t),2.6)));return smax(abs(y-by(x,z))-.0021,max(abs(x)-w-.0,.055-z,z-.180),.0022)};
-  return[{f:(x,y,z)=>f(x,y,z),mn:[-.11,1.72,-.14],mx:[.11,1.86,.12],h:.0046,cull:(x,y,z)=>SK(x,y,z,.0080)<0&&y>1.752,at:(x,y,z,nx,ny,nz,o)=>{o.ang=atan2(-x,-z);o.per=2*PI*.1;o.uv=[o.ang*.1,y];o.zone=nz>.0?1:2;o.p1=tr?.030-z+.10*(y-1.80):-1;o.p0=y;o.fold=.1;const an=atan2(x,z+.012);o.seam=1}},
-   {name:'brim',f:brim,mn:[-.10,1.690,.05],mx:[.10,1.775,.19],h:.0034,at:(x,y,z,nx,ny,nz,o)=>{o.uv=[x,z];o.zone=0;o.p1=-1;const t=(z-.075)/.105,w=.0860*sqrt(max(.0001,1-pow(cl(t),2.6)));o.p0=min(w-abs(x),(.180-z));o.fold=.05}}]},
+ cap(tr){const rim=(z)=>1.7480+.10*0-(z<0?.010*ss(0,-.09,z):0),f=(x,y,z)=>{const q=ss(1.80,1.845,y);let d=ell(x,y-1.7380,z+.0120,.0890,tr?.1040:.0950,.1105);d-=(tr?.0120:.0070)*gs(y,1.795,.030)*ss(.02,.075,z);d-=.0024*ss(.0075,.0045,hypot(x,z+.012))*ss(1.80,1.81,y);d-=.0011*0;const an=atan2(x,z+.012),sn=abs(((an/(PI/3)+.5)%1+1)%1-.5);d+=.0016*gs(sn,0,.035)*ss(1.755,1.765,y)*ss(.012,.03,hypot(x,z+.012));d=smax(d,rim(z)-y,.004);d=smax(d,-SK(x,y,z,.0065),.003);return d};
+  const by=(x,z)=>1.7560-3.3*x*x-.10*(z-.09)-1.9*(max(0,z-.09))**2,brim=(x,y,z)=>{const t=(z-.075)/.118,w=.0850*sqrt(max(.0001,1-pow(cl(t),2.8)));return smax(abs(y-by(x,z))-.0030,max(abs(x)-w-.0,.050-z,z-.193),.0030)};
+  return[{f:(x,y,z)=>f(x,y,z),mn:[-.11,1.72,-.14],mx:[.11,1.86,.12],h:.0046,cull:(x,y,z)=>SK(x,y,z,.0080)<0&&y>1.752,at:(x,y,z,nx,ny,nz,o)=>{o.ang=atan2(x,z);o.per=2*PI*.1;o.uv=[o.ang*.1,y];o.zone=nz>.0?1:2;o.p1=tr?.030-z+.10*(y-1.80):-1;o.p0=y;o.fold=.1;const an=atan2(x,z+.012);o.seam=1}},
+   {name:'brim',f:brim,mn:[-.10,1.680,.045],mx:[.10,1.775,.205],h:.0034,at:(x,y,z,nx,ny,nz,o)=>{o.uv=[x,z];o.zone=0;o.p1=-1;const t=(z-.075)/.118,w=.0850*sqrt(max(.0001,1-pow(cl(t),2.8)));o.p0=min(w-abs(x),(.193-z));o.fold=.05}}]},
  toque(){const rim=z=>1.7260-ss(.03,-.08,z)*.040,cuffTop=z=>rim(z)+.050;
   const f=(x,y,z)=>{const an=atan2(x,z+.012);let d=ell(x,y-1.7480,z+.0135,.0930,.1130,.1130);const c=y-cuffTop(z);d-=.0070*ss(.0025,-.0025,c);d-=(.0012*abs(sin(an*30)))*1;d-=fold(y*1.2,an,3,9)*.0050*ss(.0,.03,c);d=smax(d,rim(z)-y,.006);return smax(d,-SK(x,y,z,.0060),.003)};
   const pom=(x,y,z)=>hypot(x,y-1.8790,z+.0140)-.0250-.0045*noise(x*110,y*110,z*110)-.003*noise(x*230,y*230,z*230);
-  return[{f,mn:[-.12,1.66,-.15],mx:[.12,1.885,.12],h:.0048,cull:(x,y,z)=>SK(x,y,z,.0075)<0&&y>1.735,at:(x,y,z,nx,ny,nz,o)=>{o.ang=atan2(-x,-z);o.per=2*PI*.1;o.uv=[o.ang*.1,y];o.zone=nz>0?1:2;o.p1=.001-(y-cuffTop(z));o.p0=y;o.fold=.4}},
+  return[{f,mn:[-.12,1.66,-.15],mx:[.12,1.885,.12],h:.0048,cull:(x,y,z)=>SK(x,y,z,.0075)<0&&y>1.735,at:(x,y,z,nx,ny,nz,o)=>{o.ang=atan2(x,z);o.per=2*PI*.1;o.uv=[o.ang*.1,y];o.zone=nz>0?1:2;o.p1=.001-(y-cuffTop(z));o.p0=y;o.fold=.4}},
    {name:'pom',f:pom,mn:[-.035,1.84,-.05],mx:[.035,1.915,.022],h:.0034,at:(x,y,z,nx,ny,nz,o)=>{o.uv=[x,y];o.zone=0;o.p1=-1;o.p0=0;o.fold=0;o.dir=[nx,ny,nz]}}]}};
 // long hair follows neck and shoulders lower down
 export const hairW=(y,W)=>{const h=ss(1.44,1.61,y);W.push([B.head,h],[B.neck,(1-h)*.55],[B.chest,(1-h)*.45])};
