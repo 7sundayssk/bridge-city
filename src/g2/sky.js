@@ -1,142 +1,193 @@
-// Sky, clouds, sun or moon, haze, environment light, night floodlights.
-// sky(world) sets world.skyMesh, world.env, ctx.sun, scene.fogNode, scene.environment and the engine look.
-// Time of day: ctx.tod = 'day' | 'golden' | 'night' (or ?tod= in the address). Read once per sky(world) call.
+// The sky over Saskatoon: clear air, clouds, sun, moon, stars, northern lights, haze, sky light and the look of the picture, all following a clock that never stops.
+// Nothing here recompiles when the hour changes: everything is a uniform, one 3D table (air.js) or a picture that is repainted a tile at a time and cross-faded.
+// new Sky(scene,renderer,opt,engine): set(hour) about once a second, update(p,time) every frame, dispose().
 import * as THREE from 'three/webgpu';
-import {Fn,If,Loop,Break,output,positionWorld,positionLocal,cameraPosition,vec2,vec3,vec4,float,int,mix,smoothstep,mx_noise_float,time,uv,uniform,texture,abs,max,min,pow,clamp,dot,normalize,fract,floor,sin,exp,length,asin,acos,atan,sqrt,step,hash,screenCoordinate,interleavedGradientNoise} from 'three/tsl';
-const RAD=Math.PI/180,C=(r,g,b)=>new THREE.Color(r,g,b);
-// el/az: key light. I: key strength. env: ambient strength. sky: sky brightness. cover: cumulus amount. fog: extinction per metre, H fog height
-const LOOK={
- golden:{winter:{el:11,az:30,I:10.5,glow:[1.12,.92,.93],tint:[1,.80,.58],env:.52,sky:1,cover:.24,cirrus:.8,alto:.5,fog:1.7e-4,H:150,mist:3.2e-4,exposure:.80,contrast:1.07,sat:1.05,lo:[.90,.98,1.14],hi:[1.02,1.0,.97],bloom:.07,bloomT:2.6,shaft:.38,flare:1,key:.34},
-         summer:{el:11.5,az:-62,I:11,glow:[1.18,.92,.86],tint:[1,.75,.48],env:.58,sky:1,cover:.27,cirrus:.9,alto:.5,fog:1.5e-4,H:170,mist:2.2e-4,exposure:.92,contrast:1.06,sat:1.03,lo:[.93,.99,1.10],hi:[1.03,1.0,.95],bloom:.07,bloomT:2.6,shaft:.40,flare:1,key:.26}},
- day:{winter:{el:27,az:30,I:7.6,tint:[1,.90,.76],env:.52,sky:1,cover:.27,cirrus:.6,alto:.2,fog:1.1e-4,H:160,mist:1e-4,exposure:.70,contrast:1.07,sat:1.05,lo:[.93,.99,1.10],hi:[1.03,1.0,.97],bloom:.06,bloomT:3,shaft:.35,flare:.7,key:.42},
-      summer:{el:46,az:-62,I:7.8,tint:[1,.92,.80],env:.62,sky:1,cover:.30,cirrus:.5,alto:.15,fog:1.0e-4,H:200,mist:0,exposure:.84,contrast:1.06,sat:1.03,lo:[.95,1.0,1.08],hi:[1.03,1.0,.96],bloom:.06,bloomT:3,shaft:.35,flare:.6,key:.30}},
- night:{winter:{el:34,az:30,I:.62,tint:[.50,.68,1],env:1.0,sky:1,cover:.06,cirrus:.35,alto:.25,fog:1.6e-4,H:120,mist:3e-4,exposure:1.25,contrast:1.08,sat:1.10,lo:[.86,.97,1.20],hi:[1.04,1.0,.95],bloom:.16,bloomT:1.5,shaft:0,flare:0,key:.16,aurora:1},
-        summer:{el:34,az:-62,I:.72,tint:[.52,.69,1],env:1.6,sky:1,cover:.09,cirrus:.35,alto:.25,fog:1.4e-4,H:140,mist:2.5e-4,exposure:1.38,contrast:1.07,sat:1.08,lo:[.88,.97,1.17],hi:[1.05,1.0,.94],bloom:.16,bloomT:1.5,shaft:0,flare:0,key:.14,aurora:.45}}};
-export const TODS=Object.keys(LOOK);
+import {Fn,If,Loop,Break,output,positionWorld,positionLocal,positionWorldDirection,cameraPosition,vec2,vec3,vec4,float,int,mix,smoothstep,mx_noise_float,time,uv,uniform,texture,texture3D,cubeTexture,abs,max,min,pow,clamp,dot,normalize,fract,floor,sin,exp,length,asin,acos,atan,sqrt,step,hash,screenCoordinate} from 'three/tsl';
+import {Air,SUN_EL,rung} from './air.js';
+import {U,ENV} from './env.js';
+const RAD=Math.PI/180,RG=6360,LAT=52.13*RAD,NOON=13.1,C3=()=>new THREE.Color(0,0,0),V3=()=>new THREE.Vector3(),cl=v=>v<0?0:v>1?1:v,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},lum=c=>c[0]*.2126+c[1]*.7152+c[2]*.0722;
+const hgJ=(m,g)=>(1-g*g)/(4*Math.PI*Math.pow(1+g*g-2*g*m,1.5)),hg=(m,g)=>float((1-g*g)/(4*Math.PI)).div(pow(max(float(1+g*g).sub(m.mul(2*g)),1e-3),1.5));
+// ---------- the look, tuned by hand at ten sun heights (degrees); everything between is blended
+const AT=[-14,-8,-5,-2.5,-.6,2.5,7,14,28,50];
+const LOOK={summer:{
+  lum:[.0005,.007,.030,.075,.118,.155,.200,.240,.275,.285], // how bright the clear sky is on average
+  I:[0,0,0,0,.35,6.6,10.8,10.4,8.8,7.9],                     // sunlight
+  tint:[[1,.4,.2],[1,.4,.2],[1,.4,.2],[1,.38,.18],[1,.42,.18],[1,.56,.27],[1,.70,.42],[1,.82,.60],[1,.90,.76],[1,.93,.82]],
+  low:[0,0,0,.15,2.2,8.6,11,10.6,9,8],                         // sunlight on low clouds, and on the high ice clouds, which keep it longer
+  lowT:[[1,.4,.4],[1,.4,.4],[1,.40,.42],[1,.38,.36],[1,.44,.26],[1,.58,.33],[1,.74,.50],[1,.86,.70],[1,.94,.84],[1,.96,.90]],
+  high:[0,0,.12,2.3,5.6,8.8,10,9.6,8.6,8],
+  highT:[[1,.4,.5],[.9,.38,.52],[1,.36,.46],[1,.40,.36],[1,.52,.34],[1,.68,.46],[1,.80,.62],[1,.90,.78],[1,.96,.90],[1,.98,.94]],
+  env:[1.5,1.35,1.05,.86,.76,.66,.60,.60,.62,.62],
+  exposure:[1.42,1.46,1.44,1.30,1.14,.98,.92,.89,.86,.84],
+  contrast:[1.07,1.06,1.05,1.05,1.05,1.06,1.06,1.06,1.06,1.06],
+  sat:[1.06,1.08,1.10,1.09,1.07,1.05,1.03,1.03,1.03,1.03],
+  lo:[[.88,.97,1.17],[.89,.97,1.17],[.90,.97,1.16],[.92,.97,1.13],[.93,.98,1.11],[.93,.99,1.10],[.93,.99,1.10],[.94,.99,1.09],[.95,1,1.08],[.95,1,1.08]],
+  hi:[[1.05,1,.94],[1.04,1,.96],[1.03,.99,1],[1.03,.99,.99],[1.04,1,.95],[1.04,1,.94],[1.03,1,.95],[1.03,1,.96],[1.03,1,.96],[1.03,1,.96]],
+  bloom:[.15,.15,.13,.11,.10,.085,.075,.065,.06,.06],bloomT:[1.5,1.5,1.6,1.9,2.2,2.5,2.6,2.8,3,3],
+  shaft:[0,0,0,.05,.22,.42,.42,.38,.34,.30],flare:[0,0,0,0,.5,1,1,.85,.65,.55],key:[.13,.14,.16,.20,.23,.25,.26,.28,.30,.30],
+  fog:[1.4,1.4,1.4,1.4,1.45,1.5,1.4,1.2,1.0,.95],H:[140,140,150,160,170,170,170,180,195,200],mist:[2.2,2.2,2.2,2.0,1.8,1.6,1.2,.6,.1,0]},
+ winter:{
+  lum:[.0006,.009,.036,.085,.130,.175,.225,.275,.30,.30],
+  I:[0,0,0,0,.35,6.2,9.6,8.6,7.8,7.6],
+  tint:[[1,.4,.2],[1,.4,.2],[1,.4,.2],[1,.38,.18],[1,.42,.20],[1,.60,.33],[1,.76,.53],[1,.89,.75],[1,.92,.80],[1,.92,.80]],
+  low:[0,0,0,.15,2.2,8.2,10,9,8,8],lowT:[[1,.4,.4],[1,.4,.4],[1,.40,.44],[1,.40,.40],[1,.46,.30],[1,.62,.40],[1,.80,.60],[1,.92,.80],[1,.95,.86],[1,.95,.86]],
+  high:[0,0,.12,2.3,5.6,8.4,9.4,8.8,8,8],highT:[[1,.4,.5],[.9,.38,.54],[1,.38,.48],[1,.42,.40],[1,.54,.38],[1,.70,.50],[1,.84,.68],[1,.94,.86],[1,.96,.9],[1,.96,.9]],
+  env:[1.05,1.0,.86,.72,.64,.57,.53,.52,.52,.52],
+  exposure:[1.28,1.32,1.28,1.14,1.0,.86,.78,.72,.70,.70],
+  contrast:[1.08,1.07,1.06,1.06,1.06,1.07,1.07,1.08,1.08,1.08],
+  sat:[1.08,1.10,1.11,1.10,1.08,1.05,1.05,1.06,1.06,1.06],
+  lo:[[.86,.97,1.20],[.87,.97,1.19],[.88,.97,1.18],[.90,.97,1.16],[.90,.98,1.15],[.90,.98,1.14],[.91,.98,1.13],[.93,.99,1.10],[.93,.99,1.10],[.93,.99,1.10]],
+  hi:[[1.04,1,.95],[1.03,1,.98],[1.02,.99,1.01],[1.03,.99,1],[1.03,1,.97],[1.02,1,.97],[1.02,1,.97],[1.02,1,.98],[1.02,1,.98],[1.02,1,.98]],
+  bloom:[.15,.15,.13,.11,.10,.085,.075,.06,.06,.06],bloomT:[1.5,1.5,1.6,1.9,2.2,2.5,2.6,2.9,3,3],
+  shaft:[0,0,0,.05,.22,.40,.40,.35,.3,.3],flare:[0,0,0,0,.5,1,1,.75,.7,.7],key:[.16,.17,.19,.24,.29,.33,.36,.41,.42,.42],
+  fog:[1.6,1.6,1.6,1.6,1.6,1.65,1.5,1.1,1,1],H:[120,120,125,130,140,150,150,160,160,160],mist:[3,3,3,3,3,3.2,2.4,1,.8,.8]}};
+const NUM=['lum','I','low','high','env','exposure','contrast','sat','bloom','bloomT','shaft','flare','key','fog','H','mist'],VEC=['tint','lowT','highT','lo','hi'];
+function look(T,e,o){let i=0;const n=AT.length-2;while(i<n&&AT[i+1]<e)i++;const f=cl((e-AT[i])/(AT[i+1]-AT[i])),g=1-f;for(const k of NUM)o[k]=T[k][i]*g+T[k][i+1]*f;for(const k of VEC){const a=T[k][i],b=T[k][i+1],d=o[k];d[0]=a[0]*g+b[0]*f;d[1]=a[1]*g+b[1]*f;d[2]=a[2]*g+b[2]*f}return o}
+// sun (or moon) place in the sky. x east, y up, z south
+function path(dec,ha,o){const sy=Math.sin(LAT)*Math.sin(dec)+Math.cos(LAT)*Math.cos(dec)*Math.cos(ha),el=Math.asin(sy),az=Math.atan2(-Math.cos(dec)*Math.sin(ha),Math.sin(dec)*Math.cos(LAT)-Math.cos(dec)*Math.sin(LAT)*Math.cos(ha));o.set(Math.sin(az)*Math.cos(el),sy,-Math.cos(az)*Math.cos(el));return el/RAD}
 
-// ---------- clear-air scattering, worked out once on the CPU into two small tables (Rayleigh + multiple, Mie)
-const RG=6360,RT=6460,RAY=[5.802e-3,13.558e-3,33.1e-3],OZ=[.65e-3,1.881e-3,.085e-3],NU=48,NV=64;
-function atmosphere(el,E,turb){
-  const NM=96,NH=32,T=new Float32Array(NM*NH*3),mS=3.996e-3*turb,mE=4.44e-3*turb;
-  for(let j=0;j<NH;j++)for(let i=0;i<NM;i++){const r=RG+.01+100*(j/(NH-1))**2,mu=-.25+1.25*i/(NM-1);const o=(j*NM+i)*3;const disc=r*r*(mu*mu-1)+RG*RG;if(mu<0&&disc>0)continue;const L=-r*mu+Math.sqrt(r*r*(mu*mu-1)+RT*RT);let a=0,b=0,c=0;for(let k=0;k<24;k++){const t=(k+.5)/24*L,h=Math.sqrt(r*r+t*t+2*r*mu*t)-RG,d=L/24;a+=Math.exp(-h/8)*d;b+=Math.exp(-h/1.2)*d;c+=Math.max(0,1-Math.abs(h-25)/15)*d}for(let q=0;q<3;q++)T[o+q]=Math.exp(-(RAY[q]*a+mE*b+OZ[q]*c))}
-  const tr=(h,mu,q)=>{const x=cl((mu+.25)/1.25)*(NM-1),y=Math.sqrt(cl(h/100))*(NH-1),i=Math.min(NM-2,x|0),j=Math.min(NH-2,y|0),f=x-i,g=y-j,o=(j*NM+i)*3+q;return(T[o]*(1-f)+T[o+3]*f)*(1-g)+(T[o+NM*3]*(1-f)+T[o+NM*3+3]*f)*g};
-  const A=new Float32Array(NU*NV*3),B=new Float32Array(NU*NV*3),sx=Math.cos(el),sy=Math.sin(el);
-  for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const e=(j/(NV-1))**2*Math.PI/2,az=i/(NU-1)*Math.PI,dx=Math.cos(e)*Math.cos(az),dy=Math.sin(e),r0=RG+.3,L=-r0*dy+Math.sqrt(r0*r0*(dy*dy-1)+RT*RT),o=(j*NU+i)*3;const od=[0,0,0];let pt=0;for(let k=0;k<30;k++){const t=((k+.5)/30)**2*L,t1=((k+1)/30)**2*L,ds=t1-pt;pt=t1;const X=dx*t,Y=r0+dy*t,Z2=(Math.cos(e)*Math.sin(az)*t)**2,r=Math.sqrt(X*X+Y*Y+Z2),h=r-RG,ms=(X*sx+Y*sy)/r,dr=Math.exp(-h/8),dm=Math.exp(-h/1.2),dz=Math.max(0,1-Math.abs(h-25)/15);
-      for(let q=0;q<3;q++){const s=RAY[q]*dr,m=mS*dm,x=s+mE*dm+OZ[q]*dz,tv=Math.exp(-(od[q]+x*ds*.5));od[q]+=x*ds;const S=tr(h,ms,q);A[o+q]+=tv*ds*E*(s*S+(s+m)*.75*(tr(h,ms*.6+.32,q)*.42));B[o+q]+=tv*ds*E*m*S}}}
-  return{A,B,sun:h=>[0,1,2].map(q=>tr(h,sy,q))}}
-const cl=v=>v<0?0:v>1?1:v;
-const table=a=>{const d=new Uint16Array(NU*NV*4);for(let i=0;i<NU*NV;i++){for(let q=0;q<3;q++)d[i*4+q]=THREE.DataUtils.toHalfFloat(a[i*3+q]);d[i*4+3]=15360}const t=new THREE.DataTexture(d,NU,NV,THREE.RGBAFormat,THREE.HalfFloatType);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t};
-const hgJ=(m,g)=>(1-g*g)/(4*Math.PI*Math.pow(1+g*g-2*g*m,1.5)),rayJ=m=>.0596831*(1+m*m);
-const hg=(m,g)=>float((1-g*g)/(4*Math.PI)).div(pow(max(float(1+g*g).sub(m.mul(2*g)),1e-3),1.5));
-
-let cur=null; // what the last sky() made, so a season or time change frees it
-export function sky(world){
-  const ctx=world.ctx,{scene,renderer,engine}=ctx,W=world.winter,Q=ctx.quality??2;let tod=ctx.tod||new URLSearchParams(location.search).get('tod')||'golden';if(!LOOK[tod])tod='golden';ctx.tod=tod;
-  const N=tod==='night',K=LOOK[tod][W?'winter':'summer'];cur?.free();const own=[];cur={free:()=>own.forEach(o=>o.dispose())};
-  const s=ctx.sun=new THREE.Vector3().setFromSphericalCoords(1,(90-K.el)*RAD,K.az*RAD),S=vec3(s.x,s.y,s.z),sl=Math.hypot(s.x,s.z),SH=vec2(s.x/sl,s.z/sl);
-  // --- air
-  const at=atmosphere(K.el*RAD,N?.42:18,W?.7:1.1);const st=at.sun(2),sm=Math.max(...st);
-  const key=C(...K.tint);// key light colour: art-directed, close to the real transmitted colour
-  if(N)for(let i=0;i<NU*NV;i++){const l=at.A[i*3]*.3+at.A[i*3+1]*.6+at.A[i*3+2]*.1;at.A[i*3]=l*.34+.018;at.A[i*3+1]=l*.62+.052;at.A[i*3+2]=l*1.5+.17;for(let q=0;q<3;q++)at.B[i*3+q]*=.5}
-  if(K.glow)for(let i=0;i<NU*NV;i++){const l=(at.B[i*3]+at.B[i*3+1]+at.B[i*3+2])/3*1.15;for(let q=0;q<3;q++){at.B[i*3+q]=at.B[i*3+q]*.35+l*.65*[1.35,.80,.42][q];at.A[i*3+q]*=1+(K.glow[q]-1)*Math.exp(-Math.floor(i/NU)/18)}}
-  const tA=table(at.A),tB=table(at.B);own.push(tA,tB);
-  const skyL=d=>{const e=asin(clamp(d.y,0,1)).div(Math.PI/2),h=normalize(d.xz.add(vec2(1e-5,0))),u=acos(clamp(dot(h,SH),-1,1)).div(Math.PI),q=vec2(u.mul((NU-1)/NU).add(.5/NU),sqrt(e).mul((NV-1)/NV).add(.5/NV)),m=dot(d,S);return texture(tA,q).rgb.mul(m.mul(m).add(1).mul(.0596831)).add(texture(tB,q).rgb.mul(min(hg(m,.76),.8).mul(.55)))};
-  // CPU copy of the same function for haze and ambient colours
-  const skyJ=(e,az)=>{const j=Math.round(Math.sqrt(e/(Math.PI/2))*(NV-1)),i=Math.round(az/Math.PI*(NU-1)),o=(j*NU+i)*3,m=Math.cos(e)*Math.cos(az)*Math.cos(K.el*RAD)+Math.sin(e)*s.y;return[0,1,2].map(q=>at.A[o+q]*rayJ(m)+at.B[o+q]*Math.min(hgJ(m,.76),.8)*.55)};
-  const avg=[0,0,0];let aw=0;for(let j=0;j<12;j++)for(let i=0;i<12;i++){const e=(j+.5)/12*Math.PI/2,w=Math.cos(e)*Math.sin(e),c=skyJ(e,(i+.5)/12*Math.PI);aw+=w;for(let q=0;q<3;q++)avg[q]+=Math.min(c[q],4)*w}for(let q=0;q<3;q++)avg[q]/=aw;
-  const hz=(az,k)=>{const c=skyJ(4*RAD,az),b=skyJ(9*RAD,az);return vec3(...c.map((v,q)=>(v*.55+b[q]*.45)*k))};
-  const fA=hz(Math.PI,.92),fS=hz(Math.PI/2,.90),fT=hz(48*RAD,.82),fM=vec3(...[0,1,2].map(q=>K.I*K.tint[q]*(N?.01:.055)));
-  const hazeCol=(d,g=float(1))=>{const m=dot(normalize(d.xz.add(vec2(1e-5,0))),SH);return mix(mix(fA,fS,smoothstep(-1,0,m)),fT,smoothstep(0,.8,m)).add(fM.mul(min(hg(dot(d,S),.62),.45).mul(4).mul(g)))};
-  // --- clouds, ray-marched once into a dome picture
-  // a small quick picture first, then the sharp one a few tiles per frame so no single GPU job is ever long
-  const pic=(w,h)=>{const rt=new THREE.RenderTarget(w,h,{type:THREE.HalfFloatType,depthBuffer:false});rt.texture.wrapS=THREE.RepeatWrapping;rt.texture.minFilter=rt.texture.magFilter=THREE.LinearFilter;own.push(rt);return rt};
-  const rt=pic(768,192),big=pic([1280,2560,3584][Q],[320,640,896][Q]),cm=clouds({K,N,S,Q,skyL,sun:C(...[0,1,2].map(q=>N?K.tint[q]*K.I*1.1:(st[q]/sm*.5+K.tint[q]*.5)*K.I)),amb:C(...avg),base:W?1.15:1.35,top:W?2.7:3.6});own.push(cm.lo,cm.hi);tile(renderer,rt,cm.lo,4,4,0,16);const cT=texture(rt.texture);
-  // the aurora is painted into its own small picture, a sixth of it per frame, so its cost does not grow with the screen
-  const domeUV=d=>vec2(atan(d.z,d.x).div(Math.PI*2).add(.5),pow(asin(clamp(d.y,0,1)).div(Math.PI/2),1/1.5));let ar=null,am=null,aT=null;
-  if(K.aurora){ar=pic([512,1024,1536][Q],[128,192,256][Q]);aT=uniform(12);am=new THREE.NodeMaterial();const q=uv(),az=q.x.sub(.5).mul(Math.PI*2),el=pow(q.y,1.5).mul(Math.PI/2),ce=el.cos();am.fragmentNode=vec4(aurora(vec3(ce.mul(az.cos()),el.sin(),ce.mul(az.sin())),Q,aT),1);own.push(am);tile(renderer,ar,am,6,1,0,6)}
-  // --- dome
-  const dome=(env)=>{const m=new THREE.MeshBasicNodeMaterial({side:THREE.BackSide,depthWrite:false,fog:false});
-    m.colorNode=Fn(()=>{const d=normalize(positionLocal).toVar(),up=max(d.y,0),mu=dot(d,S).toVar();const c=skyL(vec3(d.x,up,d.z)).toVar();
-      if(!env){if(N){c.addAssign(stars(d));
-          const q=d.sub(S.mul(mu)),r=length(q).div(.0135),disc=smoothstep(1,.93,r).mul(step(0,mu)),mare=mx_noise_float(q.mul(170)).mul(.5).add(mx_noise_float(q.mul(420)).mul(.25));If(r.lessThan(1.05),()=>{c.assign(mix(c,vec3(2.3,2.45,2.7).mul(float(.82).add(mare.mul(.5))),disc))});c.addAssign(vec3(.35,.5,.8).mul(exp(r.mul(-.42)).mul(.35)))}
-        else{const r=acos(clamp(mu,-1,1)).div(.0088);c.addAssign(vec3(...K.tint).mul(smoothstep(1.12,.9,r).mul(70)))}}
-      if(K.aurora)c.addAssign(texture(ar.texture).sample(domeUV(d)).rgb.mul(K.aurora));
-      // two copies of the cloud picture slide along the cloud deck and cross-fade, so the clouds drift without re-marching
-      const cs=(o)=>{const p=d.xz.div(up.add(.10)).add(o),y=up.div(up.add(.10)),l=length(vec3(p.x,y,p.y)),k=normalize(vec3(p.x,float(1).mul(y),p.y)),e=asin(clamp(k.y,0,1)).div(Math.PI/2);return cT.sample(vec2(atan(k.z,k.x).div(Math.PI*2).add(.5),pow(e,1/1.5)))};
-      const T=env?null:time.div(150),wnd=vec2(.022,.010);let q;if(env||!Q)q=(env?texture(rt.texture):cT).sample(vec2(atan(d.z,d.x).div(Math.PI*2).add(.5),pow(asin(up).div(Math.PI/2),1/1.5)));else{const a=fract(T),b=fract(T.add(.5)),w=abs(a.mul(2).sub(1));q=mix(cs(wnd.mul(a.sub(.5))),cs(wnd.mul(b.sub(.5))),w)}
-      c.assign(c.mul(q.a).add(q.rgb));
-      // haze band sitting on the horizon; below it, only haze
-      const e=d.y.max(0);c.assign(mix(c,hazeCol(d),exp(e.mul(-22)).mul(N?.55:.72).max(step(d.y,0))));
-      return env?min(c,vec3(5)).mul(N?vec3(1):vec3(.80,.97,1.28)):c})();
-    const g=new THREE.SphereGeometry(1,48,32);const k=new THREE.Mesh(g,m);k.scale.setScalar(7000);k.frustumCulled=false;k.renderOrder=900;own.push(g,m);return k};
-  // --- light from the sky and the lit ground
-  const es=new THREE.Scene();es.add(dome(true));const E=K.I*s.y,al=W?[.80,.83,.88]:[.17,.17,.085];
-  const gg=new THREE.CircleGeometry(6000,40).rotateX(-Math.PI/2),gm=new THREE.MeshBasicNodeMaterial({color:C(...al.map((a,q)=>a*(E*K.tint[q]/Math.PI*.75+avg[q]*.7))),fog:false}),gd=new THREE.Mesh(gg,gm);gd.position.y=-12;es.add(gd);own.push(gg,gm);
-  const pm=new THREE.PMREMGenerator(renderer);world.env=pm.fromScene(es,0,.1,9000);pm.dispose();scene.environment=world.env.texture;scene.environmentIntensity=K.env;
-  const dm=world.skyMesh=dome(false);scene.add(dm);
-  engine.sunLight(s,key,K.I);engine.setLook?.({...K,night:N,winter:W});
-  // --- haze: thins with height, starts well behind the action, eats red last, glows toward the sun
-  const fk=uniform(K.fog),mk=uniform(K.mist);world.fogAmount=fk;
-  scene.fogNode=Fn((_,b)=>{const v=positionWorld.sub(cameraPosition).toVar(),D=length(v).toVar(),d=v.div(D.max(1e-3)).toVar(),y0=max(cameraPosition.y,0).toVar(),y1=max(positionWorld.y,0).toVar();
-    const seg=(H)=>{const a=exp(y0.div(-H)),c=exp(y1.div(-H)),dy=y1.sub(y0).div(H);return abs(dy).lessThan(.02).select(a,a.sub(c).div(dy.abs().lessThan(.02).select(float(1),dy)))};
-    const L=max(D.sub(110),0).toVar();let od=L.mul(fk).mul(seg(K.H));if(K.mist)od=od.add(max(D.sub(170),0).mul(mk).mul(seg(9)));
-    const T=exp(vec3(.86,1,1.2).mul(od).negate()).toVar();const add=b.material.blending===THREE.AdditiveBlending;
-    return vec4(add?output.rgb.mul(T):output.rgb.mul(T).add(hazeCol(d,smoothstep(100,1200,D)).mul(T.oneMinus())),output.a)})();
-  world._sky={ar,am,aT,ai:0,K,N,W,rt,big,cm,cT,n:0,avg};if(N)floods(world);
-}
-// cumulus, a rippled middle deck and high ice cloud. Units: km.
-// draw part of a cloud picture: tiles i0..i1 of an nx by ny grid
+// ---------- clouds: a dome picture holding light amounts, not colours: r sun on low cloud, g sun on high cloud, b sky light, a clear view left.
+// Colours are put on when the dome is drawn, so a sunset can burn through its colours while the picture itself is minutes old.
+const WIND=new THREE.Vector2(.0105,.0042),H0=2.1; // km per second at the cloud deck
+const shell=(d,H)=>{const a=float(1).sub(d.y.mul(d.y)).div(2*RG);return float(H).mul(2).div(d.y.add(sqrt(d.y.mul(d.y).add(a.mul(float(H).mul(4))))))};
+const domeUV=d=>vec2(atan(d.z,d.x).div(Math.PI*2).add(.5),pow(asin(clamp(d.y,0,1)).div(Math.PI/2),1/1.5));
+const domeDir=()=>{const q=uv(),az=q.x.sub(.5).mul(Math.PI*2),el=pow(q.y,1.5).mul(Math.PI/2),ce=el.cos();return vec3(ce.mul(az.cos()),el.sin(),ce.mul(az.sin()))};
+function clouds(steps,ls,u){const {S,cover,alto,cirrus,W,base,top}=u;
+  const alt=p=>p.y.add(dot(p.xz,p.xz).div(2*RG)),n=p=>mx_noise_float(p);
+  const mass=p=>{const x=p.xz.add(W);return n(vec3(x.mul(.11),3.1)).mul(.80).add(n(vec3(x.mul(.33),7.7)).mul(.36)).add(cover.sub(.42))};
+  const dens=(p,m0,fine)=>{const h=alt(p).sub(base).div(top.sub(base)).toVar(),x=vec3(p.x.add(W.x),p.y,p.z.add(W.y)).toVar(),core=m0.add(n(x.mul(1.05)).mul(.30)).toVar(),d=core.toVar();if(fine)d.addAssign(abs(n(x.mul(vec3(2.4,2.8,2.4)))).sub(.18).mul(.58).add(abs(n(x.mul(5.6))).sub(.18).mul(.34)).add(abs(n(x.mul(12.5))).sub(.18).mul(.18)));
+    d.subAssign(pow(max(h,0),1.4).mul(.60));return clamp(d.mul(6),0,1).mul(smoothstep(-.10,.14,core)).mul(smoothstep(0,.09,h)).mul(smoothstep(1,.8,h))};
+  const m=new THREE.NodeMaterial();m.fragmentNode=Fn(()=>{const d=domeDir().toVar(),mu=dot(d,S).toVar();
+    const t0=shell(d,base).toVar(),t1=min(shell(d,top),t0.add(14)).toVar(),dt=t1.sub(t0).div(steps).toVar(),t=t0.add(dt.mul(hash(screenCoordinate.x.add(screenCoordinate.y.mul(4096))))).toVar(),Tr=float(1).toVar(),lo=float(0).toVar(),hi=float(0).toVar(),am=float(0).toVar();
+    const p1=min(hg(mu,.72),.5).mul(.6).add(hg(mu,-.25).mul(.4)).toVar(),p2=hg(mu,.42).mul(.65).add(hg(mu,-.15).mul(.35)).toVar(),p3=float(.0796);
+    Loop({start:int(0),end:int(steps),type:'int',condition:'<'},()=>{const p=d.mul(t).toVar(),m0=mass(p).toVar(),de=float(0).toVar();If(m0.greaterThan(-.62),()=>{de.assign(dens(p,m0,true))});
+      If(de.greaterThan(.004),()=>{const od=float(0).toVar();let x=.05,a=0;for(let i=0;i<ls;i++){const q=p.add(S.mul(a+x*.5)).toVar();od.addAssign(dens(q,mass(q),i<1).mul(x));a+=x;x*=1.75}
+        const h=clamp(alt(p).sub(base).div(top.sub(base)),0,1),sg=de.mul(20),o=od.mul(20).toVar();
+        const sc=p1.mul(exp(o.negate())).add(p2.mul(exp(o.mul(-.35))).mul(.62)).add(p3.mul(exp(o.mul(-.11))).mul(.46)).mul(float(1).sub(exp(sg.mul(-.45).sub(.25)).mul(.55)));
+        const a2=exp(sg.mul(dt).negate()).toVar(),w=Tr.mul(a2.oneMinus()).toVar();lo.addAssign(sc.mul(w));am.addAssign(h.mul(.75).add(.55).mul(w));Tr.mulAssign(a2)});
+      If(Tr.lessThan(.012),()=>{Break()});t.addAssign(dt)});
+    const layer=(H,f)=>{const p=d.mul(shell(d,H)).toVar(),[a,sun,sky]=f(p.xz.add(W.mul(H/H0)));const aa=a.mul(exp(length(p).div(-90)).mul(.7).add(.3)).mul(Tr).toVar();hi.addAssign(sun.mul(aa));am.addAssign(aa.mul(sky));Tr.subAssign(aa)};
+    // rippled middle deck
+    layer(4.6,p=>{const w=vec2(n(vec3(p.mul(.16),1)),n(vec3(p.mul(.16),9))).mul(1.3),r=p.add(w).toVar(),mask=smoothstep(.02,.42,n(vec3(p.mul(.045),5)).add(n(vec3(p.mul(.13),2)).mul(.4)).add(alto.sub(.5).mul(.5))),c=n(vec3(r.x.mul(1.1),r.y.mul(.55),0)).mul(.55).add(n(vec3(r.mul(2.1),4)).mul(.4)).add(n(vec3(r.mul(4.6),6)).mul(.2)).toVar(),a=smoothstep(-.12,.42,c).mul(mask).mul(alto),lit=n(vec3(r.x.add(S.x.mul(.25)).mul(1.1),r.y.add(S.z.mul(.25)).mul(.55),0)).mul(.55).add(n(vec3(r.add(vec2(S.x,S.z).mul(.2)).mul(2.1),4)).mul(.4)),e=clamp(c.sub(lit).mul(1.4).add(.62),.12,1.5);return[a.mul(.86),p2.mul(1.5).add(.085).mul(e).mul(.85),float(.55)]});
+    // high ice cloud, combed by the wind
+    layer(9,p=>{const c0=Math.cos(.6),s0=Math.sin(.6),r=vec2(p.x.mul(c0).add(p.y.mul(s0)),p.y.mul(c0).sub(p.x.mul(s0))).toVar(),w=n(vec3(r.mul(.05),2)).mul(5).toVar(),f=n(vec3(r.x.mul(.035),r.y.add(w).mul(.16),1)).mul(.6).add(n(vec3(r.x.mul(.09),r.y.add(w).mul(.45),3)).mul(.34)).add(n(vec3(r.x.mul(.22),r.y.add(w).mul(1.3),5)).mul(.2)).add(n(vec3(r.x.mul(.6),r.y.add(w).mul(3.1),8)).mul(.1)),mask=smoothstep(-.25,.45,n(vec3(r.mul(.022),6)));return[smoothstep(.0,.62,f).mul(mask).mul(cirrus).mul(.8),hg(mu,.6).mul(1.5).add(.10),float(.45)]});
+    return vec4(lo,hi,am,Tr)})();return m}
+const stars=(d,T)=>{let c=vec3(0);for(const[f,th,b]of[[95,.955,1.5],[170,.93,.55]]){const p=d.mul(f),i=floor(p),h=fract(sin(dot(i,vec3(127.1,311.7,74.7))).mul(43758.5453)),h2=fract(h.mul(57.31)),h3=fract(h.mul(913.7)),o=vec3(h2,h3,fract(h2.mul(31.7))).sub(.5).mul(.5),r=length(fract(p).sub(.5).sub(o)),tw=sin(T.mul(h2.mul(3).add(1.5)).add(h3.mul(40))).mul(.22).add(.78);c=c.add(mix(vec3(.65,.78,1),vec3(1,.86,.68),h3.mul(h3)).mul(smoothstep(f*.0021,f*.0005,r).mul(step(th,h)).mul(pow(h2,3).mul(b*2.2).add(b*.22)).mul(tw)))}
+  const mw=dot(d,normalize(vec3(.55,.35,-.75))),band=exp(mw.mul(mw).mul(-26)),dust=mx_noise_float(d.mul(5)).mul(.5).add(mx_noise_float(d.mul(13)).mul(.3)).add(.45);return c.add(vec3(.018,.021,.031).mul(band).mul(max(dust,0)))};
+// curtains of light: a stack of thin sheets, green at the hem, violet above. North side first, as seen from the city
+const aurora=(d0,Q,T)=>Fn(()=>{const d=d0.toVar(),c=vec3(0).toVar();If(d.y.greaterThan(.015),()=>{const N=[14,22,32][Q],iy=float(1).div(d.y.add(.16)).toVar();
+  Loop({start:int(0),end:int(N),type:'int',condition:'<'},({i})=>{const k=float(i).add(.5).div(N).toVar(),p=d.xz.mul(iy).mul(k.mul(.55).add(1)).toVar(),w=mx_noise_float(vec3(p.mul(.42),T.mul(.018))).mul(1.5).toVar(),x=p.y.mul(.85).add(p.x.mul(.32)).add(w),r=abs(mx_noise_float(vec3(x.mul(.80),p.x.mul(.16),T.mul(.022)))),fold=smoothstep(.13,.0,r),ray=mx_noise_float(vec3(p.x.mul(6.5).add(w.mul(6)),x.mul(1.2),T.mul(.22))).mul(.5).add(.62),amt=smoothstep(-.35,.45,mx_noise_float(vec3(p.mul(.26),T.mul(.03).add(4))));
+    const col=mix(vec3(.10,1,.42),mix(vec3(.12,.55,.75),vec3(.62,.16,.95),smoothstep(.45,1,k)),smoothstep(.12,.55,k));c.addAssign(col.mul(fold.mul(fold).mul(ray.mul(ray)).mul(amt).mul(exp(k.mul(-1.9)))))});
+  c.mulAssign(float(8/N).mul(smoothstep(.015,.22,d.y)).mul(smoothstep(.75,-.35,d.z).mul(.85).add(.15)))});return c})();
+// draw tiles i0..i1 of an nx by ny grid over a picture
 const quad=new THREE.QuadMesh();
 function tile(r,rt,m,nx,ny,i0,i1){const prev=r.getRenderTarget(),ac=r.autoClear;r.autoClear=false;quad.material=m;rt.scissorTest=true;for(let i=i0;i<i1;i++){const f=Math.floor,x=i%nx,y=i/nx|0,x0=f(x*rt.width/nx),y0=f(y*rt.height/ny);rt.scissor.set(x0,y0,f((x+1)*rt.width/nx)-x0,f((y+1)*rt.height/ny)-y0);r.setRenderTarget(rt);quad.render(r)}rt.scissorTest=false;r.setRenderTarget(prev);r.autoClear=ac}
-function clouds({K,N,S,Q,skyL,sun,amb,base,top}){
-  const SUN=vec3(sun.r,sun.g,sun.b),AMB=vec3(amb.r,amb.g,amb.b);
-  const shell=(d,H)=>{const a=float(1).sub(d.y.mul(d.y)).div(2*RG);return float(2*H).div(d.y.add(sqrt(d.y.mul(d.y).add(a.mul(4*H)))))};
-  const alt=p=>p.y.add(dot(p.xz,p.xz).div(2*RG));
-  const n=(p)=>mx_noise_float(p);
-  const mass=p=>n(vec3(p.x.mul(.11),p.z.mul(.11),3.1)).mul(.80).add(n(vec3(p.x.mul(.33),p.z.mul(.33),7.7)).mul(.36)).add(K.cover-.42);
-  const dens=(p,m0,fine)=>{const h=alt(p).sub(base).div(top-base).toVar();const core=m0.add(n(p.mul(1.05)).mul(.30)).toVar(),d=core.toVar();if(fine)d.addAssign(abs(n(p.mul(vec3(2.4,2.8,2.4)))).sub(.18).mul(.58).add(abs(n(p.mul(5.6))).sub(.18).mul(.34)).add(abs(n(p.mul(12.5))).sub(.18).mul(.18)));
-    d.subAssign(pow(max(h,0),1.4).mul(.60));return clamp(d.mul(6),0,1).mul(smoothstep(-.10,.14,core)).mul(smoothstep(0,.09,h)).mul(smoothstep(1,.8,h))};
-  const make=(steps,ls)=>{const m=new THREE.NodeMaterial();
-  m.fragmentNode=Fn(()=>{const q=uv(),az=q.x.sub(.5).mul(Math.PI*2),el=pow(q.y,1.5).mul(Math.PI/2),ce=el.cos(),d=vec3(ce.mul(az.cos()),el.sin(),ce.mul(az.sin())).toVar(),mu=dot(d,S).toVar();
-    const t0=shell(d,base).toVar(),t1=min(shell(d,top),t0.add(14)).toVar(),dt=t1.sub(t0).div(steps).toVar(),t=t0.add(dt.mul(hash(screenCoordinate.x.add(screenCoordinate.y.mul(4096))))).toVar();
-    const Tr=float(1).toVar(),L=vec3(0).toVar(),dist=float(0).toVar(),wd=float(0).toVar();
-    // forward glow for thin edges, softer lobes for light that has bounced around inside
-    const p1=min(hg(mu,.72),.5).mul(.6).add(hg(mu,-.25).mul(.4)),p2=hg(mu,.42).mul(.65).add(hg(mu,-.15).mul(.35)),p3=float(.0796);
-    Loop({start:int(0),end:int(steps),type:'int',condition:'<'},()=>{const p=d.mul(t).toVar(),m0=mass(p).toVar(),de=float(0).toVar();If(m0.greaterThan(-.62),()=>{de.assign(dens(p,m0,true))});
-      If(de.greaterThan(.004),()=>{const od=float(0).toVar();let x=.05,a=0;for(let i=0;i<ls;i++){{const q=p.add(S.mul(a+x*.5)).toVar();od.addAssign(dens(q,mass(q),i<1).mul(x))};a+=x;x*=1.75}
-        const h=clamp(alt(p).sub(base).div(top-base),0,1),sg=de.mul(20),o=od.mul(20).toVar();
-        const sc=p1.mul(exp(o.negate())).add(p2.mul(exp(o.mul(-.35))).mul(.62)).add(p3.mul(exp(o.mul(-.11))).mul(.46)).mul(float(1).sub(exp(sg.mul(-.45).sub(.25)).mul(.55)));
-        const li=SUN.mul(sc).mul(N?.62:.60).add(AMB.mul(h.mul(.75).add(N?.25:.55)));const a2=exp(sg.mul(dt).negate()).toVar(),w=Tr.mul(a2.oneMinus()).toVar();L.addAssign(li.mul(w));dist.addAssign(t.mul(w));wd.addAssign(w);Tr.mulAssign(a2)});
-      If(Tr.lessThan(.012),()=>{Break()});t.addAssign(dt)});
-    const sk=skyL(d).toVar();const far=exp(dist.div(wd.max(1e-4)).div(-46)).toVar(),al=Tr.oneMinus().toVar();L.assign(L.mul(far).add(sk.mul(al).mul(far.oneMinus())));
-    const layer=(H,f)=>{const p=d.mul(shell(d,H)).toVar();const[a,c]=f(p.xz);const k=exp(length(p).div(-90)),aa=a.mul(k.mul(.7).add(.3)).toVar();L.addAssign(mix(sk,c,k).mul(aa).mul(Tr));Tr.mulAssign(aa.oneMinus())};
-    // rippled mid deck
-    layer(4.6,p=>{const w=vec2(n(vec3(p.mul(.16),1)),n(vec3(p.mul(.16),9))).mul(1.3),r=p.add(w).toVar(),mask=smoothstep(.02,.42,n(vec3(p.mul(.045),5)).add(n(vec3(p.mul(.13),2)).mul(.4)).add((K.alto-.5)*.5));const c=n(vec3(r.x.mul(1.1),r.y.mul(.55),0)).mul(.55).add(n(vec3(r.mul(2.1),4)).mul(.4)).add(n(vec3(r.mul(4.6),6)).mul(.2)).toVar();const a=smoothstep(-.12,.42,c).mul(mask).mul(K.alto).toVar();const lit=n(vec3(r.x.add(S.x.mul(.25)).mul(1.1),r.y.add(S.z.mul(.25)).mul(.55),0)).mul(.55).add(n(vec3(r.add(vec2(S.x,S.z).mul(.2)).mul(2.1),4)).mul(.4));const e=clamp(c.sub(lit).mul(1.4).add(.62),.12,1.5);return[a.mul(.86),SUN.mul(p2.mul(1.5).add(.085)).mul(e).mul(N?1.25:.85).add(AMB.mul(.55))]});
-    // high ice cloud, combed by the wind
-    layer(9,p=>{const c0=Math.cos(.6),s0=Math.sin(.6),r=vec2(p.x.mul(c0).add(p.y.mul(s0)),p.y.mul(c0).sub(p.x.mul(s0))).toVar(),w=n(vec3(r.mul(.05),2)).mul(5).toVar();const f=n(vec3(r.x.mul(.035),r.y.add(w).mul(.16),1)).mul(.6).add(n(vec3(r.x.mul(.09),r.y.add(w).mul(.45),3)).mul(.34)).add(n(vec3(r.x.mul(.22),r.y.add(w).mul(1.3),5)).mul(.2)).add(n(vec3(r.x.mul(.6),r.y.add(w).mul(3.1),8)).mul(.1)),mask=smoothstep(-.25,.45,n(vec3(r.mul(.022),6)));return[smoothstep(.0,.62,f).mul(mask).mul(K.cirrus).mul(.8),SUN.mul(hg(mu,.6).mul(1.5).add(.10)).add(AMB.mul(.45))]});
-    return vec4(L,Tr)})();
-  return m};return{lo:make(26,3),hi:make([28,48,60][Q],[4,5,5][Q])}}
-const stars=d=>{let c=vec3(0);for(const[f,th,b]of[[95,.955,1.5],[170,.93,.55]]){const p=d.mul(f),i=floor(p),h=fract(sin(dot(i,vec3(127.1,311.7,74.7))).mul(43758.5453)),h2=fract(h.mul(57.31)),h3=fract(h.mul(913.7)),o=vec3(h2,h3,fract(h2.mul(31.7))).sub(.5).mul(.5),r=length(fract(p).sub(.5).sub(o));const tw=sin(time.mul(h2.mul(3).add(1.5)).add(h3.mul(40))).mul(.22).add(.78);c=c.add(mix(vec3(.65,.78,1),vec3(1,.86,.68),h3.mul(h3)).mul(smoothstep(f*.0021,f*.0005,r).mul(step(th,h)).mul(pow(h2,3).mul(b*2.2).add(b*.22)).mul(tw)))}
-  const mw=dot(d,normalize(vec3(.55,.35,-.75))),band=exp(mw.mul(mw).mul(-26)),dust=mx_noise_float(d.mul(5)).mul(.5).add(mx_noise_float(d.mul(13)).mul(.3)).add(.45);return c.mul(smoothstep(.0,.25,d.y)).add(vec3(.030,.034,.050).mul(band).mul(max(dust,0)).mul(smoothstep(.02,.3,d.y)))};
-// curtains of light: a stack of thin sheets, green at the hem, violet above
-const aurora=(d0,Q,T)=>Fn(()=>{const d=d0.toVar(),c=vec3(0).toVar();If(d.y.greaterThan(.015),()=>{const N=[14,22,32][Q],j=float(.5),iy=float(1).div(d.y.add(.16)).toVar();
-  Loop({start:int(0),end:int(N),type:'int',condition:'<'},({i})=>{const k=float(i).add(j).div(N).toVar(),p=d.xz.mul(iy).mul(k.mul(.55).add(1)).toVar();
-    const w=mx_noise_float(vec3(p.mul(.42),T.mul(.018))).mul(1.5).toVar(),x=p.y.mul(.85).add(p.x.mul(.32)).add(w),r=abs(mx_noise_float(vec3(x.mul(.80),p.x.mul(.16),T.mul(.022)))),fold=smoothstep(.13,.0,r);
-    const ray=mx_noise_float(vec3(p.x.mul(6.5).add(w.mul(6)),x.mul(1.2),T.mul(.22))).mul(.5).add(.62),amt=smoothstep(-.35,.45,mx_noise_float(vec3(p.mul(.26),T.mul(.03).add(4))));
-    const col=mix(vec3(.10,1,.42),mix(vec3(.12,.55,.75),vec3(.62,.16,.95),smoothstep(.45,1,k)),smoothstep(.12,.55,k));c.addAssign(col.mul(fold.mul(fold).mul(ray.mul(ray)).mul(amt).mul(exp(k.mul(-1.9)))))});
-  c.mulAssign(float(8/N).mul(smoothstep(.015,.22,d.y)))});return c})();
 
-// ---------- night: the venue's own lamps light the snow. Lamps are read from the kit's glow quads, grouped by mast, and the nearest few get real lights.
-const POOL=[1,2,3];
-function floods(world){const{scene,quality}=world.ctx,g=new THREE.Group();g.name="floods";world._flood={g,src:[],key:'',t:0,L:[],top:[]};for(let i=0;i<POOL[quality??2];i++){const l=new THREE.SpotLight(0xffffff,0,150,1.05,.85,1.7);l.userData.s=null;g.add(l,l.target);world._flood.L.push(l)}const m=world.ctx.sun,rim=new THREE.DirectionalLight(0x86aaff,world.winter?.28:.42);rim.position.set(-m.x,.30,-m.z).multiplyScalar(100);g.add(rim,rim.target);scene.add(g)}
-function harvest(world){const F=world._flood,kit=world.ctx.kit,M=(kit?.meshes||[]).filter(m=>m.name==='kit-glow'),key=M.map(m=>m.id).join()+'|'+(world.lights?.length||0);if(key===F.key)return;F.key=key;const cell=new Map();
-  for(const m of M){const p=m.geometry.attributes.position,n=m.geometry.attributes.normal,a=m.geometry.attributes.aMat,c=m.geometry.attributes.aCol;for(let i=0;i<p.count;i+=4){if(c.getY(i)<.5)continue;const x=p.getX(i),y=p.getY(i),z=p.getZ(i),w=a.getX(i)**2,k=Math.round(x/3.4)+','+Math.round(z/3.4);let o=cell.get(k);if(!o)cell.set(k,o={x:0,y:0,z:0,dx:0,dy:0,dz:0,w:0,c:[1,.90,.74]});o.x+=x*w;o.y+=y*w;o.z+=z*w;o.dx+=n.getX(i)*w;o.dy+=n.getY(i)*w;o.dz+=n.getZ(i)*w;o.w+=w}}
-  F.src=[...cell.values()].map(o=>({x:o.x/o.w,y:o.y/o.w,z:o.z/o.w,d:new THREE.Vector3(o.dx,o.dy-.12*o.w,o.dz).normalize(),p:Math.min(o.w,30)*78,c:o.c})).concat((world.lights||[]).map(l=>({x:l.x,y:l.y,z:l.z,d:new THREE.Vector3(...(l.dir||[0,-1,0])).normalize(),p:l.power||1200,c:l.color?new THREE.Color(l.color).toArray():[1,.9,.74]})));for(const l of F.L)l.userData.s=null}
-const fw=new THREE.Vector3();
-export function updateSky(world,dt,cam){const s=world._sky,c=world.ctx;if(!s)return;world.skyMesh.position.copy(cam);
-  if(c.game?.city?.hazeOn&&c.game.city!==s.city){s.city=c.game.city;s.city.hazeOn.value=0} // one haze for everything
-  if(s.N&&c.fx&&s.fx!==c.fx){s.fx=c.fx;const u=c.fx.u;if(u?.sky){u.sky.value.set(.10,.16,.30);u.gnd.value.set(.12,.13,.17)}}
-  const nx=16,ny=[4,8,12][c.quality??2];if(s.n<nx*ny){tile(c.renderer,s.big,s.cm.hi,nx,ny,s.n,s.n+1);if(++s.n===nx*ny)s.cT.value=s.big.texture}
-  if(s.ar){if(!s.ai)s.aT.value+=(c.time-(s.at??c.time))||0;if(!s.ai)s.at=c.time;tile(c.renderer,s.ar,s.am,6,1,s.ai,s.ai+1);s.ai=(s.ai+1)%6}
-  const F=world._flood;if(!F)return;if((F.t-=dt)<=0){F.t=.4;harvest(world);c.camera.getWorldDirection(fw);const fx=cam.x+fw.x*16,fy=cam.y,fz=cam.z+fw.z*16;for(const o of F.src)o.s=o.p/((o.x-fx)**2+(o.z-fz)**2+(o.y-fy)**2*.5+260);F.src.sort((a,b)=>b.s-a.s);F.top=F.src.slice(0,F.L.length)}
-  const k=Math.min(1,dt*3.2);for(const l of F.L){const u=l.userData;if(u.s&&!F.top.includes(u.s)){l.intensity-=l.intensity*k*1.6;if(l.intensity<4){u.s=null;l.intensity=0}}else if(u.s)l.intensity+=(u.s.p-l.intensity)*k;if(!u.s){const n=F.top.find(o=>!F.L.some(q=>q.userData.s===o));if(n){u.s=n;l.position.set(n.x,n.y,n.z);l.target.position.copy(l.position).addScaledVector(n.d,10);l.color.setRGB(...n.c)}}}}
+// ---------- sky light for materials (PMREM), renewed a little at a time: six faces, the blur levels, then eased into the live one
+class SkyLight{
+  constructor(r,scene,size){this.r=r;this.sc=scene;this.size=size;const g=this.g=new THREE.PMREMGenerator(r);this.live=g.fromScene(scene,0,1,9000,{size});this.next=g.fromScene(scene,0,1,9000,{size});this.lods=this.live.texture.mipmaps.length;
+    const m=this.fm=new THREE.NodeMaterial();this.fk=uniform(1);this.fl=uniform(0);const src=cubeTexture(this.next.texture);m.fragmentNode=vec4(src.sample(positionWorldDirection).level(this.fl).rgb,this.fk);m.side=THREE.BackSide;m.transparent=true;m.depthTest=m.depthWrite=false;m.fog=false;
+    this.cam=new THREE.CubeCamera(1,9000,g._sourceTarget);this.i=-1;this.F=7;this.ok=!!(g._applyPMREM&&g._cubeMapGenerator&&g._sourceTarget)}
+  snap(){this.i=-1;this.g.fromScene(this.sc,0,1,9000,{size:this.size,renderTarget:this.live})}
+  start(){this.i=0}
+  get busy(){return this.i>=0}
+  step(){if(this.i<0)return;const{r,g,lods,F}=this;let i=this.i++;if(!this.ok){this.snap();return}
+    if(i<6){const c=this.cam,s=g._sourceTarget,ac=r.autoClear,prev=r.getRenderTarget(),pf=r.getActiveCubeFace(),pm=r.getActiveMipmapLevel();if(c.coordinateSystem!==r.coordinateSystem){c.coordinateSystem=r.coordinateSystem;c.updateCoordinateSystem();c.updateMatrixWorld()}r.autoClear=true;const mu=s.texture.mipmapsAutoUpdate;s.texture.mipmapsAutoUpdate=i===5;r.setRenderTarget(s,i,0);r.render(this.sc,c.children[i]);s.texture.mipmapsAutoUpdate=mu;r.setRenderTarget(prev,pf,pm);r.autoClear=ac;return}
+    i-=6;const cg=g._cubeMapGenerator;if(i<lods){const real=cg.render;g._cubeSize=this.size;cg.render=(t,l,m)=>{if(l===i)real.call(cg,t,l,m)};try{g._applyPMREM(this.next)}finally{cg.render=real}return}
+    i-=lods;if(i<lods*F){const ac=r.autoClear;r.autoClear=false;this.fl.value=i%lods;this.fk.value=1/(F-(i/lods|0));cg.render(this.live,i%lods,this.fm);r.autoClear=ac;return}
+    this.i=-1}
+  dispose(){this.live.dispose();this.next.dispose();this.g.dispose();this.fm.dispose()}
+}
+
+export class Sky{
+  constructor(scene,renderer,opt={},engine){
+    this.scene=scene;this.r=renderer;this.engine=engine;const Q=this.q=opt.q??({low:0,medium:1,high:2}[opt.quality]??ENV.quality??2),W=this.winter=opt.season==='winter';this.season=opt.season;this.own=[];
+    this.dir=V3().set(0,1,0);this.moon=V3().set(0,1,0);this.lightDir=V3().set(0,1,0);this.night=0;this.gold=0;this.hour=-1;this.h=-1;this.el=0;this.K={tint:[0,0,0],lowT:[0,0,0],highT:[0,0,0],lo:[1,1,1],hi:[1,1,1]};this.T=LOOK[W?'winter':'summer'];this.key=C3();
+    // old code reads these
+    this.u={uSun:{value:this.dir},uZen:{value:C3()},uHor:{value:C3()},uGlow:{value:C3()},uSunC:{value:C3()},uNight:{value:0}};this.hemi=new THREE.HemisphereLight(0xffffff,0x888888,0);
+    // --- air table, with the brightness of each rung set by the look and a painter's touch near sunset
+    const air=this.air=new Air({turb:W?.75:1.05,snow:W?1:0}),{NU,NV,NE,A,B}=air,tmp={};this.mean=[];
+    for(let n=0;n<NE;n++){const e=SUN_EL[n],g=Math.exp(-(((e-4)/7)**2)),bv=Math.exp(-(((e+2.2)/2.4)**2));
+      for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const o=((n*NV+j)*NU+i)*3,l=(B[o]+B[o+1]+B[o+2])/3*1.15,low=Math.exp(-j/18)*g,v=Math.exp(-(((j/NV-.30)/.13)**2))*ss(.45,.8,i/NU)*bv;for(let q=0;q<3;q++){B[o+q]+=(l*[1.35,.80,.42][q]-B[o+q])*.62*g;A[o+q]*=(1+([1.16,.93,.88][q]-1)*low)*(1+([1.75,.98,1.18][q]-1)*v)}}
+      for(let k=0;k<NUM.length;k++)tmp[NUM[k]]=0;const m=air.mean(n,e),K=look(this.T,e,{...this.K,...tmp}),s=K.lum/Math.max(lum(m),1e-6);for(let i=n*NV*NU*3;i<(n+1)*NV*NU*3;i++){A[i]*=s;B[i]*=s}this.mean.push(m.map(v=>v*s))}
+    const d=new Uint16Array(NU*2*NV*NE*4),H=THREE.DataUtils.toHalfFloat;for(let n=0;n<NE;n++)for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const o=((n*NV+j)*NU+i)*3,a=((n*NV+j)*NU*2+i)*4,b=a+NU*4;for(let q=0;q<3;q++){d[a+q]=H(A[o+q]);d[b+q]=H(B[o+q])}d[a+3]=d[b+3]=15360}
+    const t3=this.tab=new THREE.Data3DTexture(d,NU*2,NV,NE);t3.format=THREE.RGBAFormat;t3.type=THREE.HalfFloatType;t3.minFilter=t3.magFilter=THREE.LinearFilter;t3.wrapS=t3.wrapT=t3.wrapR=THREE.ClampToEdgeWrapping;t3.needsUpdate=true;this.own.push(t3);
+    // --- everything the shaders follow
+    const c=()=>uniform(C3()),v=()=>uniform(V3()),f=(x=0)=>uniform(x);
+    const g=this.g={sun:v(),moon:v(),key:v(),sh:uniform(new THREE.Vector2(1,0)),z:f(),ns:f(),tint:c(),disc:f(),moonC:c(),city:c(),mGlow:c(),low:c(),high:c(),amb:c(),fA:c(),fS:c(),fT:c(),fM:c(),fk:f(1e-4),H:f(200),mist:f(),envK:f(1),envT:c(),gnd:c(),aur:f(),star:uniform(new THREE.Matrix3()),oA:uniform(new THREE.Vector2()),oB:uniform(new THREE.Vector2()),mixB:f(0),T:f()};
+    const zc=g.z.add(.5).div(NE),NZ=[.0024,.0052,.0155],NH=[.0085,.0165,.040];this.NZ=NZ;this.NH=NH;
+    const skyL=d=>{const h=normalize(d.xz.add(vec2(1e-5,0))),x=acos(clamp(dot(h,g.sh),-1,1)).div(Math.PI).mul(NU-1).add(.5).div(2*NU),y=sqrt(asin(clamp(d.y,0,1)).div(Math.PI/2)).mul(NV-1).add(.5).div(NV),m=dot(d,g.sun);return texture3D(t3,vec3(x,y,zc)).level(0).rgb.mul(m.mul(m).add(1).mul(.0596831)).add(texture3D(t3,vec3(x.add(.5),y,zc)).level(0).rgb.mul(min(hg(m,.76),.8).mul(.55)))};
+    // the dark sky: deep blue, a soft ring of moonlight, the city's own glow low down
+    const nightL=d=>{const y=d.y.max(0);return mix(vec3(...NH),vec3(...NZ),pow(y,.45)).add(g.mGlow.mul(min(hg(dot(d,g.moon),.68),1.2))).add(g.city.mul(exp(y.mul(-7)))).mul(g.ns)};
+    const hazeCol=(d,k=float(1))=>{const m=dot(normalize(d.xz.add(vec2(1e-5,0))),g.sh);return mix(mix(g.fA,g.fS,smoothstep(-1,0,m)),g.fT,smoothstep(0,.8,m)).add(g.fM.mul(min(hg(dot(d,g.key),.62),.45).mul(4).mul(k)))};
+    // --- cloud pictures: one shown, one being painted
+    const pic=(w,h)=>{const rt=new THREE.RenderTarget(w,h,{type:THREE.HalfFloatType,depthBuffer:false});rt.texture.wrapS=THREE.RepeatWrapping;rt.texture.minFilter=rt.texture.magFilter=THREE.LinearFilter;this.own.push(rt);return rt};
+    const w=[1024,2304,3072][Q],h=[256,576,768][Q];this.pA=pic(w,h);this.pB=pic(w,h);const cu=this.cu={S:v(),cover:f(.3),alto:f(.2),cirrus:f(.5),W:uniform(new THREE.Vector2()),base:f(W?1.15:1.35),top:f(W?2.7:3.5)};
+    this.cm=clouds([26,44,56][Q],[3,4,5][Q],cu);this.own.push(this.cm);const tA=this.tA=texture(this.pA.texture),tB=this.tB=texture(this.pB.texture),tE=this.tE=texture(this.pA.texture);
+    this.ar=pic([512,1024,1536][Q],[128,192,256][Q]);this.am=new THREE.NodeMaterial();this.aT=f(12);this.am.fragmentNode=vec4(aurora(domeDir(),Q,this.aT),1);this.own.push(this.am);const aT=texture(this.ar.texture);
+    const dome=env=>{const m=new THREE.MeshBasicNodeMaterial({side:THREE.BackSide,depthWrite:false,fog:false});
+      m.colorNode=Fn(()=>{const d=(env?normalize(positionLocal):normalize(positionWorld.sub(cameraPosition))).toVar(),up=max(d.y,0).toVar(),du=vec3(d.x,up,d.z),mu=dot(d,g.sun).toVar(),c=skyL(du).toVar(),air0=float(1).toVar();
+        If(g.ns.greaterThan(.002),()=>{c.addAssign(nightL(d));if(!env){c.addAssign(stars(g.star.mul(d),g.T).mul(smoothstep(.0,.25,up)).mul(g.ns));
+            const mm=dot(d,g.moon),q=d.sub(g.moon.mul(mm)),r=length(q).div(.0100),disc=smoothstep(1,.92,r).mul(step(0,mm)),mare=mx_noise_float(q.mul(230)).mul(.5).add(mx_noise_float(q.mul(560)).mul(.25));If(r.lessThan(1.05).and(mm.greaterThan(0)),()=>{c.assign(mix(c,vec3(2.3,2.45,2.7).mul(float(.82).add(mare.mul(.5))).mul(g.ns),disc))});c.addAssign(g.moonC.mul(exp(r.mul(-.42)).mul(.35).mul(step(0,mm))))}
+          If(g.aur.greaterThan(.002),()=>{c.addAssign(aT.sample(domeUV(du)).rgb.mul(g.aur))})});
+        if(!env)c.addAssign(g.tint.mul(smoothstep(1.12,.9,acos(clamp(mu,-1,1)).div(.0080)).mul(g.disc)));
+        // slide each picture along the cloud deck by the wind since it was painted
+        const slid=(tx,o)=>{const p=du.mul(shell(du,H0)).toVar(),x=p.xz.sub(o).toVar(),y=float(H0).sub(dot(x,x).div(2*RG)).max(0);return tx.sample(domeUV(normalize(vec3(x.x,y,x.y))))};
+        const q=env?tE.sample(domeUV(du)):mix(slid(tA,g.oA),slid(tB,g.oB),g.mixB),al=q.a.oneMinus(),far=exp(shell(du,2).div(-46)).toVar();
+        c.assign(c.mul(q.a).add(g.low.mul(q.r).add(g.high.mul(q.g)).add(g.amb.mul(q.b)).mul(far)).add(c.mul(al).mul(far.oneMinus())));
+        // haze lies on the horizon; below it there is only haze
+        c.assign(mix(c,hazeCol(d),exp(up.mul(-22)).mul(mix(float(.70),float(.5),g.ns)).max(step(d.y,0))));
+        return env?min(c.mul(g.envK),vec3(18)).mul(g.envT):c})();
+      const ge=new THREE.SphereGeometry(1,48,32),k=new THREE.Mesh(ge,m);k.scale.setScalar(7000);k.frustumCulled=false;k.renderOrder=900;this.own.push(ge,m);return k};
+    this.dome=dome(false);this.dome.name='sky';this.mat=this.dome.material;scene.add(this.dome);
+    const es=this.es=new THREE.Scene();es.add(dome(true));const gg=new THREE.CircleGeometry(6000,40).rotateX(-Math.PI/2),gm=new THREE.MeshBasicNodeMaterial({fog:false});gm.colorNode=g.gnd.mul(g.envK);const gd=new THREE.Mesh(gg,gm);gd.position.y=-12;es.add(gd);this.own.push(gg,gm);
+    // --- haze: thins with height, starts well behind the action, eats red last, glows toward the light
+    scene.fog=null;scene.fogNode=Fn((_,b)=>{const v=positionWorld.sub(cameraPosition).toVar(),D=length(v).toVar(),d=v.div(D.max(1e-3)).toVar(),y0=max(cameraPosition.y,0).toVar(),y1=max(positionWorld.y,0).toVar();
+      const seg=H=>{const a=exp(y0.div(H).negate()),c=exp(y1.div(H).negate()),dy=y1.sub(y0).div(H);return abs(dy).lessThan(.02).select(a,a.sub(c).div(dy.abs().lessThan(.02).select(float(1),dy)))};
+      const od=max(D.sub(110),0).mul(g.fk).mul(seg(g.H)).add(max(D.sub(170),0).mul(g.mist).mul(seg(float(9)))),T=exp(vec3(.86,1,1.2).mul(od).negate()).toVar(),add=b.material.blending===THREE.AdditiveBlending;
+      return vec4(add?output.rgb.mul(T):output.rgb.mul(T).add(hazeCol(d,smoothstep(100,1200,D)).mul(T.oneMinus())),output.a)})();
+    this.sun=engine.sun;this.phase='idle';this.tt=0;this.t=null;this.f=0;this.mk=V3();this.pic=0;this.ai=0;
+  }
+  // called about once a second by the clock. Small steps are eased in update(); a jump repaints everything at once
+  set(hour){const first=this.hour<0;this.hour=hour;const d=Math.abs(((hour-this.h+36)%24)-12);if(first||d>.4){this.h=hour;this.compute();this.jump()}else if(this.t===null){this.h=hour;this.compute()}}
+  compute(){const h=this.h,W=this.winter,K=this.K,g=this.g,U0=this.u,e=this.el=path((W?-23.2:21)*RAD,(h-NOON)*15*RAD,this.dir),me=path((W?20:3)*RAD,(h-(W?.6:1))*15*RAD,this.moon);look(this.T,e,K);
+    const n=this.night=1-ss(-9,1,e),ns=1-ss(-11,-2.5,e),am=h<12?1:0;this.gold=Math.exp(-(((e-3)/8.5)**2))*(1-n);
+    // the light: the sun until it is well down, then the moon. Both are out between, so nothing jumps
+    const byMoon=e<-3.2,L=this.lightDir.copy(byMoon?this.moon:this.dir);if(L.y<.02){L.y=.02;L.normalize()}const mI=(W?.62:.78)*ss(-4,-9,e)*ss(1,14,me),I=byMoon?mI:K.I;
+    if(byMoon)this.key.setRGB(.52,.69,1);else this.key.setRGB(...K.tint);if(am&&!byMoon){this.key.g+=(1-this.key.g)*.10;this.key.b+=(1-this.key.b)*.12}
+    g.sun.value.copy(this.dir);g.moon.value.copy(this.moon);g.key.value.copy(L);const sl=Math.hypot(this.dir.x,this.dir.z)||1;g.sh.value.set(this.dir.x/sl,this.dir.z/sl);const z=g.z.value=rung(e);g.ns.value=ns;g.tint.value.setRGB(...K.tint);g.disc.value=70*ss(-1.2,1.5,e);
+    // stars wheel around the pole
+    const a=-(h-1)*15*RAD,px=0,py=Math.sin(LAT),pz=-Math.cos(LAT),co=Math.cos(a),si=Math.sin(a),q=1-co;g.star.value.set(co+px*px*q,px*py*q-pz*si,px*pz*q+py*si,py*px*q+pz*si,co+py*py*q,py*pz*q-px*si,pz*px*q-py*si,pz*py*q+px*si,co+pz*pz*q);
+    const mv=ss(-1,10,me);g.moonC.value.setRGB(.35*mv,.5*mv,.8*mv).multiplyScalar(ns);g.mGlow.value.setRGB(.010,.016,.030).multiplyScalar(mv);g.city.value.setRGB(.052,.034,.021).multiplyScalar(W?1.35:1);
+    // mean sky light, by day from the table and by night from the dark sky
+    const i=Math.min(this.mean.length-2,z|0),f=z-i,mA=this.mean[i],mB=this.mean[i+1],avg=this.avg||(this.avg=[0,0,0]),nm=[.0075,.0118,.0255];for(let k=0;k<3;k++)avg[k]=mA[k]*(1-f)+mB[k]*f+nm[k]*ns;
+    const lo=g.low.value.setRGB(...K.lowT).multiplyScalar(K.low),hi=g.high.value.setRGB(...K.highT).multiplyScalar(K.high);if(byMoon){const m=mI*.75;lo.r+=.52*m;lo.g+=.69*m;lo.b+=m;hi.r+=.52*m*1.2;hi.g+=.69*m*1.2;hi.b+=m*1.2}
+    // cloud undersides catch the street lights
+    g.amb.value.setRGB(avg[0]+.010*ns,avg[1]+.006*ns,avg[2]+.002*ns);
+    // haze colours, read off the sky just above the horizon
+    const o=this._o||(this._o=[0,0,0]),b=this._b||(this._b=[0,0,0]),hz=(c,az,k)=>{this.air.at(4*RAD,az,z,e,o);this.air.at(9*RAD,az,z,e,b);const v=c.value,N=this.NH,Y=g.city.value;v.setRGB((o[0]*.55+b[0]*.45)*k+(N[0]*.8+Y.r*.55)*ns,(o[1]*.55+b[1]*.45)*k+(N[1]*.8+Y.g*.55)*ns,(o[2]*.55+b[2]*.45)*k+(N[2]*.8+Y.b*.55)*ns)};
+    hz(g.fA,Math.PI,.92);hz(g.fS,Math.PI/2,.90);hz(g.fT,48*RAD,.82);g.fM.value.copy(this.key).multiplyScalar(I*(byMoon?.01:.055));
+    const mist=K.mist*(am&&e<16?1.7:1);g.fk.value=K.fog*1e-4;g.H.value=K.H;g.mist.value=mist*1e-4;
+    // light on the ground for the sky-light picture
+    const sy=Math.max(0,L.y),al=W?[.78,.81,.87]:[.16,.16,.11],G=g.gnd.value;G.setRGB(al[0]*(I*sy*this.key.r/Math.PI*.7+avg[0]*.7),al[1]*(I*sy*this.key.g/Math.PI*.7+avg[1]*.7),al[2]*(I*sy*this.key.b/Math.PI*.7+avg[2]*.7));
+    g.envT.value.setRGB(1-.2*(1-n),1-.03*(1-n),1+.28*(1-n));this.lumN=Math.max(lum(avg),.004);this.scene.environmentIntensity=K.env*this.lumN;
+    g.aur.value=ns*(W?1:.42)*(.55+.45*Math.sin(h*2.1+1))*ss(-7,-12,e);
+    // weather through the day: high feathers in the morning, fair-weather cumulus after noon, clearing at dusk
+    const cu=this.cu,pm=ss(9.5,14.5,h)*(1-ss(18.5,22,h));this.cov=W?.20+.07*pm-.12*ns:.19+.12*pm-.10*ns;this.cir=W?.62+.2*this.gold:.50+.4*this.gold;this.alt=W?.2+.3*this.gold:.14+.38*this.gold;
+    const E=this.engine;E.sunLight(L,this.key,I);K.night=n>.5;K.winter=W;E.setLook(K);
+    U.night.value=n;U.sunDir.value.copy(L);U.sunCol.value.copy(this.key).multiplyScalar(Math.min(1.3,I/8));
+    U0.uNight.value=n;this.air.at(1.45,0,z,e,o);U0.uZen.value.setRGB(o[0]+this.NZ[0]*ns,o[1]+this.NZ[1]*ns,o[2]+this.NZ[2]*ns);U0.uHor.value.copy(g.fS.value);U0.uGlow.value.copy(g.fT.value);U0.uSunC.value.setRGB(...K.tint).multiplyScalar(Math.max(0,1-n*1.4))}
+  startPic(t){const cu=this.cu;cu.S.value.copy(this.lightDir);this.mk.copy(this.lightDir);cu.cover.value=this.cov;cu.alto.value=this.alt;cu.cirrus.value=this.cir;cu.W.value.copy(WIND).multiplyScalar(-t);this.tB0=t}
+  jump(){const nx=16,ny=[4,12,16][this.q],t=this.tt;this.startPic(t);tile(this.r,this.pA,this.cm,nx,ny,0,nx*ny);this.tA.value=this.tE.value=this.pA.texture;this.tA0=t;this.g.mixB.value=0;this.phase='idle';this.wait=0;tile(this.r,this.ar,this.am,6,1,0,6);
+    this.g.envK.value=1/this.lumN;if(!this.light){this.light=new SkyLight(this.r,this.es,256);this.scene.environment=this.env=this.light.live.texture}else this.light.snap();this.engine.main&&(this.engine.main.adapt=0)}
+  update(p,time){if(this.hour<0)return;const dt=this.t===null?0:Math.min(.1,Math.max(0,time-this.t));this.t=time;this.tt+=dt;const g=this.g,cam=this.engine.camera;g.T.value=this.tt;U.time.value=time;this.dome.position.copy(cam?cam.position:p);
+    let d=((this.hour-this.h+36)%24)-12;if(Math.abs(d)>1e-5){this.h=(this.h+d*(1-Math.exp(-dt*1.4))+24)%24;if(this.f%3===0)this.compute()}this.f++;
+    // paint the next cloud picture, fade it in, renew the sky light, rest
+    const nx=16,ny=[4,12,16][this.q],n=nx*ny;
+    if(this.phase==='paint'){const k=this.q?1:.5;this.pic=Math.min(n,this.pic+Math.max(1,Math.round(k)));tile(this.r,this.pB,this.cm,nx,ny,this.pic-1,this.pic);if(this.pic===n){this.phase='fade';this.tB.value=this.tE.value=this.pB.texture;g.mixB.value=0;g.envK.value=1/this.lumN;this.light.start()}}
+    else if(this.phase==='fade'){g.mixB.value=Math.min(1,g.mixB.value+dt/2.5);this.light.step();if(g.mixB.value>=1&&!this.light.busy){const a=this.pA;this.pA=this.pB;this.pB=a;this.tA.value=this.pA.texture;this.tA0=this.tB0;g.mixB.value=0;this.phase='idle';this.wait=0}}
+    else{this.wait+=dt;if(this.wait>25||this.mk.dot(this.lightDir)<Math.cos(1.1*RAD)){this.pic=0;this.startPic(this.tt);this.phase='paint'}}
+    g.oA.value.copy(WIND).multiplyScalar(this.tt-this.tA0);g.oB.value.copy(WIND).multiplyScalar(this.tt-(this.tB0??this.tt));
+    if(g.aur.value>.003){if(!this.ai)this.aT.value+=Math.min(1,this.tt-(this.at??this.tt));if(!this.ai)this.at=this.tt;tile(this.r,this.ar,this.am,6,1,this.ai,this.ai+1);this.ai=(this.ai+1)%6}}
+  dispose(){const s=this.scene;s.remove(this.dome);s.fogNode=null;s.environment=null;this.light?.dispose();for(const o of this.own)o.dispose()}
+}

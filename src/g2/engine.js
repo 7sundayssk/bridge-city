@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import {Fn,If,Loop,pass,mrt,output,context,normalView,velocity,vec2,vec3,vec4,mix,uniform,uv,screenUV,screenCoordinate,smoothstep,step,float,int,length,dot,luminance,texture,rtt,exp,log2,pow,max,min,abs,clamp,fract,sin,floor,interleavedGradientNoise,sRGBTransferOETF,time} from 'three/tsl';
 import {ao} from 'three/addons/tsl/display/GTAONode.js';import {sss} from 'three/addons/tsl/display/SSSNode.js';import {traa} from 'three/addons/tsl/display/TRAANode.js';import {bloom} from 'three/addons/tsl/display/BloomNode.js';
-import {CSMShadowNode} from 'three/addons/csm/CSMShadowNode.js';
+import {StreetShadow} from './shadow.js';
 const LW=vec3(.2126,.7152,.0722),V3=()=>new THREE.Vector3();
 export class Engine{
   constructor(opt){this.opt=opt;this.quality=opt.quality;this.scale=1;this.acc=0;this.n=0;this.fps=60;this.views=new Map();this.info={}}
@@ -18,7 +18,7 @@ export class Engine{
   // sun or moon. Safe to call every frame: only the first call builds the shadow cascades.
   sunLight(dir,color,intensity){
     const L=this.sun;L.color.set(color);L.intensity=intensity;L.position.copy(dir).multiplyScalar(300);(this.sunDir||(this.sunDir=V3())).copy(dir).normalize();if(this.csm)return;
-    const c=this.csm=new CSMShadowNode(L,{cascades:this.quality?3:2,maxFar:this.quality?340:160,mode:'practical',lightMargin:220});c.fade=true;L.shadow.shadowNode=c;this.scene.add(L,L.target)}
+    const c=this.csm=new StreetShadow(L,{quality:this.quality,frame:this.main.u.frame});L.shadow.shadowNode=c;this.scene.add(L,L.target)}
   setLook(k){this.main.setLook(k)}
   // any scene, any camera. look: optional setLook values for scenes with their own light
   render(scene,camera,dt,look){let v=this.views.get(scene);if(!v){v=new View(this,scene,scene===this.scene?this.camera:new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.05,2000),null);this.views.set(scene,v);v.setLook({...PLAIN,...look})}
