@@ -12,6 +12,7 @@ import {Police} from '../src/game/police.js'
 import {route,sample} from '../src/game/roads.js'
 
 const memory=new Map()
+globalThis.location={search:'',href:'http://localhost/',origin:'http://localhost'}
 globalThis.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)}
 function events(){
   const bus=new Map()

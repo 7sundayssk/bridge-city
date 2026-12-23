@@ -1,12 +1,12 @@
 // Lobby rules without a browser: joining, chat safety, reconnect, and every quest played to the end by fake players.
 import assert from 'node:assert/strict'
 import { Room, cleanChat } from '../online/lobby.js'
-import { QUESTS, PLACES, MAX_PLAYERS, cleanLook } from '../shared/online.js'
+import { VERSION, QUESTS, PLACES, MAX_PLAYERS, cleanLook } from '../shared/online.js'
 let clock = 1e6, ok = 0; const now = () => clock
 const test = (name, f) => { f(); ok++; console.log('ok  ' + name) }
 function join(room, name, key) {
   const c = { got: [], closed: null, send(s) { this.got.push(JSON.parse(s)) }, close(w) { this.closed = w; room.disconnect(this) }, last(t) { return this.got.filter(m => m.t === t).at(-1) }, say(m) { room.message(this, JSON.stringify(m)) } }
-  room.connect(c); c.say({ t: 'hi', v: 1, name, look: { top: 'parka' }, key }); return c
+  room.connect(c); c.say({ t: 'hi', v: VERSION, name, look: { top: 'parka' }, key }); return c
 }
 const at = (c, k, mode = 0, ride = 0) => { const [, x, z] = PLACES[k]; c.say({ t: 'p', s: [x, 0, z, 0, mode, 0, 1, 100, 0, ride] }) }
 const run = (room, ms) => { for (let t = 0; t < ms; t += 66) { clock += 66; for (const p of room.players.values()) p.seen = p.active = clock; room.tick() } }
