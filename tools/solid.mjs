@@ -8,7 +8,7 @@ const errs=new Map(),er=t=>errs.set(t.slice(0,300),(errs.get(t.slice(0,300))||0)
 const open=async(path,q,size)=>{const p=await b.newPage({viewport:size||{width:320,height:180}});p.on('console',m=>m.type()==='error'&&er(m.text()));p.on('pageerror',e=>er('PAGEERR '+e.stack));await p.goto(`http://127.0.0.1:${srv.address().port}/${path}?auto&${q}`);await p.waitForFunction('window.__game?.ready',null,{timeout:90000});
   await p.evaluate(()=>{const g=__game;window.T=performance.now();window.keys={x:0,y:0,run:false,yaw:0};const up=g.input.update.bind(g.input);
     window.hand=()=>{g.input.update=dt=>{up(dt);g.input.moveX=keys.x;g.input.moveY=keys.y;g.input.sprint=keys.run;g.followCam.yaw=keys.yaw}};
-    window.dark=()=>{g.renderer.render=()=>{};g.post.render=()=>{};g.vis.ground.update=()=>{};g.vis.buildings.stream=()=>{};g.vis.scatter.update=()=>{};g.hud.update=()=>{}};
+    window.dark=()=>{g.engine.render=()=>{};g.post.render=()=>{};g.vis.ground.update=()=>{};g.vis.buildings.stream=()=>{};g.vis.scatter.update=()=>{};g.hud.update=()=>{}};
     window.step=(n=1,dt=.05)=>{for(let i=0;i<n;i++){T+=dt*1000;g.tick(T,dt)}};
     window.go=(x,z)=>{g.player.respawn(x,z);g.player.stamina=100;g.vis.scatter.fill(x,z)};
     // the measuring stick, written apart from the game's own check: corner samples and face distances of the turned box

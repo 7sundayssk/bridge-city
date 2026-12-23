@@ -5,7 +5,7 @@ const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/C
 const p=await b.newPage({viewport:{width:320,height:180}});const errs=new Map();const er=t=>errs.set(t.slice(0,300),(errs.get(t.slice(0,300))||0)+1);p.on('console',m=>m.type()==='error'&&er(m.text()));p.on('pageerror',e=>er('PAGEERR '+e.stack));
 await p.goto(`http://127.0.0.1:${srv.address().port}/?auto&manual&q=low`);await p.waitForFunction('window.__game?.ready',null,{timeout:90000});
 const pts=process.argv.slice(2).map(s=>s.split(',').map(Number));
-const out=await p.evaluate(async(pts)=>{const g=__game,P=g.player,W=g.world,R=[];g.renderer.render=()=>{};g.vis.ground.update=()=>{};g.vis.buildings.stream=()=>{};g.vis.scatter.fill=()=>{};g.vis.scatter.nearSigns=()=>{};g.traffic.update=()=>{};for(const v of[...g.traffic.cars,...g.traffic.parked])v.pos.set(-1500,0,1200);g.peds.update=()=>{};g.police.update=()=>{};g.hud.update=()=>{};
+const out=await p.evaluate(async(pts)=>{const g=__game,P=g.player,W=g.world,R=[];g.engine.render=()=>{};g.vis.ground.update=()=>{};g.vis.buildings.stream=()=>{};g.vis.scatter.fill=()=>{};g.vis.scatter.nearSigns=()=>{};g.traffic.update=()=>{};for(const v of[...g.traffic.cars,...g.traffic.parked])v.pos.set(-1500,0,1200);g.peds.update=()=>{};g.police.update=()=>{};g.hud.update=()=>{};
  let T=performance.now();const t0=T;const key=c=>{dispatchEvent(new KeyboardEvent('keydown',{code:c}));T+=50;g.tick(T,.05);dispatchEvent(new KeyboardEvent('keyup',{code:c}));T+=50;g.tick(T,.05)};
  const v=g.truck,H=[];g.events.on('crash',e=>H.push([Math.round(v.pos.x),Math.round(v.pos.z),+(e.force||0).toFixed(1),W.streetName(v.pos.x,v.pos.z)]));
  for(let leg=0;leg+1<pts.length;leg++){const[a,c]=[pts[leg],pts[leg+1]];const e=W.nearestEdge(...a);
