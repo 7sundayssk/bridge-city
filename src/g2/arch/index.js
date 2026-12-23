@@ -12,6 +12,7 @@ import SPEC from '../../../data/spec.json';
 export {facadeUniforms} from './compat.js';
 const PITCHED=new Set(['gable','hip','chateau','gambrel','shed','mansard']);
 const NOSIGN=new Set(['school','university','college','hospital','place_of_worship','library','office','hotel','apartment','viewpoint','information','social_facility','social_centre','community_centre','police','fire_station','courthouse','townhall','monument','camp_site','kindergarten','childcare','parking_space','shelter','grave_yard','recycling','prison','fountain','zoo','yes','building']);
+const HOME={house:1,garage:1,apartment:1};
 export const RANGE=[[90,300,2200],[140,520,5200],[170,650,7600]]; // lod0, lod1, far city, by quality
 export class Buildings{
   constructor(world,opt,heroIds){
@@ -45,7 +46,7 @@ export class Buildings{
   free(G){if(!G)return null;for(const m of G.parts||[]){this.group.remove(m);m.geometry.dispose()}return null}
   make(J,b){const w=this.w,lod=J.lod,g=J.g,F=frameOf(w,b),S=this.spec(b,F),clear=J.clear;g.gy=clear.gy=b.y0;g.seed=clear.seed=F.seed;const v=g.v,i=g.i,cv=clear.v,ci=clear.i,t0=performance.now(),signs=[];
     const ctx={F,world:w,season:ENV.season,rand:rng(b.i*7919+13),clear:lod?null:clear,sign:o=>signs.push(o),cover:q=>coverOf(w,b,q)};
-    const fn=Homes[S.kind]||Shops.commercial;try{const o=fn(g,b,S,lod,ctx);if(o?.lamps)J.lamps.push(...o.lamps)}catch(e){g.v=v;g.i=i;clear.v=cv;clear.i=ci;signs.length=0;const k=(e.stack||''+e).split('\n').slice(0,3).join(' ');if(!this.errs.has(k)){this.errs.set(k,b.id||b.i);console.error('building',b.id||b.i,S.kind,k)}standin(g,F,S,lod)}
+    const fn=S.kind in HOME?Homes[S.kind]:Shops.commercial;try{const o=fn(g,b,S,lod,ctx);if(o?.lamps)J.lamps.push(...o.lamps)}catch(e){g.v=v;g.i=i;clear.v=cv;clear.i=ci;signs.length=0;const k=(e.stack||''+e).split('\n').slice(0,3).join(' ');if(!this.errs.has(k)){this.errs.set(k,b.id||b.i);console.error('building',b.id||b.i,S.kind,k)}standin(g,F,S,lod)}
     if(signs.length){const q=J.c.signs||(J.c.signs=new SignSet([80,110,128][this.q]));for(const o of signs)q.place(g,o,lod)}
     this.ms[lod]+=performance.now()-t0;this.count[lod]++}
   stream(x,z,burst=1){
@@ -53,10 +54,10 @@ export class Buildings{
     if(this.job?.done&&(all||--this.job.wait<0)){this.finish(this.job);this.job=null}
     const Q=[];for(const c of this.chunks.values()){if(c.farList!==c.list){c.farList=c.list;this.far.drop(c.tile);if(c.near)c.near=this.free(c.near);if(c.far)c.far=this.free(c.far);this.show(c)} // someone took a building out
       const D=Math.hypot(Math.max(c.x-x,0,x-c.x-CELL),Math.max(c.z-z,0,z-c.z-CELL));c.D=D;if(D<R0){if(!c.near)Q.push([D-(c.far?0:400),c,0])}else if(D<R1){if(!c.far)Q.push([D+(c.near?-50:200),c,1])}
-      if(c.near&&D>R0+36&&c.far){c.near=this.free(c.near);this.show(c)}if(c.far&&!c.near&&D>R1+70){c.far=this.free(c.far);this.show(c)}if(!c.near&&!c.far&&c.signs&&D>R1+70&&this.job?.c!==c){c.signs.dispose();c.signs=null}}
+      if(c.near&&D>R0+36&&(c.far||D>R1)){c.near=this.free(c.near);this.show(c)}if(c.far&&!c.near&&D>R1+70){c.far=this.free(c.far);this.show(c)}if(!c.near&&!c.far&&c.signs&&D>R1+70&&this.job?.c!==c){c.signs.dispose();c.signs=null}}
     let ft=null,fd=1e9;for(const t of this.far.tiles.values()){const D=Math.hypot(Math.max(t.x-x,0,x-t.x-896),Math.max(t.z-z,0,z-t.z-896));if(!t.mesh&&D<R2){if(all)this.far.build(t);else if(D<fd){fd=D;ft=t}}else if(t.mesh&&D>R2+900)this.far.drop(t)}
     Q.sort((a,b)=>a[0]-b[0]);let k=0;
-    for(;;){if(!this.job){const n=Q[k++];if(!n)break;if(!n[2]&&!n[1].far&&!all&&false)continue;this.job=this.begin(n[1],n[2])}const J=this.job;while(!J.done&&performance.now()-T<lim)this.step(J);if(!J.done||(!all))break;this.finish(J);this.job=null}
+    for(;;){if(!this.job){const n=Q[k++];if(!n)break;this.job=this.begin(n[1],n[2])}const J=this.job;while(!J.done&&performance.now()-T<lim)this.step(J);if(!J.done||(!all))break;this.finish(J);this.job=null}
     if(ft&&!this.job&&performance.now()-T<lim)this.far.build(ft);
     this.todo=!!this.job||k<Q.length||!!ft}
   link(){}
