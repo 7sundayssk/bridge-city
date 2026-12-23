@@ -17,10 +17,10 @@ export function materials(){if(M)return M;const hq=ENV.quality>0;
       let tint=tn.rgb.mul(tn.rgb),snowK=a.z;if(inst){const ic=attribute('icol','vec4');tint=tint.mul(mix(vec3(1),ic.rgb,step(.5,a.w)));snowK=snowK.mul(ic.a)}
       const wear=inst?float(0):a.w.mul(wf),glow=tn.a,hag=a.y.mul(12.75).toVar(),up=smoothstep(.55,.85,ng.y).toVar();
       const right=normalize(cross(vec3(0,1,0),ng.add(vec3(1e-4,0,2e-4)))).toVar(),flat=step(.8,abs(ng.y));
-      const gp=mix(vec2(dot(pw,right),pw.y),pw.xz,flat).toVar();const g2=alb(gp.div(33).add(.37),float(L.grime)).toVar();
+      const ax=step(abs(ng.x),abs(ng.z)).toVar(),gp=mix(vec2(mix(pw.z,pw.x,ax),pw.y),pw.xz,flat).toVar();const g2=alb(gp.div(33).add(.37),float(L.grime)).toVar();
       If(lay.equal(float(L.glass)),()=>{
         if(inst){c.assign(vec3(.16,.18,.2).mul(tint));pR.assign(vec4(.06,.5,0,1))}
-        else glass({c,pE,pR,a,tint,glow,u,pw,ng,right,hag,g2})
+        else glass({c,pE,pR,a,tint,glow,u,pw,ng,right,hag,g2,ax})
       }).Else(()=>{
         const t=alb(u,lay).toVar(),n=nrm(u,select(lay.lessThan(32),lay,float(L.plain))).toVar(),g1=alb(gp.div(vec2(7.3,8.1)),float(L.grime)).toVar();
         c.assign(t.rgb.mul(mix(vec3(1),tint.mul(2),t.a)));
@@ -41,16 +41,16 @@ export function materials(){if(M)return M;const hq=ENV.quality>0;
         c.mulAssign(mix(float(1),mix(float(.86),float(.56),porous),w));rough.assign(mix(rough,mix(rough.mul(.55),float(.09),pud),w));
         pR.assign(vec4(clamp(rough,.05,1),metal,pud.mul(w).mul(.85).oneMinus(),n.a));pN.assign(nEnc(n));pE.assign(em)});
       // snow: lies on what faces up, clings in the grain, drifts against the foot of walls
-      If(U.snow.greaterThan(.5),()=>{const gs=alb(gp.div(3.1),float(L.grime)).toVar();const gl=is(lay,L.glass).oneMinus();const s=smoothstep(.40,.66,ng.y.add(gs.b.sub(.5).mul(.45))),dr=smoothstep(.40,.04,hag.add(gs.b.mul(.34))).mul(gl).mul(.9),dust=smoothstep(.62,.8,gs.a.add(g2.b.sub(.5).mul(.5))).mul(smoothstep(-.1,.25,ng.y)).mul(gl).mul(.35);
+      If(U.snow.greaterThan(.5),()=>{const gs=alb(gp.div(3.1),float(L.grime)).toVar();const gl=is(lay,L.glass).oneMinus();const s=smoothstep(.40,.66,ng.y.add(gs.b.sub(.5).mul(.45))),dh=gs.b.mul(gs.b).mul(.42).add(gs.a.mul(.06)).add(.02),dr=smoothstep(dh.add(.035),dh.sub(.03),hag).mul(gl),dust=smoothstep(.62,.8,gs.a.add(g2.b.sub(.5).mul(.5))).mul(smoothstep(-.1,.25,ng.y)).mul(gl).mul(.35);
         const sn=max(max(s,dr),dust).mul(snowK).mul(U.snow).toVar();c.assign(mix(c,vec3(.80,.845,.91).mul(gs.a.mul(.14).add(.91)),sn));pR.assign(vec4(mix(pR.x,float(.68),sn),pR.y.mul(sn.oneMinus()),pR.z.mul(sn.mul(.8).oneMinus()),mix(pR.w,float(1),sn)));pE.mulAssign(sn.oneMinus())});
       return vec4(c,1)})();
     m.roughnessNode=pR.x;m.metalnessNode=pR.y;m.normalNode=normalMap(pN,vec2(pR.z));m.aoNode=pR.w;m.emissiveNode=pE;return m};
   // a window: one box room in true metres behind the pane, curtains or blinds just inside, a street reflected in the glass
-  const glass=({c,pE,pR,a,tint,glow,u,pw,ng,right,hag,g2})=>{
+  const glass=({c,pE,pR,a,tint,glow,u,pw,ng,right,hag,g2,ax})=>{
     const sd=floor(a.w.mul(255).add(.5)).toVar(),kind=floor(sd.div(32)).toVar(),ha=hash(sd).toVar(),hb=hash(sd.add(71)).toVar(),hd=hash(sd.add(137)).toVar(),he=hash(sd.add(211)).toVar();
     const shop=max(max(is(kind,4),is(kind,5)),is(kind,6)).toVar(),work=max(is(kind,2),is(kind,3)).toVar(),home=max(shop,work).oneMinus();
-    const s=dot(pw,right),dux=vec2(dFdx(u.x),dFdy(u.x)),dvy=vec2(dFdx(u.y),dFdy(u.y));
-    const mu=dot(vec2(dFdx(s),dFdy(s)),dux).div(max(dot(dux,dux),1e-12)).toVar(),mv=dot(vec2(dFdx(pw.y),dFdy(pw.y)),dvy).div(max(dot(dvy,dvy),1e-12)).toVar(); // metres per uv, signed
+    const dux=vec2(dFdx(u.x),dFdy(u.x)),dvy=vec2(dFdx(u.y),dFdy(u.y));
+    const mu=dot(vec2(dot(dFdx(pw),right),dot(dFdy(pw),right)),dux).div(max(dot(dux,dux),1e-12)).toVar(),mv=dot(vec2(dFdx(pw.y),dFdy(pw.y)),dvy).div(max(dot(dvy,dvy),1e-12)).toVar(); // metres per uv, signed
     const ww=clamp(abs(mu),.3,30).toVar(),wh=clamp(abs(mv),.3,30).toVar(),p=vec2(u.x.sub(.5).mul(ww).mul(sign(mu)),u.y.sub(.5).mul(wh)).toVar(); // metres from the middle of the opening
     const d=pw.sub(cameraPosition).toVar(),V=normalize(d).negate().toVar(),dz=max(dot(d,ng).negate(),length(d).mul(.06)).toVar(),k=vec2(dot(d,right),d.y).div(dz).toVar(); // slope of the eye ray per metre into the room
     const W=max(ww.mul(1.12),mix(ha.mul(1.6).add(3.2),float(6),shop)).toVar(),H=max(wh.add(.35),mix(float(2.75),float(3.3),shop)).toVar(),D=mix(hb.mul(2).add(3.4),float(7),shop).toVar();
@@ -70,12 +70,12 @@ export function materials(){if(M)return M;const hq=ENV.quality>0;
     const lum=day.mul(near.mul(.16).add(.05).add(max(glow,shop.mul(.45)).mul(.22))),nt=U.night.mul(lit).mul(mix(float(1.15),float(1.7),shop)).add(U.night.mul(.006));
     const em=inside.mul(lum).add(room.mul(warm).mul(nt)).mul(tint).toVar();em.assign(mix(em,cc.mul(warm).mul(U.night.mul(lit).mul(.55)).add(cc.mul(day.mul(.02))),cov));
     // reflection: sky from the environment, the other side of the street painted in below the roof line
-    const nv=clamp(dot(V,ng),0,1),mir=a.z.oneMinus().toVar(),F=mix(mix(float(.10),float(.34),mir),float(1),pow(nv.oneMinus(),5)).toVar(),occ=float(0).toVar();
-    if(hq){const R=reflect(V.negate(),ng).toVar(),dd=float(21).div(max(dot(R,ng),.05)),hx=dot(pw.add(R.mul(dd)),right).toVar(),hy=hag.add(R.y.mul(dd)).toVar(),b=floor(hx.div(13.7)),hh=hash(b.add(floor(dot(pw,ng).div(60)).mul(13))).toVar(),top=hh.mul(hh).mul(9).add(4.2).add(hash(floor(hx.div(3.1)).add(b)).mul(.5));
+    const nv=clamp(dot(V,ng),0,1),mir=a.z.oneMinus().mul(step(.004,a.z)).toVar(),F=mix(mix(float(.10),float(.34),mir),float(1),pow(nv.oneMinus(),5)).toVar(),occ=float(0).toVar();
+    if(hq){const R=reflect(V.negate(),ng).toVar(),dd=float(21).div(max(dot(R,ng),.05)),ht=pw.add(R.mul(dd)),hx=mix(ht.z,ht.x,ax).toVar(),hy=hag.add(R.y.mul(dd)).toVar(),b=floor(hx.div(13.7)),hh=hash(b.add(floor(mix(pw.x,pw.z,ax).div(45)).mul(13))).toVar(),top=hh.mul(hh).mul(9).add(4.2).add(hash(floor(hx.div(3.1)).add(b)).mul(.5));
       const blur=dd.mul(.006).add(.05),wv=abs(sin(hx.mul(.83).add(b))).mul(1.5).add(abs(sin(hx.mul(2.1).add(b.mul(3)))).mul(.6)).add(abs(sin(hx.mul(5.7))).mul(.22)),tree=step(.66,hash(b.add(57))),tp=mix(top,top.mul(.5).add(1.6).add(wv),tree).toVar();occ.assign(smoothstep(tp.add(blur),tp.sub(blur),hy).mul(smoothstep(400,120,dd)));
       const win=smoothstep(.16,.22,abs(fract(hx.div(2.9)).sub(.5))).oneMinus().mul(smoothstep(.2,.26,abs(fract(hy.div(3.4)).sub(.55))).oneMinus()).mul(tree.oneMinus()).toVar(),sunB=clamp(dot(U.sunDir,ng).negate(),0,1).mul(2.1).mul(U.sunCol).add(vec3(.34,.38,.45)),sunG=clamp(U.sunDir.y,0,1).mul(1.9).mul(U.sunCol).add(vec3(.34,.38,.45));
       const wall=mix(mix(vec3(.21,.12,.085),vec3(.33,.28,.215),hash(b.add(9))),vec3(.075,.10,.04),tree),bc=mix(mix(wall,vec3(.07,.085,.10),win).mul(hash(b.add(31)).mul(.6).add(.55)).mul(sunB),mix(vec3(.15,.15,.148),vec3(.75,.78,.82),U.snow).mul(sunG).mul(.8),smoothstep(.12,-.05,hy)).toVar();
-      em.assign(em.mul(F.mul(.8).oneMinus()).add(bc.mul(day.add(.010)).add(vec3(1,.7,.4).mul(win.mul(step(hash(floor(hx.div(2.9)).add(floor(hy.div(3.4)).mul(7))),.35)).mul(U.night).mul(.9))).mul(occ).mul(F)))}
+      em.assign(em.mul(F.mul(.8).oneMinus()).add(bc.mul(day.add(.010)).add(vec3(1,.7,.4).mul(win.mul(step(hash(floor(hx.div(2.9)).add(floor(hy.div(3.4)).mul(7))),.35)).mul(U.night).mul(.4))).mul(occ).mul(F)))}
     const dust=g2.b.mul(.05).add(.02).add(smoothstep(.06,.0,min(min(u.x,u.x.oneMinus()).mul(ww),min(u.y,u.y.oneMinus()).mul(wh))).mul(.05));
     c.assign(mix(mix(vec3(.095,.10,.105),vec3(.42,.44,.46).mul(tint),mir),cc.mul(.60),cov).add(dust.mul(.25)));
     pE.assign(em);pR.assign(vec4(g2.a.mul(.03).add(.035),mix(float(.94),float(.04),cov),0,max(occ.mul(.97).oneMinus(),cov.mul(.8))))};

@@ -1,6 +1,6 @@
 // Growing mesh builder for everything static. Every vertex carries: uv (in tiles), tint = sqrt colour + glow, aux = (layer, height above ground, snow catch, seed or wear).
 //   const g=new Geo();g.gy=groundY;g.m(L.brick_red,hex('#7a4030'));g.q(a,b,c,d,out,0,0,widthM,heightM);mesh=new THREE.Mesh(g.build(),M.arch)
-// brush: g.m(layer,[r,g,b] LINEAR,glow 0..1,snow 0..1). glow: lamps and lit signs; on L.glass 1 = this room is always lit.
+// brush: g.m(layer,[r,g,b] LINEAR,glow 0..1,snow 0..1). glow: lamps and lit signs; on L.glass 1 = this room is always lit. On L.glass `snow` means something else: 1 (or exactly 0) = ordinary clear window, .65 = slightly mirrored office glass, .2 = mirror tower.
 //   g.seed 0..1: windows (which room, curtains, lit or not; use Geo.room()). In geometry for M.inst: seed 1 = this part takes the per-instance colour `icol`.
 //   g.wear 0..1: rain streaks and dirt on the next wall pieces, strongest at the TOP edge of each quad. Set it for the wall right under a window sill, a parapet cap or a sign, then back to 0.
 //   g.gy: ground height under the thing, needed for the dirt line and snow drift at the foot of walls.
