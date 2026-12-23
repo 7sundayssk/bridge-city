@@ -2,7 +2,7 @@
 // Nothing here recompiles when the hour changes: everything is a uniform, one 3D table (air.js) or a picture that is repainted a tile at a time and cross-faded.
 // new Sky(scene,renderer,opt,engine): set(hour) about once a second, update(p,time) every frame, dispose().
 import * as THREE from 'three/webgpu';
-import {Fn,If,Loop,Break,output,positionWorld,positionLocal,positionWorldDirection,cameraPosition,vec2,vec3,vec4,float,int,mix,smoothstep,mx_noise_float,time,uv,uniform,texture,texture3D,cubeTexture,abs,max,min,pow,clamp,dot,normalize,fract,floor,sin,exp,length,asin,acos,atan,sqrt,step,hash,screenCoordinate} from 'three/tsl';
+import {Fn,If,Loop,Break,output,positionWorld,positionLocal,positionWorldDirection,cameraPosition,vec2,vec3,vec4,float,int,mix,smoothstep,mx_noise_float,time,uv,uniform,texture,texture3D,cubeTexture,abs,max,min,pow,clamp,dot,normalize,fract,floor,sin,exp,length,asin,acos,atan,sqrt,step,screenCoordinate,interleavedGradientNoise} from 'three/tsl';
 import {Air,SUN_EL,rung} from './air.js';
 import {U,ENV} from './env.js';
 const RAD=Math.PI/180,RG=6360,LAT=52.13*RAD,NOON=13.1,C3=()=>new THREE.Color(0,0,0),V3=()=>new THREE.Vector3(),cl=v=>v<0?0:v>1?1:v,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},lum=c=>c[0]*.2126+c[1]*.7152+c[2]*.0722;
@@ -12,34 +12,34 @@ const AT=[-14,-8,-5,-2.5,-.6,2.5,7,14,28,50];
 const LOOK={summer:{
   lum:[.0005,.007,.030,.075,.118,.155,.200,.240,.275,.285], // how bright the clear sky is on average
   I:[0,0,0,0,.35,6.6,10.8,10.4,8.8,7.9],                     // sunlight
-  tint:[[1,.4,.2],[1,.4,.2],[1,.4,.2],[1,.38,.18],[1,.42,.18],[1,.56,.27],[1,.70,.42],[1,.82,.60],[1,.90,.76],[1,.93,.82]],
-  low:[0,0,0,.15,2.2,8.6,11,10.6,9,8],                         // sunlight on low clouds, and on the high ice clouds, which keep it longer
-  lowT:[[1,.4,.4],[1,.4,.4],[1,.40,.42],[1,.38,.36],[1,.44,.26],[1,.58,.33],[1,.74,.50],[1,.86,.70],[1,.94,.84],[1,.96,.90]],
-  high:[0,0,.12,2.3,5.6,8.8,10,9.6,8.6,8],
-  highT:[[1,.4,.5],[.9,.38,.52],[1,.36,.46],[1,.40,.36],[1,.52,.34],[1,.68,.46],[1,.80,.62],[1,.90,.78],[1,.96,.90],[1,.98,.94]],
-  env:[1.5,1.35,1.05,.86,.76,.66,.60,.60,.62,.62],
-  exposure:[1.42,1.46,1.44,1.30,1.14,.98,.92,.89,.86,.84],
+  tint:[[1,.4,.2],[1,.4,.2],[1,.4,.2],[1,.34,.14],[1,.38,.14],[1,.52,.22],[1,.66,.35],[1,.80,.55],[1,.89,.74],[1,.93,.82]],
+  low:[0,0,0,.15,1.9,5.8,8,9,8.6,8],                         // sunlight on low clouds, and on the high ice clouds, which keep it longer
+  lowT:[[1,.4,.4],[1,.4,.4],[1,.40,.42],[1,.38,.36],[1,.42,.22],[1,.52,.26],[1,.67,.40],[1,.83,.64],[1,.93,.82],[1,.96,.90]],
+  high:[0,0,.12,2.1,4.6,6.6,7.8,8.6,8.4,8],
+  highT:[[1,.4,.5],[.9,.38,.52],[1,.36,.46],[1,.40,.36],[1,.46,.28],[1,.60,.36],[1,.73,.50],[1,.87,.72],[1,.96,.90],[1,.98,.94]],
+  env:[2.1,1.9,1.7,1.22,1.12,1.02,.92,.84,.80,.78],
+  exposure:[1.55,1.55,1.48,1.32,1.16,1.0,.93,.89,.86,.84],
   contrast:[1.07,1.06,1.05,1.05,1.05,1.06,1.06,1.06,1.06,1.06],
   sat:[1.06,1.08,1.10,1.09,1.07,1.05,1.03,1.03,1.03,1.03],
   lo:[[.88,.97,1.17],[.89,.97,1.17],[.90,.97,1.16],[.92,.97,1.13],[.93,.98,1.11],[.93,.99,1.10],[.93,.99,1.10],[.94,.99,1.09],[.95,1,1.08],[.95,1,1.08]],
   hi:[[1.05,1,.94],[1.04,1,.96],[1.03,.99,1],[1.03,.99,.99],[1.04,1,.95],[1.04,1,.94],[1.03,1,.95],[1.03,1,.96],[1.03,1,.96],[1.03,1,.96]],
   bloom:[.15,.15,.13,.11,.10,.085,.075,.065,.06,.06],bloomT:[1.5,1.5,1.6,1.9,2.2,2.5,2.6,2.8,3,3],
-  shaft:[0,0,0,.05,.22,.42,.42,.38,.34,.30],flare:[0,0,0,0,.5,1,1,.85,.65,.55],key:[.13,.14,.16,.20,.23,.25,.26,.28,.30,.30],
+  shaft:[0,0,0,.05,.22,.42,.42,.38,.34,.30],flare:[0,0,0,0,.5,1,1,.85,.65,.55],key:[.035,.05,.085,.15,.20,.24,.26,.28,.30,.30],
   fog:[1.4,1.4,1.4,1.4,1.45,1.5,1.4,1.2,1.0,.95],H:[140,140,150,160,170,170,170,180,195,200],mist:[2.2,2.2,2.2,2.0,1.8,1.6,1.2,.6,.1,0]},
  winter:{
   lum:[.0006,.009,.036,.085,.130,.175,.225,.275,.30,.30],
   I:[0,0,0,0,.35,6.2,9.6,8.6,7.8,7.6],
   tint:[[1,.4,.2],[1,.4,.2],[1,.4,.2],[1,.38,.18],[1,.42,.20],[1,.60,.33],[1,.76,.53],[1,.89,.75],[1,.92,.80],[1,.92,.80]],
-  low:[0,0,0,.15,2.2,8.2,10,9,8,8],lowT:[[1,.4,.4],[1,.4,.4],[1,.40,.44],[1,.40,.40],[1,.46,.30],[1,.62,.40],[1,.80,.60],[1,.92,.80],[1,.95,.86],[1,.95,.86]],
-  high:[0,0,.12,2.3,5.6,8.4,9.4,8.8,8,8],highT:[[1,.4,.5],[.9,.38,.54],[1,.38,.48],[1,.42,.40],[1,.54,.38],[1,.70,.50],[1,.84,.68],[1,.94,.86],[1,.96,.9],[1,.96,.9]],
-  env:[1.05,1.0,.86,.72,.64,.57,.53,.52,.52,.52],
-  exposure:[1.28,1.32,1.28,1.14,1.0,.86,.78,.72,.70,.70],
+  low:[0,0,0,.15,1.9,5.6,7.4,8,8,8],lowT:[[1,.4,.4],[1,.4,.4],[1,.40,.44],[1,.40,.40],[1,.46,.30],[1,.62,.40],[1,.80,.60],[1,.92,.80],[1,.95,.86],[1,.95,.86]],
+  high:[0,0,.12,2.1,4.6,6.4,7.4,8,8,8],highT:[[1,.4,.5],[.9,.38,.54],[1,.38,.48],[1,.42,.40],[1,.54,.38],[1,.70,.50],[1,.84,.68],[1,.94,.86],[1,.96,.9],[1,.96,.9]],
+  env:[1.6,1.6,1.5,.92,.84,.76,.72,.70,.68,.68],
+  exposure:[1.4,1.42,1.36,1.18,1.0,.86,.78,.72,.70,.70],
   contrast:[1.08,1.07,1.06,1.06,1.06,1.07,1.07,1.08,1.08,1.08],
   sat:[1.08,1.10,1.11,1.10,1.08,1.05,1.05,1.06,1.06,1.06],
   lo:[[.86,.97,1.20],[.87,.97,1.19],[.88,.97,1.18],[.90,.97,1.16],[.90,.98,1.15],[.90,.98,1.14],[.91,.98,1.13],[.93,.99,1.10],[.93,.99,1.10],[.93,.99,1.10]],
   hi:[[1.04,1,.95],[1.03,1,.98],[1.02,.99,1.01],[1.03,.99,1],[1.03,1,.97],[1.02,1,.97],[1.02,1,.97],[1.02,1,.98],[1.02,1,.98],[1.02,1,.98]],
   bloom:[.15,.15,.13,.11,.10,.085,.075,.06,.06,.06],bloomT:[1.5,1.5,1.6,1.9,2.2,2.5,2.6,2.9,3,3],
-  shaft:[0,0,0,.05,.22,.40,.40,.35,.3,.3],flare:[0,0,0,0,.5,1,1,.75,.7,.7],key:[.16,.17,.19,.24,.29,.33,.36,.41,.42,.42],
+  shaft:[0,0,0,.05,.22,.40,.40,.35,.3,.3],flare:[0,0,0,0,.5,1,1,.75,.7,.7],key:[.05,.07,.11,.19,.27,.33,.36,.41,.42,.42],
   fog:[1.6,1.6,1.6,1.6,1.6,1.65,1.5,1.1,1,1],H:[120,120,125,130,140,150,150,160,160,160],mist:[3,3,3,3,3,3.2,2.4,1,.8,.8]}};
 const NUM=['lum','I','low','high','env','exposure','contrast','sat','bloom','bloomT','shaft','flare','key','fog','H','mist'],VEC=['tint','lowT','highT','lo','hi'];
 function look(T,e,o){let i=0;const n=AT.length-2;while(i<n&&AT[i+1]<e)i++;const f=cl((e-AT[i])/(AT[i+1]-AT[i])),g=1-f;for(const k of NUM)o[k]=T[k][i]*g+T[k][i+1]*f;for(const k of VEC){const a=T[k][i],b=T[k][i+1],d=o[k];d[0]=a[0]*g+b[0]*f;d[1]=a[1]*g+b[1]*f;d[2]=a[2]*g+b[2]*f}return o}
@@ -55,13 +55,13 @@ const domeDir=()=>{const q=uv(),az=q.x.sub(.5).mul(Math.PI*2),el=pow(q.y,1.5).mu
 function clouds(steps,ls,u){const {S,cover,alto,cirrus,W,base,top}=u;
   const alt=p=>p.y.add(dot(p.xz,p.xz).div(2*RG)),n=p=>mx_noise_float(p);
   const mass=p=>{const x=p.xz.add(W);return n(vec3(x.mul(.11),3.1)).mul(.80).add(n(vec3(x.mul(.33),7.7)).mul(.36)).add(cover.sub(.42))};
-  const dens=(p,m0,fine)=>{const h=alt(p).sub(base).div(top.sub(base)).toVar(),x=vec3(p.x.add(W.x),p.y,p.z.add(W.y)).toVar(),core=m0.add(n(x.mul(1.05)).mul(.30)).toVar(),d=core.toVar();if(fine)d.addAssign(abs(n(x.mul(vec3(2.4,2.8,2.4)))).sub(.18).mul(.58).add(abs(n(x.mul(5.6))).sub(.18).mul(.34)).add(abs(n(x.mul(12.5))).sub(.18).mul(.18)));
+  const dens=(p,m0,fine,dt)=>{const h=alt(p).sub(base).div(top.sub(base)).toVar(),x=vec3(p.x.add(W.x),p.y,p.z.add(W.y)).toVar(),core=m0.add(n(x.mul(1.05)).mul(.30)).toVar(),d=core.toVar();if(fine)d.addAssign(abs(n(x.mul(vec3(2.4,2.8,2.4)))).sub(.18).mul(.58).add(abs(n(x.mul(5.6))).sub(.18).mul(.34).mul(smoothstep(.30,.09,dt))).add(abs(n(x.mul(12.5))).sub(.18).mul(.18).mul(smoothstep(.13,.04,dt))));
     d.subAssign(pow(max(h,0),1.4).mul(.60));return clamp(d.mul(6),0,1).mul(smoothstep(-.10,.14,core)).mul(smoothstep(0,.09,h)).mul(smoothstep(1,.8,h))};
   const m=new THREE.NodeMaterial();m.fragmentNode=Fn(()=>{const d=domeDir().toVar(),mu=dot(d,S).toVar();
-    const t0=shell(d,base).toVar(),t1=min(shell(d,top),t0.add(14)).toVar(),dt=t1.sub(t0).div(steps).toVar(),t=t0.add(dt.mul(hash(screenCoordinate.x.add(screenCoordinate.y.mul(4096))))).toVar(),Tr=float(1).toVar(),lo=float(0).toVar(),hi=float(0).toVar(),am=float(0).toVar();
+    const t0=shell(d,base).toVar(),t1=min(shell(d,top),t0.add(14)).toVar(),dt=t1.sub(t0).div(steps).toVar(),t=t0.add(dt.mul(interleavedGradientNoise(screenCoordinate.xy))).toVar(),Tr=float(1).toVar(),lo=float(0).toVar(),hi=float(0).toVar(),am=float(0).toVar();
     const p1=min(hg(mu,.72),.5).mul(.6).add(hg(mu,-.25).mul(.4)).toVar(),p2=hg(mu,.42).mul(.65).add(hg(mu,-.15).mul(.35)).toVar(),p3=float(.0796);
-    Loop({start:int(0),end:int(steps),type:'int',condition:'<'},()=>{const p=d.mul(t).toVar(),m0=mass(p).toVar(),de=float(0).toVar();If(m0.greaterThan(-.62),()=>{de.assign(dens(p,m0,true))});
-      If(de.greaterThan(.004),()=>{const od=float(0).toVar();let x=.05,a=0;for(let i=0;i<ls;i++){const q=p.add(S.mul(a+x*.5)).toVar();od.addAssign(dens(q,mass(q),i<1).mul(x));a+=x;x*=1.75}
+    Loop({start:int(0),end:int(steps),type:'int',condition:'<'},()=>{const p=d.mul(t).toVar(),m0=mass(p).toVar(),de=float(0).toVar();If(m0.greaterThan(-.62),()=>{de.assign(dens(p,m0,true,dt))});
+      If(de.greaterThan(.004),()=>{const od=float(0).toVar();let x=.05,a=0;for(let i=0;i<ls;i++){const q=p.add(S.mul(a+x*.5)).toVar();od.addAssign(dens(q,mass(q),i<1,dt).mul(x));a+=x;x*=1.75}
         const h=clamp(alt(p).sub(base).div(top.sub(base)),0,1),sg=de.mul(20),o=od.mul(20).toVar();
         const sc=p1.mul(exp(o.negate())).add(p2.mul(exp(o.mul(-.35))).mul(.62)).add(p3.mul(exp(o.mul(-.11))).mul(.46)).mul(float(1).sub(exp(sg.mul(-.45).sub(.25)).mul(.55)));
         const a2=exp(sg.mul(dt).negate()).toVar(),w=Tr.mul(a2.oneMinus()).toVar();lo.addAssign(sc.mul(w));am.addAssign(h.mul(.75).add(.55).mul(w));Tr.mulAssign(a2)});
@@ -72,7 +72,7 @@ function clouds(steps,ls,u){const {S,cover,alto,cirrus,W,base,top}=u;
     // high ice cloud, combed by the wind
     layer(9,p=>{const c0=Math.cos(.6),s0=Math.sin(.6),r=vec2(p.x.mul(c0).add(p.y.mul(s0)),p.y.mul(c0).sub(p.x.mul(s0))).toVar(),w=n(vec3(r.mul(.05),2)).mul(5).toVar(),f=n(vec3(r.x.mul(.035),r.y.add(w).mul(.16),1)).mul(.6).add(n(vec3(r.x.mul(.09),r.y.add(w).mul(.45),3)).mul(.34)).add(n(vec3(r.x.mul(.22),r.y.add(w).mul(1.3),5)).mul(.2)).add(n(vec3(r.x.mul(.6),r.y.add(w).mul(3.1),8)).mul(.1)),mask=smoothstep(-.25,.45,n(vec3(r.mul(.022),6)));return[smoothstep(.0,.62,f).mul(mask).mul(cirrus).mul(.8),hg(mu,.6).mul(1.5).add(.10),float(.45)]});
     return vec4(lo,hi,am,Tr)})();return m}
-const stars=(d,T)=>{let c=vec3(0);for(const[f,th,b]of[[95,.955,1.5],[170,.93,.55]]){const p=d.mul(f),i=floor(p),h=fract(sin(dot(i,vec3(127.1,311.7,74.7))).mul(43758.5453)),h2=fract(h.mul(57.31)),h3=fract(h.mul(913.7)),o=vec3(h2,h3,fract(h2.mul(31.7))).sub(.5).mul(.5),r=length(fract(p).sub(.5).sub(o)),tw=sin(T.mul(h2.mul(3).add(1.5)).add(h3.mul(40))).mul(.22).add(.78);c=c.add(mix(vec3(.65,.78,1),vec3(1,.86,.68),h3.mul(h3)).mul(smoothstep(f*.0021,f*.0005,r).mul(step(th,h)).mul(pow(h2,3).mul(b*2.2).add(b*.22)).mul(tw)))}
+const stars=(d,T)=>{let c=vec3(0);for(const[f,th,b]of[[120,.972,1.0],[210,.945,.42]]){const p=d.mul(f),i=floor(p),h=fract(sin(dot(i,vec3(127.1,311.7,74.7))).mul(43758.5453)),h2=fract(h.mul(57.31)),h3=fract(h.mul(913.7)),o=vec3(h2,h3,fract(h2.mul(31.7))).sub(.5).mul(.5),r=length(fract(p).sub(.5).sub(o)),tw=sin(T.mul(h2.mul(3).add(1.5)).add(h3.mul(40))).mul(.22).add(.78);c=c.add(mix(vec3(.65,.78,1),vec3(1,.86,.68),h3.mul(h3)).mul(smoothstep(f*.00165,f*.0004,r).mul(step(th,h)).mul(pow(h2,6).mul(b*2.6).add(b*.12)).mul(tw)))}
   const mw=dot(d,normalize(vec3(.55,.35,-.75))),band=exp(mw.mul(mw).mul(-26)),dust=mx_noise_float(d.mul(5)).mul(.5).add(mx_noise_float(d.mul(13)).mul(.3)).add(.45);return c.add(vec3(.018,.021,.031).mul(band).mul(max(dust,0)))};
 // curtains of light: a stack of thin sheets, green at the hem, violet above. North side first, as seen from the city
 const aurora=(d0,Q,T)=>Fn(()=>{const d=d0.toVar(),c=vec3(0).toVar();If(d.y.greaterThan(.015),()=>{const N=[14,22,32][Q],iy=float(1).div(d.y.add(.16)).toVar();
@@ -108,13 +108,13 @@ export class Sky{
     // --- air table, with the brightness of each rung set by the look and a painter's touch near sunset
     const air=this.air=new Air({turb:W?.75:1.05,snow:W?1:0}),{NU,NV,NE,A,B}=air,tmp={};this.mean=[];
     for(let n=0;n<NE;n++){const e=SUN_EL[n],g=Math.exp(-(((e-4)/7)**2)),bv=Math.exp(-(((e+2.2)/2.4)**2));
-      for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const o=((n*NV+j)*NU+i)*3,l=(B[o]+B[o+1]+B[o+2])/3*1.15,low=Math.exp(-j/18)*g,v=Math.exp(-(((j/NV-.30)/.13)**2))*ss(.45,.8,i/NU)*bv;for(let q=0;q<3;q++){B[o+q]+=(l*[1.35,.80,.42][q]-B[o+q])*.62*g;A[o+q]*=(1+([1.16,.93,.88][q]-1)*low)*(1+([1.75,.98,1.18][q]-1)*v)}}
+      for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const o=((n*NV+j)*NU+i)*3,l=(B[o]+B[o+1]+B[o+2])/3*1.15,low=Math.exp(-j/18)*g,blue=ss(5,14,e),v=Math.exp(-(((j/NV-.30)/.13)**2))*ss(.45,.8,i/NU)*bv;for(let q=0;q<3;q++){B[o+q]+=(l*[1.35,.62,.20][q]-B[o+q])*.86*g;A[o+q]*=(1+([1.20,.88,.66][q]-1)*low)*(1+([1.75,.98,1.18][q]-1)*v)*(1+((W?[.82,.95,1.12]:[.88,.97,1.08])[q]-1)*blue)}}
       for(let k=0;k<NUM.length;k++)tmp[NUM[k]]=0;const m=air.mean(n,e),K=look(this.T,e,{...this.K,...tmp}),s=K.lum/Math.max(lum(m),1e-6);for(let i=n*NV*NU*3;i<(n+1)*NV*NU*3;i++){A[i]*=s;B[i]*=s}this.mean.push(m.map(v=>v*s))}
     const d=new Uint16Array(NU*2*NV*NE*4),H=THREE.DataUtils.toHalfFloat;for(let n=0;n<NE;n++)for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const o=((n*NV+j)*NU+i)*3,a=((n*NV+j)*NU*2+i)*4,b=a+NU*4;for(let q=0;q<3;q++){d[a+q]=H(A[o+q]);d[b+q]=H(B[o+q])}d[a+3]=d[b+3]=15360}
     const t3=this.tab=new THREE.Data3DTexture(d,NU*2,NV,NE);t3.format=THREE.RGBAFormat;t3.type=THREE.HalfFloatType;t3.minFilter=t3.magFilter=THREE.LinearFilter;t3.wrapS=t3.wrapT=t3.wrapR=THREE.ClampToEdgeWrapping;t3.needsUpdate=true;this.own.push(t3);
     // --- everything the shaders follow
     const c=()=>uniform(C3()),v=()=>uniform(V3()),f=(x=0)=>uniform(x);
-    const g=this.g={sun:v(),moon:v(),key:v(),sh:uniform(new THREE.Vector2(1,0)),z:f(),ns:f(),tint:c(),disc:f(),moonC:c(),city:c(),mGlow:c(),low:c(),high:c(),amb:c(),fA:c(),fS:c(),fT:c(),fM:c(),fk:f(1e-4),H:f(200),mist:f(),envK:f(1),envT:c(),gnd:c(),aur:f(),star:uniform(new THREE.Matrix3()),oA:uniform(new THREE.Vector2()),oB:uniform(new THREE.Vector2()),mixB:f(0),T:f()};
+    const g=this.g={sun:v(),moon:v(),key:v(),sh:uniform(new THREE.Vector2(1,0)),z:f(),ns:f(),tint:c(),disc:f(),moonC:c(),city:c(),mGlow:c(),low:c(),high:c(),amb:c(),fA:c(),fS:c(),fT:c(),fM:c(),fk:f(1e-4),H:f(200),mist:f(),envK:f(1),envS:f(1),gnd:c(),wall:c(),shade:c(),aur:f(),star:uniform(new THREE.Matrix3()),oA:uniform(new THREE.Vector2()),oB:uniform(new THREE.Vector2()),mixB:f(0),T:f()};
     const zc=g.z.add(.5).div(NE),NZ=[.0024,.0052,.0155],NH=[.0085,.0165,.040];this.NZ=NZ;this.NH=NH;
     const skyL=d=>{const h=normalize(d.xz.add(vec2(1e-5,0))),x=acos(clamp(dot(h,g.sh),-1,1)).div(Math.PI).mul(NU-1).add(.5).div(2*NU),y=sqrt(asin(clamp(d.y,0,1)).div(Math.PI/2)).mul(NV-1).add(.5).div(NV),m=dot(d,g.sun);return texture3D(t3,vec3(x,y,zc)).level(0).rgb.mul(m.mul(m).add(1).mul(.0596831)).add(texture3D(t3,vec3(x.add(.5),y,zc)).level(0).rgb.mul(min(hg(m,.76),.8).mul(.55)))};
     // the dark sky: deep blue, a soft ring of moonlight, the city's own glow low down
@@ -123,7 +123,7 @@ export class Sky{
     // --- cloud pictures: one shown, one being painted
     const pic=(w,h)=>{const rt=new THREE.RenderTarget(w,h,{type:THREE.HalfFloatType,depthBuffer:false});rt.texture.wrapS=THREE.RepeatWrapping;rt.texture.minFilter=rt.texture.magFilter=THREE.LinearFilter;this.own.push(rt);return rt};
     const w=[1024,2304,3072][Q],h=[256,576,768][Q];this.pA=pic(w,h);this.pB=pic(w,h);const cu=this.cu={S:v(),cover:f(.3),alto:f(.2),cirrus:f(.5),W:uniform(new THREE.Vector2()),base:f(W?1.15:1.35),top:f(W?2.7:3.5)};
-    this.cm=clouds([26,44,56][Q],[3,4,5][Q],cu);this.own.push(this.cm);const tA=this.tA=texture(this.pA.texture),tB=this.tB=texture(this.pB.texture),tE=this.tE=texture(this.pA.texture);
+    this.cm=clouds([28,52,76][Q],[3,4,5][Q],cu);this.own.push(this.cm);const tA=this.tA=texture(this.pA.texture),tB=this.tB=texture(this.pB.texture),tE=this.tE=texture(this.pA.texture);
     this.ar=pic([512,1024,1536][Q],[128,192,256][Q]);this.am=new THREE.NodeMaterial();this.aT=f(12);this.am.fragmentNode=vec4(aurora(domeDir(),Q,this.aT),1);this.own.push(this.am);const aT=texture(this.ar.texture);
     const dome=env=>{const m=new THREE.MeshBasicNodeMaterial({side:THREE.BackSide,depthWrite:false,fog:false});
       m.colorNode=Fn(()=>{const d=(env?normalize(positionLocal):normalize(positionWorld.sub(cameraPosition))).toVar(),up=max(d.y,0).toVar(),du=vec3(d.x,up,d.z),mu=dot(d,g.sun).toVar(),c=skyL(du).toVar(),air0=float(1).toVar();
@@ -137,7 +137,8 @@ export class Sky{
         c.assign(c.mul(q.a).add(g.low.mul(q.r).add(g.high.mul(q.g)).add(g.amb.mul(q.b)).mul(far)).add(c.mul(al).mul(far.oneMinus())));
         // haze lies on the horizon; below it there is only haze
         c.assign(mix(c,hazeCol(d),exp(up.mul(-22)).mul(mix(float(.70),float(.5),g.ns)).max(step(d.y,0))));
-        return env?min(c.mul(g.envK),vec3(18)).mul(g.envT):c})();
+        if(env){const lit=dot(normalize(d.xz.add(vec2(1e-5,0))),g.key.xz).negate().max(0).mul(.85).add(.10);c.assign(mix(c,g.wall.mul(lit).add(g.shade),smoothstep(.42,.10,up).mul(.55)))}
+        if(env){const l=dot(c,vec3(.2126,.7152,.0722));c.assign(min(mix(vec3(l),c,g.envS).mul(g.envK),vec3(18)))}return c})();
       const ge=new THREE.SphereGeometry(1,48,32),k=new THREE.Mesh(ge,m);k.scale.setScalar(7000);k.frustumCulled=false;k.renderOrder=900;this.own.push(ge,m);return k};
     this.dome=dome(false);this.dome.name='sky';this.mat=this.dome.material;scene.add(this.dome);
     const es=this.es=new THREE.Scene();es.add(dome(true));const gg=new THREE.CircleGeometry(6000,40).rotateX(-Math.PI/2),gm=new THREE.MeshBasicNodeMaterial({fog:false});gm.colorNode=g.gnd.mul(g.envK);const gd=new THREE.Mesh(gg,gm);gd.position.y=-12;es.add(gd);this.own.push(gg,gm);
@@ -153,7 +154,7 @@ export class Sky{
   compute(){const h=this.h,W=this.winter,K=this.K,g=this.g,U0=this.u,e=this.el=path((W?-23.2:21)*RAD,(h-NOON)*15*RAD,this.dir),me=path((W?20:3)*RAD,(h-(W?.6:1))*15*RAD,this.moon);look(this.T,e,K);
     const n=this.night=1-ss(-9,1,e),ns=1-ss(-11,-2.5,e),am=h<12?1:0;this.gold=Math.exp(-(((e-3)/8.5)**2))*(1-n);
     // the light: the sun until it is well down, then the moon. Both are out between, so nothing jumps
-    const byMoon=e<-3.2,L=this.lightDir.copy(byMoon?this.moon:this.dir);if(L.y<.02){L.y=.02;L.normalize()}const mI=(W?.62:.78)*ss(-4,-9,e)*ss(1,14,me),I=byMoon?mI:K.I;
+    const byMoon=e<-3.2,L=this.lightDir.copy(byMoon?this.moon:this.dir);if(L.y<.02){L.y=.02;L.normalize()}const mI=(W?1.0:1.35)*ss(-4,-9,e)*ss(1,14,me),I=byMoon?mI:K.I;
     if(byMoon)this.key.setRGB(.52,.69,1);else this.key.setRGB(...K.tint);if(am&&!byMoon){this.key.g+=(1-this.key.g)*.10;this.key.b+=(1-this.key.b)*.12}
     g.sun.value.copy(this.dir);g.moon.value.copy(this.moon);g.key.value.copy(L);const sl=Math.hypot(this.dir.x,this.dir.z)||1;g.sh.value.set(this.dir.x/sl,this.dir.z/sl);const z=g.z.value=rung(e);g.ns.value=ns;g.tint.value.setRGB(...K.tint);g.disc.value=70*ss(-1.2,1.5,e);
     // stars wheel around the pole
@@ -161,19 +162,20 @@ export class Sky{
     const mv=ss(-1,10,me);g.moonC.value.setRGB(.35*mv,.5*mv,.8*mv).multiplyScalar(ns);g.mGlow.value.setRGB(.010,.016,.030).multiplyScalar(mv);g.city.value.setRGB(.052,.034,.021).multiplyScalar(W?1.35:1);
     // mean sky light, by day from the table and by night from the dark sky
     const i=Math.min(this.mean.length-2,z|0),f=z-i,mA=this.mean[i],mB=this.mean[i+1],avg=this.avg||(this.avg=[0,0,0]),nm=[.0075,.0118,.0255];for(let k=0;k<3;k++)avg[k]=mA[k]*(1-f)+mB[k]*f+nm[k]*ns;
-    const lo=g.low.value.setRGB(...K.lowT).multiplyScalar(K.low),hi=g.high.value.setRGB(...K.highT).multiplyScalar(K.high);if(byMoon){const m=mI*.75;lo.r+=.52*m;lo.g+=.69*m;lo.b+=m;hi.r+=.52*m*1.2;hi.g+=.69*m*1.2;hi.b+=m*1.2}
+    const lo=g.low.value.setRGB(...K.lowT).multiplyScalar(K.low),hi=g.high.value.setRGB(...K.highT).multiplyScalar(K.high);if(byMoon){const m=mI*.42;lo.r+=.52*m;lo.g+=.69*m;lo.b+=m;hi.r+=.52*m*1.2;hi.g+=.69*m*1.2;hi.b+=m*1.2}
     // cloud undersides catch the street lights
     g.amb.value.setRGB(avg[0]+.010*ns,avg[1]+.006*ns,avg[2]+.002*ns);
     // haze colours, read off the sky just above the horizon
     const o=this._o||(this._o=[0,0,0]),b=this._b||(this._b=[0,0,0]),hz=(c,az,k)=>{this.air.at(4*RAD,az,z,e,o);this.air.at(9*RAD,az,z,e,b);const v=c.value,N=this.NH,Y=g.city.value;v.setRGB((o[0]*.55+b[0]*.45)*k+(N[0]*.8+Y.r*.55)*ns,(o[1]*.55+b[1]*.45)*k+(N[1]*.8+Y.g*.55)*ns,(o[2]*.55+b[2]*.45)*k+(N[2]*.8+Y.b*.55)*ns)};
-    hz(g.fA,Math.PI,.92);hz(g.fS,Math.PI/2,.90);hz(g.fT,48*RAD,.82);g.fM.value.copy(this.key).multiplyScalar(I*(byMoon?.01:.055));
+    hz(g.fA,Math.PI,.92);hz(g.fS,Math.PI/2,.90);hz(g.fT,(48-26*this.gold)*RAD,.82);g.fM.value.copy(this.key).multiplyScalar(I*(byMoon?.01:.055));
     const mist=K.mist*(am&&e<16?1.7:1);g.fk.value=K.fog*1e-4;g.H.value=K.H;g.mist.value=mist*1e-4;
     // light on the ground for the sky-light picture
     const sy=Math.max(0,L.y),al=W?[.78,.81,.87]:[.16,.16,.11],G=g.gnd.value;G.setRGB(al[0]*(I*sy*this.key.r/Math.PI*.7+avg[0]*.7),al[1]*(I*sy*this.key.g/Math.PI*.7+avg[1]*.7),al[2]*(I*sy*this.key.b/Math.PI*.7+avg[2]*.7));
-    g.envT.value.setRGB(1-.2*(1-n),1-.03*(1-n),1+.28*(1-n));this.lumN=Math.max(lum(avg),.004);this.scene.environmentIntensity=K.env*this.lumN;
+    const wl=I/Math.PI*.42;g.wall.value.setRGB(wl*this.key.r,wl*this.key.g*.86,wl*this.key.b*.72);g.shade.value.setRGB(avg[0]*.42+.012*ns,avg[1]*.38+.007*ns,avg[2]*.34+.003*ns);
+    g.envS.value=1-.42*ss(2,16,e);this.lumN=Math.max(lum(avg),.004);this.scene.environmentIntensity=K.env*this.lumN;
     g.aur.value=ns*(W?1:.42)*(.55+.45*Math.sin(h*2.1+1))*ss(-7,-12,e);
     // weather through the day: high feathers in the morning, fair-weather cumulus after noon, clearing at dusk
-    const cu=this.cu,pm=ss(9.5,14.5,h)*(1-ss(18.5,22,h));this.cov=W?.20+.07*pm-.12*ns:.19+.12*pm-.10*ns;this.cir=W?.62+.2*this.gold:.50+.4*this.gold;this.alt=W?.2+.3*this.gold:.14+.38*this.gold;
+    const cu=this.cu,pm=ss(9.5,14.5,h)*(1-ss(18.5,22,h));this.cov=W?.18+.06*pm-.10*ns:.17+.10*pm-.09*ns;this.cir=W?.62+.2*this.gold:.50+.4*this.gold;this.alt=W?.2+.3*this.gold:.14+.38*this.gold;
     const E=this.engine;E.sunLight(L,this.key,I);K.night=n>.5;K.winter=W;E.setLook(K);
     U.night.value=n;U.sunDir.value.copy(L);U.sunCol.value.copy(this.key).multiplyScalar(Math.min(1.3,I/8));
     U0.uNight.value=n;this.air.at(1.45,0,z,e,o);U0.uZen.value.setRGB(o[0]+this.NZ[0]*ns,o[1]+this.NZ[1]*ns,o[2]+this.NZ[2]*ns);U0.uHor.value.copy(g.fS.value);U0.uGlow.value.copy(g.fT.value);U0.uSunC.value.setRGB(...K.tint).multiplyScalar(Math.max(0,1-n*1.4))}
