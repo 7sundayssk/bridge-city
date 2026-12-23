@@ -34,8 +34,8 @@ function leaf(P,r,x,y,a,L,o,k,dep){
 }
 const SP={ // l = leaf length as a share of the card, w = half width / length
   elm:{shape:'ovate',l:.105,w:.29,serr:.10,lat:11,per:9,spread:1,col:['#3b5020','#485e27','#587030','#6a803b'],wood:'#4c4236'},
-  ash:{shape:'lance',l:.098,w:.19,serr:.04,compound:7,lat:9,per:4,spread:1,col:['#43572a','#526a30','#637b3a','#768c48'],wood:'#645c4c'},
-  maple:{shape:'ovate',l:.105,w:.27,serr:.2,compound:5,lat:9,per:4,spread:1,col:['#4a5e2b','#5a7034','#6c813f','#83954f'],wood:'#5d5a41'},
+  ash:{shape:'lance',l:.094,w:.18,serr:.04,compound:7,lat:7,per:3.3,spread:1,col:['#43572a','#526a30','#637b3a','#768c48'],wood:'#645c4c'},
+  maple:{shape:'ovate',l:.105,w:.27,serr:.2,compound:5,lat:7,per:3.4,spread:1,col:['#4a5e2b','#5a7034','#6c813f','#83954f'],wood:'#5d5a41'},
   poplar:{shape:'heart',l:.10,w:.46,serr:.05,lat:10,per:7,spread:.95,pet:.6,col:['#3f5628','#4f6931','#617c3c','#7b9150'],wood:'#6b6450'},
   aspen:{shape:'round',l:.074,w:.47,serr:.04,lat:11,per:9,spread:.9,pet:.75,col:['#4c6231','#5d763b','#718a49','#8a9f5d'],wood:'#8b8a70'},
   willow:{shape:'lance',l:.125,w:.105,lat:12,per:12,spread:.72,droop:1,col:['#53663b','#65784a','#7a8c5c','#93a077'],wood:'#8a7a4a'},
@@ -51,28 +51,33 @@ function spray(P,r,o,win,dens=1){
   const L=[];const nl=max(4,o.lat*dens|0);
   for(let i=0;i<nl+2;i++){const t=.1+.86*(i+.4*r())/nl;if(t>.99)continue;const sg=i%2?1:-1,[x,y]=stem(t);const len=(.13+.31*sin(PI*min(1,t*.86+.12)))*(.75+.4*r())*o.spread,a=sg*(.62+.5*r())*(1-.45*t)+(dr?sg*.5:0);
     let px=x,py=y,aa=a;const seg=5;const pts=[[x,y]];for(let k=1;k<=seg;k++){aa+=(r()-.5)*.24+(dr?sg*.17:-sg*.045);px+=sin(aa)*len/seg;py-=cos(aa)*len/seg;pts.push([cl(px,.03,.97),cl(py,.03,.97),aa])}
-    L.push({pts,sg,t})}
+    L.push({pts,sg,t,b:.76+.42*r()})}
   // back leaves dark, front leaves bright: three passes give the spray depth
   if(win){for(const q of L){for(let k=1;k<q.pts.length;k++){const a=q.pts[k-1],b=q.pts[k];tw(a[0],a[1],b[0],b[1],.0085-.001*k);for(let j=0;j<2;j++){const f=r(),x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,g=b[2]+(j?1:-1)*(.5+r()*.6),l=.05+r()*.085,u=cl(x+sin(g)*l,.02,.98),v=cl(y-cos(g)*l,.02,.98);tw(x,y,u,v,.0052);if(r()<.8){const h=g+(r()-.5)*1.6,m=.025+r()*.045,s=.45+r()*.4,xx=x+(u-x)*s,yy=y+(v-y)*s;tw(xx,yy,cl(xx+sin(h)*m,.02,.98),cl(yy-cos(h)*m,.02,.98),.0042)}P.dot(u,v,.0042,o.wood,1.1)}}}
     if(o.fruit)for(let i=0;i<16;i++){const q=L[r()*L.length|0],b=q.pts[1+(r()*5|0)];P.dot(b[0]+(r()-.5)*.03,b[1]+.02,.0085,[112,32,26],.9+r()*.3)}return}
   for(let pass=0;pass<3;pass++){const kk=[.56,.82,1.05][pass],dep=[.42,.74,1][pass];
     for(const q of L){if(pass===1)for(let k=1;k<q.pts.length;k++){const a=q.pts[k-1],b=q.pts[k];tw(a[0],a[1],b[0],b[1],.008-.001*k)}
       const n=max(2,(o.per*dens)/(pass===2?2.4:2.0)|0);for(let k=0;k<=n;k++){const f=(k+r()*.8)/(n+.6),u=f*(q.pts.length-1),i=min(q.pts.length-2,u|0),a=q.pts[i],b=q.pts[i+1],x=a[0]+(b[0]-a[0])*(u-i),y=a[1]+(b[1]-a[1])*(u-i),A=b[2];const s=(k+pass)%2?1:-1;let g=k===n?A:A+s*(.55+r()*.75);if(dr)g+=(PI*.9*Math.sign(g||1)-g)*.35;
-        const l=o.l*(.72+.5*r())*(1-.25*f);if(o.compound){const R=l*1.9,m=o.compound,ex=sin(g)*R,ey=-cos(g)*R;P.line(x,y,x+ex,y+ey,.0038,o.rib,.8*kk,dep);for(let j=0;j<m;j++){const h=(j>>1)/((m-1)/2),sd=j%2?1:-1,tip=j===m-1,z=tip?1:.32+.62*h;leaf(P,r,x+ex*z,y+ey*z,tip?g:g+sd*(.78+r()*.3),l*(.72+.3*r()),o,kk*(.88+.24*r()),dep)}}
-        else{const e=(o.pet||.18)*l;leaf(P,r,cl(x+sin(g)*e,.05,.95),cl(y-cos(g)*e,.05,.95),g+(r()-.5)*.5,l,o,kk*(.88+.24*r()),dep)}}}
+        const l=o.l*(.72+.5*r())*(1-.25*f);if(o.compound){const R=l*1.9,m=o.compound,ex=sin(g)*R,ey=-cos(g)*R;P.line(x,y,x+ex,y+ey,.0038,o.rib,.8*kk,dep);for(let j=0;j<m;j++){const h=(j>>1)/((m-1)/2),sd=j%2?1:-1,tip=j===m-1,z=tip?1:.32+.62*h;leaf(P,r,x+ex*z,y+ey*z,tip?g:g+sd*(.78+r()*.3),l*(.72+.3*r()),o,kk*q.b*(.88+.24*r()),dep)}}
+        else{const e=(o.pet||.18)*l;leaf(P,r,cl(x+sin(g)*e,.05,.95),cl(y-cos(g)*e,.05,.95),g+(r()-.5)*.5,l,o,kk*q.b*(.88+.24*r()),dep)}}}
     if(pass){const[x,y]=stem(.97);for(let k=-1;k<2;k++)if(o.compound){for(let j=0;j<3;j++)leaf(P,r,x+k*.02,y,k*.7+(j-1)*.5,o.l,o,kk,dep)}else leaf(P,r,x,y+.02,k*.75+(r()-.5)*.3,o.l,o,kk,dep)}}
   if(o.fruit)for(let i=0;i<13;i++){const q=L[r()*L.length|0],b=q.pts[1+(r()*5|0)],x=b[0]+(r()-.5)*.05,y=b[1]+.02+r()*.02;P.dot(x,y,.0105,[134,44,30],.8+r()*.4,0,0,.9);P.dot(x-.003,y-.003,.003,[220,150,110],1,0,0,1)}
 }
 // a bough of many twigs: same leaves, half the size, so colour and grain agree when the models swap
 function bough(P,r,o,win,draw){
-  const N=win?14:15;for(let i=0;i<N;i++){const f=i/N,back=f<.4,a=((i*.618)%1-.5)*2.7+(r()-.5)*.2,R=(.10+.46*sqrt((i*.383+.13)%1))*(1-.13*abs(a)),x=.5+sin(a)*R*.98,y=.97-cos(a)*R*.98;if(win)P.line(.5,.99,x,y,.008,o.wood,.8,.5);P.push(x,y,a*.8+(r()-.5)*.5,win?.44:.36,back?.66:.86+.2*f,back?.55:.8+.2*f);P.push(-.5,-.97,0,1);draw();P.pop();P.pop()}
-  if(!win)P.line(.5,.99,.5,.6,.010,o.wood,.7,.4)}
-const SC=['#22332a','#2d4136','#3b5145','#50675a'].map(rgb),PC=['#33442a','#435636','#566a45','#6e8158'].map(rgb),CC=['#2b3c22','#384b2a','#485d35','#5b7244'].map(rgb);
-function spruceTwig(P,r,win,dens=1){const wood=[70,58,44];const nd=(x,y,a,l,k,dep)=>P.line(x,y,x+sin(a)*l,y-cos(a)*l,.0036,SC[min(3,r()*4|0)],k,dep);
-  const shoot=(x,y,a,L,k,dep)=>{const n=max(5,(L*150*dens)|0);let px=x,py=y,A=a;P.line(x,y,x+sin(a)*L,y-cos(a)*L,.013,SC[0],k*.75,dep*.7);for(let i=0;i<n;i++){const f=i/n;px=x+sin(A)*L*f;py=y-cos(A)*L*f;for(const s of[-1,1])nd(px,py,A+s*(.35+r()*.85),.021+.012*r(),k*(.8+.45*r()),dep);nd(px,py,A+(r()-.5)*.5,.022,k*1.1,dep)}for(let i=0;i<5;i++)nd(px,py,A+(i-2)*.32,.024,k*1.12,dep);
-    if(win&&r()<.72){const m=4+L*26|0;for(let i=0;i<m;i++){const f=.08+.8*r(),w=.010+.013*r();P.dot(x+sin(a)*L*f,y-cos(a)*L*f+.004,w,SNOWD,.94,0,-.4,.8);P.dot(x+sin(a)*L*f,y-cos(a)*L*f-.004,w*.9,SNOW,1,0,.5,1)}}};
-  P.line(.5,1,.5,.12,.014,wood,.8,.4);for(let pass=0;pass<2;pass++){const n=(pass?17:13)*dens|0;for(let i=0;i<n;i++){const t=(i+.5*r())/n,sg=i%2?1:-1,y=.95-.80*t,L=(.40*(1-t*.74)+.05)*(.75+.4*r()),a=sg*(.72+.35*r())*(1-.2*t),k=pass?1:.62,dep=pass?.95:.45;const ex=sin(a)*L,ey=-cos(a)*L;shoot(.5,y,a,L,k,dep);const m=max(1,(L*13*dens)|0);for(let j=1;j<=m;j++){const f=j/(m+1);for(const s of[-1,1])if(r()<.85)shoot(.5+ex*f,y+ey*f,a+s*(.62+.25*r()),(.10+.07*r())*(1-f*.45),k*(.92+.2*r()),dep)}}}shoot(.5,.22,0,.18,1.05,1)}
-function pineTuft(P,r,win){const wood=[122,84,52];for(let pass=0;pass<3;pass++){const N=[7,8,7][pass],k=[.58,.84,1.06][pass],dep=[.4,.75,1][pass];for(let i=0;i<N;i++){const a=((i*.618+pass*.27)%1-.5)*2.7,R=.10+.30*sqrt((i*.41+pass*.3)%1),x=.5+sin(a)*R*1.05,y=.62-cos(a)*R;if(pass<2)P.line(.5,.96,x,y,.013,wood,k,.5);const n=win?58:72;for(let j=0;j<n;j++){const b=a*.5+(j/n-.5)*4.6+(r()-.5)*.2,L=.085+.05*r();P.line(x,y,x+sin(b)*L,y-cos(b)*L,.0034,PC[min(3,r()*4|0)],k*(.8+.4*r()),dep)}if(win&&pass&&r()<.8)for(let j=0;j<9;j++){const u=x+(r()-.5)*.11,v=y+(r()-.5)*.05-.01;P.dot(u,v+.008,.021,SNOWD,.95,0,-.4,.8);P.dot(u,v,.019,SNOW,1,0,.5,1)}}}}
+  const N=win?16:20,z=win?.42:.34,D=[];for(let i=0;i<N;i++){const f=(i+.5)/N,q=sqrt(f),a=i*2.39996+.6,u=sin(a)*q*.40,v=cos(a)*q*.40;D.push([.5+u,.50-v,atan2(u,v+.62)*.95+(r()-.5)*.55])}
+  D.sort((p,q)=>q[1]-p[1]+(r()-.5)*.5);if(!win)for(const[x,y,a]of D)P.line(.5,.99,x-sin(a)*z*.3,y+cos(a)*z*.3,.007,o.wood,.66,.4);else for(const[x,y,a]of D)P.line(.5,.99,x-sin(a)*z*.45,y+cos(a)*z*.45,.0065,o.wood,.8,.5);
+  D.forEach(([x,y,a],i)=>{const f=i/N,k=f<.35?.62:.80+.24*f;P.push(x,y,a,z*(.86+.28*r()),k,f<.35?.5:.75+.25*f);P.push(-.5,-.52,0,1);draw();P.pop();P.pop()})}
+const {atan2}=Math;
+const SC=['#212e1f','#2c3d29','#3b5035','#536a47'].map(rgb),PC=['#33442a','#435636','#566a45','#6e8158'].map(rgb),CC=['#2b3c22','#384b2a','#485d35','#5b7244'].map(rgb);
+// a flat spruce frond: shoots leave the stem in pairs, each one a bottle brush of short needles, with air between them
+function spruceTwig(P,r,win,dens=1){const wood=[74,58,42];const nd=(x,y,a,l,k,dep)=>P.line(x,y,x+sin(a)*l,y-cos(a)*l,.0026,SC[min(3,r()*4|0)],k,dep);
+  const shoot=(x,y,a,L,k,dep)=>{const n=max(6,(L*210*dens)|0);let px=x,py=y;const bow=(r()-.5)*.5,at=f=>[x+sin(a+bow*f*.5)*L*f,y-cos(a+bow*f*.5)*L*f];const[ex,ey]=at(1);P.line(x,y,...at(.5),.0052,wood,k*.8,dep*.7);P.line(...at(.5),ex,ey,.0044,SC[1],k*.8,dep*.7);
+    for(let i=0;i<n;i++){const f=(i+r())/n;[px,py]=at(f);const A=a+bow*f,l=.0155+.006*r(),q=k*(.72+.5*r())*(.86+.24*f);nd(px,py,A+.55+r()*.75,l,q,dep);nd(px,py,A-.55-r()*.75,l,q,dep)}for(let i=0;i<4;i++)nd(ex,ey,a+bow+(i-1.5)*.35,.017,k*1.2,dep);
+    if(win&&r()<.8){const m=3+L*30|0;for(let i=0;i<m;i++){const[u,v]=at(.05+.85*r()),w=.008+.010*r();P.dot(u,v+.004,w,SNOWD,.94,0,-.4,.8);P.dot(u,v-.003,w*.9,SNOW,1,0,.5,1)}}};
+  P.line(.5,1,.5,.10,.011,wood,.8,.4);for(let pass=0;pass<2;pass++){const n=max(5,(pass?15:9)*(dens<1?.75:1)|0);for(let i=0;i<n;i++)for(const sg of[-1,1]){const t=(i+.25+.5*r())/n,y=.96-.80*t,L=(.36*pow(1-t,.75)+.075)*(.74+.4*r())*(t<.12?.7:1),a=sg*(.92+.22*r())*(1-.28*t),k=pass?1:.55,dep=pass?.95:.4,ex=sin(a)*L,ey=-cos(a)*L;shoot(.5,y,a,L,k,dep);const m=L*11|0;for(let j=1;j<=m;j++){const f=(j+.2*r())/(m+.6),s=(j%2?1:-1);if(r()<.9)shoot(.5+ex*f,y+ey*f,a+s*(.62+.2*r()),(.055+.05*r())*(1.15-f*.5),k*(.9+.2*r()),dep)}}}shoot(.5,.20,0,.16,1.05,1)}
+const {pow}=Math;
+function pineTuft(P,r,win,short=false){const wood=short?[74,56,40]:[104,76,50];for(let pass=0;pass<3;pass++){const N=[7,8,7][pass],k=[.58,.84,1.06][pass],dep=[.4,.75,1][pass];for(let i=0;i<N;i++){const a=((i*.618+pass*.27)%1-.5)*2.7,R=.10+.30*sqrt((i*.41+pass*.3)%1),x=.5+sin(a)*R*1.05,y=.62-cos(a)*R;if(pass<2)P.line(short?x*.45+.275:.5,short?y*.45+.528:.96,x,y,short?.009:.013,wood,k,.5);const n=win?58:72;for(let j=0;j<n;j++){const b=a*.5+(j/n-.5)*4.6+(r()-.5)*.2,L=.085+.05*r();P.line(x,y,x+sin(b)*L,y-cos(b)*L,.0034,PC[min(3,r()*4|0)],k*(.8+.4*r()),dep)}if(win&&pass&&r()<.8)for(let j=0;j<9;j++){const u=x+(r()-.5)*.11,v=y+(r()-.5)*.05-.01;P.dot(u,v+.008,.021,SNOWD,.95,0,-.4,.8);P.dot(u,v,.019,SNOW,1,0,.5,1)}}}}
 function cedarFan(P,r,win){const fan=(x,y,a,L,k,dep,d)=>{if(L<.018)return;const ex=x+sin(a)*L,ey=y-cos(a)*L;P.line(x,y,ex,ey,.011-.002*d,CC[min(3,r()*4|0)],k*(.85+.3*r()),dep);const n=d<2?5:3;for(let i=1;i<=n;i++){const f=i/(n+.4),s=i%2?1:-1;fan(x+(ex-x)*f,y+(ey-y)*f,a+s*(.45+.25*r()),L*(.52-.12*f),k,dep,d+1)}};for(let p=0;p<3;p++)for(let i=0;i<7;i++){const a=((i*.618+p*.2)%1-.5)*2.3;fan(.5+sin(a)*.04,.97-r()*.35,a*.8,.42+.16*r(),[.55,.82,1.06][p],[.4,.75,1][p],0)}if(win)for(let i=0;i<26;i++){const x=.2+.6*r(),y=.12+.6*r();P.dot(x,y+.006,.02,SNOWD,.95,0,-.3,.8);P.dot(x,y,.018,SNOW,1,0,.5,1)}}
 function flower(P,r,i,win){ // bedding plants: petunia mounds, marigold, salvia spikes, silver foliage
   const G=[[62,86,42],[74,100,48],[90,116,58],[52,72,36]];if(win){for(let j=0;j<26;j++){const x=.2+.6*r(),h=.15+.35*r();P.line(x,1,x+(r()-.5)*.2,1-h,.006,[112,92,66],.7+.4*r())}return}
@@ -107,8 +112,8 @@ export function plantTextures(season,quality){
     const p=id*m*m*4;for(let i=0;i<b.length;i+=4){const k=b[i+3]>90?1:0;nor[p+i]=k?b[i]:128;nor[p+i+1]=k?b[i+1]:128;nor[p+i+2]=k?b[i+2]:200;nor[p+i+3]=255}};
   const go=(id,s,f)=>{P.clear();f(rnd(s));store(id)};
   for(const k in SP){const id=Y[k],o=SP[k];go(id,100+id*31,r=>spray(P,r,o,win));if(k==='elm')go(Y.elm2,733,r=>spray(P,r,o,win));if(Y[k+'C']!==undefined)go(Y[k+'C'],500+id,r=>bough(P,r,o,win,()=>spray(P,r,o,win,win?.62:.62)))}
-  go(Y.spruce,61,r=>spruceTwig(P,r,win));go(Y.spruceC,62,r=>{for(let i=0;i<13;i++){const t=i/13,s=i%2?1:-1;P.push(.5+s*(.05+.18*(1-t)),1.02-.62*t,s*(.95-.5*t),.52*(1-.35*t),.72+.34*t,.6+.4*t);P.push(-.5,-1,0,1);spruceTwig(P,r,win,.5);P.pop();P.pop()}});
-  go(Y.pine,71,r=>pineTuft(P,r,win));go(Y.pineC,72,r=>bough(P,r,{wood:[122,84,52]},false,()=>pineTuft(P,r,win)));go(Y.cedar,73,r=>cedarFan(P,r,win));
+  go(Y.spruce,61,r=>spruceTwig(P,r,win));go(Y.spruceC,62,r=>{for(let i=0;i<15;i++){const t=i/15,g=i%2?1:-1;P.push(.5+g*.02,1.0-.66*t,g*(1.02-.55*t)+(r()-.5)*.2,.46*(1-.42*t),.66+.4*t,.55+.45*t);P.push(-.5,-1,0,1);spruceTwig(P,r,win,.6);P.pop();P.pop()}P.push(.5,.42,0,.42,1.05,1);P.push(-.5,-1,0,1);spruceTwig(P,r,win,.6);P.pop();P.pop()});
+  go(Y.pine,71,r=>pineTuft(P,r,win));go(Y.pineC,72,r=>bough(P,r,{wood:[122,84,52]},false,()=>pineTuft(P,r,win,true)));go(Y.cedar,73,r=>cedarFan(P,r,win));
   for(let i=0;i<4;i++)go(Y.flowerA+i,80+i,r=>flower(P,r,i,win));go(Y.tuft,91,r=>tuft(P,r,win,false));go(Y.seed,92,r=>tuft(P,r,win,true));
   const N3=[0,0,0];for(let b=0;b<6;b++){const{h,C}=bark(b,n),o=(BARK0+b)*n*n*4,p=(BARK0+b)*m*m*4,st=[7,6,1.6,4,4.5,1.6][b]*n/512;for(let k=0;k<n*n;k++){for(let q=0;q<3;q++)col[o+k*4+q]=cl(C[k*3+q],0,255);col[o+k*4+3]=255}
     const at=(x,y)=>h[((y+n)%n)*n+(x+n)%n];for(let y=0;y<m;y++)for(let x=0;x<m;x++){const X=x*2,Y2=y*2,dx=(at(X-2,Y2)-at(X+2,Y2))*st,dy=(at(X,Y2+2)-at(X,Y2-2))*st*.8,l=1/hypot(dx,dy,1),k=p+(y*m+x)*4;const av=(at(X-6,Y2)+at(X+6,Y2)+at(X,Y2-6)+at(X,Y2+6))/4,ao=cl(.86+(at(X,Y2)-av)*1.6,.25,1);nor[k]=127.5+127.5*dx*l;nor[k+1]=127.5+127.5*dy*l;nor[k+2]=255*ao;nor[k+3]=255}}
