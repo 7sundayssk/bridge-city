@@ -1,6 +1,6 @@
 {
  "w544563807": {
-  "addr": "430 3rd Ave N",
+  "addr": "420 blk 3rd Ave N, west side",
   "seen": true,
   "storeys": 14,
   "height": 41,
@@ -574,7 +574,7 @@
     ]
    }
   ],
-  "notes": "map height 10.4 is wrong; stands on posts with open parking under it; middle 10 m is a recessed double stack of balconies with white panels, 7 rows; one blue-grey window strip each side; plain brick outside that"
+  "notes": "map height 10.4 is wrong; stands on posts with open parking under it; middle 10 m is a recessed double stack of balconies with white panels, 7 rows; one blue-grey window strip each side; plain brick outside that; NOT ON THE MAP: between this and w544563811, around x 187 z -617, stands a new two-storey flat-roofed infill house, left half dark blue siding, right half white, about 9 m wide, 7 m tall"
  },
  "w544563811": {
   "addr": "500 blk 3rd Ave N, west side",
@@ -1746,7 +1746,7 @@
   "notes": "tan stucco cottage, wide front gable, low front wing; tall cedars hide the north side"
  },
  "w544582118": {
-  "addr": "536 3rd Ave N",
+  "addr": "540 blk 3rd Ave N, east side",
   "seen": true,
   "storeys": 1.5,
   "height": 6.2,
@@ -1818,7 +1818,7 @@
   ],
   "eave": 3.2,
   "trim": "#8a6a48",
-  "notes": "tan stucco twin of the house to the north, plain steep gable, mostly hidden by cedars; address read from the map pin, window layout is a guess"
+  "notes": "tan stucco twin of the house to the north, plain steep gable, mostly hidden by cedars; window layout is a guess"
  },
  "w544641304": {
   "addr": "410 blk 4th Ave N, west side",
@@ -1914,7 +1914,7 @@
   "notes": "red brick walk-up, plain north wall with a few small windows; half hidden by trees and seen blurred"
  },
  "w544641305": {
-  "addr": "428 4th Ave N",
+  "addr": "430 blk 4th Ave N, west side",
   "seen": true,
   "storeys": 4,
   "height": 10.6,
@@ -2673,7 +2673,7 @@
   "notes": "off-white 1990s condo, three small front gables with peak trim over the balcony bays, recessed balconies with dark rails; big spruce near the south end; ground floor was hidden by a truck"
  },
  "w544582126": {
-  "addr": "513 4th Ave N",
+  "addr": "510 blk 4th Ave N, east side",
   "seen": true,
   "storeys": 4,
   "height": 11,
@@ -2834,7 +2834,7 @@
   "notes": "renovated walk-up with a garden level: charcoal panel towers 1.2 m above the roof, a balcony each side of each tower with green-tinted glass rails, taupe stucco with pairs of small black windows between; tall glazed entry near the south end; gravel and boulder beds in front"
  },
  "w552668273": {
-  "addr": "521 4th Ave N, east side",
+  "addr": "520 blk 4th Ave N, east side",
   "seen": true,
   "storeys": 2,
   "height": 7.2,
@@ -2906,7 +2906,7 @@
    }
   ],
   "eave": 5.6,
-  "notes": "grey-green two-storey box house, white trim, shrubs in front; map height 3.4 is too low; address estimated from the next door number"
+  "notes": "grey-green two-storey box house, white trim, shrubs in front; map height 3.4 is too low"
  },
  "w552668270": {
   "addr": "520 blk 4th Ave N, east side",
@@ -2962,7 +2962,7 @@
   "notes": "low house with a wide porch roof in front, seen at an angle"
  },
  "w544582123": {
-  "addr": "537 4th Ave N",
+  "addr": "530 blk 4th Ave N, east side",
   "seen": true,
   "storeys": 4,
   "height": 11,
@@ -3090,6 +3090,2865 @@
     ]
    }
   ],
-  "notes": "dark charcoal walk-up; full-width balconies with thin dark rails between flat panel towers; stone-framed name sign on the front walk, second word PLACE; river-stone beds in front"
+  "notes": "dark charcoal walk-up; full-width balconies with thin dark rails between flat panel towers; stone-framed name sign on the front walk, only its last word PLACE could be read; river-stone beds in front"
+ },
+ "w544582121": {
+  "name": "Shangri La on 4th",
+  "addr": "550 blk 4th Ave N, east side, Queen St corner",
+  "seen": true,
+  "storeys": 9,
+  "height": 25.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.7,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3b3d",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c2b193"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "stucco",
+     "col": "#c2b193",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.2,
+       "sill": 1.0,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "pier",
+       "w": 3,
+       "mat": "ribbed",
+       "col": "#3c3d40"
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.8,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.8,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.8,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "doors2",
+       "w": 2.6
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.8,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.8,
+       "sill": 0.4,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 8,
+      "h": 2.75,
+      "mat": "stucco",
+      "col": "#c2b193",
+      "win": {
+       "type": "balcony",
+       "n": 4,
+       "w": 3.0,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#26272a"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "SHANGRI LA ON 4TH",
+      "x": 0.2,
+      "w": 1.2,
+      "y": 5,
+      "h": 9,
+      "style": "channel",
+      "font": "sans",
+      "col": "#e9e7e2",
+      "bg": "#3c3d40",
+      "lit": false
+     }
+    ],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "map height 10.4 is wrong; sign letters are stacked sideways up a full-height strip of charcoal ribbed metal near the north end, SHANGRI LA large and ON 4TH small below; black window frames, dark balconies; south wall plain tan with one column of small windows; storeys from floor spacing, trees hide the top"
+ },
+ "w427484085": {
+  "name": "Fifth Avenue Place",
+  "addr": "5th Ave N, 26th St E corner",
+  "seen": true,
+  "storeys": 18,
+  "height": 53.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.0,
+   "cornice": "none",
+   "corniceCol": "#4a4744",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8c7355"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "brick",
+     "col": "#8c7355",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": false,
+       "frame": "#2a2724"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#8c7355"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": false,
+       "frame": "#2a2724"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#8c7355"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": false,
+       "frame": "#2a2724"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#8c7355"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": false,
+       "frame": "#2a2724"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#8c7355"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": false,
+       "frame": "#2a2724"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#8c7355"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": false,
+       "frame": "#2a2724"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#8c7355"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": false,
+       "frame": "#2a2724"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#8c7355"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 17,
+      "h": 2.85,
+      "mat": "brick",
+      "col": "#8c7355",
+      "win": {
+       "type": "fixed",
+       "n": 7,
+       "w": 1.7,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#5a4b3a"
+      },
+      "piers": {
+       "n": 2,
+       "w": 0.8,
+       "out": -0.4,
+       "mat": "panel",
+       "col": "#3a322a"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "ramp"
+    ]
+   }
+  ],
+  "notes": "brown brick slab, two dark recessed vertical slots split the 5th Ave wall in three, end bays step back near the top, taller core behind; ground floor set behind brick piers; long railed ramp to the door at the south end; storey count worked out from the map height"
+ },
+ "w544579694": {
+  "addr": "5th Ave N and 26th St E, southwest corner",
+  "seen": true,
+  "storeys": 3,
+  "height": 13,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.0,
+   "cornice": "bracket",
+   "corniceCol": "#d8cfbd",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a4a3b"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 4.4,
+     "mat": "brick",
+     "col": "#8a4a3b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.2
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.8,
+       "sill": 1.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "doors2",
+       "w": 2.8
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.8,
+       "sill": 1.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#8a4a3b",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 2.2,
+       "h": 1.6,
+       "sill": 0.9,
+       "frame": "#ded8ca",
+       "group": 2,
+       "lintel": "stone",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "ramp"
+    ]
+   }
+  ],
+  "notes": "heritage red-brick block: a cream wood oriel bay window two floors tall near each end of the 5th Ave wall, double oak doors under a cream half-round shell pediment, dark brick lines at each floor, cream bracketed eave broken by a stepped brick gable in the middle, stone basement windows; 26th St side not seen; map height 10.4 is low"
+ },
+ "w544579695": {
+  "addr": "5th Ave N, west side, 400 block",
+  "seen": true,
+  "storeys": 6,
+  "height": 19,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "none",
+   "corniceCol": "#4a4744",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8d7d68"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.2,
+     "mat": "concrete",
+     "col": "#cfcbc2",
+     "bays": [
+      {
+       "type": "arcade",
+       "w": 4
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#d9d5cc"
+      },
+      {
+       "type": "arcade",
+       "w": 4
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#d9d5cc"
+      },
+      {
+       "type": "arcade",
+       "w": 4
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#d9d5cc"
+      },
+      {
+       "type": "arcade",
+       "w": 4
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#d9d5cc"
+      },
+      {
+       "type": "arcade",
+       "w": 4
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#d9d5cc"
+      },
+      {
+       "type": "arcade",
+       "w": 4
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#d9d5cc"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 5,
+      "h": 3.0,
+      "mat": "brick",
+      "col": "#8d7d68",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 3.6,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#3a3835"
+      },
+      "piers": {
+       "n": 7,
+       "w": 1.0,
+       "out": 1.2,
+       "mat": "concrete",
+       "col": "#dcd9d1"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "seen at a slant from the north: full-height white concrete fins with brown balconies between them; map height 10.4 is too low, 6 storeys is an estimate"
+ },
+ "w544643833": {
+  "name": "Discovery Park",
+  "addr": "500 blk 5th Ave N, east side",
+  "seen": true,
+  "storeys": 14,
+  "height": 41.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "none",
+   "corniceCol": "#4a4744",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b5a27f"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#b5a27f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": false,
+       "frame": "#3a342e"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#b5a27f"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 2.0,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#b5a27f"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 4,
+       "transom": false,
+       "frame": "#3a342e"
+      },
+      {
+       "type": "doors2",
+       "w": 2.6
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 4,
+       "transom": false,
+       "frame": "#3a342e"
+      },
+      {
+       "type": "blank",
+       "w": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 13,
+      "h": 2.9,
+      "mat": "brick",
+      "col": "#b5a27f",
+      "win": {
+       "type": "slider",
+       "n": 8,
+       "w": 1.9,
+       "h": 1.3,
+       "sill": 0.9,
+       "frame": "#3a342e",
+       "spandrel": {
+        "h": 1.5,
+        "mat": "ribbed",
+        "col": "#5b5048"
+       }
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ],
+    "awnings": [
+     {
+      "x": 0.25,
+      "w": 26,
+      "y": 3.3,
+      "h": 1.1,
+      "out": 1.8,
+      "shape": "flat",
+      "col": "#4b433d",
+      "text": ""
+     }
+    ]
+   },
+   {
+    "dir": "N",
+    "street": "parkade side",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#b5a27f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 5
+      },
+      {
+       "type": "window",
+       "w": 3.5,
+       "h": 2.0,
+       "sill": 0.5,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "window",
+       "w": 3.5,
+       "h": 2.0,
+       "sill": 0.5,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 13,
+      "h": 2.9,
+      "mat": "brick",
+      "col": "#b5a27f",
+      "win": {
+       "type": "balcony",
+       "n": 2,
+       "w": 4,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#3a342e"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "blond brick tower, dark brown ribbed panels link the windows in vertical strips, wide concrete balconies with dark rails at the north end, dark ribbed fascia over the ground floor; east of 5th Ave, extra to the area"
+ },
+ "w544643834": {
+  "name": "City Hospital Staff Parkade",
+  "addr": "5th Ave N, east side, beside the hospital",
+  "seen": true,
+  "storeys": 3,
+  "height": 10.9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.1,
+   "cornice": "none",
+   "corniceCol": "#4a4744",
+   "units": []
+  },
+  "wall": {
+   "mat": "concrete",
+   "col": "#a39c8f"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "concrete",
+     "col": "#a39c8f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 4
+      },
+      {
+       "type": "garage",
+       "w": 6
+      },
+      {
+       "type": "arcade",
+       "w": 4.6
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "concrete",
+       "col": "#a39c8f"
+      },
+      {
+       "type": "arcade",
+       "w": 4.6
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "concrete",
+       "col": "#a39c8f"
+      },
+      {
+       "type": "arcade",
+       "w": 4.6
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "concrete",
+       "col": "#a39c8f"
+      },
+      {
+       "type": "arcade",
+       "w": 4.6
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "concrete",
+       "col": "#a39c8f"
+      },
+      {
+       "type": "arcade",
+       "w": 4.6
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "concrete",
+       "col": "#a39c8f"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.2,
+      "mat": "concrete",
+      "col": "#a39c8f",
+      "win": {
+       "type": "ribbon",
+       "n": 5,
+       "w": 5.0,
+       "h": 1.7,
+       "sill": 1.1,
+       "frame": "#2c2b2a"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "open deck parkade; wrapped in scaffold and red tarps in the 2019 view, bare grey-beige concrete with a dark steel frame and rails on the top deck in April 2026, still fenced as a work site; vehicle entry near the north end; bay split is a guess"
+ },
+ "w544565611": {
+  "addr": "2nd Ave N and 25th St E, northwest corner",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "metalcap",
+   "corniceCol": "#8e8a82",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#9a7458"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#9a7458",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.6,
+       "mull": 3,
+       "transom": false,
+       "frame": "#4a4440"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "stucco",
+       "col": "#c8a987"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.6,
+       "mull": 3,
+       "transom": false,
+       "frame": "#4a4440"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "stucco",
+       "col": "#c8a987"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.6,
+       "mull": 3,
+       "transom": false,
+       "frame": "#4a4440"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "stucco",
+       "col": "#c8a987"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.6,
+       "mull": 3,
+       "transom": false,
+       "frame": "#4a4440"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "stucco",
+       "col": "#c8a987"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.6,
+       "mull": 4,
+       "transom": false,
+       "frame": "#4a4440"
+      },
+      {
+       "type": "recess",
+       "w": 3.2,
+       "depth": 1.4,
+       "door": "glass",
+       "frame": "#3a3633"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.6,
+       "mull": 4,
+       "transom": false,
+       "frame": "#4a4440"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#8a5a42"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [],
+    "awnings": [
+     {
+      "x": 0.24,
+      "w": 17,
+      "y": 3.0,
+      "h": 1.6,
+      "out": 1.3,
+      "shape": "slope",
+      "col": "#b0302b",
+      "text": ""
+     }
+    ]
+   }
+  ],
+  "notes": "row of small shops: south half tan stucco piers under red sloped awnings that wrap the 25th St corner, north half red-brown brick with an off-white sign band and a low yellow and white peak over the recessed door; sign words too small to read"
+ },
+ "w544565612": {
+  "addr": "430 blk 2nd Ave N, west side",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#7a4a30",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8f7355"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.5,
+     "mat": "metal",
+     "col": "#b9d0d2",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 5.2,
+       "knee": 0.6,
+       "mull": 4,
+       "transom": false,
+       "frame": "#c9d2d3"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8f7355"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.6,
+       "mull": 4,
+       "transom": false,
+       "frame": "#c9d2d3"
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8f7355"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "two glass storefronts with pale frames, plain brown metal fascia 1.4 m tall, one long white sign board with blue words over each shop, words too small to read"
+ },
+ "w625320271": {
+  "name": "Canadian Red Cross",
+  "addr": "440 blk 2nd Ave N, west side",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "simple",
+   "corniceCol": "#4b3a33",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a08468"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#a08468",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "doors2",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "Canadian Red Cross",
+      "x": 0.45,
+      "w": 4.6,
+      "y": 3.6,
+      "h": 0.8,
+      "style": "board",
+      "font": "sans",
+      "col": "#c8202b",
+      "bg": "#f2f1ed",
+      "lit": false
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "one-storey tan split-block building with a dark brown sloped metal mansard band 1.7 m tall round the top; map height 18 is wrong"
+ },
+ "w544565613": {
+  "addr": "450 blk 2nd Ave N, west side",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#a3977f",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#bfae8b"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "stucco",
+     "col": "#bfae8b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 7
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 9
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "plain tan box with a deep projecting concrete band over narrow slot windows, set back behind a strip of tall grass and shrubs; window count is a guess"
+ },
+ "w544565614": {
+  "addr": "470 blk 2nd Ave N, west side",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#6e4a36",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#cdbb9b"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.8,
+     "mat": "stucco",
+     "col": "#cdbb9b",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.6,
+       "sill": 0.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.6,
+       "sill": 0.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 5
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a4b38"
+      },
+      {
+       "type": "window",
+       "w": 3.2,
+       "h": 2.2,
+       "sill": 0.6,
+       "mull": 3
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 3.2,
+       "h": 2.2,
+       "sill": 0.6,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a4b38"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "stucco",
+      "col": "#cdbb9b",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 1.8,
+       "h": 1.7,
+       "sill": 0.6,
+       "frame": "#3c3530",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "only the north 10 m is two storeys, framed by red-brown brick strips and a brown top band, with a dark purple sign board over the door (words not readable) and large pictures in the ground windows; the south 16 m is a one-storey tan part about 4.8 m tall; parking lot along the north wall"
+ },
+ "w544565615": {
+  "name": "Peak",
+  "addr": "480 blk 2nd Ave N, west side",
+  "seen": true,
+  "storeys": 1,
+  "height": 3.9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#5f4337",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#4a4b4e"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.3,
+     "mat": "stucco",
+     "col": "#4a4b4e",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3.2,
+       "h": 1.5,
+       "sill": 0.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.0,
+       "door": "glass",
+       "frame": "#1f2022"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "PEAK",
+      "x": 0.2,
+      "w": 1.8,
+      "y": 2.9,
+      "h": 0.5,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f1f0ec",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "low charcoal shopfront, brown metal cap, narrow and deep"
+ },
+ "w544565616": {
+  "name": "Orchid Garden",
+  "addr": "2nd Ave N, west side, one door south of 26th St",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#222325",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d9d9d5"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.9,
+     "mat": "panel",
+     "col": "#232427",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 2.2,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "panel",
+       "col": "#232427"
+      },
+      {
+       "type": "doors2",
+       "w": 1.9
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "panel",
+       "col": "#232427"
+      },
+      {
+       "type": "shop",
+       "w": 5.2,
+       "knee": 0.6,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d8d8d4"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.4,
+      "mat": "siding",
+      "col": "#d9d9d5",
+      "win": {
+       "type": "picture",
+       "n": 3,
+       "w": 2.2,
+       "h": 2.0,
+       "sill": 1.5,
+       "frame": "#222325"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "ORCHID GARDEN",
+      "x": 0.62,
+      "w": 5.8,
+      "y": 4.3,
+      "h": 1.1,
+      "style": "board",
+      "font": "bold",
+      "col": "#f1efe8",
+      "bg": "#1d1c1c",
+      "lit": false
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "map kind house is wrong, it is a shop; white lap siding above in a black frame, right window about 5 m wide with a colourful poster, the two left ones about 1.6 m; mint-green panel left of the sign board; flat side walls"
+ },
+ "w544565617": {
+  "name": "Orchard Veterinary",
+  "addr": "2nd Ave N and 26th St E, southwest corner",
+  "seen": true,
+  "storeys": 1,
+  "height": 3.9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#3f7d2f",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8e4f3c"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#8e4f3c",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f2a"
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 3.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "low orange-red brick with a dark sign band edged in bright green that carries on round the 26th St corner; south 2 m is a beige strip with a glass door; two letters of the sign were covered in the view; map height 7.8 is wrong"
+ },
+ "w544548886": {
+  "name": "446 2nd Ave N, NewFields",
+  "addr": "446 2nd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#6d6353",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a39882"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.7,
+     "mat": "stucco",
+     "col": "#a39882",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.9,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.9,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.9,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.9,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "pier",
+       "w": 1.9,
+       "mat": "granite",
+       "col": "#1f2022"
+      },
+      {
+       "type": "recess",
+       "w": 2.6,
+       "depth": 1.2,
+       "door": "glass",
+       "frame": "#1f2022"
+      },
+      {
+       "type": "pier",
+       "w": 1.9,
+       "mat": "granite",
+       "col": "#1f2022"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.9,
+       "h": 1.9,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#1f2022"
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.9,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#1f2022"
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.9,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.3,
+      "mat": "stucco",
+      "col": "#a39882",
+      "win": {
+       "type": "ribbon",
+       "n": 2,
+       "w": 15,
+       "h": 2.2,
+       "sill": 0.5,
+       "frame": "#1b1c1e"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "NewFields",
+      "x": 0.82,
+      "w": 3.4,
+      "y": 7.0,
+      "h": 0.6,
+      "style": "channel",
+      "font": "sans",
+      "col": "#2b2d30",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "446",
+      "x": 0.61,
+      "w": 0.7,
+      "y": 3.0,
+      "h": 0.3,
+      "style": "channel",
+      "font": "sans",
+      "col": "#e8e6e0",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "office in art-deco dress: black granite portal 6 m wide and slightly taller than the roof, 0.6 of the way along, with silver fluted wall lamps on both legs and 4 small stone diamonds on top; upper windows south of the portal are one dark glass strip, north of it separate pairs; black granite base; round clipped shrubs"
+ },
+ "w544548885": {
+  "addr": "420 blk 2nd Ave N, east side",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#7a6650",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a18a69"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#a18a69",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f27"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#a18a69"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f27"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#a18a69"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f27"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#a18a69"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f27"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#a18a69"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f27"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#a18a69"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f27"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#a18a69"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f27"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#a18a69"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#3a2f27"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#a18a69"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "brick",
+      "col": "#a18a69",
+      "win": {
+       "type": "fixed",
+       "n": 8,
+       "w": 3.4,
+       "h": 2.2,
+       "sill": 0.4,
+       "frame": "#3a2f27",
+       "spandrel": {
+        "h": 0.7,
+        "mat": "panel",
+        "col": "#4a3b30"
+       }
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan brick piers with dark bronze glass set back between them on both floors; only the north end was in view, the rest repeats it by guess"
+ },
+ "w544548888": {
+  "addr": "450 blk 2nd Ave N, 26th St corner",
+  "seen": true,
+  "storeys": 4,
+  "height": 15,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#26282b",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#1f2429"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.8,
+     "mat": "glass",
+     "col": "#1f2429",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 3.6,
+      "mat": "glass",
+      "col": "#1f2429",
+      "win": {
+       "type": "curtain",
+       "n": 12,
+       "w": 3.2,
+       "h": 3.4,
+       "sill": 0.1,
+       "frame": "#d6d8d8"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "26th Street East",
+    "ground": {
+     "h": 3.8,
+     "mat": "glass",
+     "col": "#1f2429",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#d6d8d8"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 3.6,
+      "mat": "glass",
+      "col": "#1f2429",
+      "win": {
+       "type": "curtain",
+       "n": 12,
+       "w": 3.2,
+       "h": 3.4,
+       "sill": 0.1,
+       "frame": "#d6d8d8"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "black glass office with a light grey frame grid; seen only from the east on 26th St, so the 2nd Ave door and any sign are unknown; height 15 from the view angle, map height 5 is wrong"
+ },
+ "w544549431": {
+  "name": "Saskatchewan Blue Cross",
+  "addr": "516 2nd Ave N",
+  "seen": true,
+  "storeys": 3,
+  "height": 13.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#8f9497",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#c9ccce"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "parking lot, seen from 2nd Ave N",
+    "ground": {
+     "h": 4.2,
+     "mat": "panel",
+     "col": "#6f7478",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "pier",
+       "w": 7,
+       "mat": "tile",
+       "col": "#33373c"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.0,
+      "mat": "panel",
+      "col": "#6f7478",
+      "win": {
+       "type": "fixed",
+       "n": 9,
+       "w": 2.4,
+       "h": 2.0,
+       "sill": 1.0,
+       "frame": "#2a2d31"
+      }
+     },
+     {
+      "storeys": 1,
+      "h": 4.4,
+      "mat": "panel",
+      "col": "#c9ccce",
+      "win": {
+       "type": "ribbon",
+       "n": 1,
+       "w": 30,
+       "h": 2.8,
+       "sill": 0.8,
+       "frame": "#7fa6c9"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "panel",
+     "col": "#8a8f93",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 4,
+       "mat": "tile",
+       "col": "#33373c"
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 2.4,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 2.4,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 2.4,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 2.4,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 2.4,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 2.4,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 4.1,
+      "mat": "panel",
+      "col": "#c9ccce",
+      "win": {
+       "type": "fixed",
+       "n": 6,
+       "w": 2.8,
+       "h": 2.0,
+       "sill": 1.0,
+       "frame": "#2a2d31"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "northwest corner is a solid charcoal slab the full height with slightly tilted sides and 3 tiny square windows up its east edge; the sign is a blue cross and a blue shield then small pale words that could not be read in full; west front only glimpsed, its bays are a guess; map height 5 is wrong; name comes from the logo and street number 516 from memory, not read on the wall"
+ },
+ "w544559673": {
+  "addr": "530 blk 2nd Ave N, east side",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.3,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#26272a",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c9c6bf"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.2,
+     "mat": "stucco",
+     "col": "#c9c6bf",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 3,
+       "mat": "brick",
+       "col": "#4a3029"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "low shop: black fascia band 1 m tall, dark brown panel with a round white sign near the south end, pale stucco elsewhere; bay order approximate, parked cars in front; parking lot on its south side"
+ },
+ "w1347251218": {
+  "addr": "2nd Ave N and Queen St, southeast corner",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.7,
+   "cornice": "stepped",
+   "corniceCol": "#5c3a2e",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8b4a38"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.6,
+     "mat": "brick",
+     "col": "#8b4a38",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 3.2,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": true,
+       "frame": "#1f2022"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8b4a38"
+      },
+      {
+       "type": "shop",
+       "w": 3.0,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": true,
+       "frame": "#1f2022"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8b4a38"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 4,
+       "transom": true,
+       "frame": "#1f2022"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8b4a38"
+      },
+      {
+       "type": "shop",
+       "w": 3.0,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": true,
+       "frame": "#1f2022"
+      },
+      {
+       "type": "door",
+       "w": 1.6
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8b4a38"
+      },
+      {
+       "type": "shop",
+       "w": 3.2,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": true,
+       "frame": "#1f2022"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.5,
+      "mat": "brick",
+      "col": "#8b4a38",
+      "win": {
+       "type": "casement",
+       "n": 5,
+       "w": 2.8,
+       "h": 1.9,
+       "sill": 0.8,
+       "frame": "#1f2022",
+       "lintel": "none",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "MONARCH",
+      "x": 0.46,
+      "w": 3.6,
+      "y": 4.7,
+      "h": 0.9,
+      "style": "board",
+      "font": "serif",
+      "col": "#d9b36a",
+      "bg": "#1d1c1b",
+      "lit": false
+     }
+    ],
+    "extras": [
+     "gooseneck_lamps"
+    ]
+   }
+  ],
+  "notes": "red-brown brick block with black grid windows, tan stone panels over the ground windows, thin steel line above the upper windows, raised parapet over the middle bay; south wall is plain grey stucco stepping down to the back; map also lists Better Brother Brewing Co. and Sparrow Coffee in it, probably on the Queen St side which was not seen; map height 4.6 is wrong"
+ },
+ "w544549432": {
+  "name": "Earls",
+  "addr": "2nd Ave N and Queen St, northeast corner",
+  "seen": true,
+  "storeys": 2,
+  "height": 9.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "none",
+   "corniceCol": "#4a4744",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c4b8a0"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "stucco",
+     "col": "#c4b8a0",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 2.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 2.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 2.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "window",
+       "w": 1.5,
+       "h": 2.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 2.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "recess",
+       "w": 5.0,
+       "depth": 1.5,
+       "door": "glass",
+       "frame": "#cfd2d2"
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 2.0,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 2.2,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 2.4,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "window",
+       "w": 1.9,
+       "h": 2.4,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 2.4,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.0,
+      "mat": "stucco",
+      "col": "#c4b8a0",
+      "win": {
+       "type": "fixed",
+       "n": 8,
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#3a3a3a"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   }
+  ],
+  "notes": "Spanish look: red clay tile edge along the roof in stepped lengths, south pavilion 10.5 m tall with a small iron balcony and a big parrot figure in it; big glass window 6 m wide over the entry canopy; roof mast to about 17 m with a parrot on top and red and green hanging letters (word taken from the map name, not read)"
+ },
+ "w544549675": {
+  "addr": "2nd Ave N, east side, north of Earls",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#2a2a2c",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a8845c"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#a8845c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.9,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 1,
+       "mat": "brick",
+       "col": "#a8845c"
+      },
+      {
+       "type": "doors2",
+       "w": 2.0
+      },
+      {
+       "type": "pier",
+       "w": 1,
+       "mat": "brick",
+       "col": "#a8845c"
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.9,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 1,
+       "mat": "brick",
+       "col": "#a8845c"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [],
+    "awnings": [
+     {
+      "x": 0.5,
+      "w": 4,
+      "y": 2.9,
+      "h": 1.0,
+      "out": 1.1,
+      "shape": "slope",
+      "col": "#26272a",
+      "text": ""
+     }
+    ]
+   }
+  ],
+  "notes": "small tan brick shop with dark brick trim, black sloped awnings and a black metal cap; seen at a slant, bay split is a guess"
  }
 }
