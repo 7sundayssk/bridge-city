@@ -1,13 +1,13 @@
 // BUILDINGS, graphics 2. Streams every footprint of the real map: full detail near, medium to 650 m, the far city beyond.
 //
 // Builders: commercial(g,b,S,lod,ctx) in commercial.js, house|garage|apartment(g,b,S,lod,ctx) in houses.js. g = this chunk's Geo, b = map footprint, S = spec (photographed, or invented by autospec.js).
-//   ctx = {F: frameOf(world,b), world, season, rand, clear: Geo for M.glassClear (near only), sign(o): one placed sign -> signs.js, cover(w): height a neighbour hides wall w up to, plant(o)}.
+//   ctx = {F: frameOf(world,b), world, season, rand, clear: Geo for M.glassClear (near only), sign(o): one placed sign -> signs.js, plant(o): greenery in a box}.
 //   A builder that throws is caught: that one building falls back to the plain stand-in at the bottom of this file and the error is printed once.
 import * as THREE from 'three/webgpu';
 import {hash,inRing,ringArea} from '../../core/data.js';
 import {Geo} from '../geo.js';import {materials} from '../mat.js';import {L} from '../tex.js';import {hex,ENV} from '../env.js';import {rng} from '../math.js';
 import {frameOf} from './walls.js';import {decide,autospec} from './autospec.js';import {SignSet} from './signs.js';import {Far,CELL} from './far.js';
-import * as Shops from './commercial.js';import * as Homes from './houses.js';
+import * as Shops from './commercial.js';import * as Homes from './houses.js';import {church,lid} from './civic.js';
 import SPEC from '../../../data/spec.json';
 export {facadeUniforms} from './compat.js';
 const PITCHED=new Set(['gable','hip','chateau','gambrel','shed','mansard']);
@@ -45,8 +45,8 @@ export class Buildings{
   show(c){const n=c.near,f=c.far;if(f)for(const m of f.parts)m.visible=!n;this.far.show(c.i,c.j,!n&&!f)}
   free(G){if(!G)return null;for(const m of G.parts||[]){this.group.remove(m);m.geometry.dispose()}return null}
   make(J,b){const w=this.w,lod=J.lod,g=J.g,F=frameOf(w,b),S=this.spec(b,F),clear=J.clear;g.gy=clear.gy=b.y0;g.seed=clear.seed=F.seed;const v=g.v,i=g.i,cv=clear.v,ci=clear.i,t0=performance.now(),signs=[];
-    const ctx={F,world:w,season:ENV.season,rand:rng(b.i*7919+13),clear:lod?null:clear,sign:o=>signs.push(o),cover:q=>coverOf(w,b,q)};
-    const fn=S.kind in HOME?Homes[S.kind]:Shops.commercial;try{const o=fn(g,b,S,lod,ctx);if(o?.lamps)J.lamps.push(...o.lamps)}catch(e){g.v=v;g.i=i;clear.v=cv;clear.i=ci;signs.length=0;const k=(e.stack||''+e).split('\n').slice(0,3).join(' ');if(!this.errs.has(k)){this.errs.set(k,b.id||b.i);console.error('building',b.id||b.i,S.kind,k)}standin(g,F,S,lod)}
+    const ctx={F,world:w,season:ENV.season,rand:rng(b.i*7919+13),clear:lod?null:clear,sign:o=>signs.push(o),plant:o=>plant(g,o,ENV.season,lod)};
+    const top=S.roof?.type,cap=!(S.kind in HOME)&&b.k!==5&&(top==='gable'||top==='hip'),fn=S.kind in HOME?Homes[S.kind]:b.k===5?church:Shops.commercial;try{if(cap)S.roof.units??=[];const o=fn(g,b,S,lod,ctx);if(cap)lid(g,F,S,lod);if(o?.lamps)J.lamps.push(...o.lamps)}catch(e){g.v=v;g.i=i;clear.v=cv;clear.i=ci;signs.length=0;const k=(e.stack||''+e).split('\n').slice(0,3).join(' ');if(!this.errs.has(k)){this.errs.set(k,b.id||b.i);console.error('building',b.id||b.i,S.kind,k)}standin(g,F,S,lod)}
     if(signs.length){const q=J.c.signs||(J.c.signs=new SignSet([80,110,128][this.q]));for(const o of signs)q.place(g,o,lod)}
     this.ms[lod]+=performance.now()-t0;this.count[lod]++}
   stream(x,z,burst=1){
@@ -64,14 +64,16 @@ export class Buildings{
   update(night){this.night=night}
   dispose(){for(const c of this.chunks.values()){this.free(c.near);this.free(c.far);c.signs?.dispose()}if(this.job)for(const m of this.job.parts){this.group.remove(m);m.geometry.dispose()}this.far.dispose();this.chunks.clear()}
 }
-// how high (world y) the neighbours hide the whole of wall q = {x,z,rx,rz,nx,nz,l}
-function coverOf(world,b,q){const n=Math.max(2,Math.min(10,Math.ceil(q.l/2.5)));let top=1e9;for(let k=0;k<n&&top>0;k++){const s=q.l*(k+.5)/n,x=q.x+q.rx*s+q.nx*.5,z=q.z+q.rz*s+q.nz*.5;let t=-1e9;for(const i of world.bgrid.at(x,z)){const o=world.d.bld[i];if(o===b||o.skip||o.nosolid)continue;if(x>o.box[0]&&x<o.box[1]&&z>o.box[2]&&z<o.box[3]&&inRing(x,z,o.ring))t=Math.max(t,o.y0+o.h)}top=Math.min(top,t);if(t<-1e8)break}return top>1e8?-1e9:top}
+// a planter's worth of leaves and flowers: o = {x,y,z (soil),w,d,yaw}
+const LEAF={summer:['#3c6a2c','#4c7d33','#2f5a2a'],spring:['#5d8f3a','#4c7d33','#6f9a48'],fall:['#8a5a24','#9c7a2c','#6a5a2a']},BLOOM=['#c8323c','#e8b33a','#e6e0ea','#c65a9a','#7a4fb0'];
+function plant(g,o,season,lod){const P=LEAF[season];if(!P||lod)return;const r=rng((o.x*131+o.z*977)|0),c=Math.cos(o.yaw),s=Math.sin(o.yaw),W=o.w/2,D=o.d/2,bl=hex(BLOOM[r()*BLOOM.length|0]),n=Math.round(70*o.w);for(let i=0;i<n;i++){const u=(r()*2-1)*W,v=(r()*2-1)*D,h=.06+r()*.34*(1-.5*Math.abs(u/W)),a=r()*6.283,l=.07+r()*.09,t=.35+r()*.5,bx=o.x+u*c+v*s,bz=o.z-u*s+v*c,ca=Math.cos(a),sa=Math.sin(a),flower=season!=='fall'&&r()<.2&&h>.16;g.m(L.plain,flower?bl:hex(P[r()*3|0]),0,.6);const q=(m,k)=>[bx+ca*l*k-sa*m*l*.3,o.y+h+l*k*t,bz+sa*l*k+ca*m*l*.3];if(flower){for(let k=0;k<2;k++){const p=k*1.57+a,x=Math.cos(p)*.035,z=Math.sin(p)*.035,y=o.y+h+.05;g.q([bx-x,y,bz-z],[bx+z,y,bz-x],[bx+x,y+.02,bz+z],[bx-z,y+.02,bz+x],[0,1,0],0,0,.05,.05)}}else g.q(q(-1,0),q(1,0),q(.7,1),q(-.7,1),[-ca*t,1,-sa*t],0,0,l,l)}}
 // how high the walls go: true height for flat roofs, the eaves for pitched ones
 function wallHeight(s,b){if(s.eave)return s.eave;const st=Math.max(1,Math.floor(s.storeys||1)),t=s.roof?.type;if(PITCHED.has(t)&&t!=='mansard'){if(s.faces?.[0]?.ground?.h){let h=s.faces[0].ground.h;for(const u of s.faces[0].upper||[])if(!u.gable)h+=(u.h||2.8)*Math.floor(u.storeys||1);if(h>2&&h<(s.height||99)+.5)return h}return s.height?Math.min(s.height*.8,st*2.9+.5):0}return s.height||0}
 function kindOf(s,b){const t=s.roof?.type;if(b.k===0)return'house';if(b.k===1&&b.h<5)return'garage';if(b.k===2)return'apartment';if(b.k===3&&ringArea(b.ring)<260&&(t==='gable'||t==='hip')&&!(s.faces||[]).some(f=>(f.ground?.bays||[]).some(q=>q.type==='shop')))return'house';return'commercial'}
 const K1={sash:1,casement:1,fixed:1,slider:1,picture:1,punched:1,arched:1,balcony:1,bay:1,ribbon:2,curtain:3,none:0,louvre:1,glassblock:1};
 function farStyle(world,b){const s=SPEC[b.id],a=ringArea(b.ring),D=decide(world,b,a),W=s?.wall||D.wall,R={...D.roof,...(s?.roof||{})};let w=D.win;const u=s?.faces?.[0]?.upper?.find(q=>q.win&&q.win.type!=='none');if(u){const L=9;w={type:u.win.type,w:(u.win.w||1.2)*(u.win.group||1),h:u.win.h||1.4,every:Math.max(1.4,Math.min(9,12/(u.win.n||4)*(u.win.group||1)))}}
   const fh=D.storeys>1||b.h>4.6?Math.max(2.6,b.h/Math.max(1,D.storeys)):b.h,g=u?1:(w.group||1),every=w.type==='curtain'?1.6:w.every*(g>1?g*.72:1),kind=w.type in K1?K1[w.type]:1;const hc=hex(W.col||'#b0a89a'),pitched=R.type==='gable'||R.type==='hip'||R.type==='chateau';
+  if(b.k===5&&!s){const old=D.style!=='modernchurch';return{wall:hc,kind:1,fh:6,every:3.5,ww:.3,wh:.5,shop:false,h:old?5.6:4.2,roof:1,pitch:old?1.1:.42,roofCol:hex('#5a5653'),seed:hash(b.i*7+3)}}
   return{wall:W.mat==='glass'?hc.map(v=>v*.6):hc,kind,fh,every,ww:Math.min(.86,w.w*g/every),wh:Math.min(.8,(w.h||1.4)/fh),shop:b.k===3&&D.zone!=='ind'||(b.k===4),roof:pitched&&a<1600?(R.type==='gable'?1:2):0,pitch:Math.tan((R.pitch||28)*Math.PI/180),roofCol:hex(R.col||(R.mat==='membrane'?'#6d6e70':'#837f77')),seed:hash(b.i*7+3)}}
 // ---- plain but honest stand-in: right colours, glass set back in frames, coping, roof. Only seen when a builder is missing or fails.
 const MATL={brick:'brick_red',brick_smooth:'brick_buff',brick_glazed:'brick_dark',stone:'ashlar',tyndall:'tyndall',stone_rough:'stone_rough',stucco:'stucco',concrete:'concrete',precast:'precast',panel:'panel',ribbed:'ribbed',siding:'siding',shake:'shake',batten:'batten',tile:'tile',granite:'granite',marble:'marble',wood:'wood',cedar:'wood',glass:'panel',metal:'panel',block:'cmu',shingle:'shingle'};
