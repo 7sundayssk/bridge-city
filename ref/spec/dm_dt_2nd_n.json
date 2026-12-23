@@ -1,0 +1,10476 @@
+{
+ "w469846313": {
+  "name": "",
+  "addr": "22nd St E",
+  "seen": false,
+  "storeys": 1,
+  "height": 5.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#9a7a5c"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "22nd Street East",
+    "ground": {
+     "h": 4.9,
+     "mat": "brick",
+     "col": "#9a7a5c",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a7a5c"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a7a5c"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a7a5c"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a7a5c"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a7a5c"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess"
+ },
+ "w469844404": {
+  "name": "",
+  "addr": "22nd St E",
+  "seen": false,
+  "storeys": 1,
+  "height": 4.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a89a84"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "22nd Street East",
+    "ground": {
+     "h": 3.9,
+     "mat": "stucco",
+     "col": "#a89a84",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#a89a84"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#a89a84"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess"
+ },
+ "w469844403": {
+  "name": "",
+  "addr": "3rd Ave N and 22nd St",
+  "seen": true,
+  "storeys": 1,
+  "height": 6.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#6a5f50",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b3a68e"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "glass",
+     "col": "#2a2a2c",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.4,
+      "mat": "stucco",
+      "col": "#b3a68e",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "22nd Street East",
+    "ground": {
+     "h": 3.6,
+     "mat": "glass",
+     "col": "#2a2a2c",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a5f50"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.4,
+      "mat": "stucco",
+      "col": "#b3a68e",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "long low shop row, dark recessed glass under a deep plain taupe band; seen at an angle, S face guessed; a 7-storey red-brown brick office block stands behind it to the south-west"
+ },
+ "w469856836": {
+  "name": "",
+  "addr": "3rd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#2b4f9a",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#7a6a58"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "glass",
+     "col": "#2a2a2c",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "brick",
+       "col": "#4a4038"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "brick",
+       "col": "#4a4038"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "brick",
+       "col": "#4a4038"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "brick",
+       "col": "#4a4038"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.4,
+      "mat": "panel",
+      "col": "#2b58b0",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "restaurant with a full-width bright blue sign band with red letters (words not read)"
+ },
+ "w469847142": {
+  "name": "Saskatoon Open Door Society",
+  "addr": "3rd Ave N",
+  "seen": false,
+  "storeys": 2,
+  "height": 8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a5a42"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "brick",
+     "col": "#8a5a42",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a5a42"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a5a42"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a5a42"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a5a42"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a5a42"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.8,
+      "mat": "brick",
+      "col": "#8a5a42",
+      "win": {
+       "type": "fixed",
+       "n": 8,
+       "w": 1.5,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen; name from the map"
+ },
+ "w469847141": {
+  "name": "",
+  "addr": "3rd Ave N",
+  "seen": false,
+  "storeys": 3,
+  "height": 10.9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#9a6a4c"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "brick",
+     "col": "#9a6a4c",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a6a4c"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a6a4c"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a6a4c"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#9a6a4c"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.4,
+      "mat": "brick",
+      "col": "#9a6a4c",
+      "win": {
+       "type": "fixed",
+       "n": 6,
+       "w": 1.5,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess"
+ },
+ "w469323526": {
+  "name": "Sturdy Stone Building",
+  "addr": "122 3rd Ave N",
+  "seen": true,
+  "storeys": 9,
+  "height": 35,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "none",
+   "corniceCol": "#c4bdac",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "precast",
+   "col": "#c4bdac"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 9.5,
+     "mat": "glass",
+     "col": "#33302e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 9,
+       "mat": "precast",
+       "col": "#c4bdac"
+      },
+      {
+       "type": "window",
+       "w": 12,
+       "h": 8.8,
+       "sill": 0.2,
+       "mull": 6
+      },
+      {
+       "type": "doors2",
+       "w": 4,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "window",
+       "w": 14,
+       "h": 8.8,
+       "sill": 0.2,
+       "mull": 7
+      },
+      {
+       "type": "blank",
+       "w": 8,
+       "mat": "precast",
+       "col": "#c4bdac"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#8a4a38",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     },
+     {
+      "storeys": 4,
+      "h": 3.6,
+      "mat": "precast",
+      "col": "#c4bdac",
+      "win": {
+       "type": "ribbon",
+       "n": 16,
+       "w": 2.4,
+       "h": 1.5,
+       "sill": 1.0,
+       "frame": "#26262a",
+       "spandrel": {
+        "h": 2.1,
+        "mat": "precast",
+        "col": "#c4bdac"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "The Sturdy Stone",
+      "x": 0.55,
+      "w": 5,
+      "y": 3.4,
+      "h": 0.6,
+      "style": "board",
+      "font": "serif",
+      "col": "#e8e6e0",
+      "bg": "#4a4038",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "landmark: rough buff concrete end walls that lean outward toward the ground; between them a dark glass 3-level lobby wall and above it a great red-brown brick panel with a round raised brick sculpture about 9 m across; upper office floors seen only from far off"
+ },
+ "w481920865": {
+  "name": "",
+  "addr": "3rd Ave N and 23rd St",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "none",
+   "corniceCol": "#cfc9ba",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "precast",
+   "col": "#cfc9ba"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "precast",
+     "col": "#cfc9ba",
+     "bays": [
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.8,
+      "mat": "precast",
+      "col": "#cfc9ba",
+      "win": {
+       "type": "ribbon",
+       "n": 14,
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "spandrel": {
+        "h": 1.8,
+        "mat": "precast",
+        "col": "#cfc9ba"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "23rd Street East",
+    "ground": {
+     "h": 4.0,
+     "mat": "precast",
+     "col": "#cfc9ba",
+     "bays": [
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      },
+      {
+       "type": "arcade",
+       "w": 5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.8,
+      "mat": "precast",
+      "col": "#cfc9ba",
+      "win": {
+       "type": "ribbon",
+       "n": 5,
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "spandrel": {
+        "h": 1.8,
+        "mat": "precast",
+        "col": "#cfc9ba"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low pale concrete wing of the Sturdy Stone, set-back dark ground floor under a deep upper floor; seen at an angle, N face guessed"
+ },
+ "w545323251": {
+  "name": "",
+  "addr": "3rd Ave N",
+  "seen": false,
+  "storeys": 1,
+  "height": 5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b0a58f"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.4,
+     "mat": "stucco",
+     "col": "#b0a58f",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#b0a58f"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#b0a58f"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#b0a58f"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#b0a58f"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess"
+ },
+ "w544579710": {
+  "name": "",
+  "addr": "3rd Ave N and 24th St",
+  "seen": false,
+  "storeys": 2,
+  "height": 7.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b98a62"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "brick",
+     "col": "#b98a62",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#b98a62",
+      "win": {
+       "type": "fixed",
+       "n": 10,
+       "w": 1.5,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "24th Street East",
+    "ground": {
+     "h": 4.0,
+     "mat": "brick",
+     "col": "#b98a62",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b98a62"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#b98a62",
+      "win": {
+       "type": "fixed",
+       "n": 14,
+       "w": 1.5,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess"
+ },
+ "w545323255": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": false,
+  "storeys": 1,
+  "height": 4.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c9c2b2"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "stucco",
+     "col": "#c9c2b2",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c9c2b2"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c9c2b2"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c9c2b2"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c9c2b2"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess"
+ },
+ "w545323257": {
+  "name": "Stantec",
+  "addr": "2nd Ave N and 24th St",
+  "seen": true,
+  "storeys": 2,
+  "height": 9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#8a7a60",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b49a72"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#b49a72",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.8,
+      "mat": "ribbed",
+      "col": "#7a3a28",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "brick",
+      "col": "#b49a72",
+      "win": {
+       "type": "fixed",
+       "n": 16,
+       "w": 1.4,
+       "h": 1.7,
+       "sill": 0.6,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "24th Street East",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#b49a72",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#b49a72"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.8,
+      "mat": "ribbed",
+      "col": "#7a3a28",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "brick",
+      "col": "#b49a72",
+      "win": {
+       "type": "fixed",
+       "n": 10,
+       "w": 1.4,
+       "h": 1.7,
+       "sill": 0.6,
+       "frame": "#26262a",
+       "group": 2,
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "Stantec",
+      "x": 0.5,
+      "w": 6,
+      "y": 4.5,
+      "h": 1.1,
+      "style": "channel",
+      "font": "sans",
+      "col": "#ffffff",
+      "bg": null,
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan brick office with a rust-red ribbed metal band between the floors; at the NE corner the rust panel covers the whole upper floor like a box; map height 5.4 is wrong. The east side of 2nd Ave facing it is an open car park"
+ },
+ "w266895879": {
+  "name": "New central library (under construction)",
+  "addr": "2nd Ave N and 24th St",
+  "seen": true,
+  "storeys": 4,
+  "height": 18,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "none",
+   "corniceCol": "#eceded",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "metal",
+   "col": "#e6e8e9"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 5.0,
+     "mat": "glass",
+     "col": "#51606c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "recess",
+       "w": 6,
+       "depth": 3,
+       "soffit": "wood",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 4.2,
+      "mat": "metal",
+      "col": "#e6e8e9",
+      "win": {
+       "type": "fixed",
+       "n": 18,
+       "w": 1.5,
+       "h": 2.4,
+       "sill": 0.8,
+       "frame": "#3a4248",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "24th Street East",
+    "ground": {
+     "h": 5.0,
+     "mat": "glass",
+     "col": "#51606c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 4.4,
+       "sill": 0.1,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 4.2,
+      "mat": "metal",
+      "col": "#e6e8e9",
+      "win": {
+       "type": "fixed",
+       "n": 8,
+       "w": 1.5,
+       "h": 2.4,
+       "sill": 0.8,
+       "frame": "#3a4248",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "MAP IS OLD: the liquor store is gone. April 2026 shows a new 4-storey building with a curved white metal wall, staggered tall windows and a slanted glass ground floor; its south 20 m of lot was still a fenced building site. Library name is from general knowledge, not from a sign"
+ },
+ "w544548880": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3c40",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#565a5f"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.4,
+     "mat": "panel",
+     "col": "#565a5f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 4.6,
+       "h": 2.4,
+       "sill": 1.1,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      },
+      {
+       "type": "window",
+       "w": 4.6,
+       "h": 2.4,
+       "sill": 1.1,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      },
+      {
+       "type": "window",
+       "w": 4.6,
+       "h": 2.4,
+       "sill": 1.1,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      },
+      {
+       "type": "window",
+       "w": 4.6,
+       "h": 2.4,
+       "sill": 1.1,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      },
+      {
+       "type": "window",
+       "w": 4.6,
+       "h": 2.4,
+       "sill": 1.1,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.1,
+      "mat": "panel",
+      "col": "#565a5f",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "seen at an angle, same low row as its south neighbour; map height 18 is wrong"
+ },
+ "w544548881": {
+  "name": "",
+  "addr": "2nd Ave N and 24th St",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3c40",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#4a4d52"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.6,
+     "mat": "panel",
+     "col": "#4a4d52",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 2.4,
+       "sill": 1.2,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 2.4,
+       "sill": 1.2,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 2.4,
+       "sill": 1.2,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "h": 2.4,
+       "sill": 1.2,
+       "mull": 3
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "brick",
+       "col": "#9a6a5a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.4,
+      "mat": "panel",
+      "col": "#4a4d52",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "24th Street East",
+    "ground": {
+     "h": 4.6,
+     "mat": "panel",
+     "col": "#4a4d52",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 18
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.4,
+      "mat": "panel",
+      "col": "#4a4d52",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "TRUSTED TECH SOLUTIONS",
+      "x": 0.5,
+      "w": 14,
+      "y": 2.6,
+      "h": 2.6,
+      "style": "board",
+      "font": "bold",
+      "col": "#1d1d1e",
+      "bg": "#f0a01e",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low modern building, dark grey metal, blue-tinted window strips, dusty red brick panels, big orange banner sign on the corner side; map height 18 is wrong"
+ },
+ "w544589244": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": false,
+  "storeys": 1,
+  "height": 5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c2b69e"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.4,
+     "mat": "stucco",
+     "col": "#c2b69e",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c2b69e"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c2b69e"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c2b69e"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c2b69e"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#c2b69e"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess"
+ },
+ "w544589245": {
+  "name": "7-Eleven",
+  "addr": "2nd Ave N and 25th St",
+  "seen": false,
+  "storeys": 1,
+  "height": 4.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d8d4c8"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "stucco",
+     "col": "#d8d4c8",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#d8d4c8"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#d8d4c8"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#d8d4c8"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess; name from the map"
+ },
+ "w544579709": {
+  "name": "Park Funeral Chapel",
+  "addr": "311 3rd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.5,
+  "roof": {
+   "type": "hip",
+   "mat": "shingle",
+   "parapet": 0.3,
+   "cornice": "simple",
+   "corniceCol": "#e8e6e0",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a4f38"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#8a4f38",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2,
+       "mat": "brick",
+       "col": "#8a4f38"
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.5,
+       "mat": "brick",
+       "col": "#8a4f38"
+      },
+      {
+       "type": "doors2",
+       "w": 2.2,
+       "frame": "#f0eee8"
+      },
+      {
+       "type": "blank",
+       "w": 3,
+       "mat": "brick",
+       "col": "#8a4f38"
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "brick",
+      "col": "#8a4f38",
+      "win": {
+       "type": "sash",
+       "n": 5,
+       "w": 1.5,
+       "h": 1.3,
+       "sill": 0.9,
+       "frame": "#f0eee8",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "PARK FUNERAL CHAPEL",
+      "x": 0.6,
+      "w": 5,
+      "y": 3.3,
+      "h": 0.6,
+      "style": "channel",
+      "font": "serif",
+      "col": "#3a3430",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "flagpole",
+     "planter"
+    ]
+   }
+  ],
+  "notes": "set back behind a drive; tall white portico on about 5 round white columns the full two storeys; pale yellow siding wing at the north end; low brick name wall at the sidewalk; from a 2013 picture"
+ },
+ "w544579708": {
+  "name": "",
+  "addr": "3rd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4640",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#e6e4dd"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "stucco",
+     "col": "#a89c88",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "stucco",
+       "col": "#a89c88"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1f5a4a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1f5a4a"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "stucco",
+       "col": "#a89c88"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1f5a4a"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "stucco",
+       "col": "#a89c88"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1f5a4a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1f5a4a"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "stucco",
+       "col": "#a89c88"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1f5a4a"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "stucco",
+       "col": "#a89c88"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.4,
+      "mat": "stucco",
+      "col": "#a89c88",
+      "win": {
+       "type": "ribbon",
+       "n": 6,
+       "w": 2.6,
+       "h": 1.3,
+       "sill": 1.0,
+       "frame": "#26262a",
+       "spandrel": {
+        "h": 1.8,
+        "mat": "stucco",
+        "col": "#a89c88"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "side wall",
+    "ground": {
+     "h": 3.6,
+     "mat": "block",
+     "col": "#e6e4dd",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 30
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.4,
+      "mat": "block",
+      "col": "#e6e4dd",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "plain white-painted south side wall, low taupe office front; from a 2013 picture; map height 5.4 is low"
+ },
+ "w544579707": {
+  "name": "",
+  "addr": "3rd Ave N and 25th St",
+  "seen": true,
+  "storeys": 8,
+  "height": 33,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "none",
+   "corniceCol": "#c2ae90",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "precast",
+   "col": "#c2ae90"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.4,
+     "mat": "glass",
+     "col": "#2f3338",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 7,
+      "h": 4.0,
+      "mat": "precast",
+      "col": "#c2ae90",
+      "win": {
+       "type": "ribbon",
+       "n": 14,
+       "w": 2.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "frame": "#26262a",
+       "spandrel": {
+        "h": 2.0,
+        "mat": "precast",
+        "col": "#c2ae90"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "25th Street East",
+    "ground": {
+     "h": 4.4,
+     "mat": "glass",
+     "col": "#2f3338",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#c2ae90"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 7,
+      "h": 4.0,
+      "mat": "precast",
+      "col": "#c2ae90",
+      "win": {
+       "type": "ribbon",
+       "n": 10,
+       "w": 2.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "frame": "#26262a",
+       "spandrel": {
+        "h": 2.0,
+        "mat": "precast",
+        "col": "#c2ae90"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "1970s sand-coloured office slab, 7 strips of windows between wide precast bands; map height 5 is wrong; from a 2013 picture; N face guessed"
+ },
+ "w544579705": {
+  "name": "",
+  "addr": "3rd Ave N and 24th St",
+  "seen": true,
+  "storeys": 7,
+  "height": 28,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#2a3a40",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#2f4a52"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.4,
+     "mat": "glass",
+     "col": "#24343a",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "metal",
+       "col": "#c9ccce"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#3a464c"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "metal",
+       "col": "#c9ccce"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#3a464c"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "metal",
+       "col": "#c9ccce"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#3a464c"
+      },
+      {
+       "type": "recess",
+       "w": 5,
+       "depth": 3,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "metal",
+       "col": "#c9ccce"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#3a464c"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 6,
+      "h": 3.9,
+      "mat": "glass",
+      "col": "#2f4a52",
+      "win": {
+       "type": "curtain",
+       "n": 20,
+       "w": 1.6,
+       "h": 1.9,
+       "sill": 0.6,
+       "frame": "#3f565e",
+       "spandrel": {
+        "h": 1.6,
+        "mat": "glass",
+        "col": "#1f2f36"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "flagpole"
+    ]
+   }
+  ],
+  "notes": "dark teal glass office tower with darker floor bands, stepped plan, ground floor set back behind round silver columns, a tall silver round shaft rises up the front; map height 5.4 is wrong; storeys estimated; from a 2013 picture"
+ },
+ "w544579706": {
+  "name": "",
+  "addr": "3rd Ave N and 25th St",
+  "seen": true,
+  "storeys": 6,
+  "height": 22,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3226",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#3f4a4a"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "precast",
+     "col": "#cbbfa6",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 5,
+      "h": 3.6,
+      "mat": "glass",
+      "col": "#3f4a4a",
+      "win": {
+       "type": "curtain",
+       "n": 22,
+       "w": 1.7,
+       "h": 1.9,
+       "sill": 0.4,
+       "frame": "#6a5c40",
+       "spandrel": {
+        "h": 1.5,
+        "mat": "glass",
+        "col": "#4a4230"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "25th Street East",
+    "ground": {
+     "h": 4.0,
+     "mat": "precast",
+     "col": "#cbbfa6",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#3a3226"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#3a3226"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "precast",
+       "col": "#cbbfa6"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 5,
+      "h": 3.6,
+      "mat": "glass",
+      "col": "#3f4a4a",
+      "win": {
+       "type": "curtain",
+       "n": 22,
+       "w": 1.7,
+       "h": 1.9,
+       "sill": 0.4,
+       "frame": "#6a5c40",
+       "spandrel": {
+        "h": 1.5,
+        "mat": "glass",
+        "col": "#4a4230"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "bronze and dark glass mid-rise over a pale base with a level canopy; from a 2013 picture; N face guessed"
+ },
+ "w467673355": {
+  "name": "Pinder Block",
+  "addr": "2nd Ave S and 21st St",
+  "seen": true,
+  "storeys": 3,
+  "height": 10.9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "dentil",
+   "corniceCol": "#d8cfba",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a5623c"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.0,
+     "mat": "stone",
+     "col": "#d9cfb8",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "sill": 0.8,
+       "h": 2.4,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stone",
+       "col": "#d9cfb8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.7,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stone",
+       "col": "#d9cfb8"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.7,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stone",
+       "col": "#d9cfb8"
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 1.6,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.4,
+      "mat": "brick",
+      "col": "#a5623c",
+      "win": {
+       "type": "sash",
+       "n": 6,
+       "w": 1.3,
+       "h": 2.0,
+       "sill": 0.8,
+       "frame": "#26262a",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.35,
+        "out": 0.12,
+        "mat": "stone",
+        "col": "#d9cfb8"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "WINE BEER",
+      "x": 0.35,
+      "w": 3.5,
+      "y": 2.0,
+      "h": 0.6,
+      "style": "painted",
+      "font": "condensed",
+      "col": "#f4f2ee",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   },
+   {
+    "dir": "S",
+    "street": "21st Street East",
+    "ground": {
+     "h": 4.0,
+     "mat": "stone",
+     "col": "#d9cfb8",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.7,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stone",
+       "col": "#d9cfb8"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "sill": 0.8,
+       "h": 2.4,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.4,
+      "mat": "brick",
+      "col": "#a5623c",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.3,
+       "h": 2.0,
+       "sill": 0.8,
+       "frame": "#26262a",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.35,
+        "out": 0.12,
+        "mat": "stone",
+        "col": "#d9cfb8"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "SE corner is rounded; ground windows covered with coloured vinyl; S face partly guessed"
+ },
+ "w467673354": {
+  "name": "",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#d9cfb8",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b79a72"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 5.0,
+     "mat": "brick",
+     "col": "#b79a72",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a4430"
+      },
+      {
+       "type": "shop",
+       "w": 5.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a4430"
+      },
+      {
+       "type": "shop",
+       "w": 5.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a4430"
+      },
+      {
+       "type": "shop",
+       "w": 5.2,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6a4430"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "one long low shopfront row, thin cream band along the top"
+ },
+ "w467673353": {
+  "name": "Moores block",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 3,
+  "height": 13.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.1,
+   "cornice": "bracket",
+   "corniceCol": "#2b2623",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8e2f26"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.6,
+     "mat": "stucco",
+     "col": "#c9b594",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.4,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "doors2",
+       "w": 2.4,
+       "frame": "#26262a"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.4,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.4,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#c9b594"
+      },
+      {
+       "type": "doors2",
+       "w": 2.6,
+       "frame": "#d8d6d0"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.6,
+       "mull": 2,
+       "transom": true,
+       "frame": "#d8d6d0"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.9,
+      "mat": "brick",
+      "col": "#8e2f26",
+      "win": {
+       "type": "arched",
+       "n": 6,
+       "w": 1.5,
+       "h": 2.3,
+       "sill": 0.8,
+       "frame": "#e8e4da",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.4,
+        "out": 0.2,
+        "mat": "metal",
+        "col": "#2b2623"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "MOORES CLOTHING FOR MEN",
+      "x": 0.34,
+      "w": 11,
+      "y": 5.8,
+      "h": 1.3,
+      "style": "board",
+      "font": "sans",
+      "col": "#f4f2ee",
+      "bg": "#141414",
+      "lit": false
+     }
+    ],
+    "awnings": [
+     {
+      "x": 0.34,
+      "w": 14,
+      "y": 3.6,
+      "h": 0.9,
+      "out": 1.3,
+      "shape": "slope",
+      "col": "#9fb0b5",
+      "text": ""
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "four left bays painted red, two right bays bare red-brown brick over tan stucco; raised centre parapet; left awning is a glass shed canopy; map height 10.9 is too low"
+ },
+ "w467673350": {
+  "name": "Scotia Centre",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 6.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#9a9c9e",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#2a333b"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.6,
+     "mat": "concrete",
+     "col": "#8d8a84",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 6.5,
+       "knee": 0.25,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 6.5,
+       "knee": 0.25,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 6.5,
+       "knee": 0.25,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 6.5,
+       "knee": 0.25,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 6.5,
+       "knee": 0.25,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 6.5,
+       "knee": 0.25,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "glass",
+      "col": "#2f3c48",
+      "win": {
+       "type": "curtain",
+       "n": 18,
+       "w": 2.6,
+       "h": 1.5,
+       "sill": 0,
+       "frame": "#d5d8da",
+       "spandrel": {
+        "h": 1.4,
+        "mat": "glass",
+        "col": "#27323c"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "HUNGER CURE",
+      "x": 0.8,
+      "w": 7,
+      "y": 3.1,
+      "h": 0.8,
+      "style": "channel",
+      "font": "slab",
+      "col": "#d8281f",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "RESTRO BAR",
+      "x": 0.94,
+      "w": 6,
+      "y": 3.1,
+      "h": 0.7,
+      "style": "channel",
+      "font": "slab",
+      "col": "#5fb08a",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "upper floor is a sheer band of blue mirror glass in white mullions over recessed shopfronts between concrete columns"
+ },
+ "w467671546": {
+  "name": "Princeton Tower",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 14,
+  "height": 47.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "none",
+   "corniceCol": "#d9d7d1",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "precast",
+   "col": "#d9d7d1"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 6.8,
+     "mat": "glass",
+     "col": "#2a333b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 26
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 12,
+      "h": 3.4,
+      "mat": "precast",
+      "col": "#d9d7d1",
+      "win": {
+       "type": "ribbon",
+       "n": 16,
+       "w": 0.7,
+       "h": 2.6,
+       "sill": 0.4,
+       "frame": "#8f9498",
+       "spandrel": {
+        "h": 0.8,
+        "mat": "panel",
+        "col": "#4a545c"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "stands behind the Scotia Centre base; white vertical concrete fins full height, one strip of blue mirror glass up the wall near the south third; storey count estimated"
+ },
+ "w467673352": {
+  "name": "Scotiabank",
+  "addr": "2nd Ave S and 22nd St",
+  "seen": true,
+  "storeys": 5,
+  "height": 20.7,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#d5d8da",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#46607a"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.8,
+     "mat": "glass",
+     "col": "#2a333b",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5.5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5.5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5.5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5.5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 4.2,
+      "mat": "glass",
+      "col": "#46607a",
+      "win": {
+       "type": "curtain",
+       "n": 14,
+       "w": 2.1,
+       "h": 2.0,
+       "sill": 0,
+       "frame": "#e4e6e7",
+       "spandrel": {
+        "h": 2.0,
+        "mat": "glass",
+        "col": "#3c5570"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "Scotiabank",
+      "x": 0.45,
+      "w": 6,
+      "y": 3.3,
+      "h": 0.8,
+      "style": "board",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": "#d8221f",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "22nd Street East",
+    "ground": {
+     "h": 3.8,
+     "mat": "glass",
+     "col": "#2a333b",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1e1e1f"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "concrete",
+       "col": "#8d8a84"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 4.2,
+      "mat": "glass",
+      "col": "#46607a",
+      "win": {
+       "type": "curtain",
+       "n": 18,
+       "w": 2.0,
+       "h": 2.0,
+       "sill": 0,
+       "frame": "#e4e6e7",
+       "spandrel": {
+        "h": 2.0,
+        "mat": "glass",
+        "col": "#3c5570"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "flat blue mirror-glass grid, square panes, white mullions; glass top slopes down toward the 22nd St corner; bare cream concrete south side wall; N face guessed"
+ },
+ "w292387116": {
+  "name": "",
+  "addr": "2nd Ave S and 21st St",
+  "seen": true,
+  "storeys": 3,
+  "height": 11.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "stonecap",
+   "corniceCol": "#c3bcae",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stone",
+   "col": "#c3bcae"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.0,
+     "mat": "stone",
+     "col": "#c3bcae",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.6,
+      "mat": "stone",
+      "col": "#c3bcae",
+      "win": {
+       "type": "fixed",
+       "n": 10,
+       "w": 1.1,
+       "h": 2.3,
+       "sill": 0.6,
+       "frame": "#26262a",
+       "group": 2,
+       "spandrel": {
+        "h": 1.0,
+        "mat": "panel",
+        "col": "#3a3a3c"
+       },
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.7,
+        "out": 0.9,
+        "mat": "metal",
+        "col": "#eceae5"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   },
+   {
+    "dir": "S",
+    "street": "21st Street East",
+    "ground": {
+     "h": 4.0,
+     "mat": "stone",
+     "col": "#c3bcae",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c3bcae"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.3,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.6,
+      "mat": "stone",
+      "col": "#c3bcae",
+      "win": {
+       "type": "fixed",
+       "n": 14,
+       "w": 1.1,
+       "h": 2.3,
+       "sill": 0.6,
+       "frame": "#26262a",
+       "group": 2,
+       "spandrel": {
+        "h": 1.0,
+        "mat": "panel",
+        "col": "#3a3a3c"
+       },
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.7,
+        "out": 0.9,
+        "mat": "metal",
+        "col": "#2f5fae"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white level canopy band turns blue at the 21st St corner; map height 5 is wrong; S face guessed from the corner"
+ },
+ "w266898103": {
+  "name": "Social Services",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#3a322b",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#4a3a2e"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.8,
+     "mat": "stone",
+     "col": "#b8ad98",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#b8ad98"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3.3,
+       "sill": 0.2,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#b8ad98"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3.3,
+       "sill": 0.2,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#b8ad98"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3.3,
+       "sill": 0.2,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#b8ad98"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3.3,
+       "sill": 0.2,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#b8ad98"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3.3,
+       "sill": 0.2,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#b8ad98"
+      },
+      {
+       "type": "recess",
+       "w": 2.4,
+       "depth": 1.2,
+       "soffit": "concrete",
+       "door": "glass",
+       "frame": "#26262a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "glass",
+      "col": "#4a3a2e",
+      "win": {
+       "type": "curtain",
+       "n": 15,
+       "w": 1.1,
+       "h": 2.6,
+       "sill": 0.3,
+       "frame": "#2e2722",
+       "spandrel": {
+        "h": 0.8,
+        "mat": "glass",
+        "col": "#3a2d24"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "brown glass curtain wall between tall buff stone fins; map height 5 is too low"
+ },
+ "w481918632": {
+  "name": "The Rook & Raven",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "stepped",
+   "corniceCol": "#cdbf9f",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#cdbf9f"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.8,
+     "mat": "wood",
+     "col": "#1c1b1a",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.6,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1c1b1a"
+      },
+      {
+       "type": "recess",
+       "w": 1.4,
+       "depth": 1.1,
+       "soffit": "wood",
+       "door": "wood",
+       "frame": "#1c1b1a"
+      },
+      {
+       "type": "shop",
+       "w": 2.6,
+       "knee": 0.6,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1c1b1a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "stucco",
+      "col": "#cdbf9f",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.1,
+       "h": 1.7,
+       "sill": 0.7,
+       "frame": "#2b2623",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "THE ROOK & RAVEN",
+      "x": 0.5,
+      "w": 5,
+      "y": 3.3,
+      "h": 0.5,
+      "style": "channel",
+      "font": "serif",
+      "col": "#c9a34a",
+      "bg": "#1c1b1a",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "narrow pub front with a stepped gable; map id is the best match, could be the south end of w481918631"
+ },
+ "w481918631": {
+  "name": "",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.7,
+   "cornice": "simple",
+   "corniceCol": "#6a3a28",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a4a32"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.9,
+     "mat": "brick",
+     "col": "#8a4a32",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a4a32"
+      },
+      {
+       "type": "shop",
+       "w": 4.3,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a4a32"
+      },
+      {
+       "type": "shop",
+       "w": 4.3,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a4a32"
+      },
+      {
+       "type": "shop",
+       "w": 4.3,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a4a32"
+      },
+      {
+       "type": "shop",
+       "w": 4.3,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#8a4a32"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.8,
+      "mat": "brick",
+      "col": "#8a4a32",
+      "win": {
+       "type": "sash",
+       "n": 6,
+       "w": 1.1,
+       "h": 1.8,
+       "sill": 0.8,
+       "frame": "#e8e4da",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "NOW OPEN",
+      "x": 0.75,
+      "w": 3,
+      "y": 2.8,
+      "h": 0.6,
+      "style": "board",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": "#b3261e",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "south third is a red-painted one-storey food shop front"
+ },
+ "w481918630": {
+  "name": "Caswell's block",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 9.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "simple",
+   "corniceCol": "#d8cba8",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#6a3528"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.9,
+     "mat": "panel",
+     "col": "#e2d8bf",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#d8cba8"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#d8cba8"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#d8cba8"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#d8cba8"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#d8cba8"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.9,
+      "mat": "brick",
+      "col": "#6a3528",
+      "win": {
+       "type": "sash",
+       "n": 4,
+       "w": 1.2,
+       "h": 1.9,
+       "sill": 0.8,
+       "frame": "#e8e4da",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "Caswell's",
+      "x": 0.25,
+      "w": 4.5,
+      "y": 3.4,
+      "h": 0.7,
+      "style": "board",
+      "font": "script",
+      "col": "#2b2623",
+      "bg": "#e8dfc6",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "flagpole"
+    ]
+   }
+  ],
+  "notes": "cream quoin strips split the front in two shops; right shop sign not read"
+ },
+ "w481918629": {
+  "name": "",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#1f2022",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#2b2d31"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.9,
+     "mat": "panel",
+     "col": "#2b2d31",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "metal",
+       "col": "#1f2022"
+      },
+      {
+       "type": "shop",
+       "w": 3.9,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1f2022"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1f2022"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "metal",
+       "col": "#1f2022"
+      },
+      {
+       "type": "shop",
+       "w": 3.9,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1f2022"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "metal",
+       "col": "#1f2022"
+      },
+      {
+       "type": "shop",
+       "w": 3.9,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1f2022"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1f2022"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "metal",
+       "col": "#1f2022"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.4,
+      "mat": "panel",
+      "col": "#2b2d31",
+      "win": {
+       "type": "fixed",
+       "n": 3,
+       "w": 3.8,
+       "h": 3.0,
+       "sill": 0.6,
+       "frame": "#1f2022",
+       "mull": 3,
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "JAMAICA FOOD BASKET",
+      "x": 0.15,
+      "w": 3.8,
+      "y": 5.0,
+      "h": 0.8,
+      "style": "board",
+      "font": "bold",
+      "col": "#f1d21f",
+      "bg": "#2f7d3a",
+      "lit": false
+     },
+     {
+      "text": "HYPERFORMANCE",
+      "x": 0.15,
+      "w": 3.8,
+      "y": 4.0,
+      "h": 0.6,
+      "style": "board",
+      "font": "condensed",
+      "col": "#ffffff",
+      "bg": "#b3261e",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "modern charcoal metal front with big gridded windows; open car park on its north side"
+ },
+ "w469856845": {
+  "name": "National Bank",
+  "addr": "2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 9.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#8f9498",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#a9adb0"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.2,
+     "mat": "panel",
+     "col": "#3a3d42",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "panel",
+       "col": "#3a3d42"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "panel",
+       "col": "#3a3d42"
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "panel",
+       "col": "#3a3d42"
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 1.6,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.6,
+      "mat": "glass",
+      "col": "#5a7078",
+      "win": {
+       "type": "curtain",
+       "n": 8,
+       "w": 1.6,
+       "h": 2.2,
+       "sill": 0.2,
+       "frame": "#b9bcbd"
+      },
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 2.2,
+      "mat": "panel",
+      "col": "#1f3f86",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "NATIONAL BANK",
+      "x": 0.7,
+      "w": 5.5,
+      "y": 7.6,
+      "h": 0.7,
+      "style": "channel",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": null,
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   },
+   {
+    "dir": "S",
+    "street": "car park",
+    "ground": {
+     "h": 4.2,
+     "mat": "panel",
+     "col": "#3a3d42",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "panel",
+       "col": "#3a3d42"
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 3,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "panel",
+       "col": "#3a3d42"
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 3,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "panel",
+       "col": "#3a3d42"
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 3,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "panel",
+       "col": "#3a3d42"
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 3,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 9,
+       "mat": "brick",
+       "col": "#6a3a2a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.6,
+      "mat": "panel",
+      "col": "#3a3d42",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 3.2,
+       "h": 2.2,
+       "sill": 0.2,
+       "frame": "#b9bcbd",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 2.2,
+      "mat": "panel",
+      "col": "#a9adb0",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "NATIONAL BANK",
+      "x": 0.17,
+      "w": 6,
+      "y": 7.6,
+      "h": 0.7,
+      "style": "channel",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": null,
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue box wraps the SW corner at the top 2.4 m, the rest of that band is light grey metal; small orange-brown penthouse on the roof"
+ },
+ "w469856837": {
+  "name": "",
+  "addr": "2nd Ave S and 22nd St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a3a2c",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b08a5e"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.2,
+     "mat": "brick",
+     "col": "#b08a5e",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b08a5e"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b08a5e"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b08a5e"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "22nd Street East",
+    "ground": {
+     "h": 4.2,
+     "mat": "brick",
+     "col": "#b08a5e",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b08a5e"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b08a5e"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b08a5e"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b08a5e"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "seen from the side only: low tan brick with dark window bays; bays are estimates"
+ },
+ "w467673858": {
+  "name": "BMO",
+  "addr": "2nd Ave N and 22nd St",
+  "seen": true,
+  "storeys": 3,
+  "height": 12.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#d9d9d6",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#d6d4ce"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "panel",
+     "col": "#d6d4ce",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.8,
+      "mat": "panel",
+      "col": "#d6d4ce",
+      "win": {
+       "type": "ribbon",
+       "n": 6,
+       "w": 2.0,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "spandrel": {
+        "h": 1.8,
+        "mat": "panel",
+        "col": "#d6d4ce"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "BMO",
+      "x": 0.3,
+      "w": 3,
+      "y": 6.0,
+      "h": 1.4,
+      "style": "box",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": "#1b6fc0",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "22nd Street East",
+    "ground": {
+     "h": 4.2,
+     "mat": "panel",
+     "col": "#d6d4ce",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      },
+      {
+       "type": "shop",
+       "w": 4.5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#d6d4ce"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.8,
+      "mat": "panel",
+      "col": "#d6d4ce",
+      "win": {
+       "type": "ribbon",
+       "n": 18,
+       "w": 2.0,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "spandrel": {
+        "h": 1.8,
+        "mat": "panel",
+        "col": "#d6d4ce"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "seen from across 22nd only; height and bays estimated"
+ },
+ "w467673859": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 4,
+  "height": 17.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#2a2b2e",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#3a3c40"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "glass",
+     "col": "#2a2f35",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "panel",
+       "col": "#3a3c40"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "panel",
+       "col": "#3a3c40"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "panel",
+       "col": "#3a3c40"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "panel",
+       "col": "#3a3c40"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 4.2,
+      "mat": "panel",
+      "col": "#3a3c40",
+      "win": {
+       "type": "ribbon",
+       "n": 6,
+       "w": 2.2,
+       "h": 2.2,
+       "sill": 0.7,
+       "frame": "#1f2022",
+       "spandrel": {
+        "h": 1.8,
+        "mat": "panel",
+        "col": "#3a3c40"
+       }
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "charcoal metal office box, seen at an angle; small open plaza with trees on its north side"
+ },
+ "w467787400": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 10,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "simple",
+   "corniceCol": "#4a3a2e",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7a5a44"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "stucco",
+     "col": "#e6e3da",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a5a44"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a5a44"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a5a44"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.6,
+      "mat": "brick",
+      "col": "#7a5a44",
+      "win": {
+       "type": "picture",
+       "n": 4,
+       "w": 2.6,
+       "h": 2.0,
+       "sill": 1.0,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "left shop has a black sign band, right shop a cream one (words not read); whole south side wall is one big mural of flowers and birds in grey, violet, pink and green; tan brick north side wall"
+ },
+ "w467787399": {
+  "name": "Burton's For Shoes",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#d8c98a",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#c9a94e"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "granite",
+     "col": "#7a3a2a",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 2.6,
+       "depth": 2,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#8f8f8c"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 1,
+       "transom": false,
+       "frame": "#d8d6d0"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "granite",
+       "col": "#7a3a2a"
+      },
+      {
+       "type": "shop",
+       "w": 2,
+       "knee": 0.5,
+       "mull": 0,
+       "transom": false,
+       "frame": "#d8d6d0"
+      },
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 1.6,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#8f8f8c"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.2,
+      "mat": "ribbed",
+      "col": "#c9a94e",
+      "win": {
+       "type": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 1.0,
+        "out": 0.15,
+        "mat": "metal",
+        "col": "#f0c22b"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "FOR SHOES",
+      "x": 0.17,
+      "w": 4.5,
+      "y": 3.9,
+      "h": 0.7,
+      "style": "channel",
+      "font": "sans",
+      "col": "#1f7a3a",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "Burton's",
+      "x": 0.55,
+      "w": 2.4,
+      "y": 3.9,
+      "h": 0.7,
+      "style": "channel",
+      "font": "script",
+      "col": "#1f7a3a",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "FOR SHOES",
+      "x": 0.82,
+      "w": 4.5,
+      "y": 3.9,
+      "h": 0.7,
+      "style": "channel",
+      "font": "sans",
+      "col": "#1f7a3a",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "Burton's FOR SHOES",
+      "x": 0.5,
+      "w": 1.8,
+      "y": 5.0,
+      "h": 1.8,
+      "style": "blade",
+      "font": "script",
+      "col": "#1f7a3a",
+      "bg": "#f0c22b",
+      "lit": true
+     }
+    ],
+    "awnings": [
+     {
+      "x": 0.5,
+      "w": 13.8,
+      "y": 3.2,
+      "h": 0.4,
+      "out": 1.0,
+      "shape": "level",
+      "col": "#cfc8b8",
+      "text": ""
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "1960s yellow front, one of the best-known on the street: ribbed yellow metal over a bright yellow sign band with green letters, striped valance under it; map height 4.3 is too low"
+ },
+ "w467787398": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#1a1a1b",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#232426"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "panel",
+     "col": "#232426",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 1,
+       "transom": true,
+       "frame": "#1a1a1b"
+      },
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 0.8,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1a1a1b"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.3,
+       "mull": 1,
+       "transom": true,
+       "frame": "#1a1a1b"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "all-black front, windows papered over, no sign"
+ },
+ "w467787397": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#3a2a24",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#6e3a2c"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#6e3a2c",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "panel",
+       "col": "#1f1f20"
+      },
+      {
+       "type": "shop",
+       "w": 2.9,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "panel",
+       "col": "#1f1f20"
+      },
+      {
+       "type": "shop",
+       "w": 2.9,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "panel",
+       "col": "#1f1f20"
+      },
+      {
+       "type": "shop",
+       "w": 2.9,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "panel",
+       "col": "#1f1f20"
+      },
+      {
+       "type": "shop",
+       "w": 2.9,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "panel",
+       "col": "#1f1f20"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.1,
+      "mat": "brick",
+      "col": "#6e3a2c",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "BEAUTY MANAGEMENT",
+      "x": 0.25,
+      "w": 5,
+      "y": 3.2,
+      "h": 0.5,
+      "style": "awning",
+      "font": "condensed",
+      "col": "#f4f2ee",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [
+     {
+      "x": 0.5,
+      "w": 15,
+      "y": 3.0,
+      "h": 0.9,
+      "out": 1.0,
+      "shape": "slope",
+      "col": "#2a2b2e",
+      "text": ""
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "sign only partly read"
+ },
+ "w467787396": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "stonecap",
+   "corniceCol": "#cfc6b2",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stone",
+   "col": "#cfc6b2"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "stone",
+     "col": "#cfc6b2",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cfc6b2"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cfc6b2"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cfc6b2"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cfc6b2"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cfc6b2"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "stone",
+      "col": "#cfc6b2",
+      "win": {
+       "type": "fixed",
+       "n": 8,
+       "w": 1.4,
+       "h": 2.2,
+       "sill": 0.7,
+       "frame": "#26262a",
+       "group": 2,
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "seen at an angle: pale stone two-storey front in regular bays with flat piers"
+ },
+ "w467784764": {
+  "name": "The King George",
+  "addr": "2nd Ave N and 23rd St",
+  "seen": true,
+  "storeys": 6,
+  "height": 20,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "simple",
+   "corniceCol": "#26282c",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#cbbfa6"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "stucco",
+     "col": "#cbbfa6",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.2,
+      "mat": "stucco",
+      "col": "#cbbfa6",
+      "win": {
+       "type": "fixed",
+       "n": 6,
+       "w": 1.4,
+       "h": 1.8,
+       "sill": 0.8,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.3,
+        "out": 0.15,
+        "mat": "stucco",
+        "col": "#ddd3bd"
+       }
+      ],
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "shingle",
+      "col": "#26282c",
+      "win": {
+       "type": "bay",
+       "n": 3,
+       "w": 2.0,
+       "h": 2.2,
+       "sill": 0.4,
+       "frame": "#26262a"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "23rd Street East",
+    "ground": {
+     "h": 4.2,
+     "mat": "stucco",
+     "col": "#cbbfa6",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#cbbfa6"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.2,
+      "mat": "stucco",
+      "col": "#cbbfa6",
+      "win": {
+       "type": "balcony",
+       "n": 9,
+       "w": 2.2,
+       "h": 2.1,
+       "sill": 0.1,
+       "frame": "#26262a"
+      },
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "shingle",
+      "col": "#26282c",
+      "win": {
+       "type": "fixed",
+       "n": 9,
+       "w": 1.4,
+       "h": 1.8,
+       "sill": 0.6,
+       "frame": "#26262a"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "cream stucco condo; tall glass bay strips on the 2nd Ave front with dark metal gable caps; roof type is a guess"
+ },
+ "w469846312": {
+  "name": "",
+  "addr": "2nd Ave N and 22nd St",
+  "seen": true,
+  "storeys": 3,
+  "height": 11,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "simple",
+   "corniceCol": "#1c1c1d",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7a2e24"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "panel",
+     "col": "#1c1c1d",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a2e24"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1c1c1d"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1c1c1d"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a2e24"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1c1c1d"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a2e24"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1c1c1d"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1c1c1d"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7a2e24"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.3,
+      "mat": "brick",
+      "col": "#7a2e24",
+      "win": {
+       "type": "sash",
+       "n": 4,
+       "w": 1.5,
+       "h": 1.9,
+       "sill": 0.8,
+       "frame": "#1c1c1d",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.6,
+        "out": 0.3,
+        "mat": "metal",
+        "col": "#1f2228"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "WAREHOUSE",
+      "x": 0.25,
+      "w": 5,
+      "y": 3.4,
+      "h": 0.6,
+      "style": "board",
+      "font": "slab",
+      "col": "#2b2623",
+      "bg": "#b5793e",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "22nd Street East",
+    "ground": {
+     "h": 4.0,
+     "mat": "panel",
+     "col": "#1c1c1d",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 19
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.3,
+      "mat": "brick",
+      "col": "#7a2e24",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "dark red brick with black trim and a wood sign band; the 22nd St side carries a bright mural of a face; sign word only partly read"
+ },
+ "w469846314": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "bracket",
+   "corniceCol": "#e4dcc8",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a8623e"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "panel",
+     "col": "#1d1d1e",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stone",
+       "col": "#d8c9a4"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1d1d1e"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1d1d1e"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stone",
+       "col": "#d8c9a4"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1d1d1e"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stone",
+       "col": "#d8c9a4"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#1d1d1e"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1d1d1e"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stone",
+       "col": "#d8c9a4"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#a8623e",
+      "win": {
+       "type": "arched",
+       "n": 5,
+       "w": 1.4,
+       "h": 2.2,
+       "sill": 0.7,
+       "frame": "#f0ede4",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 3.2,
+        "h": 0.4,
+        "out": 0.3,
+        "mat": "stone",
+        "col": "#e4dcc8"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "fine old orange-brown brick front with stone corner piers, arched white windows and a deep cream cornice; white south side wall with yellow and red graffiti at the bottom"
+ },
+ "w469846315": {
+  "name": "The Vinyl Exchange",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "simple",
+   "corniceCol": "#6a3428",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7d3d2e"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "panel",
+     "col": "#4a4438",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7d3d2e"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7d3d2e"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7d3d2e"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#7d3d2e"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#7d3d2e",
+      "win": {
+       "type": "sash",
+       "n": 5,
+       "w": 1.1,
+       "h": 1.9,
+       "sill": 0.8,
+       "frame": "#e8e4da",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "VINYL EXCHANGE",
+      "x": 0.62,
+      "w": 4.5,
+      "y": 3.3,
+      "h": 0.7,
+      "style": "board",
+      "font": "condensed",
+      "col": "#f4f2ee",
+      "bg": "#1c1c1d",
+      "lit": false
+     }
+    ],
+    "awnings": [
+     {
+      "x": 0.2,
+      "w": 6,
+      "y": 3.0,
+      "h": 0.4,
+      "out": 1.0,
+      "shape": "level",
+      "col": "#cfc8b8",
+      "text": ""
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "big yellow-green round sign on the north half (not read)"
+ },
+ "w469846316": {
+  "name": "W Bridals",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 9.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "stonecap",
+   "corniceCol": "#b9ab92",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "concrete",
+   "col": "#b9ab92"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "panel",
+     "col": "#17181a",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "concrete",
+       "col": "#b9ab92"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#17181a"
+      },
+      {
+       "type": "recess",
+       "w": 1.8,
+       "depth": 1.6,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#17181a"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.2,
+       "mull": 2,
+       "transom": false,
+       "frame": "#17181a"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "frame": "#17181a"
+      },
+      {
+       "type": "shop",
+       "w": 2.2,
+       "knee": 0.2,
+       "mull": 0,
+       "transom": false,
+       "frame": "#17181a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "concrete",
+       "col": "#b9ab92"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.7,
+      "mat": "concrete",
+      "col": "#b9ab92",
+      "win": {
+       "type": "picture",
+       "n": 4,
+       "w": 2.8,
+       "h": 1.7,
+       "sill": 1.0,
+       "frame": "#17181a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "W Bridals",
+      "x": 0.32,
+      "w": 3.6,
+      "y": 3.7,
+      "h": 0.8,
+      "style": "channel",
+      "font": "serif",
+      "col": "#e8e6e0",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "DEMAND",
+      "x": 0.82,
+      "w": 1.8,
+      "y": 3.7,
+      "h": 0.5,
+      "style": "channel",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "sand-coloured textured front, black shop band with wedding dresses in the windows"
+ },
+ "w469846317": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3a3c",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#cfc9bd"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "panel",
+     "col": "#cfc9bd",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.6,
+       "mull": 3,
+       "transom": false,
+       "frame": "#8f9498"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "frame": "#c6d22c"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "wood",
+       "col": "#6a3a24"
+      },
+      {
+       "type": "recess",
+       "w": 2.2,
+       "depth": 1.2,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 0,
+       "transom": false,
+       "frame": "#26262a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.0,
+      "mat": "panel",
+      "col": "#cfc9bd",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "THE TASTE OF ETHIOPIA",
+      "x": 0.2,
+      "w": 2.8,
+      "y": 3.6,
+      "h": 0.6,
+      "style": "board",
+      "font": "condensed",
+      "col": "#ffffff",
+      "bg": "#2f7d3a",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "left half is reddish wood slats with a green sign and lime door, right half plain cream panels; the Ethiopia words are a best reading"
+ },
+ "w469847139": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#6d7a72",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#7f8c82"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "stucco",
+     "col": "#7f8c82",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#7f8c82"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#7f8c82"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#7f8c82"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#7f8c82"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "stucco",
+       "col": "#7f8c82"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.4,
+      "mat": "stucco",
+      "col": "#7f8c82",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "grey-green painted shop row; blue and white graffiti mural on the south side wall facing a gap"
+ },
+ "w469847140": {
+  "name": "York Building",
+  "addr": "2nd Ave N and 23rd St",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "simple",
+   "corniceCol": "#e4dcc8",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b0785e"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "panel",
+     "col": "#6b5a4e",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.7,
+      "mat": "brick",
+      "col": "#b0785e",
+      "win": {
+       "type": "sash",
+       "n": 9,
+       "w": 1.2,
+       "h": 1.9,
+       "sill": 0.8,
+       "frame": "#f0ede4",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.4,
+        "out": 0.15,
+        "mat": "stone",
+        "col": "#e4dcc8"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "23rd Street East",
+    "ground": {
+     "h": 4.0,
+     "mat": "brick",
+     "col": "#b0785e",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#b0785e"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.7,
+      "mat": "brick",
+      "col": "#b0785e",
+      "win": {
+       "type": "sash",
+       "n": 12,
+       "w": 1.2,
+       "h": 1.9,
+       "sill": 0.8,
+       "frame": "#f0ede4",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.4,
+        "out": 0.15,
+        "mat": "stone",
+        "col": "#e4dcc8"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pinkish-brown brick with cream stone trim, seen at an angle; N face guessed"
+ },
+ "w469319573": {
+  "name": "2nd Avenue Lofts",
+  "addr": "2nd Ave N and 23rd St",
+  "seen": true,
+  "storeys": 7,
+  "height": 25,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "metalcap",
+   "corniceCol": "#e4e2dc",
+   "units": [
+    "hvac",
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#e2ddd2"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.4,
+     "mat": "granite",
+     "col": "#5a4a42",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 6,
+      "h": 3.4,
+      "mat": "tile",
+      "col": "#e2ddd2",
+      "win": {
+       "type": "fixed",
+       "n": 18,
+       "w": 1.6,
+       "h": 2.2,
+       "sill": 0.7,
+       "frame": "#8f9498",
+       "group": 2,
+       "spandrel": {
+        "h": 1.0,
+        "mat": "panel",
+        "col": "#b9bcbd"
+       },
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.9,
+        "out": 2.2,
+        "mat": "metal",
+        "col": "#dcdad4"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "Studio HAUS",
+      "x": 0.08,
+      "w": 6,
+      "y": 4.8,
+      "h": 0.8,
+      "style": "channel",
+      "font": "bold",
+      "col": "#e8e6e0",
+      "bg": "#1f2022",
+      "lit": false
+     }
+    ],
+    "awnings": [
+     {
+      "x": 0.5,
+      "w": 75,
+      "y": 3.9,
+      "h": 0.5,
+      "out": 2.4,
+      "shape": "level",
+      "col": "#dcdad4",
+      "text": ""
+     }
+    ],
+    "extras": [
+     "mural"
+    ]
+   },
+   {
+    "dir": "S",
+    "street": "23rd Street East",
+    "ground": {
+     "h": 4.4,
+     "mat": "granite",
+     "col": "#5a4a42",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#5a4a42"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 6,
+      "h": 3.4,
+      "mat": "tile",
+      "col": "#c9b89a",
+      "win": {
+       "type": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.9,
+        "out": 2.2,
+        "mat": "metal",
+        "col": "#dcdad4"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural",
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "landmark: the south third of the front and the 23rd St corner are speckled cream mosaic with big slanted diamonds in teal, red, gold and charcoal; the rest is white; a flat metal canopy runs the full length; street-level sign is from a 2015 picture"
+ },
+ "w545323248": {
+  "name": "Pharmasave",
+  "addr": "2nd Ave N and 23rd St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#cfc6b2",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick_smooth",
+   "col": "#c2b190"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick_smooth",
+     "col": "#c2b190",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.2,
+      "mat": "panel",
+      "col": "#d9d0bb",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "PRESCRIPTIONS",
+      "x": 0.82,
+      "w": 7,
+      "y": 3.3,
+      "h": 0.7,
+      "style": "board",
+      "font": "bold",
+      "col": "#c4262e",
+      "bg": "#f1eee6",
+      "lit": false
+     },
+     {
+      "text": "PHARMASAVE",
+      "x": 0.88,
+      "w": 7,
+      "y": 4.7,
+      "h": 1.0,
+      "style": "box",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": "#c4262e",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "23rd Street East",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick_smooth",
+     "col": "#c2b190",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_smooth",
+       "col": "#c2b190"
+      },
+      {
+       "type": "blank",
+       "w": 14
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.2,
+      "mat": "panel",
+      "col": "#d9d0bb",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "PHARMASAVE",
+      "x": 0.07,
+      "w": 5,
+      "y": 4.7,
+      "h": 1.0,
+      "style": "box",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": "#c4262e",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "one low storey only: map height 11.6 is wrong; from a 2015 picture"
+ },
+ "w545323250": {
+  "name": "",
+  "addr": "2nd Ave N",
+  "seen": true,
+  "storeys": 5,
+  "height": 19,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "bracket",
+   "corniceCol": "#5a4030",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#6e4a34"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "stone",
+     "col": "#cfc6b2",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6e4a34"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6e4a34"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#6e4a34"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#6e4a34",
+      "win": {
+       "type": "sash",
+       "n": 4,
+       "w": 1.7,
+       "h": 2.0,
+       "sill": 0.8,
+       "frame": "#d8d6d0",
+       "group": 2,
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.3,
+        "out": 0.12,
+        "mat": "stone",
+        "col": "#cfc6b2"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "side wall",
+    "ground": {
+     "h": 4.2,
+     "mat": "brick",
+     "col": "#e6e3da",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 24
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#e6e3da",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "tall narrow brown brick block: map height 4.6 is wrong, really 5 storeys; the whole south wall above Pharmasave is white with a painted newspaper advert (2015 picture)"
+ },
+ "w266894973": {
+  "name": "Saskatoon City Hall",
+  "addr": "222 3rd Ave N",
+  "seen": true,
+  "storeys": 4,
+  "height": 15,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#b98455",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#c08a58"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.8,
+     "mat": "brick",
+     "col": "#c08a58",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 4
+      },
+      {
+       "type": "window",
+       "w": 8,
+       "h": 1.5,
+       "sill": 1.4,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "doors2",
+       "w": 3,
+       "frame": "#6a6a68"
+      },
+      {
+       "type": "window",
+       "w": 8,
+       "h": 1.5,
+       "sill": 1.4,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#c08a58",
+      "win": {
+       "type": "ribbon",
+       "n": 12,
+       "w": 1.9,
+       "h": 1.5,
+       "sill": 1.0,
+       "frame": "#4a4038",
+       "spandrel": {
+        "h": 2.0,
+        "mat": "brick",
+        "col": "#c08a58"
+       }
+      },
+      "bands": [
+       {
+        "y": 0.3,
+        "h": 0.6,
+        "out": 0.05,
+        "mat": "stone",
+        "col": "#d8cdb4"
+       }
+      ],
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 4.0,
+      "mat": "brick",
+      "col": "#c08a58",
+      "win": {
+       "type": "arched",
+       "n": 1,
+       "w": 9,
+       "h": 2.8,
+       "sill": 0.8,
+       "frame": "#4a4038",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter",
+     "flagpole"
+    ]
+   }
+  ],
+  "notes": "orange-tan brick; the 3rd Ave wing ends in a wall with one wide half-round window near the top; north of it a separate low council wing in buff ribbed concrete, about 7 m, with one dark window strip; wide paved plaza and big elms; map height 11 is too low"
+ },
+ "w544579712": {
+  "name": "",
+  "addr": "3rd Ave N and 23rd St",
+  "seen": false,
+  "storeys": 2,
+  "height": 8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#4a3a2e",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a8734a"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.0,
+     "mat": "brick",
+     "col": "#a8734a",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#a8734a",
+      "win": {
+       "type": "fixed",
+       "n": 8,
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "23rd Street East",
+    "ground": {
+     "h": 4.0,
+     "mat": "brick",
+     "col": "#a8734a",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#a8734a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#a8734a",
+      "win": {
+       "type": "fixed",
+       "n": 11,
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "not seen, guess"
+ },
+ "w545323253": {
+  "name": "",
+  "addr": "215 3rd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "none",
+   "corniceCol": "#2f6b47",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a6a50"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#8a6a50",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#1f5a3c"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8a6a50"
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 2.6,
+       "sill": 0.3,
+       "mull": 5
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 1.4,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#1f5a3c"
+      },
+      {
+       "type": "window",
+       "w": 1,
+       "h": 2.6,
+       "sill": 0.3,
+       "mull": 5
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8a6a50"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#1f5a3c"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8a6a50"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.6,
+      "mat": "metal",
+      "col": "#2f6b47",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [
+     {
+      "x": 0.5,
+      "w": 13.5,
+      "y": 3.6,
+      "h": 1.5,
+      "out": 0.6,
+      "shape": "slope",
+      "col": "#2f7a4e",
+      "text": ""
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "one storey with a steep green standing-seam metal roof band between sloped ribbed-brick piers; curved glass-block walls each side of the door; deep green window frames; for-lease board, name not used"
+ },
+ "w544579711": {
+  "name": "",
+  "addr": "3rd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 6.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#4a3a2e",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a06a42"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#a06a42",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#a06a42"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 1.0,
+       "mull": 4,
+       "transom": false,
+       "frame": "#4a3a2e"
+      },
+      {
+       "type": "recess",
+       "w": 2.6,
+       "depth": 1.8,
+       "soffit": "wood",
+       "door": "wood",
+       "frame": "#3a2a20"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 1.0,
+       "mull": 2,
+       "transom": false,
+       "frame": "#4a3a2e"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#a06a42"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 2.4,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#c87a48"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 2.4,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#c87a48"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 2.4,
+       "sill": 0.7,
+       "mull": 2
+      },
+      {
+       "type": "door",
+       "w": 1.4,
+       "frame": "#2c4f86"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.6,
+      "mat": "ribbed",
+      "col": "#5a4a3c",
+      "win": {
+       "type": "none"
+      },
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "south 18 m: brown brick with a dark brown ribbed metal top band and a round brick arch over the door; north 14 m: orange stucco with blue-framed windows; map height 5 is a little low"
+ },
+ "w427484087": {
+  "name": "The Franklin Retirement Community",
+  "addr": "3rd Ave N and 24th St",
+  "seen": true,
+  "storeys": 14,
+  "height": 49.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.0,
+   "cornice": "simple",
+   "corniceCol": "#3f7f6c",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b98a62"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 4.4,
+     "mat": "stone",
+     "col": "#cdbf9f",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.4,
+      "mat": "stone",
+      "col": "#cdbf9f",
+      "win": {
+       "type": "fixed",
+       "n": 5,
+       "w": 1.6,
+       "h": 1.8,
+       "sill": 0.8,
+       "frame": "#3f6f62",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "piers": null
+     },
+     {
+      "storeys": 11,
+      "h": 3.4,
+      "mat": "brick",
+      "col": "#b98a62",
+      "win": {
+       "type": "fixed",
+       "n": 5,
+       "w": 1.6,
+       "h": 1.8,
+       "sill": 0.8,
+       "frame": "#3f6f62",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.25,
+        "out": 0.08,
+        "mat": "stone",
+        "col": "#d8cba8"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "24th Street East",
+    "ground": {
+     "h": 4.4,
+     "mat": "stone",
+     "col": "#cdbf9f",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1.1,
+       "soffit": "metal",
+       "door": "glass",
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.5,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#cdbf9f"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.4,
+      "mat": "stone",
+      "col": "#cdbf9f",
+      "win": {
+       "type": "fixed",
+       "n": 10,
+       "w": 1.6,
+       "h": 1.8,
+       "sill": 0.8,
+       "frame": "#3f6f62",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "piers": null
+     },
+     {
+      "storeys": 11,
+      "h": 3.4,
+      "mat": "brick",
+      "col": "#b98a62",
+      "win": {
+       "type": "balcony",
+       "n": 10,
+       "w": 2.0,
+       "h": 2.1,
+       "sill": 0.1,
+       "frame": "#3f6f62"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.25,
+        "out": 0.08,
+        "mat": "stone",
+        "col": "#d8cba8"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "tan-orange brick tower with a full-height strip of green glass in the middle of the south face and small green gable caps at the top corners"
+ }
+}

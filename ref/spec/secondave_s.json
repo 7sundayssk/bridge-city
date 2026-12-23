@@ -1,0 +1,7022 @@
+{
+ "w467673358": {
+  "name": "MacMillan Building (Pet Valu)",
+  "addr": "135 21st St E",
+  "seen": true,
+  "storeys": 4,
+  "height": 18.3,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 2.4,
+   "cornice": "stepped",
+   "corniceCol": "#c9b999",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a8895f"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 5.4,
+     "mat": "stone",
+     "col": "#c9b999",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.1,
+       "mat": "stone",
+       "col": "#c9b999"
+      },
+      {
+       "type": "doors2",
+       "w": 2.1,
+       "frame": "#26262a"
+      },
+      {
+       "type": "shop",
+       "w": 2.7,
+       "knee": 0.55,
+       "mull": 2,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 1,
+       "mat": "stone",
+       "col": "#c9b999"
+      },
+      {
+       "type": "shop",
+       "w": 4.2,
+       "knee": 0.55,
+       "mull": 3,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "stone",
+       "col": "#c9b999"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.55,
+       "mull": 3,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "stone",
+       "col": "#c9b999"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.55,
+       "mull": 3,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c9b999"
+      }
+     ],
+     "head": 2.85
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#6e4a38",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 3.3,
+       "h": 2.05,
+       "sill": 0.64,
+       "frame": "#3a2f2a",
+       "lintel": "stone",
+       "sillMat": "stone",
+       "cols": 2
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.2,
+        "out": 0.12,
+        "mat": "stone",
+        "col": "#c9b999"
+       }
+      ],
+      "piers": {
+       "w": 1,
+       "out": 0.25,
+       "mat": "brick",
+       "col": "#a8895f"
+      }
+     },
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#6e4a38",
+      "win": {
+       "type": "arched",
+       "n": 4,
+       "w": 3.3,
+       "h": 2.12,
+       "sill": 0.69,
+       "frame": "#3a2f2a",
+       "lintel": "stone",
+       "sillMat": "stone",
+       "cols": 2,
+       "sash": "fixed",
+       "rise": 0.42
+      },
+      "bands": [],
+      "piers": {
+       "w": 1,
+       "out": 0.25,
+       "mat": "brick",
+       "col": "#a8895f"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "",
+      "x": 0.25,
+      "w": 10.26,
+      "y": 3.55,
+      "h": 1.22,
+      "style": "board",
+      "font": "sans",
+      "col": "#1f2f4a",
+      "bg": "#1f2f4a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.74,
+      "w": 9.96,
+      "y": 3.55,
+      "h": 1.22,
+      "style": "board",
+      "font": "sans",
+      "col": "#1f2f4a",
+      "bg": "#1f2f4a",
+      "lit": false
+     },
+     {
+      "text": "pet valu",
+      "x": 0.25,
+      "w": 4.3,
+      "y": 3.55,
+      "h": 0.6,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f2f4f6",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "pet valu",
+      "x": 0.74,
+      "w": 4.3,
+      "y": 3.55,
+      "h": 0.6,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f2f4f6",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "21st Street East",
+    "ground": {
+     "h": 5.4,
+     "mat": "stone",
+     "col": "#c9b999",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "stone",
+       "col": "#c9b999"
+      },
+      {
+       "type": "doors2",
+       "w": 1.7,
+       "frame": "#26262a"
+      },
+      {
+       "type": "shop",
+       "w": 6.8,
+       "knee": 0.55,
+       "mull": 5,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c9b999"
+      },
+      {
+       "type": "shop",
+       "w": 8.4,
+       "knee": 0.55,
+       "mull": 6,
+       "transom": true,
+       "frame": "#26262a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c9b999"
+      },
+      {
+       "type": "recess",
+       "w": 4.6,
+       "depth": 0.8,
+       "soffit": "stone",
+       "door": "glass",
+       "frame": "#1c1c1e"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "stone",
+       "col": "#c9b999"
+      },
+      {
+       "type": "shop",
+       "w": 2.2,
+       "knee": 0.4,
+       "mull": 1,
+       "frame": "#3a3533"
+      },
+      {
+       "type": "blank",
+       "w": 0.9,
+       "mat": "wood",
+       "col": "#a87a4e"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "frame": "#1c1c1e",
+       "door": "panel"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "stone",
+       "col": "#c9b999"
+      }
+     ],
+     "head": 2.85
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#6e4a38",
+      "win": {
+       "type": "fixed",
+       "n": 6,
+       "w": 3.3,
+       "h": 2.05,
+       "sill": 0.64,
+       "frame": "#3a2f2a",
+       "lintel": "stone",
+       "sillMat": "stone",
+       "cols": 3
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.2,
+        "out": 0.12,
+        "mat": "stone",
+        "col": "#c9b999"
+       }
+      ],
+      "piers": {
+       "w": 1,
+       "out": 0.25,
+       "mat": "brick",
+       "col": "#a8895f"
+      }
+     },
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "brick",
+      "col": "#6e4a38",
+      "win": {
+       "type": "arched",
+       "n": 6,
+       "w": 3.3,
+       "h": 2.12,
+       "sill": 0.69,
+       "frame": "#3a2f2a",
+       "lintel": "stone",
+       "sillMat": "stone",
+       "cols": 3,
+       "sash": "fixed",
+       "rise": 0.42
+      },
+      "bands": [],
+      "piers": {
+       "w": 1,
+       "out": 0.25,
+       "mat": "brick",
+       "col": "#a8895f"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "",
+      "x": 0.18,
+      "w": 8.66,
+      "y": 3.55,
+      "h": 1.22,
+      "style": "board",
+      "font": "sans",
+      "col": "#1f2f4a",
+      "bg": "#1f2f4a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.48,
+      "w": 8.46,
+      "y": 3.55,
+      "h": 1.22,
+      "style": "board",
+      "font": "sans",
+      "col": "#1f2f4a",
+      "bg": "#1f2f4a",
+      "lit": false
+     },
+     {
+      "text": "pet valu",
+      "x": 0.18,
+      "w": 4,
+      "y": 3.55,
+      "h": 0.6,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f2f4f6",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "pet valu",
+      "x": 0.49,
+      "w": 4,
+      "y": 3.55,
+      "h": 0.6,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f2f4f6",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "MacMillan Building",
+      "x": 0.72,
+      "w": 4,
+      "y": 4,
+      "h": 0.5,
+      "style": "channel",
+      "font": "sans",
+      "col": "#3a3835",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "GASTROPICULA",
+      "x": 0.9,
+      "w": 4.3,
+      "y": 3.7,
+      "h": 1.1,
+      "style": "board",
+      "font": "condensed",
+      "col": "#d43a30",
+      "bg": "#5a2a1c",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Every window = 3.3 m opening with 2-3 dark bronze lights; piers carry cream quoin blocks, parapet is notched with pier caps and small green tile insets; in \"pet valu\" the word pet is white and valu is light blue; restaurant name on 21st partly hidden in the photo (GAS..OPICULA), check."
+ },
+ "w467673359": {
+  "name": "Congress Beer House",
+  "addr": "215 2nd Ave S",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#3c3d36",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a6a50"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 5.3,
+     "mat": "panel",
+     "col": "#54564a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.15
+      },
+      {
+       "type": "window",
+       "w": 2.76,
+       "h": 2.63,
+       "sill": 0.48,
+       "mull": 2,
+       "transom": true,
+       "frame": "#141415"
+      },
+      {
+       "type": "blank",
+       "w": 2.28
+      },
+      {
+       "type": "window",
+       "w": 2.67,
+       "h": 2.63,
+       "sill": 0.48,
+       "mull": 2,
+       "transom": true,
+       "frame": "#141415"
+      },
+      {
+       "type": "blank",
+       "w": 0.32
+      },
+      {
+       "type": "pier",
+       "w": 0.45,
+       "mat": "panel",
+       "col": "#141415"
+      },
+      {
+       "type": "doors2",
+       "w": 1.58,
+       "frame": "#141415"
+      },
+      {
+       "type": "pier",
+       "w": 0.85,
+       "mat": "panel",
+       "col": "#141415"
+      },
+      {
+       "type": "blank",
+       "w": 0.54
+      }
+     ],
+     "head": 2.95,
+     "base": {
+      "h": 1.3,
+      "mat": "tile",
+      "col": "#1c1c1b"
+     }
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "CONGRESS BEER HOUSE",
+      "x": 0.44,
+      "w": 3.12,
+      "y": 3.84,
+      "h": 1.17,
+      "style": "board",
+      "font": "slab",
+      "col": "#f2efe8",
+      "bg": "#171717",
+      "lit": false
+     },
+     {
+      "text": "CONGRESS",
+      "x": 0.85,
+      "w": 0.4,
+      "y": 3.5,
+      "h": 0.6,
+      "style": "blade",
+      "font": "slab",
+      "col": "#f2efe8",
+      "bg": "#171717",
+      "lit": false
+     },
+     {
+      "text": "215",
+      "x": 0.93,
+      "w": 0.55,
+      "y": 2.2,
+      "h": 0.3,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f2efe8",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     {
+      "type": "planter",
+      "x": 0.72
+     },
+     {
+      "type": "planter",
+      "x": 0.98
+     },
+     {
+      "type": "gooseneck",
+      "n": 5,
+      "w": 12,
+      "x": 0.5,
+      "y": 4.73,
+      "out": 0.35
+     }
+    ]
+   }
+  ],
+  "notes": "Black tile base to 1.3 m along the whole front except door; board has cut corners and a honey wood frame; 5 small black spot lamps at 4.73 m; potted cedars both sides of the door."
+ },
+ "w467673360": {
+  "name": "Torch Building (bon temps cafe)",
+  "addr": "223 2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 10.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.94,
+   "cornice": "simple",
+   "corniceCol": "#1d1c1c",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8f3b2b"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.7,
+     "mat": "tile",
+     "col": "#cfc8b8",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.59,
+       "mat": "tile",
+       "col": "#cfc8b8"
+      },
+      {
+       "type": "garage",
+       "w": 1.68,
+       "glass": true,
+       "frame": "#1c1c1e",
+       "rows": 4,
+       "mull": 2,
+       "h": 2.8
+      },
+      {
+       "type": "doors2",
+       "w": 2.19,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "blank",
+       "w": 0.11,
+       "mat": "tile",
+       "col": "#cfc8b8"
+      },
+      {
+       "type": "garage",
+       "w": 2.52,
+       "glass": true,
+       "frame": "#1c1c1e",
+       "rows": 4,
+       "mull": 3,
+       "h": 2.8
+      },
+      {
+       "type": "blank",
+       "w": 0.26,
+       "mat": "tile",
+       "col": "#cfc8b8"
+      },
+      {
+       "type": "recess",
+       "w": 0.96,
+       "depth": 2,
+       "soffit": "panel",
+       "door": "metal",
+       "frame": "#1c1c1e"
+      },
+      {
+       "type": "blank",
+       "w": 0.76,
+       "mat": "tile",
+       "col": "#cfc8b8"
+      }
+     ],
+     "head": 2.86
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.9,
+      "mat": "brick",
+      "col": "#8f3b2b",
+      "win": {
+       "type": "arched",
+       "n": 3,
+       "w": 1.5,
+       "h": 3.9,
+       "sill": 0.54,
+       "frame": "#2a2a2c",
+       "lintel": "none",
+       "sillMat": "metal",
+       "at": [
+        [
+         0.1758,
+         1.53,
+         null
+        ],
+        [
+         0.4813,
+         1.46,
+         null
+        ],
+        [
+         0.7835,
+         1.45,
+         null
+        ]
+       ],
+       "sash": "fixed",
+       "rows": 2,
+       "rise": 0.73
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.36,
+        "out": 0.2,
+        "mat": "metal",
+        "col": "#1d1c1c"
+       }
+      ],
+      "piers": {
+       "at": [
+        0.04,
+        0.33,
+        0.63,
+        0.96
+       ],
+       "w": 0.75,
+       "out": 0.12,
+       "mat": "brick",
+       "col": "#8f3b2b"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "bon temps cafe",
+      "x": 0.4,
+      "w": 7.1,
+      "y": 3.7,
+      "h": 0.62,
+      "style": "board",
+      "font": "script",
+      "col": "#f4f2ee",
+      "bg": "#141414",
+      "lit": true
+     },
+     {
+      "text": "iA",
+      "x": 0.98,
+      "w": 0.2,
+      "y": 3.9,
+      "h": 0.7,
+      "style": "blade",
+      "font": "sans",
+      "col": "#ffffff",
+      "bg": "#1d5fae",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Glass fills only the lower 2.1 m of each arch (h 5.24-7.37), brown clapboard fills the arch above it; 4 black cone sconces on the piers; \"the torch building\" in small letters at the left of the sign; blue and white graffiti mural on the south side wall above the roof next door."
+ },
+ "w467673361": {
+  "name": "Studio Hon Tattooing (up) and La Milanza (down)",
+  "addr": "227 2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.72,
+   "cornice": "metalcap",
+   "corniceCol": "#2a2b2d",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#3e4042"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.19,
+     "mat": "stone_rough",
+     "col": "#c4b8a4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.48,
+       "mat": "stone_rough",
+       "col": "#c4b8a4"
+      },
+      {
+       "type": "window",
+       "w": 0.56,
+       "h": 2.4,
+       "sill": 0.5,
+       "mull": 1,
+       "frame": "#1c1c1e"
+      },
+      {
+       "type": "blank",
+       "w": 0.5,
+       "mat": "stone_rough",
+       "col": "#c4b8a4"
+      },
+      {
+       "type": "recess",
+       "w": 5.58,
+       "depth": 1.5,
+       "soffit": "panel",
+       "door": "panel",
+       "frame": "#1c1c1e",
+       "sideMat": "stone_rough",
+       "sideCol": "#c4b8a4",
+       "back": "wall",
+       "doorCol": "#1c1c1e",
+       "doorX": 0.8,
+       "leaves": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.78,
+       "mat": "stone_rough",
+       "col": "#c4b8a4"
+      }
+     ],
+     "head": 3.32
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.1,
+      "mat": "stucco",
+      "col": "#3e4042",
+      "win": {
+       "type": "fixed",
+       "n": 3,
+       "w": 1.75,
+       "h": 1.72,
+       "sill": 0.53,
+       "frame": "#1c1c1e",
+       "lintel": "none",
+       "sillMat": "none",
+       "at": [
+        [
+         0.1747
+        ],
+        [
+         0.4937
+        ],
+        [
+         0.8101
+        ]
+       ]
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "STUDIO HON TATTOOING COMPANY",
+      "x": 0.5,
+      "w": 5.9,
+      "y": 7.01,
+      "h": 0.62,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f2f2f0",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "La Milanza",
+      "x": 0.71,
+      "w": 2.8,
+      "y": 3.73,
+      "h": 0.58,
+      "style": "channel",
+      "font": "script",
+      "col": "#c9a24a",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "227",
+      "x": 0.95,
+      "w": 0.5,
+      "y": 2.6,
+      "h": 0.3,
+      "style": "channel",
+      "font": "sans",
+      "col": "#2a2a2a",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     {
+      "type": "patio",
+      "x": 0.55,
+      "w": 5.4,
+      "d": 0.5
+     }
+    ]
+   }
+  ],
+  "notes": "Inside the recess left to right: ledgestone, black glass garage door 2.64-4.70, black door 5.33-6.76, two wall lanterns; black iron patio rail across the recess mouth; brass coach lanterns upstairs at 0.16, 5.2 and 7.7 m from the left."
+ },
+ "w467673362": {
+  "name": "Coors Event Centre",
+  "addr": "241 2nd Ave S",
+  "seen": true,
+  "storeys": 1,
+  "height": 8,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 1.05,
+   "cornice": "metalcap",
+   "corniceCol": "#7c7f80",
+   "units": [
+    "hvac",
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#8a8378"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 6.95,
+     "mat": "stucco",
+     "col": "#4b4c4c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 5.43,
+       "mat": "stucco",
+       "col": "#4b4c4c"
+      },
+      {
+       "type": "recess",
+       "w": 4.23,
+       "depth": 1.6,
+       "soffit": "panel",
+       "door": "panel",
+       "frame": "#5a1c1a",
+       "doorCol": "#5a1c1a",
+       "leaves": 2,
+       "sideMat": "stucco",
+       "sideCol": "#3a3b3b",
+       "back": "wall"
+      },
+      {
+       "type": "blank",
+       "w": 0.69,
+       "mat": "stucco",
+       "col": "#4b4c4c"
+      },
+      {
+       "type": "window",
+       "w": 1.34,
+       "h": 0.92,
+       "sill": 0.96,
+       "mull": 1,
+       "frame": "#f0f0ee"
+      },
+      {
+       "type": "blank",
+       "w": 1.98,
+       "mat": "stucco",
+       "col": "#4b4c4c"
+      },
+      {
+       "type": "door",
+       "w": 1.03,
+       "frame": "#161616",
+       "door": "panel"
+      },
+      {
+       "type": "blank",
+       "w": 0.4,
+       "mat": "stucco",
+       "col": "#4b4c4c"
+      }
+     ],
+     "head": 2.91
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "Coors",
+      "x": 0.51,
+      "w": 3.9,
+      "y": 5.59,
+      "h": 1.46,
+      "style": "channel",
+      "font": "script",
+      "col": "#c2272d",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "EVENT CENTRE",
+      "x": 0.51,
+      "w": 3.5,
+      "y": 4.43,
+      "h": 0.53,
+      "style": "channel",
+      "font": "bold",
+      "col": "#101010",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.16,
+      "w": 2.35,
+      "y": 3.02,
+      "h": 0.74,
+      "style": "board",
+      "font": "sans",
+      "col": "#5b3f86",
+      "bg": "#5b3f86",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.85,
+      "w": 2.19,
+      "y": 3.02,
+      "h": 0.74,
+      "style": "board",
+      "font": "sans",
+      "col": "#3b5a5c",
+      "bg": "#3b5a5c",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.16,
+      "w": 2.35,
+      "y": 3.96,
+      "h": 0.74,
+      "style": "board",
+      "font": "sans",
+      "col": "#c96a3a",
+      "bg": "#c96a3a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.85,
+      "w": 2.19,
+      "y": 3.96,
+      "h": 0.74,
+      "style": "board",
+      "font": "sans",
+      "col": "#14181c",
+      "bg": "#14181c",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.16,
+      "w": 2.35,
+      "y": 4.9,
+      "h": 0.74,
+      "style": "board",
+      "font": "sans",
+      "col": "#1b1b20",
+      "bg": "#1b1b20",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.85,
+      "w": 2.19,
+      "y": 4.9,
+      "h": 0.74,
+      "style": "board",
+      "font": "sans",
+      "col": "#d8cfc0",
+      "bg": "#d8cfc0",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.16,
+      "w": 2.35,
+      "y": 5.84,
+      "h": 0.74,
+      "style": "board",
+      "font": "sans",
+      "col": "#20324a",
+      "bg": "#20324a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.85,
+      "w": 2.19,
+      "y": 5.84,
+      "h": 0.74,
+      "style": "board",
+      "font": "sans",
+      "col": "#7a2438",
+      "bg": "#7a2438",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "The two tall boards are stacks of 4 concert posters each (purple, orange, black); recess top 2.91 m, garage-style neon inside; black door has graffiti; panel joints about every 2.5 m; W lane wall is plain grey."
+ },
+ "w467673363": {
+  "name": "Former Royal Bank of Canada",
+  "addr": "243 2nd Ave S",
+  "seen": true,
+  "storeys": 3,
+  "height": 13.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.94,
+   "cornice": "balustrade",
+   "corniceCol": "#cbbd9c",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#c2a26b"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.2,
+     "mat": "stone",
+     "col": "#cbbd9c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.6,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "window",
+       "w": 1,
+       "h": 1.62,
+       "sill": 1.74,
+       "mull": 1,
+       "frame": "#1a1a1b"
+      },
+      {
+       "type": "blank",
+       "w": 1.45,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "window",
+       "w": 1,
+       "h": 1.62,
+       "sill": 1.74,
+       "mull": 1,
+       "frame": "#1a1a1b"
+      },
+      {
+       "type": "blank",
+       "w": 0.15,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "blank",
+       "w": 1.1,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "blank",
+       "w": 0.1,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "stairs",
+       "w": 2.9,
+       "door": "glass",
+       "frame": "#b9bcbd",
+       "steps": 5,
+       "rise2": 0.16,
+       "depth": 0.9,
+       "leaves": 2,
+       "surround": {
+        "mat": "stone",
+        "col": "#cbbd9c",
+        "w": 0.35,
+        "out": 0.18,
+        "hood": 0.75
+       }
+      },
+      {
+       "type": "blank",
+       "w": 0.1,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "blank",
+       "w": 1.1,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "blank",
+       "w": 0.15,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "window",
+       "w": 1,
+       "h": 1.62,
+       "sill": 1.74,
+       "mull": 1,
+       "frame": "#1a1a1b"
+      },
+      {
+       "type": "blank",
+       "w": 1.45,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      },
+      {
+       "type": "window",
+       "w": 1,
+       "h": 1.62,
+       "sill": 1.74,
+       "mull": 1,
+       "frame": "#1a1a1b"
+      },
+      {
+       "type": "blank",
+       "w": 1.6,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      }
+     ],
+     "head": 3.4
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.95,
+      "mat": "stone",
+      "col": "#cbbd9c",
+      "win": {
+       "type": "sash",
+       "n": 5,
+       "w": 1,
+       "h": 1.65,
+       "sill": 0.33,
+       "frame": "#1a1a1b",
+       "lintel": "none",
+       "sillMat": "stone",
+       "at": [
+        [
+         0.1338
+        ],
+        [
+         0.2898
+        ],
+        [
+         0.5,
+         2.5,
+         {
+          "lights": [
+           "sash",
+           "sash",
+           "sash"
+          ]
+         }
+        ],
+        [
+         0.7102
+        ],
+        [
+         0.8662
+        ]
+       ]
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.25,
+        "out": 0.1,
+        "mat": "stone",
+        "col": "#cbbd9c"
+       }
+      ],
+      "piers": {
+       "at": [
+        0.3662,
+        0.6338
+       ],
+       "w": 1.1,
+       "out": 0.62,
+       "round": true,
+       "order": "ionic",
+       "flutes": true,
+       "full": true,
+       "base": 1.41,
+       "top": -0.4,
+       "mat": "stone",
+       "col": "#cbbd9c"
+      }
+     },
+     {
+      "storeys": 1,
+      "h": 2.3,
+      "mat": "stone",
+      "col": "#cbbd9c",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.2,
+        "out": 0.12,
+        "mat": "stone",
+        "col": "#cbbd9c"
+       },
+       {
+        "y": 1.44,
+        "h": 0.85,
+        "out": 0.45,
+        "mat": "stone",
+        "col": "#cbbd9c"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "THE ROYAL BANK OF CANADA",
+      "x": 0.5,
+      "w": 3.1,
+      "y": 3.9,
+      "h": 0.45,
+      "style": "painted",
+      "font": "serif",
+      "col": "#8f8468",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "243",
+      "x": 0.36,
+      "w": 0.6,
+      "y": 1,
+      "h": 0.3,
+      "style": "channel",
+      "font": "serif",
+      "col": "#2a2a2a",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "side wall over the Coors roof",
+    "ground": {
+     "h": 4.2,
+     "mat": "brick",
+     "col": "#c2a26b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 15.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.95,
+      "mat": "brick",
+      "col": "#c2a26b",
+      "win": {
+       "type": "sash",
+       "n": 4,
+       "w": 0.95,
+       "h": 1.65,
+       "sill": 0.4,
+       "frame": "#ddd8cc",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 2.3,
+      "mat": "brick",
+      "col": "#c2a26b",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "side wall over the Escape Manor roof",
+    "ground": {
+     "h": 4.2,
+     "mat": "brick",
+     "col": "#c2a26b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 16.2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.95,
+      "mat": "brick",
+      "col": "#c2a26b",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.7,
+       "sill": 0.5,
+       "frame": "#6f7780",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 2.3,
+      "mat": "brick",
+      "col": "#c2a26b",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "rear lane",
+    "ground": {
+     "h": 4.2,
+     "mat": "brick",
+     "col": "#c2a26b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 15.7
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.95,
+      "mat": "brick",
+      "col": "#c2a26b",
+      "win": {
+       "type": "sash",
+       "n": 6,
+       "w": 1,
+       "h": 1.65,
+       "sill": 0.4,
+       "frame": "#2a2a2b",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 2.3,
+      "mat": "brick",
+      "col": "#c2a26b",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "TWO GIANT FLUTED IONIC COLUMNS, half engaged, 1.1 m wide at 5.75 and 9.95 m from the left, from pedestal top 1.41 m up to 10.1 m; dentil cornice 11.55-12.4, balustrade 12.42-13.21; centre bay upstairs has a triple narrow-wide-narrow window; portal hood on brackets at 4.8 m, 5 stone steps with curved black iron rails.",
+  "sideWin": false
+ },
+ "w1449267338": {
+  "name": "Rear hall of the Royal Bank building (Green Room)",
+  "addr": "243 2nd Ave S rear",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#5c6164",
+   "units": [
+    "hvac",
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#8d9596"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "rear lane",
+    "ground": {
+     "h": 4.8,
+     "mat": "block",
+     "col": "#8d9596",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 4
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#6a7072",
+       "door": "panel"
+      },
+      {
+       "type": "blank",
+       "w": 10.7
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Seen from the lane only (2019): plain grey-painted wall with white parking plates, black conduit, chain link gate at its south end; cars park nose-in against it."
+ },
+ "w467673364": {
+  "name": "Escape Manor",
+  "addr": "245 2nd Ave S",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.8,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.59,
+   "cornice": "metalcap",
+   "corniceCol": "#1b1c20",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#e4e2dc"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.04,
+     "mat": "brick",
+     "col": "#6b3f35",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.41,
+       "mat": "brick",
+       "col": "#6b3f35"
+      },
+      {
+       "type": "door",
+       "w": 0.93,
+       "frame": "#141415",
+       "door": "panel",
+       "doorCol": "#141415"
+      },
+      {
+       "type": "blank",
+       "w": 0.35,
+       "mat": "brick",
+       "col": "#6b3f35"
+      },
+      {
+       "type": "recess",
+       "w": 2.53,
+       "depth": 1.2,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#141415"
+      },
+      {
+       "type": "pier",
+       "w": 0.48,
+       "mat": "brick",
+       "col": "#6b3f35"
+      },
+      {
+       "type": "garage",
+       "w": 1.55,
+       "glass": true,
+       "frame": "#141415",
+       "rows": 4,
+       "mull": 2,
+       "h": 2.5
+      },
+      {
+       "type": "blank",
+       "w": 0.79,
+       "mat": "brick",
+       "col": "#6b3f35"
+      },
+      {
+       "type": "pier",
+       "w": 0.66,
+       "mat": "brick",
+       "col": "#6b3f35"
+      }
+     ],
+     "head": 2.55
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.26,
+      "mat": "panel",
+      "col": "#2b2d33",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "ESCAPE MANOR",
+      "x": 0.5,
+      "w": 5.55,
+      "y": 4.38,
+      "h": 0.92,
+      "style": "board",
+      "font": "serif",
+      "col": "#c9a45c",
+      "bg": "#2a2019",
+      "lit": true
+     },
+     {
+      "text": "245",
+      "x": 0.96,
+      "w": 0.4,
+      "y": 1.9,
+      "h": 0.24,
+      "style": "channel",
+      "font": "serif",
+      "col": "#e8e4da",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     {
+      "type": "gooseneck",
+      "n": 5,
+      "w": 5.6,
+      "x": 0.5,
+      "y": 5.3
+     },
+     {
+      "type": "patio",
+      "x": 0.77,
+      "w": 2.3,
+      "d": 0.35
+     }
+    ]
+   },
+   {
+    "dir": "W",
+    "street": "rear lane",
+    "ground": {
+     "h": 4.8,
+     "mat": "block",
+     "col": "#eeeeec",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 8.7
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "downpipe"
+    ]
+   }
+  ],
+  "notes": "The dark upper part (3.04-5.8 m) is a smooth navy-black fascia, not a second floor; whole ground zone 1.69-7.04 sits back 1.2 m behind the fascia with a black horizontal-bar patio rail on the right half; 5 black gooseneck lamps at 5.3 m; rear wall is white with a fat black exhaust pipe."
+ },
+ "w467673365": {
+  "name": "Dominion Building: SEVEN SUNDAYS (north half) and Shelter Brewing (south half)",
+  "addr": "249 / 249A / 255 2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 6.6,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.71,
+   "cornice": "metalcap",
+   "corniceCol": "#1f1e1c",
+   "units": [
+    "hvac",
+    "vent",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#6b5a49"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 2.8,
+     "mat": "panel",
+     "col": "#4a4740",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.25,
+       "mat": "panel",
+       "col": "#161616"
+      },
+      {
+       "type": "shop",
+       "w": 2.09,
+       "knee": 0.75,
+       "mull": 2,
+       "transom": false,
+       "frame": "#161616"
+      },
+      {
+       "type": "pier",
+       "w": 0.14,
+       "mat": "panel",
+       "col": "#161616"
+      },
+      {
+       "type": "recess",
+       "w": 1.99,
+       "depth": 1.3,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#161616"
+      },
+      {
+       "type": "pier",
+       "w": 0.14,
+       "mat": "panel",
+       "col": "#161616"
+      },
+      {
+       "type": "shop",
+       "w": 1.99,
+       "knee": 0.75,
+       "mull": 1,
+       "transom": false,
+       "frame": "#161616"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "panel",
+       "col": "#161616"
+      },
+      {
+       "type": "shop",
+       "w": 2.26,
+       "knee": 0.05,
+       "mull": 1,
+       "transom": 0.72,
+       "frame": "#c4c6c5",
+       "inside": "clothes"
+      },
+      {
+       "type": "shop",
+       "w": 2.24,
+       "knee": 0.05,
+       "mull": 1,
+       "transom": 0.72,
+       "frame": "#c4c6c5",
+       "inside": "clothes"
+      },
+      {
+       "type": "recess",
+       "w": 3.1,
+       "depth": 1.4,
+       "knee": 0.05,
+       "soffit": "cedar",
+       "soffitCol": "#a06a3c",
+       "door": "glass",
+       "doorX": 0.37,
+       "leaves": 1,
+       "frame": "#c4c6c5"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "panel",
+       "col": "#d6d6d2"
+      }
+     ],
+     "head": 2.74
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "panel",
+      "col": "#4a4740",
+      "win": {
+       "type": "slider",
+       "n": 11,
+       "at": [
+        [
+         0.1322
+        ],
+        [
+         0.1862
+        ],
+        [
+         0.2401
+        ],
+        [
+         0.2941
+        ],
+        [
+         0.348
+        ],
+        [
+         0.5072
+        ],
+        [
+         0.5618
+        ],
+        [
+         0.6158
+        ],
+        [
+         0.6704
+        ],
+        [
+         0.8355
+        ],
+        [
+         0.8882
+        ]
+       ],
+       "w": 0.76,
+       "h": 1.15,
+       "sill": 1.59,
+       "frame": "#17171a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null,
+      "joint": {
+       "w": 3.04,
+       "h": 1.6
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "SEVEN SUNDAYS",
+      "x": 0.72,
+      "w": 4.57,
+      "y": 3.3,
+      "h": 0.49,
+      "style": "channel",
+      "font": "flare",
+      "col": "#f7f6f3",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "DOMINION BUILDING",
+      "x": 0.5,
+      "w": 4.9,
+      "y": 6.1,
+      "h": 0.2,
+      "style": "channel",
+      "font": "sans",
+      "col": "#8c877c",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "SHELTER",
+      "x": 0.2,
+      "w": 0.5,
+      "y": 3.2,
+      "h": 0.6,
+      "style": "blade",
+      "font": "bold",
+      "col": "#e8e4da",
+      "bg": "#161616",
+      "lit": false
+     },
+     {
+      "text": "ANTIQUES",
+      "x": 0.99,
+      "w": 0.25,
+      "y": 1.6,
+      "h": 1.3,
+      "style": "blade",
+      "font": "bold",
+      "col": "#2a2a2a",
+      "bg": "#f4f4f2",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "rear lane",
+    "ground": {
+     "h": 2.8,
+     "mat": "brick",
+     "col": "#7f8c92",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 5
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#5a6468",
+       "door": "panel"
+      },
+      {
+       "type": "blank",
+       "w": 8.1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "brick",
+      "col": "#ddd6c6",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#cfc9bb",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "downpipe"
+    ]
+   }
+  ],
+  "notes": "UPPER WINDOWS ARE UNEVEN (win.at): 5 touching lights at 1.6-5.7 m from the left, 4 at 7.3-10.6, 2 at 12.3-13.9; thin black reveal joints about every 3 m and at 4.39 m; Seven Sundays glass runs almost to the sidewalk with one silver rail at 0.72 m; its porch has a cedar-slat ceiling, the 249 door left and the 249A door (white, tenant list) right; \"249\" sits on the glass over the door, \"255 2nd Avenue South\" over the Shelter door.",
+  "sideWin": false
+ },
+ "w1449267337": {
+  "name": "Flint (south half) and House of Braids (north half)",
+  "addr": "259 2nd Ave S",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.45,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.47,
+   "cornice": "metalcap",
+   "corniceCol": "#26231f",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#3a3b3d"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 2.55,
+     "mat": "brick",
+     "col": "#6a4032",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.75,
+       "mat": "brick",
+       "col": "#6a4032"
+      },
+      {
+       "type": "door",
+       "w": 0.9,
+       "frame": "#b9bcbd",
+       "door": "glass"
+      },
+      {
+       "type": "garage",
+       "w": 2.04,
+       "glass": true,
+       "frame": "#b4b7b8",
+       "rows": 4,
+       "mull": 3,
+       "h": 2.24
+      },
+      {
+       "type": "pier",
+       "w": 0.33,
+       "mat": "brick",
+       "col": "#6a4032"
+      },
+      {
+       "type": "shop",
+       "w": 1.67,
+       "knee": 0.76,
+       "mull": 1,
+       "frame": "#efefec"
+      },
+      {
+       "type": "door",
+       "w": 1.55,
+       "frame": "#efefec",
+       "door": "glass"
+      },
+      {
+       "type": "blank",
+       "w": 0.3,
+       "mat": "stucco",
+       "col": "#77777a"
+      }
+     ],
+     "head": 2.35
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.5,
+      "mat": "wood",
+      "col": "#4a3a2e",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "House Of Braids",
+      "x": 0.69,
+      "w": 2.3,
+      "y": 5.77,
+      "h": 0.47,
+      "style": "box",
+      "font": "serif",
+      "col": "#c22a2a",
+      "bg": "#f7f5f0",
+      "lit": true
+     },
+     {
+      "text": "House of Braids",
+      "x": 0.64,
+      "w": 1.4,
+      "y": 1.7,
+      "h": 0.6,
+      "style": "painted",
+      "font": "script",
+      "col": "#f4f2ee",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "OPEN",
+      "x": 0.64,
+      "w": 0.8,
+      "y": 2.25,
+      "h": 0.25,
+      "style": "neon",
+      "font": "sans",
+      "col": "#ff3b30",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "HAIR EXTENSIONS",
+      "x": 0.98,
+      "w": 0.2,
+      "y": 1.6,
+      "h": 1.4,
+      "style": "painted",
+      "font": "sans",
+      "col": "#f0f0ee",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "FLiNT",
+      "x": 0.08,
+      "w": 0.2,
+      "y": 3.6,
+      "h": 0.6,
+      "style": "blade",
+      "font": "sans",
+      "col": "#1a1a1a",
+      "bg": "#f4f4f2",
+      "lit": false
+     },
+     {
+      "text": "FLiNT",
+      "x": 0.36,
+      "w": 0.2,
+      "y": 3.6,
+      "h": 0.6,
+      "style": "blade",
+      "font": "sans",
+      "col": "#1a1a1a",
+      "bg": "#f4f4f2",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     {
+      "type": "gooseneck",
+      "n": 3,
+      "w": 3.2,
+      "x": 0.26,
+      "y": 4.9
+     },
+     {
+      "type": "patio",
+      "x": 0.35,
+      "w": 2.2,
+      "d": 1.1
+     },
+     {
+      "type": "planter",
+      "x": 0.06
+     }
+    ],
+    "parts": [
+     {
+      "w": 4,
+      "ground": {
+       "h": 2.55,
+       "head": 2.3,
+       "mat": "brick",
+       "col": "#6a4032",
+       "bays": [
+        {
+         "type": "blank",
+         "w": 0.75,
+         "mat": "brick",
+         "col": "#6a4032"
+        },
+        {
+         "type": "door",
+         "w": 0.9,
+         "door": "glass",
+         "frame": "#b9bcbd"
+        },
+        {
+         "type": "blank",
+         "w": 0.08,
+         "mat": "brick",
+         "col": "#6a4032"
+        },
+        {
+         "type": "garage",
+         "w": 2.04,
+         "glass": true,
+         "rows": 4,
+         "mull": 3,
+         "h": 2.24,
+         "frame": "#b4b7b8"
+        },
+        {
+         "type": "blank",
+         "w": 0.23,
+         "mat": "brick",
+         "col": "#6a4032"
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 2.5,
+        "mat": "siding",
+        "col": "#4a3a2e",
+        "win": {
+         "type": "none",
+         "n": 0
+        }
+       }
+      ],
+      "signs": [
+       {
+        "text": "FLiNT",
+        "x": 0.16,
+        "w": 0.2,
+        "y": 3.6,
+        "h": 0.6,
+        "style": "blade",
+        "font": "sans",
+        "col": "#1a1a1a",
+        "bg": "#f4f4f2",
+        "lit": false
+       },
+       {
+        "text": "FLiNT",
+        "x": 0.7,
+        "w": 0.2,
+        "y": 3.6,
+        "h": 0.6,
+        "style": "blade",
+        "font": "sans",
+        "col": "#1a1a1a",
+        "bg": "#f4f4f2",
+        "lit": false
+       }
+      ],
+      "awnings": [],
+      "extras": [
+       {
+        "type": "gooseneck",
+        "n": 3,
+        "w": 3.2,
+        "x": 0.5,
+        "y": 4.9
+       },
+       {
+        "type": "patio",
+        "x": 0.68,
+        "w": 2.3,
+        "d": 1.1
+       },
+       {
+        "type": "planter",
+        "x": 0.1
+       }
+      ]
+     },
+     {
+      "w": 3.8,
+      "ground": {
+       "h": 2.66,
+       "head": 2.45,
+       "mat": "stucco",
+       "col": "#77777a",
+       "bays": [
+        {
+         "type": "blank",
+         "w": 0.17,
+         "mat": "stucco",
+         "col": "#77777a"
+        },
+        {
+         "type": "shop",
+         "w": 1.67,
+         "knee": 0.76,
+         "mull": 1,
+         "frame": "#efefec"
+        },
+        {
+         "type": "blank",
+         "w": 0.11,
+         "mat": "stucco",
+         "col": "#77777a"
+        },
+        {
+         "type": "door",
+         "w": 1.55,
+         "door": "glass",
+         "frame": "#efefec"
+        },
+        {
+         "type": "blank",
+         "w": 0.3,
+         "mat": "stucco",
+         "col": "#77777a"
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 2.4,
+        "mat": "tile",
+        "col": "#77777a",
+        "win": {
+         "type": "none",
+         "n": 0
+        }
+       }
+      ],
+      "signs": [
+       {
+        "text": "House Of Braids",
+        "x": 0.36,
+        "w": 2.3,
+        "y": 5.77,
+        "h": 0.47,
+        "style": "box",
+        "font": "serif",
+        "col": "#c22a2a",
+        "bg": "#f7f5f0",
+        "lit": true
+       },
+       {
+        "text": "House of Braids",
+        "x": 0.26,
+        "w": 1.4,
+        "y": 1.7,
+        "h": 0.6,
+        "style": "painted",
+        "font": "script",
+        "col": "#f4f2ee",
+        "bg": null,
+        "lit": false
+       },
+       {
+        "text": "OPEN",
+        "x": 0.26,
+        "w": 0.8,
+        "y": 2.25,
+        "h": 0.25,
+        "style": "neon",
+        "font": "sans",
+        "col": "#ff3b30",
+        "bg": null,
+        "lit": true
+       },
+       {
+        "text": "HAIR EXTENSIONS",
+        "x": 0.96,
+        "w": 0.2,
+        "y": 1.6,
+        "h": 1.4,
+        "style": "painted",
+        "font": "sans",
+        "col": "#f0f0ee",
+        "bg": null,
+        "lit": false
+       }
+      ],
+      "awnings": [],
+      "extras": []
+     }
+    ]
+   },
+   {
+    "dir": "W",
+    "street": "rear lane",
+    "ground": {
+     "h": 4.8,
+     "mat": "block",
+     "col": "#1c1d20",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "doors2",
+       "w": 2,
+       "frame": "#5c5e66"
+      },
+      {
+       "type": "blank",
+       "w": 2.9
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "259 2ND AVE.S",
+      "x": 0.51,
+      "w": 2,
+      "y": 3,
+      "h": 0.18,
+      "style": "painted",
+      "font": "bold",
+      "col": "#f2f2f0",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "downpipe"
+    ]
+   }
+  ],
+  "notes": "Two fronts on one footprint: left 4.0 m = weathered dark brown horizontal wood slats over brick, right 3.8 m = grey slate-look tile (see parts); black iron patio fence with a wood top rail in front of the Flint garage door; tall cedar in a black planter at the south corner; south wall is blank dark block and faces the open gravel lot."
+ },
+ "w298424688": {
+  "name": "Parkade on 1st Avenue",
+  "addr": "1st Ave S behind the gravel lot",
+  "seen": true,
+  "storeys": 5,
+  "height": 14.2,
+  "roof": {
+   "type": "flat",
+   "mat": "concrete",
+   "parapet": 0.47,
+   "cornice": "none",
+   "corniceCol": "#8b8d8e",
+   "units": []
+  },
+  "wall": {
+   "mat": "concrete",
+   "col": "#7d7f80"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "rear lane",
+    "ground": {
+     "h": 3,
+     "mat": "concrete",
+     "col": "#9c968a",
+     "bays": [
+      {
+       "type": "grille",
+       "w": 65.9
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 2.7,
+      "mat": "concrete",
+      "col": "#55595c",
+      "win": {
+       "type": "louvre",
+       "n": 9,
+       "w": 6.6,
+       "h": 1.6,
+       "sill": 1,
+       "frame": "#3a3d40",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.9,
+        "out": 0.1,
+        "mat": "concrete",
+        "col": "#6a6c6d"
+       }
+      ],
+      "piers": {
+       "w": 0.6,
+       "out": 0.1,
+       "mat": "concrete",
+       "col": "#55595c"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "fire_escape"
+    ]
+   },
+   {
+    "dir": "S",
+    "street": "20th Street East",
+    "ground": {
+     "h": 3,
+     "mat": "concrete",
+     "col": "#c9702e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 21.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 2.7,
+      "mat": "concrete",
+      "col": "#55595c",
+      "win": {
+       "type": "louvre",
+       "n": 3,
+       "w": 6,
+       "h": 1.6,
+       "sill": 1,
+       "frame": "#3a3d40",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.9,
+        "out": 0.1,
+        "mat": "concrete",
+        "col": "#6a6c6d"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "Open decks: dark slots between slab edges, no glass, cars visible on every level; blue steel outside stair on the lane side; orange prairie lily mural along the base of the south wall; it is the backdrop behind the gravel lot."
+ },
+ "w533217380": {
+  "name": "Cineplex VIP Cinemas and Blackrose Whiskey Club",
+  "addr": "347 2nd Ave S",
+  "seen": true,
+  "storeys": 3,
+  "height": 13.5,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.59,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3b3d",
+   "units": [
+    "hvac",
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#8a8b8a"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.8,
+     "mat": "panel",
+     "col": "#58595b",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 13,
+       "knee": 0.1,
+       "mull": 7,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 5.3,
+       "depth": 2,
+       "soffit": "stucco",
+       "door": "glass",
+       "frame": "#cbbfa8",
+       "leaves": 2
+      },
+      {
+       "type": "shop",
+       "w": 21.6,
+       "knee": 0.1,
+       "mull": 12,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "blank",
+       "w": 0.9,
+       "mat": "panel",
+       "col": "#17171a"
+      },
+      {
+       "type": "shop",
+       "w": 4.8,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#17171a"
+      },
+      {
+       "type": "shop",
+       "w": 8.4,
+       "knee": 0.4,
+       "mull": 4,
+       "transom": true,
+       "frame": "#17171a"
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 0.8,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#4b2a86",
+       "leaves": 2
+      },
+      {
+       "type": "shop",
+       "w": 9.5,
+       "knee": 0.4,
+       "mull": 5,
+       "transom": true,
+       "frame": "#17171a"
+      },
+      {
+       "type": "pier",
+       "w": 1.1,
+       "mat": "granite",
+       "col": "#17171a"
+      },
+      {
+       "type": "recess",
+       "w": 3.4,
+       "depth": 0.8,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#c4c6c5",
+       "leaves": 2
+      },
+      {
+       "type": "pier",
+       "w": 2.1,
+       "mat": "granite",
+       "col": "#17171a"
+      }
+     ],
+     "head": 4.1
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.6,
+      "mat": "siding",
+      "col": "#58595b",
+      "win": {
+       "type": "ribbon",
+       "n": 26,
+       "w": 1.6,
+       "h": 2.4,
+       "sill": 0.1,
+       "frame": "#8e9194",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": -1.1,
+        "h": 0.45,
+        "out": 0.5,
+        "mat": "metal",
+        "col": "#e6eceb"
+       }
+      ],
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 5.6,
+      "mat": "siding",
+      "col": "#58595b",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "WHERE ESCAPE BEGINS",
+      "x": 0.04,
+      "w": 3.2,
+      "y": 7,
+      "h": 6,
+      "style": "board",
+      "font": "bold",
+      "col": "#f4f6fa",
+      "bg": "#1c4f8c",
+      "lit": false
+     },
+     {
+      "text": "MORE SCREEN MORE SOUND",
+      "x": 0.1,
+      "w": 3.4,
+      "y": 7,
+      "h": 6,
+      "style": "board",
+      "font": "bold",
+      "col": "#f4f6fa",
+      "bg": "#1b1d2a",
+      "lit": false
+     },
+     {
+      "text": "CINEPLEX VIP CINEMAS",
+      "x": 0.63,
+      "w": 6.5,
+      "y": 11.2,
+      "h": 1.3,
+      "style": "channel",
+      "font": "bold",
+      "col": "#f4f6fa",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "Scotiabank",
+      "x": 0.64,
+      "w": 6,
+      "y": 9,
+      "h": 0.6,
+      "style": "channel",
+      "font": "bold",
+      "col": "#e0352b",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "CINEPLEX VIP CINEMAS",
+      "x": 0.95,
+      "w": 4.2,
+      "y": 9,
+      "h": 2.4,
+      "style": "channel",
+      "font": "bold",
+      "col": "#f4f6fa",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "Scotiabank",
+      "x": 0.95,
+      "w": 4,
+      "y": 6.4,
+      "h": 0.5,
+      "style": "channel",
+      "font": "bold",
+      "col": "#e0352b",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "BLACKROSE WHISKEY CLUB",
+      "x": 0.79,
+      "w": 7,
+      "y": 4.2,
+      "h": 0.7,
+      "style": "channel",
+      "font": "condensed",
+      "col": "#b98a3e",
+      "bg": null,
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ],
+    "parts": [
+     {
+      "w": 20,
+      "ground": {
+       "h": 4.8,
+       "head": 4.1,
+       "mat": "panel",
+       "col": "#58595b",
+       "bays": [
+        {
+         "type": "shop",
+         "w": 13,
+         "knee": 0.1,
+         "mull": 7,
+         "transom": true,
+         "frame": "#b9bcbd"
+        },
+        {
+         "type": "recess",
+         "w": 5.3,
+         "depth": 2,
+         "soffit": "stucco",
+         "door": "glass",
+         "frame": "#cbbfa8",
+         "leaves": 2
+        },
+        {
+         "type": "shop",
+         "w": 1.7,
+         "knee": 0.1,
+         "mull": 12,
+         "transom": true,
+         "frame": "#b9bcbd"
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 2.6,
+        "mat": "siding",
+        "col": "#58595b",
+        "win": {
+         "type": "none",
+         "n": 0
+        },
+        "bands": [
+         {
+          "y": -1.4,
+          "h": 0.45,
+          "out": 0.5,
+          "mat": "metal",
+          "col": "#e6eceb"
+         }
+        ]
+       },
+       {
+        "storeys": 1,
+        "h": 5.6,
+        "mat": "siding",
+        "col": "#58595b",
+        "win": {
+         "type": "none",
+         "n": 0
+        }
+       }
+      ],
+      "signs": [
+       {
+        "text": "WHERE ESCAPE BEGINS",
+        "x": 0.15,
+        "w": 3.2,
+        "y": 7,
+        "h": 6,
+        "style": "board",
+        "font": "bold",
+        "col": "#f4f6fa",
+        "bg": "#1c4f8c",
+        "lit": false
+       },
+       {
+        "text": "MORE SCREEN MORE SOUND",
+        "x": 0.37,
+        "w": 3.4,
+        "y": 7,
+        "h": 6,
+        "style": "board",
+        "font": "bold",
+        "col": "#f4f6fa",
+        "bg": "#1b1d2a",
+        "lit": false
+       }
+      ],
+      "awnings": [],
+      "extras": []
+     },
+     {
+      "w": 19.9,
+      "ground": {
+       "h": 4.8,
+       "head": 4.1,
+       "mat": "panel",
+       "col": "#58595b",
+       "bays": [
+        {
+         "type": "shop",
+         "w": 19.9,
+         "knee": 0.1,
+         "mull": 12,
+         "transom": true,
+         "frame": "#b9bcbd"
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 2.6,
+        "mat": "siding",
+        "col": "#58595b",
+        "win": {
+         "type": "ribbon",
+         "n": 20,
+         "w": 1.6,
+         "h": 2.4,
+         "sill": 0.1,
+         "pane": 1.6,
+         "frame": "#8e9194",
+         "lintel": "none",
+         "sillMat": "none"
+        },
+        "bands": [
+         {
+          "y": -1.4,
+          "h": 0.45,
+          "out": 0.5,
+          "mat": "metal",
+          "col": "#e6eceb"
+         }
+        ]
+       },
+       {
+        "storeys": 1,
+        "h": 5.6,
+        "mat": "siding",
+        "col": "#58595b",
+        "win": {
+         "type": "none",
+         "n": 0
+        }
+       }
+      ],
+      "signs": [],
+      "awnings": [],
+      "extras": []
+     },
+     {
+      "w": 12.7,
+      "ground": {
+       "h": 4.8,
+       "head": 4.1,
+       "mat": "panel",
+       "col": "#17171a",
+       "bays": [
+        {
+         "type": "blank",
+         "w": 0.9,
+         "mat": "panel",
+         "col": "#17171a"
+        },
+        {
+         "type": "shop",
+         "w": 4.8,
+         "knee": 0.4,
+         "mull": 3,
+         "transom": true,
+         "frame": "#17171a"
+        },
+        {
+         "type": "shop",
+         "w": 7,
+         "knee": 0.4,
+         "mull": 4,
+         "transom": true,
+         "frame": "#17171a"
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 2.6,
+        "mat": "siding",
+        "col": "#58595b",
+        "win": {
+         "type": "ribbon",
+         "n": 20,
+         "w": 1.6,
+         "h": 2.4,
+         "sill": 0.1,
+         "pane": 1.6,
+         "frame": "#8e9194",
+         "lintel": "none",
+         "sillMat": "none"
+        },
+        "bands": []
+       },
+       {
+        "storeys": 1,
+        "h": 5.6,
+        "mat": "siding",
+        "col": "#58595b",
+        "win": {
+         "type": "none",
+         "n": 0
+        }
+       }
+      ],
+      "signs": [
+       {
+        "text": "CINEPLEX VIP CINEMAS",
+        "x": 0.48,
+        "w": 6.5,
+        "y": 11.2,
+        "h": 1.3,
+        "style": "channel",
+        "font": "bold",
+        "col": "#f4f6fa",
+        "bg": null,
+        "lit": true
+       },
+       {
+        "text": "Scotiabank",
+        "x": 0.54,
+        "w": 6,
+        "y": 9,
+        "h": 0.6,
+        "style": "channel",
+        "font": "bold",
+        "col": "#e0352b",
+        "bg": null,
+        "lit": true
+       }
+      ],
+      "awnings": [],
+      "extras": [
+       {
+        "type": "patio",
+        "x": 0.5,
+        "w": 10,
+        "d": 2.6
+       }
+      ]
+     },
+     {
+      "w": 13.9,
+      "ground": {
+       "h": 4.8,
+       "head": 4.1,
+       "mat": "panel",
+       "col": "#17171a",
+       "bays": [
+        {
+         "type": "shop",
+         "w": 1.4,
+         "knee": 0.4,
+         "mull": 4,
+         "transom": true,
+         "frame": "#17171a"
+        },
+        {
+         "type": "recess",
+         "w": 3,
+         "depth": 0.8,
+         "soffit": "panel",
+         "door": "glass",
+         "frame": "#4b2a86",
+         "leaves": 2
+        },
+        {
+         "type": "shop",
+         "w": 9.5,
+         "knee": 0.4,
+         "mull": 5,
+         "transom": true,
+         "frame": "#17171a"
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 4,
+        "h": 2.05,
+        "mat": "glass",
+        "col": "#2f5f8f",
+        "win": {
+         "type": "curtain",
+         "n": 9,
+         "w": 1.55,
+         "h": 2.05,
+         "sill": 0,
+         "pane": 1.55,
+         "frame": "#eceeee",
+         "tint": "#2f5f8f",
+         "clear": 0.2,
+         "lintel": "none",
+         "sillMat": "none"
+        }
+       }
+      ],
+      "signs": [
+       {
+        "text": "BLACKROSE WHISKEY CLUB",
+        "x": 0.37,
+        "w": 7,
+        "y": 4.2,
+        "h": 0.7,
+        "style": "channel",
+        "font": "condensed",
+        "col": "#b98a3e",
+        "bg": null,
+        "lit": true
+       }
+      ],
+      "awnings": [],
+      "extras": [
+       {
+        "type": "patio",
+        "x": 0.5,
+        "w": 12,
+        "d": 2.6
+       }
+      ]
+     },
+     {
+      "w": 6.6,
+      "ground": {
+       "h": 4.8,
+       "head": 4.1,
+       "mat": "granite",
+       "col": "#17171a",
+       "bays": [
+        {
+         "type": "pier",
+         "w": 1.1,
+         "mat": "granite",
+         "col": "#17171a"
+        },
+        {
+         "type": "recess",
+         "w": 3.4,
+         "depth": 0.8,
+         "soffit": "panel",
+         "door": "glass",
+         "frame": "#c4c6c5",
+         "leaves": 2
+        },
+        {
+         "type": "pier",
+         "w": 2.1,
+         "mat": "granite",
+         "col": "#17171a"
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 8.2,
+        "mat": "panel",
+        "col": "#4a4b4d",
+        "win": {
+         "type": "none",
+         "n": 0
+        }
+       }
+      ],
+      "signs": [
+       {
+        "text": "CINEPLEX VIP CINEMAS",
+        "x": 0.45,
+        "w": 4.2,
+        "y": 9,
+        "h": 2.4,
+        "style": "channel",
+        "font": "bold",
+        "col": "#f4f6fa",
+        "bg": null,
+        "lit": true
+       },
+       {
+        "text": "Scotiabank",
+        "x": 0.45,
+        "w": 4,
+        "y": 6.4,
+        "h": 0.5,
+        "style": "channel",
+        "font": "bold",
+        "col": "#e0352b",
+        "bg": null,
+        "lit": true
+       }
+      ],
+      "awnings": [],
+      "extras": []
+     }
+    ]
+   }
+  ],
+  "notes": "E wall is two map segments (59.6 + 13.5 m) read here as ONE 73.1 m front from the south end, split in parts: banners, vacant shops under a white canopy line, Blackrose under a white-curtained ribbon window, BLUE CURTAIN WALL with white mullions, black VIP portal; the VIP tower stops at 12.5 m; patio has red, orange and white umbrellas from about (-261,552) to (-253,523)."
+ },
+ "w261161951": {
+  "name": "Scotiabank Theatre Saskatoon (corner lobby and hall)",
+  "addr": "347 2nd Ave S at 20th St",
+  "seen": true,
+  "storeys": 2,
+  "height": 12,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.47,
+   "cornice": "metalcap",
+   "corniceCol": "#c8cacb",
+   "units": [
+    "hvac",
+    "hvac",
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#77787a"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.8,
+     "mat": "concrete",
+     "col": "#d9d9d6",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 1.5,
+       "knee": 0.1,
+       "mull": 1,
+       "frame": "#c4c6c5"
+      },
+      {
+       "type": "doors2",
+       "w": 4,
+       "frame": "#c4c6c5"
+      },
+      {
+       "type": "blank",
+       "w": 1.5,
+       "mat": "concrete",
+       "col": "#d9d9d6"
+      },
+      {
+       "type": "doors2",
+       "w": 4,
+       "frame": "#c4c6c5"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.1,
+       "mull": 3,
+       "frame": "#c4c6c5"
+      },
+      {
+       "type": "arcade",
+       "w": 3.5,
+       "frame": "#c4c6c5"
+      }
+     ],
+     "head": 4.2
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 6.8,
+      "mat": "glass",
+      "col": "#9fb0ba",
+      "win": {
+       "type": "curtain",
+       "n": 12,
+       "w": 1.6,
+       "h": 6.8,
+       "sill": 0,
+       "frame": "#e6e8e8",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "spandrel": {
+       "h": 0,
+       "mat": "glass",
+       "col": "#9fb0ba"
+      },
+      "bands": [
+       {
+        "y": -0.2,
+        "h": 1.1,
+        "out": 1.6,
+        "mat": "metal",
+        "col": "#ecedeb"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "CINEPLEX ENTERTAINMENT",
+      "x": 0.51,
+      "w": 17,
+      "y": 5.9,
+      "h": 0.75,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f7f7f5",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "SCENE",
+      "x": 0.18,
+      "w": 5,
+      "y": 3.6,
+      "h": 1.1,
+      "style": "box",
+      "font": "bold",
+      "col": "#1a1a1a",
+      "bg": "#f4f4f2",
+      "lit": true
+     },
+     {
+      "text": "ULTRAAVX",
+      "x": 0.83,
+      "w": 4.5,
+      "y": 3.7,
+      "h": 1.1,
+      "style": "box",
+      "font": "bold",
+      "col": "#1b2a5a",
+      "bg": "#f4f4f2",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     {
+      "type": "canopy",
+      "x": 0.5,
+      "w": 19,
+      "y": 4.7,
+      "out": 2,
+      "col": "#ecedeb"
+     }
+    ]
+   },
+   {
+    "dir": "N",
+    "street": "20th Street East",
+    "ground": {
+     "h": 4.8,
+     "mat": "tile",
+     "col": "#3b3d40",
+     "bays": [
+      {
+       "type": "arcade",
+       "w": 4,
+       "frame": "#c4c6c5"
+      },
+      {
+       "type": "blank",
+       "w": 26,
+       "mat": "tile",
+       "col": "#3b3d40"
+      },
+      {
+       "type": "blank",
+       "w": 6,
+       "mat": "stucco",
+       "col": "#b9ab93"
+      },
+      {
+       "type": "blank",
+       "w": 34.2,
+       "mat": "panel",
+       "col": "#4e4f51"
+      }
+     ],
+     "head": 4.2
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 6.8,
+      "mat": "panel",
+      "col": "#4e4f51",
+      "win": {
+       "type": "curtain",
+       "n": 18,
+       "w": 1.65,
+       "h": 6.8,
+       "sill": 0,
+       "frame": "#e6e8e8",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": -0.2,
+        "h": 1.1,
+        "out": 1.6,
+        "mat": "metal",
+        "col": "#ecedeb"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "Scotiabank Theatre",
+      "x": 0.66,
+      "w": 16,
+      "y": 7.5,
+      "h": 1.5,
+      "style": "channel",
+      "font": "bold",
+      "col": "#e0352b",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "",
+      "x": 0.1,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#3a5a7a",
+      "bg": "#3a5a7a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.13,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#8a3a2c",
+      "bg": "#8a3a2c",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.16,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#c98a3a",
+      "bg": "#c98a3a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.2,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#2a2c3a",
+      "bg": "#2a2c3a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.23,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#5a7a4a",
+      "bg": "#5a7a4a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.26,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#7a4a7a",
+      "bg": "#7a4a7a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.29,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#b8b2a4",
+      "bg": "#b8b2a4",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.33,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#243a5a",
+      "bg": "#243a5a",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.36,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#a8522c",
+      "bg": "#a8522c",
+      "lit": false
+     },
+     {
+      "text": "",
+      "x": 0.39,
+      "w": 1.46,
+      "y": 2.2,
+      "h": 2.02,
+      "style": "board",
+      "font": "sans",
+      "col": "#3a3a3c",
+      "bg": "#3a3a3c",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [],
+    "parts": [
+     {
+      "w": 30,
+      "ground": {
+       "h": 4.8,
+       "head": 4.2,
+       "mat": "tile",
+       "col": "#3b3d40",
+       "bays": [
+        {
+         "type": "arcade",
+         "w": 4,
+         "frame": "#c4c6c5"
+        },
+        {
+         "type": "blank",
+         "w": 26,
+         "mat": "tile",
+         "col": "#3b3d40"
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 6.8,
+        "mat": "panel",
+        "col": "#4e4f51",
+        "win": {
+         "type": "curtain",
+         "n": 18,
+         "w": 1.65,
+         "h": 6.8,
+         "sill": 0,
+         "frame": "#e6e8e8",
+         "lintel": "none",
+         "sillMat": "none"
+        },
+        "bands": [
+         {
+          "y": -0.2,
+          "h": 1.1,
+          "out": 1.6,
+          "mat": "metal",
+          "col": "#ecedeb"
+         }
+        ],
+        "piers": null
+       }
+      ],
+      "signs": [
+       {
+        "text": "",
+        "x": 0.23,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#3a5a7a",
+        "bg": "#3a5a7a",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.3,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#8a3a2c",
+        "bg": "#8a3a2c",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.37,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#c98a3a",
+        "bg": "#c98a3a",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.47,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#2a2c3a",
+        "bg": "#2a2c3a",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.54,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#5a7a4a",
+        "bg": "#5a7a4a",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.61,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#7a4a7a",
+        "bg": "#7a4a7a",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.68,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#b8b2a4",
+        "bg": "#b8b2a4",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.77,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#243a5a",
+        "bg": "#243a5a",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.84,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#a8522c",
+        "bg": "#a8522c",
+        "lit": false
+       },
+       {
+        "text": "",
+        "x": 0.91,
+        "w": 1.46,
+        "y": 2.2,
+        "h": 2.02,
+        "style": "board",
+        "font": "sans",
+        "col": "#3a3a3c",
+        "bg": "#3a3a3c",
+        "lit": false
+       }
+      ],
+      "awnings": [],
+      "extras": []
+     },
+     {
+      "w": 6,
+      "ground": {
+       "h": 4.8,
+       "mat": "stucco",
+       "col": "#b9ab93",
+       "bays": [
+        {
+         "type": "blank",
+         "w": 6
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 6.8,
+        "mat": "stucco",
+        "col": "#b9ab93",
+        "win": {
+         "type": "none",
+         "n": 0
+        }
+       }
+      ],
+      "signs": [],
+      "awnings": [],
+      "extras": []
+     },
+     {
+      "w": 34.2,
+      "ground": {
+       "h": 4.8,
+       "mat": "panel",
+       "col": "#4e4f51",
+       "bays": [
+        {
+         "type": "blank",
+         "w": 34.2
+        }
+       ]
+      },
+      "upper": [
+       {
+        "storeys": 1,
+        "h": 6.8,
+        "mat": "panel",
+        "col": "#4e4f51",
+        "win": {
+         "type": "none",
+         "n": 0
+        }
+       }
+      ],
+      "signs": [
+       {
+        "text": "Scotiabank Theatre",
+        "x": 0.3,
+        "w": 16,
+        "y": 7.5,
+        "h": 1.5,
+        "style": "channel",
+        "font": "bold",
+        "col": "#e0352b",
+        "bg": null,
+        "lit": true
+       }
+      ],
+      "awnings": [],
+      "extras": []
+     }
+    ]
+   }
+  ],
+  "notes": "On 20th (parts): glass box for the first 30 m from the corner over a dark tile base with 10 lit poster cases, then a 6 m tan panel, then blank charcoal panel; SILVER RINGED MAST with 10 collars and a thin spire to 25 m stands at the corner, about (-250.5,500.5), plus one white round column under the canopy."
+ },
+ "w292386363": {
+  "name": "River Centre",
+  "addr": "19th St E at 2nd Ave S",
+  "seen": true,
+  "storeys": 7,
+  "height": 26,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.71,
+   "cornice": "metalcap",
+   "corniceCol": "#d7dadb",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#5d7f86"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "19th Street East",
+    "ground": {
+     "h": 4.4,
+     "mat": "panel",
+     "col": "#d9dcdc",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 27,
+       "knee": 0.2,
+       "mull": 12,
+       "transom": true,
+       "frame": "#b9bcbd"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 6,
+      "h": 3.5,
+      "mat": "panel",
+      "col": "#e2e5e4",
+      "win": {
+       "type": "ribbon",
+       "n": 14,
+       "w": 1.8,
+       "h": 2.1,
+       "sill": 0.8,
+       "frame": "#c4c8c8",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "spandrel": {
+       "h": 1.4,
+       "mat": "panel",
+       "col": "#4f6a70"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "E",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.4,
+     "mat": "panel",
+     "col": "#d9dcdc",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 35.7,
+       "knee": 0.2,
+       "mull": 12,
+       "transom": true,
+       "frame": "#b9bcbd"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 6,
+      "h": 3.5,
+      "mat": "panel",
+      "col": "#e2e5e4",
+      "win": {
+       "type": "ribbon",
+       "n": 14,
+       "w": 1.8,
+       "h": 2.1,
+       "sill": 0.8,
+       "frame": "#c4c8c8",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "spandrel": {
+       "h": 1.4,
+       "mat": "panel",
+       "col": "#4f6a70"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Seen from 19th only (2024), height estimated +/- 3 m; round blue-green glass drum at the NE corner, about 9 m across, full height."
+ },
+ "w469326859": {
+  "name": "CIBC Building podium",
+  "addr": "201 21st St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.58,
+   "cornice": "metalcap",
+   "corniceCol": "#1b1d24",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b89a6c"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.71,
+     "mat": "glass",
+     "col": "#2b261f",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 6.8,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 6.1,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 6.1,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 5.9,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 5.4,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      }
+     ],
+     "head": 3.6
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.2,
+      "mat": "panel",
+      "col": "#1b1d24",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "CIBC Banking Centre",
+      "x": 0.28,
+      "w": 12,
+      "y": 4.58,
+      "h": 1.09,
+      "style": "box",
+      "font": "sans",
+      "col": "#ffffff",
+      "bg": "#c41f3a",
+      "lit": true
+     },
+     {
+      "text": "OFFICES FOR LEASE 306.665.2095",
+      "x": 0.05,
+      "w": 3.3,
+      "y": 5.75,
+      "h": 0.65,
+      "style": "board",
+      "font": "sans",
+      "col": "#2a2a2a",
+      "bg": "#e9ecee",
+      "lit": false
+     },
+     {
+      "text": "GARDAWORLD",
+      "x": 0.13,
+      "w": 3.1,
+      "y": 5.75,
+      "h": 0.65,
+      "style": "board",
+      "font": "bold",
+      "col": "#f4f4f2",
+      "bg": "#1c1c1e",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "21st Street East",
+    "ground": {
+     "h": 3.71,
+     "mat": "glass",
+     "col": "#2b261f",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 6.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 6.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "doors2",
+       "w": 5.5,
+       "frame": "#b99a5a"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      },
+      {
+       "type": "shop",
+       "w": 10.3,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": 2.55,
+       "frame": "#4a3b2c"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "precast",
+       "col": "#a4906f"
+      }
+     ],
+     "head": 3.6
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.2,
+      "mat": "panel",
+      "col": "#1b1d24",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "CIBC Banking Centre",
+      "x": 0.74,
+      "w": 12.5,
+      "y": 4.58,
+      "h": 1.09,
+      "style": "box",
+      "font": "sans",
+      "col": "#ffffff",
+      "bg": "#c41f3a",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "The black fascia (3.71-5.4 m) is a seamed metal band, not a floor; a second glass strip sits above a dark bar at 2.48-2.9 m; gold blinds behind some lights; the CIBC tower rises straight out of it, 7 m south of the north edge."
+ },
+ "w292387115": {
+  "name": "CIBC Building tower",
+  "addr": "201 21st St E",
+  "seen": true,
+  "storeys": 11,
+  "height": 39.3,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.76,
+   "cornice": "none",
+   "corniceCol": "#a4906f",
+   "units": [
+    "hvac",
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d5cab2"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 5.4,
+     "mat": "precast",
+     "col": "#a4906f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 27.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "precast",
+      "col": "#a4906f",
+      "win": {
+       "type": "punched",
+       "n": 12,
+       "w": 0.7,
+       "h": 2.2,
+       "sill": 0.5,
+       "frame": "#3a332a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     },
+     {
+      "storeys": 9,
+      "h": 3.2,
+      "mat": "precast",
+      "col": "#a4906f",
+      "win": {
+       "type": "punched",
+       "n": 12,
+       "w": 0.85,
+       "h": 1.75,
+       "sill": 0.7,
+       "frame": "#8a7856",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": {
+       "w": 0.35,
+       "out": 0.12,
+       "mat": "precast",
+       "col": "#a4906f"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "21st Street East",
+    "ground": {
+     "h": 5.4,
+     "mat": "precast",
+     "col": "#a4906f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 31.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "precast",
+      "col": "#a4906f",
+      "win": {
+       "type": "punched",
+       "n": 13,
+       "w": 0.7,
+       "h": 2.2,
+       "sill": 0.5,
+       "frame": "#3a332a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     },
+     {
+      "storeys": 9,
+      "h": 3.2,
+      "mat": "precast",
+      "col": "#a4906f",
+      "win": {
+       "type": "punched",
+       "n": 13,
+       "w": 0.85,
+       "h": 1.75,
+       "sill": 0.7,
+       "frame": "#8a7856",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": {
+       "w": 0.35,
+       "out": 0.12,
+       "mat": "precast",
+       "col": "#a4906f"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "CIBC",
+      "x": 0.83,
+      "w": 9,
+      "y": 38.2,
+      "h": 2,
+      "style": "channel",
+      "font": "bold",
+      "col": "#c41f3a",
+      "bg": null,
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "lane",
+    "ground": {
+     "h": 5.4,
+     "mat": "precast",
+     "col": "#a4906f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 31.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "precast",
+      "col": "#a4906f",
+      "win": {
+       "type": "punched",
+       "n": 13,
+       "w": 0.7,
+       "h": 2.2,
+       "sill": 0.5,
+       "frame": "#3a332a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     },
+     {
+      "storeys": 9,
+      "h": 3.2,
+      "mat": "precast",
+      "col": "#a4906f",
+      "win": {
+       "type": "punched",
+       "n": 13,
+       "w": 0.85,
+       "h": 1.75,
+       "sill": 0.7,
+       "frame": "#8a7856",
+       "lintel": "stone",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": {
+       "w": 0.35,
+       "out": 0.12,
+       "mat": "precast",
+       "col": "#a4906f"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "CIBC",
+      "x": 0.78,
+      "w": 8.5,
+      "y": 38.2,
+      "h": 2,
+      "style": "channel",
+      "font": "bold",
+      "col": "#c41f3a",
+      "bg": null,
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Exposed-aggregate concrete; every window sits in a thick projecting frame, deepest at the sill; thin twin ribs run top to bottom between the windows; top 1.5 m band is finely ribbed; first floor above the podium has tall slit windows; east wall is blank and cream."
+ },
+ "w469326862": {
+  "name": "O'Shea's Irish Pub and SULU",
+  "addr": "222 / 224 2nd Ave S",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.5,
+  "roof": {
+   "type": "flat",
+   "mat": "wood",
+   "parapet": 0.26,
+   "cornice": "none",
+   "corniceCol": "#85796c",
+   "units": [
+    "hvac"
+   ],
+   "col": "#8a7a66"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#c0a084"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 2.88,
+     "mat": "brick",
+     "col": "#8a6a4d",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.61,
+       "mat": "brick",
+       "col": "#8a6a4d"
+      },
+      {
+       "type": "shop",
+       "w": 4.15,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": true,
+       "frame": "#1a1a1a"
+      },
+      {
+       "type": "door",
+       "w": 1.6,
+       "frame": "#1a1a1a",
+       "door": "glass"
+      },
+      {
+       "type": "pier",
+       "w": 0.41,
+       "mat": "brick",
+       "col": "#8a6a4d"
+      },
+      {
+       "type": "doors2",
+       "w": 1.34,
+       "frame": "#6a6c6d",
+       "door": "metal",
+       "doorCol": "#6a6c6d"
+      },
+      {
+       "type": "pier",
+       "w": 0.51,
+       "mat": "brick",
+       "col": "#8a6a4d"
+      },
+      {
+       "type": "door",
+       "w": 1.4,
+       "frame": "#1a1a1a",
+       "door": "glass"
+      },
+      {
+       "type": "shop",
+       "w": 2.5,
+       "knee": 0.4,
+       "mull": 2,
+       "frame": "#1a1a1a"
+      },
+      {
+       "type": "shop",
+       "w": 1.3,
+       "knee": 0.4,
+       "mull": 1,
+       "frame": "#1a1a1a"
+      },
+      {
+       "type": "blank",
+       "w": 0.35,
+       "mat": "brick",
+       "col": "#8a6a4d"
+      },
+      {
+       "type": "pier",
+       "w": 0.65,
+       "mat": "brick",
+       "col": "#8a6a4d"
+      }
+     ],
+     "head": 2.8
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.4,
+      "mat": "stucco",
+      "col": "#85796c",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "",
+      "x": 0.23,
+      "w": 5.8,
+      "y": 3.62,
+      "h": 1.48,
+      "style": "board",
+      "font": "sans",
+      "col": "#141212",
+      "bg": "#141212",
+      "lit": false
+     },
+     {
+      "text": "O'SHEA'S IRISH PUB",
+      "x": 0.23,
+      "w": 5,
+      "y": 3.6,
+      "h": 0.9,
+      "style": "board",
+      "font": "serif",
+      "col": "#d8b25a",
+      "bg": "#5a1420",
+      "lit": true
+     },
+     {
+      "text": "SULU",
+      "x": 0.76,
+      "w": 5.85,
+      "y": 3.62,
+      "h": 1.48,
+      "style": "board",
+      "font": "flare",
+      "col": "#d8b25a",
+      "bg": "#9c1c1c",
+      "lit": true
+     },
+     {
+      "text": "ROOF DECK",
+      "x": 0.23,
+      "w": 4,
+      "y": 6.1,
+      "h": 0.35,
+      "style": "channel",
+      "font": "bold",
+      "col": "#e6c33a",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "224",
+      "x": 0.49,
+      "w": 0.8,
+      "y": 2.6,
+      "h": 0.25,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f0f0ee",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     {
+      "type": "gooseneck",
+      "n": 3,
+      "w": 4.8,
+      "x": 0.23,
+      "y": 4.5
+     }
+    ]
+   },
+   {
+    "dir": "E",
+    "street": "rear lane",
+    "ground": {
+     "h": 4.4,
+     "mat": "brick",
+     "col": "#c0a084",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3,
+       "mat": "wood",
+       "col": "#2f6b42"
+      },
+      {
+       "type": "doors2",
+       "w": 2,
+       "frame": "#2f6b42"
+      },
+      {
+       "type": "blank",
+       "w": 8.4,
+       "mat": "brick",
+       "col": "#c0a084"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "O'SHEA'S IRISH PUB",
+      "x": 0.19,
+      "w": 3,
+      "y": 3.3,
+      "h": 0.8,
+      "style": "board",
+      "font": "serif",
+      "col": "#f0ead8",
+      "bg": "#4a2a1c",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "ROOF DECK: slab edge at 5.5 m, glass rail to 6.8, weathered grey-brown timber pergola to 8.5, stucco posts every 2.6 m each with a white globe lamp, string lights; pebble stucco band is 4.36-5.53 m only, black and red sign boards below it; dark red curtains in the SULU windows; back wall has a green shed and a wood stair up to the deck.",
+  "sideWin": false
+ },
+ "w469326863": {
+  "name": "Bateman Jewellers",
+  "addr": "228 2nd Ave S",
+  "seen": true,
+  "storeys": 3,
+  "height": 13.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.18,
+   "cornice": "balustrade",
+   "corniceCol": "#e2d8c2",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#cfcbc2"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4.95,
+     "mat": "granite",
+     "col": "#2e2422",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4,
+       "mat": "granite",
+       "col": "#2e2422"
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "frame": "#141414",
+       "door": "panel"
+      },
+      {
+       "type": "shop",
+       "w": 2.9,
+       "knee": 0.37,
+       "mull": 2,
+       "frame": "#4a1a22"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.37,
+       "mull": 2,
+       "frame": "#4a1a22"
+      },
+      {
+       "type": "blank",
+       "w": 0.4,
+       "mat": "granite",
+       "col": "#2e2422"
+      }
+     ],
+     "head": 2.6
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.05,
+      "mat": "brick",
+      "col": "#b67a48",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1,
+       "h": 1.57,
+       "sill": 0.6,
+       "frame": "#f2f0ea",
+       "lintel": "stone",
+       "sillMat": "stone",
+       "at": [
+        [
+         0.2089
+        ],
+        [
+         0.5
+        ],
+        [
+         0.7747
+        ]
+       ],
+       "infill": {
+        "h": 0.7,
+        "mat": "panel",
+        "col": "#4a3a6a"
+       }
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.3,
+        "out": 0.12,
+        "mat": "stone",
+        "col": "#e2d8c2"
+       }
+      ],
+      "piers": null
+     },
+     {
+      "storeys": 1,
+      "h": 1.35,
+      "mat": "panel",
+      "col": "#4a3a6a",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [
+       {
+        "y": 0.25,
+        "h": 0.5,
+        "out": 0.35,
+        "mat": "stone",
+        "col": "#e2d8c2"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [
+     {
+      "x": 0.5,
+      "w": 7.7,
+      "y": 3.74,
+      "h": 1.54,
+      "out": 1,
+      "shape": "slope",
+      "col": "#6d1a28",
+      "text": "BATEMAN JEWELLERS   GEMOLOGIST   WATCHMAKER",
+      "font": "serif"
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "Purple panels with a gold maple leaf between the floors, purple frieze under the cornice; white balustrade in 3 groups between brick piers 12.39-13.38 m; north side wall is painted off-white with an old yellow painted jewellery sign high up.",
+  "sideWin": false
+ },
+ "w469326864": {
+  "name": "St. Tropez Bistro",
+  "addr": "238 2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 9.35,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.71,
+   "cornice": "stonecap",
+   "corniceCol": "#f2f3f1",
+   "units": [
+    "vent",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a0522d"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 5.1,
+     "mat": "brick",
+     "col": "#74b4d6",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.12,
+       "mat": "brick",
+       "col": "#74b4d6"
+      },
+      {
+       "type": "door",
+       "w": 0.8,
+       "frame": "#3b2318",
+       "arch": true,
+       "door": "wood",
+       "doorCol": "#3b2318",
+       "h": 2.52
+      },
+      {
+       "type": "blank",
+       "w": 0.55,
+       "mat": "brick",
+       "col": "#74b4d6"
+      },
+      {
+       "type": "door",
+       "w": 1.01,
+       "frame": "#3b2318",
+       "arch": true,
+       "door": "wood",
+       "doorCol": "#3b2318",
+       "h": 2.52
+      },
+      {
+       "type": "blank",
+       "w": 0.58,
+       "mat": "brick",
+       "col": "#74b4d6"
+      },
+      {
+       "type": "window",
+       "w": 3.1,
+       "h": 1.9,
+       "sill": 0.75,
+       "mull": 5,
+       "transom": true,
+       "frame": "#f2f3f1",
+       "rows": 5,
+       "sillMat": "stone"
+      },
+      {
+       "type": "blank",
+       "w": 1,
+       "mat": "brick",
+       "col": "#74b4d6"
+      }
+     ],
+     "head": 2.65
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.65,
+      "mat": "brick",
+      "col": "#74b4d6",
+      "win": {
+       "type": "arched",
+       "n": 2,
+       "w": 1.7,
+       "h": 2.4,
+       "sill": 0.11,
+       "frame": "#f2f3f1",
+       "lintel": "stone",
+       "sillMat": "stone",
+       "at": [
+        [
+         0.2153
+        ],
+        [
+         0.7292
+        ]
+       ],
+       "sash": "fixed",
+       "cols": 2,
+       "rows": 3
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.2,
+        "out": 0.12,
+        "mat": "stone",
+        "col": "#f2f3f1"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "St. Tropez Bistro",
+      "x": 0.4,
+      "w": 0.5,
+      "y": 3.6,
+      "h": 0.8,
+      "style": "blade",
+      "font": "script",
+      "col": "#2a4a7a",
+      "bg": "#f7f5ee",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     {
+      "type": "planter",
+      "x": 0.65,
+      "col": "#f2f3f1"
+     },
+     {
+      "type": "patio",
+      "x": 0.68,
+      "w": 3.6,
+      "d": 0.9
+     }
+    ]
+   }
+  ],
+  "notes": "SKY BLUE painted brick with white hood moulds over the arched windows; white arched fanlights over the two brown doors; ground window is a white 5 x 5 grid with a flower box behind a low black iron fence; sign hangs from an ornate black scroll bracket.",
+  "sideWin": false
+ },
+ "w469326866": {
+  "name": "Rear of St. Tropez Bistro",
+  "addr": "238 2nd Ave S rear",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#3a2a24",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7a2b28"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "rear lane",
+    "ground": {
+     "h": 5.6,
+     "mat": "brick",
+     "col": "#8a2428",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#8a2428"
+      },
+      {
+       "type": "garage",
+       "w": 7.8,
+       "frame": "#b0b2b2"
+      },
+      {
+       "type": "blank",
+       "w": 1,
+       "mat": "brick",
+       "col": "#8a2428"
+      },
+      {
+       "type": "door",
+       "w": 1.8,
+       "frame": "#a52a30",
+       "door": "panel"
+      },
+      {
+       "type": "blank",
+       "w": 3.8,
+       "mat": "brick",
+       "col": "#8a2428"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Lane side only (2018): dark red painted brick, wide red roll door, rough wood rail on the roof edge; its two short W walls are hidden inside the block."
+ },
+ "w469326867": {
+  "name": "Rear lane building",
+  "addr": "lane behind 238 2nd Ave S",
+  "seen": false,
+  "storeys": 2,
+  "height": 7.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4a48",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#5a5c58"
+  },
+  "faces": [],
+  "notes": "Only a corner of grey block wall was visible; map height 10.9 looks too tall."
+ },
+ "w469326865": {
+  "name": "National Bank",
+  "addr": "244 2nd Ave S",
+  "seen": true,
+  "storeys": 1,
+  "height": 6.1,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.47,
+   "cornice": "metalcap",
+   "corniceCol": "#1e2a3c",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#a39c90"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.7,
+     "mat": "tile",
+     "col": "#1e2a3c",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.5,
+       "mat": "tile",
+       "col": "#1e2a3c",
+       "out": 1,
+       "h": 8.2
+      },
+      {
+       "type": "shop",
+       "w": 3.5,
+       "knee": 0.1,
+       "mull": 3,
+       "transom": true,
+       "frame": "#e8eaea"
+      },
+      {
+       "type": "blank",
+       "w": 1,
+       "mat": "wood",
+       "col": "#c39a62"
+      },
+      {
+       "type": "doors2",
+       "w": 2.2,
+       "frame": "#c4c6c5"
+      },
+      {
+       "type": "shop",
+       "w": 6.1,
+       "knee": 0.1,
+       "mull": 5,
+       "transom": true,
+       "frame": "#e8eaea"
+      },
+      {
+       "type": "pier",
+       "w": 1.5,
+       "mat": "tile",
+       "col": "#1e2a3c",
+       "out": 1,
+       "h": 6.5
+      }
+     ],
+     "head": 3.55
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2,
+      "mat": "glass",
+      "col": "#22344e",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 1.12,
+        "out": 0.15,
+        "mat": "panel",
+        "col": "#101216"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "NATIONAL BANK",
+      "x": 0.52,
+      "w": 6.5,
+      "y": 4.26,
+      "h": 0.6,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f7f7f5",
+      "bg": null,
+      "lit": true
+     }
+    ],
+    "awnings": [
+     {
+      "x": 0.45,
+      "w": 2.6,
+      "y": 3.23,
+      "h": 0.95,
+      "out": 1.1,
+      "shape": "slope",
+      "col": "#8c9092",
+      "text": ""
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "Navy tile WING WALLS stick out about 1 m at both ends, tops slope from 9.4 m at the building down to 6.5 m; one glass pane is boarded with raw plywood (5-6 m from the left)."
+ },
+ "w292387117": {
+  "name": "Office building under renovation",
+  "addr": "250 2nd Ave S",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.5,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.59,
+   "cornice": "none",
+   "corniceCol": "#bfa27a",
+   "units": [
+    "hvac",
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d8bd85"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 3.97,
+     "mat": "panel",
+     "col": "#bfa27a",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.38,
+       "mat": "panel",
+       "col": "#c9c8c4"
+      },
+      {
+       "type": "shop",
+       "w": 2.39,
+       "knee": 0.2,
+       "mull": 2,
+       "frame": "#5a5c5e"
+      },
+      {
+       "type": "pier",
+       "w": 0.46,
+       "mat": "panel",
+       "col": "#c9c8c4"
+      },
+      {
+       "type": "shop",
+       "w": 2.35,
+       "knee": 0.2,
+       "mull": 2,
+       "frame": "#5a5c5e"
+      },
+      {
+       "type": "pier",
+       "w": 0.49,
+       "mat": "panel",
+       "col": "#c9c8c4"
+      },
+      {
+       "type": "doors2",
+       "w": 2.31,
+       "frame": "#5a5c5e"
+      },
+      {
+       "type": "pier",
+       "w": 0.45,
+       "mat": "panel",
+       "col": "#c9c8c4"
+      },
+      {
+       "type": "shop",
+       "w": 2.27,
+       "knee": 0.2,
+       "mull": 2,
+       "frame": "#5a5c5e"
+      },
+      {
+       "type": "pier",
+       "w": 0.48,
+       "mat": "panel",
+       "col": "#c9c8c4"
+      },
+      {
+       "type": "shop",
+       "w": 2.23,
+       "knee": 0.2,
+       "mull": 2,
+       "frame": "#5a5c5e"
+      },
+      {
+       "type": "pier",
+       "w": 0.61,
+       "mat": "panel",
+       "col": "#c9c8c4"
+      },
+      {
+       "type": "blank",
+       "w": 0.58,
+       "mat": "panel",
+       "col": "#c9c8c4"
+      }
+     ],
+     "head": 2.88
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.03,
+      "mat": "panel",
+      "col": "#bfa27a",
+      "win": {
+       "type": "fixed",
+       "n": 10,
+       "group": 2,
+       "w": 1.1,
+       "h": 2.1,
+       "sill": 0.07,
+       "frame": "#3a3c3e",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": {
+       "w": 0.45,
+       "out": 0.15,
+       "mat": "panel",
+       "col": "#8a4a40"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "lane",
+    "ground": {
+     "h": 3.97,
+     "mat": "stucco",
+     "col": "#d8bd85",
+     "bays": [
+      {
+       "type": "window",
+       "w": 30,
+       "h": 0.9,
+       "sill": 1.8,
+       "mull": 8,
+       "frame": "#5a4a38"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.03,
+      "mat": "stucco",
+      "col": "#d8bd85",
+      "win": {
+       "type": "punched",
+       "n": 8,
+       "w": 1.1,
+       "h": 0.9,
+       "sill": 1.2,
+       "frame": "#5a4a38",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "May 2026 photo: tan sheathing bands at 2.91-3.97 and 6.64-7.49 m and red-primed upper piers are a building site look; red brick base 0.9 m on the lane side; white roof with rust stains; if a finished look is wanted use light grey panel for the tan."
+ },
+ "w481927202": {
+  "name": "Small shop at the lot corner",
+  "addr": "20th St E, east of the parking lot",
+  "seen": true,
+  "storeys": 2,
+  "height": 7,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.47,
+   "cornice": "metalcap",
+   "corniceCol": "#6a5a48",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b99a72"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "20th Street East",
+    "ground": {
+     "h": 3.4,
+     "mat": "stucco",
+     "col": "#ddd2ba",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#ddd2ba"
+      },
+      {
+       "type": "garage",
+       "w": 3.8,
+       "glass": true,
+       "frame": "#2a2a2c"
+      },
+      {
+       "type": "blank",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#ddd2ba"
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "frame": "#2a2a2c",
+       "door": "glass"
+      },
+      {
+       "type": "blank",
+       "w": 1.4,
+       "mat": "stucco",
+       "col": "#ddd2ba"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "stucco",
+      "col": "#ddd2ba",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "frame": "#2a2a2c",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": -0.2,
+        "h": 0.6,
+        "out": 0.1,
+        "mat": "wood",
+        "col": "#5a4230"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Red billboard panel on the tan west wall, facing the parking lot; street number not legible."
+ },
+ "w481927203": {
+  "name": "227 20th Street office building",
+  "addr": "227 20th St E",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.59,
+   "cornice": "metalcap",
+   "corniceCol": "#e2e3e1",
+   "units": [
+    "hvac",
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#d9d9d4"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "20th Street East",
+    "ground": {
+     "h": 4.2,
+     "mat": "tile",
+     "col": "#5a4436",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 6,
+       "depth": 1.2,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#3a2f28"
+      },
+      {
+       "type": "blank",
+       "w": 6,
+       "mat": "panel",
+       "col": "#eceeec"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.6,
+       "mull": 4,
+       "frame": "#6b5238"
+      },
+      {
+       "type": "doors2",
+       "w": 2.5,
+       "frame": "#6b5238"
+      },
+      {
+       "type": "shop",
+       "w": 20.3,
+       "knee": 0.6,
+       "mull": 12,
+       "frame": "#6b5238"
+      },
+      {
+       "type": "blank",
+       "w": 0.6,
+       "mat": "panel",
+       "col": "#eceeec"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.7,
+      "mat": "panel",
+      "col": "#eceeec",
+      "win": {
+       "type": "ribbon",
+       "n": 18,
+       "w": 1.6,
+       "h": 2.3,
+       "sill": 0.7,
+       "frame": "#6b5238",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": {
+       "w": 0.1,
+       "out": 0.3,
+       "mat": "metal",
+       "col": "#8a6a42"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "227",
+      "x": 0.19,
+      "w": 2.4,
+      "y": 3.2,
+      "h": 0.5,
+      "style": "channel",
+      "font": "sans",
+      "col": "#5a4436",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Sep 2024 view: white metal panel box, bronze glass behind upright bronze fins; blank white stair box about 6 m wide rises to 11 m near the left; the first 6 m at the left is one storey lower."
+ },
+ "w266899092": {
+  "name": "The Mustard Seed (former hotel)",
+  "addr": "20th St E at 2nd Ave S",
+  "seen": true,
+  "storeys": 5,
+  "height": 17.7,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.59,
+   "cornice": "metalcap",
+   "corniceCol": "#c9cac8",
+   "units": [
+    "hvac",
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e0d8c6"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 4,
+     "mat": "granite",
+     "col": "#1b1c1e",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.4,
+       "mull": 4,
+       "frame": "#141415"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#1b1c1e"
+      },
+      {
+       "type": "shop",
+       "w": 6.2,
+       "knee": 0.4,
+       "mull": 4,
+       "frame": "#141415"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "granite",
+       "col": "#1b1c1e"
+      },
+      {
+       "type": "shop",
+       "w": 6.3,
+       "knee": 0.4,
+       "mull": 4,
+       "frame": "#141415"
+      },
+      {
+       "type": "blank",
+       "w": 3.3,
+       "mat": "granite",
+       "col": "#1b1c1e"
+      }
+     ],
+     "head": 3.3
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.3,
+      "mat": "panel",
+      "col": "#dcdcd8",
+      "win": {
+       "type": "fixed",
+       "n": 9,
+       "group": 3,
+       "w": 0.95,
+       "h": 1.3,
+       "sill": 1,
+       "frame": "#141415",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "spandrel": {
+       "h": 2,
+       "mat": "panel",
+       "col": "#3a3c3f"
+      },
+      "bands": [
+       {
+        "y": -0.5,
+        "h": 0.5,
+        "out": 0.9,
+        "mat": "panel",
+        "col": "#3a3c3f"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "20th Street East",
+    "ground": {
+     "h": 4,
+     "mat": "granite",
+     "col": "#1b1c1e",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 14,
+       "knee": 0.4,
+       "mull": 9,
+       "frame": "#141415"
+      },
+      {
+       "type": "recess",
+       "w": 6,
+       "depth": 1.6,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#141415",
+       "leaves": 2
+      },
+      {
+       "type": "shop",
+       "w": 23.5,
+       "knee": 0.4,
+       "mull": 15,
+       "frame": "#141415"
+      }
+     ],
+     "head": 3.3
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.3,
+      "mat": "panel",
+      "col": "#dcdcd8",
+      "win": {
+       "type": "fixed",
+       "n": 27,
+       "group": 3,
+       "w": 0.95,
+       "h": 1.3,
+       "sill": 1,
+       "frame": "#141415",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "spandrel": {
+       "h": 2,
+       "mat": "panel",
+       "col": "#3a3c3f"
+      },
+      "bands": [
+       {
+        "y": -0.5,
+        "h": 0.5,
+        "out": 0.9,
+        "mat": "panel",
+        "col": "#3a3c3f"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "parking lot",
+    "ground": {
+     "h": 4,
+     "mat": "stucco",
+     "col": "#e0d8c6",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 43.2,
+       "mat": "stucco",
+       "col": "#e0d8c6"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.3,
+      "mat": "stucco",
+      "col": "#e0d8c6",
+      "win": {
+       "type": "punched",
+       "n": 7,
+       "w": 1.1,
+       "h": 1.3,
+       "sill": 1,
+       "frame": "#3a3c3f",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Read it as upright stripes: white-grey panel strips alternating with charcoal strips that hold the triple windows, full height; the main block is 20.1 m wide on 2nd, the last 3.3 m (south) is a 4 m podium only; one rust-red upright strip on the south face."
+ },
+ "w1489304203": {
+  "name": "The Mustard Seed tower",
+  "addr": "20th St E",
+  "seen": true,
+  "storeys": 8,
+  "height": 27.2,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.71,
+   "cornice": "metalcap",
+   "corniceCol": "#2a2b2d",
+   "units": [
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#2f3134"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "20th Street East",
+    "ground": {
+     "h": 4.2,
+     "mat": "granite",
+     "col": "#1b1c1e",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 24.9,
+       "knee": 0.4,
+       "mull": 12,
+       "frame": "#141415"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 7,
+      "h": 3.2,
+      "mat": "panel",
+      "col": "#2f3134",
+      "win": {
+       "type": "punched",
+       "n": 6,
+       "w": 1.3,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#141415",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "parking lot",
+    "ground": {
+     "h": 4.2,
+     "mat": "granite",
+     "col": "#1b1c1e",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 24.9,
+       "knee": 0.4,
+       "mull": 12,
+       "frame": "#141415"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 7,
+      "h": 3.2,
+      "mat": "panel",
+      "col": "#d9dad6",
+      "win": {
+       "type": "punched",
+       "n": 6,
+       "w": 1.3,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#141415",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Colour blocks, not one colour: charcoal-black main mass, light grey block and a rust-red block (#8a3a2c) stepped on the south and west sides; no windows on most of the west wall."
+ },
+ "w1374492886": {
+  "name": "Provincial Court",
+  "addr": "220 19th St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 6.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#6e6250",
+   "units": [
+    "hvac",
+    "hvac",
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a98a63"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 6.4,
+     "mat": "brick",
+     "col": "#a98a63",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 14.5,
+       "mat": "brick",
+       "col": "#a98a63"
+      },
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 0.9,
+       "soffit": "brick",
+       "door": "metal",
+       "frame": "#4a382a"
+      },
+      {
+       "type": "blank",
+       "w": 8.4,
+       "mat": "brick",
+       "col": "#a98a63"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "S",
+    "street": "19th Street East",
+    "ground": {
+     "h": 6.4,
+     "mat": "brick",
+     "col": "#a98a63",
+     "bays": [
+      {
+       "type": "window",
+       "w": 11,
+       "h": 0.5,
+       "sill": 2.6,
+       "mull": 5,
+       "frame": "#3a2f28"
+      },
+      {
+       "type": "blank",
+       "w": 2,
+       "mat": "brick",
+       "col": "#a0583a"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 2,
+       "sill": 0.7,
+       "mull": 2,
+       "frame": "#2f3a3c"
+      },
+      {
+       "type": "blank",
+       "w": 1,
+       "mat": "brick",
+       "col": "#a0583a"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 2,
+       "sill": 0.7,
+       "mull": 2,
+       "frame": "#2f3a3c"
+      },
+      {
+       "type": "blank",
+       "w": 1,
+       "mat": "brick",
+       "col": "#a0583a"
+      },
+      {
+       "type": "window",
+       "w": 3.5,
+       "h": 2,
+       "sill": 0.7,
+       "mull": 2,
+       "frame": "#2f3a3c"
+      },
+      {
+       "type": "blank",
+       "w": 4.5,
+       "mat": "brick",
+       "col": "#a98a63"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 2.2,
+       "sill": 0.5,
+       "mull": 2,
+       "frame": "#2f3a3c"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 2.2,
+       "sill": 0.5,
+       "mull": 3,
+       "frame": "#2f3a3c"
+      },
+      {
+       "type": "blank",
+       "w": 2,
+       "mat": "brick",
+       "col": "#a98a63"
+      },
+      {
+       "type": "garage",
+       "w": 5,
+       "frame": "#2a2421"
+      },
+      {
+       "type": "blank",
+       "w": 1,
+       "mat": "brick",
+       "col": "#a98a63"
+      },
+      {
+       "type": "shop",
+       "w": 3.2,
+       "knee": 0.1,
+       "mull": 3,
+       "frame": "#c4c6c5"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "flagpole"
+    ]
+   }
+  ],
+  "notes": "The 2nd Ave wall is blank tan brick with a soldier course at 4.5 m and one dark door; middle third of the 19th St wall is redder brick with 4 small square red insets at 5 m; two flagpoles (Canada and Saskatchewan) by the entry; r18937531 on the map is a duplicate of this footprint: draw only one."
+ },
+ "w269429666": {
+  "name": "Kilborn Place (Provincial Court offices)",
+  "addr": "19th St E at 3rd Ave S",
+  "seen": true,
+  "storeys": 3,
+  "height": 12,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.59,
+   "cornice": "metalcap",
+   "corniceCol": "#8f8a80",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a0633f"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "19th Street East",
+    "ground": {
+     "h": 3.9,
+     "mat": "brick",
+     "col": "#a0633f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.5,
+       "mat": "brick",
+       "col": "#a0633f"
+      },
+      {
+       "type": "window",
+       "w": 2.5,
+       "h": 1.4,
+       "sill": 0.5,
+       "mull": 2,
+       "frame": "#1f1c1a"
+      },
+      {
+       "type": "blank",
+       "w": 1.5,
+       "mat": "brick",
+       "col": "#a0633f"
+      },
+      {
+       "type": "window",
+       "w": 4.5,
+       "h": 1.4,
+       "sill": 0.5,
+       "mull": 4,
+       "frame": "#1f1c1a"
+      },
+      {
+       "type": "blank",
+       "w": 1.5,
+       "mat": "brick",
+       "col": "#a0633f"
+      },
+      {
+       "type": "window",
+       "w": 1.5,
+       "h": 1.4,
+       "sill": 0.5,
+       "mull": 1,
+       "frame": "#1f1c1a"
+      },
+      {
+       "type": "blank",
+       "w": 1.5,
+       "mat": "brick",
+       "col": "#a0633f"
+      },
+      {
+       "type": "window",
+       "w": 4.5,
+       "h": 1.4,
+       "sill": 0.5,
+       "mull": 4,
+       "frame": "#1f1c1a"
+      },
+      {
+       "type": "blank",
+       "w": 14.5,
+       "mat": "brick",
+       "col": "#a0633f"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.8,
+      "mat": "brick",
+      "col": "#a0633f",
+      "win": {
+       "type": "fixed",
+       "n": 11,
+       "group": 3,
+       "w": 1.15,
+       "h": 1.35,
+       "sill": 1.15,
+       "frame": "#1f1c1a",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "E",
+    "street": "3rd Avenue South",
+    "ground": {
+     "h": 3.9,
+     "mat": "brick",
+     "col": "#a0633f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 10,
+       "mat": "brick",
+       "col": "#a0633f"
+      },
+      {
+       "type": "window",
+       "w": 4,
+       "h": 1.4,
+       "sill": 0.5,
+       "mull": 3,
+       "frame": "#1f1c1a"
+      },
+      {
+       "type": "blank",
+       "w": 2,
+       "mat": "brick",
+       "col": "#a0633f"
+      },
+      {
+       "type": "window",
+       "w": 6.5,
+       "h": 1.4,
+       "sill": 0.5,
+       "mull": 4,
+       "frame": "#1f1c1a"
+      },
+      {
+       "type": "blank",
+       "w": 2,
+       "mat": "brick",
+       "col": "#a0633f"
+      },
+      {
+       "type": "window",
+       "w": 6,
+       "h": 1.4,
+       "sill": 0.5,
+       "mull": 4,
+       "frame": "#1f1c1a"
+      },
+      {
+       "type": "blank",
+       "w": 3.5,
+       "mat": "brick",
+       "col": "#a0633f"
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.4,
+       "sill": 0.5,
+       "mull": 2,
+       "frame": "#1f1c1a"
+      },
+      {
+       "type": "blank",
+       "w": 2.3,
+       "mat": "brick",
+       "col": "#a0633f"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.8,
+      "mat": "brick",
+      "col": "#a0633f",
+      "win": {
+       "type": "fixed",
+       "n": 13,
+       "group": 3,
+       "w": 1.15,
+       "h": 1.35,
+       "sill": 1.15,
+       "frame": "#1f1c1a",
+       "lintel": "none",
+       "sillMat": "stone"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Upper windows line up exactly with the ground ones (groups of 2, 4, 1, 4 lights on 19th and 3, 4, 4, 2 on 3rd), the rest is blank brick: right 14 m on 19th, left 10 m on 3rd; deep brick portico with one square brick column, coat of arms and small \"Provincial Court\" letters at the SW corner; pipe rail on the roof."
+ },
+ "w292387096": {
+  "name": "Paramount DaySpa and Cafe Del Rey",
+  "addr": "345 3rd Ave S",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "roof": {
+   "type": "mansard",
+   "mat": "metal",
+   "col": "#b5b9b0",
+   "parapet": 0,
+   "cornice": "none",
+   "corniceCol": "#b5b9b0",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#cdbf9f"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue South",
+    "ground": {
+     "h": 3.3,
+     "mat": "brick",
+     "col": "#a5563a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3.2,
+       "mat": "brick",
+       "col": "#a5563a"
+      },
+      {
+       "type": "shop",
+       "w": 7.2,
+       "knee": 0.7,
+       "mull": 6,
+       "transom": false,
+       "frame": "#3a2f26"
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "frame": "#3a2f26",
+       "door": "glass"
+      },
+      {
+       "type": "shop",
+       "w": 3.5,
+       "knee": 0.7,
+       "mull": 4,
+       "frame": "#3a2f26"
+      },
+      {
+       "type": "blank",
+       "w": 4,
+       "mat": "brick",
+       "col": "#a5563a"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "PARAMOUNT",
+      "x": 0.09,
+      "w": 3.1,
+      "y": 2.9,
+      "h": 0.75,
+      "style": "board",
+      "font": "serif",
+      "col": "#f0e6cc",
+      "bg": "#20242e",
+      "lit": false
+     },
+     {
+      "text": "CAFE DEL REY",
+      "x": 0.58,
+      "w": 0.9,
+      "y": 1.9,
+      "h": 0.8,
+      "style": "painted",
+      "font": "condensed",
+      "col": "#f4f4f2",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "parking lot",
+    "ground": {
+     "h": 4.2,
+     "mat": "stucco",
+     "col": "#cdbf9f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1,
+       "sill": 1.2,
+       "mull": 1,
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "blank",
+       "w": 6.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1,
+       "sill": 1.2,
+       "mull": 1,
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "blank",
+       "w": 6.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1,
+       "sill": 1.2,
+       "mull": 1,
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "blank",
+       "w": 11.7
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "May 2024 view: light grey standing-seam metal roof slopes up behind a low eave on the 3rd Ave side; three tall spruces and lawn on its south side; map height 8.4 is too tall."
+ },
+ "w1347249411": {
+  "name": "Nutrien Tower",
+  "addr": "19th St E at 2nd Ave S",
+  "seen": true,
+  "storeys": 18,
+  "height": 88.5,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 1.53,
+   "cornice": "none",
+   "corniceCol": "#7f95a8",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#6f94b8"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "19th Street East",
+    "ground": {
+     "h": 9,
+     "mat": "panel",
+     "col": "#1d1f22",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 16,
+       "knee": 0.1,
+       "mull": 7,
+       "frame": "#1d1f22"
+      },
+      {
+       "type": "recess",
+       "w": 14,
+       "depth": 4,
+       "soffit": "cedar",
+       "door": "revolving",
+       "frame": "#1d1f22"
+      },
+      {
+       "type": "shop",
+       "w": 24,
+       "knee": 0.1,
+       "mull": 10,
+       "frame": "#1d1f22"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 17,
+      "h": 4.6,
+      "mat": "glass",
+      "col": "#6f94b8",
+      "win": {
+       "type": "curtain",
+       "n": 36,
+       "w": 1.5,
+       "h": 4.6,
+       "sill": 0,
+       "frame": "#a9bdcd",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "NUTRIEN TOWER",
+      "x": 0.45,
+      "w": 7,
+      "y": 6.5,
+      "h": 0.7,
+      "style": "channel",
+      "font": "sans",
+      "col": "#f4f4f2",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "Nutrien",
+      "x": 0.14,
+      "w": 9,
+      "y": 84,
+      "h": 3,
+      "style": "channel",
+      "font": "sans",
+      "col": "#2f5a3a",
+      "bg": null,
+      "lit": true
+     },
+     {
+      "text": "TD",
+      "x": 0.93,
+      "w": 4,
+      "y": 5,
+      "h": 1.8,
+      "style": "box",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": "#1f8a3f",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "2nd Avenue South",
+    "ground": {
+     "h": 9,
+     "mat": "panel",
+     "col": "#1d1f22",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 41,
+       "knee": 0.1,
+       "mull": 16,
+       "frame": "#1d1f22"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 17,
+      "h": 4.6,
+      "mat": "glass",
+      "col": "#6f94b8",
+      "win": {
+       "type": "curtain",
+       "n": 24,
+       "w": 1.5,
+       "h": 4.6,
+       "sill": 0,
+       "frame": "#a9bdcd",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "E",
+    "street": "plaza",
+    "ground": {
+     "h": 9,
+     "mat": "panel",
+     "col": "#1d1f22",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 36.2,
+       "knee": 0.1,
+       "mull": 16,
+       "frame": "#1d1f22"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 17,
+      "h": 4.6,
+      "mat": "glass",
+      "col": "#6f94b8",
+      "win": {
+       "type": "curtain",
+       "n": 24,
+       "w": 1.5,
+       "h": 4.6,
+       "sill": 0,
+       "frame": "#a9bdcd",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Faceted: the glass skin folds along long slanted creases so neighbouring planes catch the sky differently, do not build a plain box; TD branch with green glass at the 2nd Ave corner; it closes the view looking south down 2nd."
+ },
+ "w467673357": {
+  "name": "129 21st Street East (Etceteras)",
+  "addr": "129 21st St E",
+  "seen": true,
+  "storeys": 6,
+  "height": 20.7,
+  "roof": {
+   "type": "flat",
+   "mat": "membrane",
+   "parapet": 0.82,
+   "cornice": "metalcap",
+   "corniceCol": "#d9dbdc",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#c9cbcc"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "21st Street East",
+    "ground": {
+     "h": 4,
+     "mat": "brick_glazed",
+     "col": "#17171a",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick_glazed",
+       "col": "#17171a"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.5,
+       "mull": 2,
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "brick_glazed",
+       "col": "#17171a"
+      },
+      {
+       "type": "recess",
+       "w": 3.6,
+       "depth": 1.2,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#1c1c1e"
+      },
+      {
+       "type": "pier",
+       "w": 1,
+       "mat": "brick_glazed",
+       "col": "#17171a"
+      },
+      {
+       "type": "window",
+       "w": 2.7,
+       "h": 2.1,
+       "sill": 0.5,
+       "mull": 2,
+       "frame": "#1c1c1e"
+      },
+      {
+       "type": "pier",
+       "w": 0.6,
+       "mat": "brick_glazed",
+       "col": "#17171a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 5,
+      "h": 3.2,
+      "mat": "panel",
+      "col": "#dcdedf",
+      "win": {
+       "type": "fixed",
+       "n": 3,
+       "w": 2.2,
+       "h": 1.85,
+       "sill": 0.95,
+       "frame": "#8a8e92",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.12,
+        "out": 0.05,
+        "mat": "metal",
+        "col": "#b9bcbd"
+       }
+      ],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "",
+      "x": 0.18,
+      "w": 2.9,
+      "y": 3.3,
+      "h": 1.4,
+      "style": "board",
+      "font": "sans",
+      "col": "#dfe8ff",
+      "bg": "#1c3fae",
+      "lit": false
+     },
+     {
+      "text": "Custom T-Shirts & Body Piercing",
+      "x": 0.18,
+      "w": 2.8,
+      "y": 1.75,
+      "h": 0.22,
+      "style": "painted",
+      "font": "slab",
+      "col": "#f4f4f2",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "129 21st",
+      "x": 0.51,
+      "w": 2.4,
+      "y": 2.9,
+      "h": 0.3,
+      "style": "channel",
+      "font": "serif",
+      "col": "#c9a45c",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "Etceteras...",
+      "x": 0.85,
+      "w": 2.9,
+      "y": 3.2,
+      "h": 0.7,
+      "style": "board",
+      "font": "script",
+      "col": "#d8b25a",
+      "bg": "#141414",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "White metal curtain wall with fine upright seams; each window opening = 4 narrow lights; blue edge strip at the west corner; small gold sconces on the black glazed brick; the blue star-pattern shop sign (left empty here) had its words hidden by a map pin."
+ },
+ "w469326860": {
+  "name": "March",
+  "addr": "21st St E beside CIBC",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.59,
+   "cornice": "metalcap",
+   "corniceCol": "#2a2624",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a08560"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "21st Street East",
+    "ground": {
+     "h": 3.6,
+     "mat": "panel",
+     "col": "#2d2927",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.2,
+       "mull": 3,
+       "frame": "#1c1a19"
+      },
+      {
+       "type": "doors2",
+       "w": 2,
+       "frame": "#1c1a19"
+      },
+      {
+       "type": "shop",
+       "w": 5.6,
+       "knee": 0.2,
+       "mull": 3,
+       "frame": "#1c1a19"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.9,
+      "mat": "panel",
+      "col": "#2d2927",
+      "win": {
+       "type": "none",
+       "n": 0
+      },
+      "bands": [],
+      "piers": null
+     }
+    ],
+    "signs": [
+     {
+      "text": "March",
+      "x": 0.21,
+      "w": 3.2,
+      "y": 4.9,
+      "h": 0.6,
+      "style": "channel",
+      "font": "sans",
+      "col": "#c9ccce",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Aug 2024 view, partly behind trees; long thin building, blank walls to the lane."
+ }
+}

@@ -10,15 +10,15 @@ const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export function beacon() {
   const group=new THREE.Group()
   const mat=new THREE.MeshBasicMaterial({color:0xffc479,transparent:true,opacity:.8,depthWrite:false,side:THREE.DoubleSide})
-  const ring=new THREE.Mesh(new THREE.RingGeometry(2.65,3,48),mat)
+  const ring=new THREE.Mesh(new THREE.RingGeometry(1.32,1.4,64),mat)
   ring.rotation.x=-Math.PI/2
-  const geo=new THREE.CylinderGeometry(.65,2.75,8,32,1,true)
+  const geo=new THREE.CylinderGeometry(.45,.95,8,32,1,true)
   const near=uniform(1),glow=new THREE.MeshBasicNodeMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending})
   const rise=fract(uv().y.mul(3).sub(time.mul(.35))),v=uv().y.oneMinus()
-  glow.colorNode=vec3(1.6,.86,.26).mul(near).mul(v.mul(v)).mul(rise.mul(rise).mul(.35).add(.3));glow.uniforms={near}
+  glow.colorNode=vec3(1.3,.72,.24).mul(near).mul(v.mul(v)).mul(rise.mul(rise).mul(.35).add(.3));glow.uniforms={near}
   const column=new THREE.Mesh(geo,glow)
   column.position.y=4
-  const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.62),mat)
+  const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.3),mat)
   gem.position.y=3
   group.add(ring,column,gem)
   return group

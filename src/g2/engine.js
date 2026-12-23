@@ -2,7 +2,7 @@
 // Engine owns the canvas and one View per scene. The city is engine.main; the house, the fight ring and so on get their own View on first render.
 import * as THREE from 'three/webgpu';
 import {Fn,If,Loop,pass,mrt,output,context,normalView,velocity,vec2,vec3,vec4,mix,uniform,uv,screenUV,screenCoordinate,smoothstep,step,float,int,length,dot,luminance,texture,rtt,exp,log2,pow,max,min,abs,clamp,fract,sin,floor,interleavedGradientNoise,sRGBTransferOETF,time} from 'three/tsl';
-import {ao} from 'three/addons/tsl/display/GTAONode.js';import {sss} from 'three/addons/tsl/display/SSSNode.js';import {traa} from 'three/addons/tsl/display/TRAANode.js';import {bloom} from 'three/addons/tsl/display/BloomNode.js';
+import {ao} from 'three/addons/tsl/display/GTAONode.js';import {sss} from './contact.js';import {traa} from 'three/addons/tsl/display/TRAANode.js';import {bloom} from 'three/addons/tsl/display/BloomNode.js';
 import {StreetShadow} from './shadow.js';
 const LW=vec3(.2126,.7152,.0722),V3=()=>new THREE.Vector3();
 export class Engine{
@@ -52,7 +52,7 @@ export class View{
       hold=hold.add(a.getTextureNode().r);
       if(q>1&&this.sun){const c=this.sss=sss(dep,camera,this.sun);c.resolutionScale=.5;c.useTemporalFiltering=true;c.maxDistance.value=.55;c.thickness.value=.16;c.quality.value=.35;c.shadowIntensity.value=.85;const cT=texture(c.getTextureNode().value);cx.shadow=cT.sample(back).r;cx.shadowLight=this.sun;hold=hold.add(c.getTextureNode().r)}
       sp.contextNode=context(cx)}
-    let c=col.rgb.add(hold.mul(1e-9));
+    let c=min(col.rgb,vec3(60)).add(hold.mul(1e-9));
     // light shafts: march from the pixel to the sun and count open sky
     if(q>0){const N=q>1?22:14;const sh=rtt(Fn(()=>{const o=vec3(0).toVar();If(u.sunOn.mul(u.shaft).greaterThan(.003),()=>{const p=uv().toVar(),d=u.sunUV.sub(p).toVar(),st=d.div(N).toVar(),j=fract(interleavedGradientNoise(screenCoordinate.xy.add(u.frame.mul(5.588238)))),w=float(1).toVar();p.addAssign(st.mul(j));
         Loop({start:int(0),end:int(N),type:'int',condition:'<'},()=>{const ok=step(0,min(min(p.x,p.y),min(p.x.oneMinus(),p.y.oneMinus())));const s=step(.999995,dep.sample(p).r);o.addAssign(min(col.sample(p).rgb,vec3(5)).mul(s.mul(w).mul(ok)));w.mulAssign(.955);p.addAssign(st)});
@@ -75,7 +75,7 @@ export class View{
         const ax=vec2(u.aspect,1),k=p.sub(.5).mul(ax),sv=u.sunUV.sub(.5).mul(ax).toVar(),g=vec3(0).toVar();for(const[f,r,am,cr,cg,cb]of[[-.35,.035,.05,1,.55,.25],[-.62,.075,.022,.35,.8,1],[-1.05,.13,.014,1,.7,.4],[.42,.022,.05,.6,1,.7]]){const l=length(k.sub(sv.mul(f))).div(r);g.addAssign(vec3(cr,cg,cb).mul(smoothstep(1,.82,l).mul(l.mul(.6).add(.4)).mul(am*.4)))}
         const dd=k.sub(sv).toVar(),R=length(dd),stk=exp(abs(dd.y).mul(-190)).mul(exp(abs(dd.x).mul(-3.2))).mul(.10);g.addAssign(u.sunCol.mul(stk.add(exp(R.mul(-9)).mul(.06))));o.addAssign(g.mul(vis.mul(u.sunOn).mul(u.flare)))});
       // exposure leans toward the metered level without flattening the scene
-      const ev=clamp(log2(u.key).sub(this.mOut.r).mul(.42),-.85,.35);o.mulAssign(u.exposure.mul(pow(float(2),ev)));
+      const ev=clamp(log2(u.key).sub(this.mOut.r).mul(.5),-.85,.75);o.mulAssign(u.exposure.mul(pow(float(2),ev)));
       const r2=length(p.sub(.5).mul(vec2(1.05,.9)));o.mulAssign(mix(float(1),mix(float(.70),float(1),smoothstep(.86,.30,r2)),this.vig));
       o.assign(vec3(.18).mul(pow(max(o,vec3(1e-5)).div(.18),vec3(u.contrast))));
       const l=dot(o,LW).toVar();const mx=max(o.x,max(o.y,o.z)),mn=min(o.x,min(o.y,o.z)),pu=mx.sub(mn).div(mx.add(1e-4));/* already-vivid and very bright colours are eased back, as film does */o.assign(max(mix(vec3(l),o,u.sat.sub(pu.mul(pu).mul(.16)).sub(smoothstep(.5,3.5,mx).mul(.22))),vec3(0)).mul(mix(u.lo,u.hi,smoothstep(.015,.75,l))));

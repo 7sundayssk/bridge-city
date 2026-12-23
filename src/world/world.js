@@ -4,6 +4,8 @@ import {frontEdge,frontGarage} from './lots.js';
 import {sculpt,HILL,JUMPS} from './relief.js';
 // ---- zones (hand-checked against the street grid; x,z metres)
 export const CORE=[[-385,-60],[-60,-255],[330,-215],[740,-175],[640,40],[470,175],[330,330],[235,470],[60,640],[-60,700],[-250,770],[-420,800],[-480,600],[-420,300]];
+// what is paved wall to wall: the same outline, but its river side follows the walk along Spadina Crescent East
+export const PAVED=[[-385,-60],[-60,-255],[330,-215],[698,-172],[675,-126],[603,-38],[522,40],[420,131],[371,187],[281,302],[233,376],[198,398],[181,420],[178,446],[188,482],[167,560],[60,640],[-60,700],[-250,770],[-420,800],[-480,600],[-420,300]];
 const PLACES=[
  ['Downtown',[[-420,-60],[-60,-275],[760,-190],[560,120],[330,380],[60,690],[-420,820],[-500,600]]],
  ['City Park',[[-420,-60],[-60,-275],[760,-190],[960,-700],[1130,-1010],[1000,-1480],[-170,-1480],[-420,-700]]],
@@ -77,7 +79,7 @@ export class World{
     for(const i of this.rgrid.at(x,z)){const s=this.rseg[i];if(this.segDist(s,x,z)<=s.half){if(s.kind==='road')return'road';r=r==='lane'?r:s.kind}}
     if(r)return r;
     for(const i of this.lgrid.at(x,z)){const l=this.d.land[i];if((l.k===3||l.k===1||l.k===6)&&inRing(x,z,l.ring)){r=l.k===3?'parking':l.k===6?'sidewalk':'grass';if(l.k!==1)return r}}
-    if(r)return r;return inRing(x,z,CORE)?'sidewalk':'grass'}
+    if(r)return r;return inRing(x,z,PAVED)?'sidewalk':'grass'}
   nearestEdge(x,z){let bd=1e9,be=null,bt=0;const G=this.graph;for(let R=0;R<=6&&!be;R++){const w=20+R*60;
       const l=this.rgrid.box(x-w,x+w,z-w,z+w);for(const i of l){const s=this.rseg[i];if(!s.ref.name===undefined||s.ref.id===undefined)continue;const q=this.segDist(s,x,z);if(q<bd){bd=q;be=s}}}
     if(!be)return null;if(!this._s2e){this._s2e=new Map();for(const e of G.edges){if(!this._s2e.has(e.street))this._s2e.set(e.street,e)}}

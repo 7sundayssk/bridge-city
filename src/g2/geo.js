@@ -8,13 +8,13 @@
 import * as THREE from 'three/webgpu';
 import earcut from 'earcut';
 import {TILE,L} from './tex.js';
-const HOME=[0,1,7],WORK=[2,3,6],SHOP=[4,5],h1=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
+const KIND={home:[0,1,7],work:[2,3],shop:[4,5],eat:[6]},h1=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
 export class Geo{
   constructor(n=4096){this.v=0;this.i=0;this.cap=n;this.P=new Float32Array(n*3);this.N=new Float32Array(n*3);this.U=new Float32Array(n*2);this.C=new Uint8Array(n*4);this.A=new Uint8Array(n*4);this.I=new Uint32Array(n*2);this.lay=L.plain;this.col=[1,1,1];this.glow=0;this.snow=1;this.seed=0;this.wear=0;this.gy=0;this._w=0}
   grow(nv,ni){if(this.v+nv>this.cap){const c=this.cap=Math.max(this.cap*2,this.v+nv);for(const[k,T,s]of[['P',Float32Array,3],['N',Float32Array,3],['U',Float32Array,2],['C',Uint8Array,4],['A',Uint8Array,4]]){const a=new T(c*s);a.set(this[k].subarray(0,this.v*s));this[k]=a}}if(this.i+ni>this.I.length){const a=new Uint32Array(Math.max(this.I.length*2,this.i+ni));a.set(this.I.subarray(0,this.i));this.I=a}}
   m(lay,col,glow=0,snow=1){this.lay=lay;if(col)this.col=col;this.glow=glow;this.snow=snow;return this}
-  /** seed for a window: kind 'home' | 'work' | 'shop' | 0..7 (which room picture), r = random 0..1 */
-  static room(kind,r){const s=kind==='home'?HOME:kind==='work'?WORK:kind==='shop'?SHOP:null,k=s?s[Math.floor(r*s.length)%s.length]:kind|0,f=s?(r*s.length)%1:r;return(k*32+Math.min(31,Math.floor(f*32)))/255}
+  /** seed for a window: kind 'home' | 'work' | 'shop' | 'eat' or a room picture 0 lounge, 1 bedroom, 2 office hall, 3 cafe / meeting, 4 boutique, 5 gift shop, 6 restaurant, 7 reading room; r = random 0..1. Kinds 4-6 are shop windows: no curtains, floor near street level, mostly lit at night */
+  static room(kind,r){const s=KIND[kind],k=s?s[Math.floor(r*s.length)%s.length]:kind|0,f=s?(r*s.length)%1:r;return(k*32+Math.min(31,Math.floor(f*32)))/255}
   vert(x,y,z,nx,ny,nz,u,v,sh=1){this.grow(1,0);const i=this.v++,p=i*3,q=i*4,c=this.col,P=this.P,N=this.N,C=this.C,A=this.A;P[p]=x;P[p+1]=y;P[p+2]=z;N[p]=nx;N[p+1]=ny;N[p+2]=nz;this.U[i*2]=u;this.U[i*2+1]=v;
     for(let k=0;k<3;k++){const s=Math.sqrt(Math.max(0,c[k]*sh))*255+.5;C[q+k]=s>255?255:s}C[q+3]=Math.min(255,this.glow*255+.5);
     const h=y-this.gy,w=this.wear>0&&this.lay!==L.glass&&this.lay!==L.winfar;A[q]=this.lay+(w?64:0);A[q+1]=h<=0?0:h>12.7?255:h*20;A[q+2]=this.snow*255;A[q+3]=(w?this._w:this.seed)*255+.5;return i}

@@ -10,8 +10,8 @@ export default async ctx=>{const o=ctx.opt;ENV.quality=o.q??2;const t0=performan
   const bays=9,bw=3;for(let f=0;f<3;f++)for(let i=0;i<bays;i++){const x=i*bw-bays*bw/2,y=f*3.4,sh=f===0,wy=y+(sh?.5:.95),wh=sh?2.4:1.6,ww=sh?2.6:1.7,x0=x+(bw-ww)/2,lay=[L.brick_red,L.brick_buff,L.tyndall][Math.floor(i/3)],col=hex(['#8a4a38','#b89a72','#d6ccb4'][Math.floor(i/3)]);
     w.wear=0;w.m(lay,col);const Q=(xa,ya,xb,yb)=>w.q([xa,ya,wz],[xb,ya,wz],[xb,yb,wz],[xa,yb,wz],[0,0,1],xa,ya,xb,yb);Q(x,y,x0,y+3.4);Q(x0+ww,y,x+bw,y+3.4);Q(x0,wy+wh,x0+ww,y+3.4);w.wear=.8;Q(x0,y,x0+ww,wy);w.wear=0;
     const R=(xa,xb,n)=>w.q([xa,wy,wz-(n[0]>0?.12:0)],[xa,wy,wz-(n[0]>0?0:.12)],[xa,wy+wh,wz-(n[0]>0?0:.12)],[xa,wy+wh,wz-(n[0]>0?.12:0)],n,0,wy,.12,wy+wh);R(x0,0,[1,0,0]);R(x0+ww,0,[-1,0,0]);w.q([x0,wy+wh,wz-.12],[x0+ww,wy+wh,wz-.12],[x0+ww,wy+wh,wz],[x0,wy+wh,wz],[0,-1,0],x0,0,x0+ww,.12);
-    win(x0,wy,ww,wh,Geo.room(sh?'shop':i%2?'work':'home',r()),1,sh?1:2)}
-  for(let f=0;f<6;f++)for(let i=0;i<6;i++){w.seed=Geo.room('work',r());w.m(L.glass,hex('#9fb4bc'),0,.2);const x=15+i*1.6,y=f*3.4;w.q([x+.02,y,wz],[x+1.58,y,wz],[x+1.58,y+3.36,wz],[x+.02,y+3.36,wz],[0,0,1]);w.m(L.panel,hex('#3a4044'));w.bbox(x,y,wz,.06,3.4,.1,.01)}
+    win(x0,wy,ww,wh,Geo.room(sh?(i%3===2?"eat":"shop"):i%2?'work':'home',r()),1,sh?1:2)}
+  for(let f=0;f<6;f++)for(let i=0;i<6;i++){w.seed=Geo.room("work",r());w.m(L.glass,hex('#9fb4bc'),0,.2);const x=15+i*1.6,y=f*3.4;w.q([x+.02,y,wz],[x+1.58,y,wz],[x+1.58,y+3.36,wz],[x+.02,y+3.36,wz],[0,0,1]);w.m(L.panel,hex('#3a4044'));w.bbox(x,y,wz,.06,3.4,.1,.01)}
   w.m(L.membrane,hex('#8c8a86'));w.q([-13.5,10.2,wz],[13.5,10.2,wz],[13.5,10.2,wz-8],[-13.5,10.2,wz-8],[0,1,0],0,0,27,8);w.m(L.precast,hex('#b7ab98'));w.bbox(0,10.2,wz-.1,27.4,.35,.5,.03);
   sc.add(mesh(w.build(),M.arch));
   // ground swatches
