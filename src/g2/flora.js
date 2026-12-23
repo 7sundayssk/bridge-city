@@ -2,7 +2,7 @@
 // cost about a dozen draws: close models (real limbs, leaf sprays), street-distance models (these also cast all tree
 // shadows) and lit portraits beyond. The three swap by dithered fade on one noise pattern: every pixel belongs to exactly one.
 import * as THREE from 'three/webgpu';
-import {Fn,If,attribute,varyingProperty,textureLoad,texture,ivec2,int,float,vec2,vec3,vec4,mix,uniform,vertexIndex,cameraViewMatrix,cameraPosition,normalView,positionView,positionViewDirection,positionPrevious,diffuseColor,screenCoordinate,interleavedGradientNoise,smoothstep,step,sin,cos,floor,fract,abs,max,min,dot,cross,normalize,length,log2,dFdx,dFdy,atan,select,pow,sign,faceDirection} from 'three/tsl';
+import {Fn,If,attribute,varyingProperty,textureLoad,texture,ivec2,int,float,vec2,vec3,vec4,mix,uniform,vertexIndex,cameraViewMatrix,cameraPosition,normalView,positionView,positionViewDirection,positionPrevious,diffuseColor,positionWorld,screenCoordinate,interleavedGradientNoise,smoothstep,step,sin,cos,floor,fract,abs,max,min,dot,cross,normalize,length,log2,dFdx,dFdy,atan,select,pow,sign,faceDirection} from 'three/tsl';
 import {U,ENV} from './env.js';
 import {plantTextures,Y,NL,BARK0} from './flora-tex.js';
 import {growAll,SPEC} from './flora-grow.js';
@@ -46,14 +46,16 @@ function modelNodes(T,sheet,W,lod){
     return out})();
   const L=V.k.x.add(.5).floor().toInt(),leaf=step(V.k.x,BARK0-.5),solid=step(V.k.w,-.5),smp=texture(T.col,V.uv).depth(L);
   // a card seen on its edge would draw a hard stroke across the crown: thin it out as it turns away
-  const gn=normalize(cross(dFdx(positionView),dFdy(positionView))),edge=smoothstep(.02,.34,abs(dot(gn,positionViewDirection)));
+  const gn=normalize(cross(dFdx(positionView),dFdy(positionView))),edge=smoothstep(.03,.46,abs(dot(gn,positionViewDirection)));
   const lm=max(log2(max(dot(dFdx(V.uv),dFdx(V.uv)),dot(dFdy(V.uv),dFdy(V.uv))).mul(T.n*T.n).add(1e-9)).mul(.5),0),alpha=max(smp.a.mul(lm.mul(.06).add(1)).mul(edge.mul(.62).add(.38)),max(solid,leaf.oneMinus()));
   // once leaves are smaller than a pixel the cut-out follows real coverage, so a spray stays airy instead of closing into a plate
-  const n=dither(),soft=lm.sub(.6).mul(.55).clamp(),cut=float(.42).add(fract(n.mul(11.3).add(.21)).sub(.42).mul(soft).mul(.86));const mask=alpha.greaterThan(cut).and(n.greaterThanEqual(V.fade.x)).and(n.lessThan(V.fade.y));
-  const maskS=max(smp.a,max(solid,leaf.oneMinus())).greaterThan(T.win?.40:.56).and(n.lessThan(V.fade.y));
+  const n=dither(),ux=dFdx(V.uv),uy=dFdy(V.uv),lt=max(log2(abs(ux.x.mul(uy.y).sub(ux.y.mul(uy.x))).mul(T.n*T.n).add(1e-9)).mul(.5),0),soft=lt.sub(.6).mul(.55).clamp(),cut=float(.42).add(fract(n.mul(11.3).add(.21)).sub(.42).mul(soft).mul(.86));const mask=alpha.greaterThan(cut).and(n.greaterThanEqual(V.fade.x)).and(n.lessThan(V.fade.y));
+  
   // past the distance where single leaves survive filtering, keep their glitter: each leaf-sized cell of a spray has its own tilt and tone
   const cu=vec2(V.uv.x.mul(19).add(V.uv.y.mul(9)),V.uv.y.mul(20).sub(V.uv.x.mul(8))).floor().add(V.k.z.mul(211).floor()),h1=fract(sin(dot(cu,vec2(12.9898,78.233))).mul(43758.5453)),h2=fract(h1.mul(57.31)),h3=fract(h1.mul(131.7));
-  const gl=leaf.mul(lm.sub(.8).mul(.6).clamp()).mul(float(1).sub(smoothstep(4.8,6.4,lm)));
+  const gl=leaf.mul(lt.sub(.8).mul(.6).clamp()).mul(float(1).sub(smoothstep(4.4,6,lm))).mul(edge).mul(T.win?.35:1);
+  // light finds its way between leaves: the shadow is cast by fewer of them, so it lands in flecks
+  const maskS=max(smp.a.mul(step(h1,T.win?.9:.74)),max(solid,leaf.oneMinus())).greaterThan(T.win?.44:.58).and(n.lessThan(V.fade.y));
   return{pos,smp,leaf,mask,maskS,L,tone:h1.sub(.46).mul(gl).mul(.75).add(1),tilt:vec2(h2,h3).sub(.5).mul(gl).mul(1.5)}
 }
 export const viewN=n=>normalize(cameraViewMatrix.mul(vec4(n,0)).xyz);
@@ -65,14 +67,15 @@ const SNOW=vec3(.80,.86,.95);
 function treeMaterial(T,sheet,W,lod){
   const m=new PlantMaterial({side:THREE.DoubleSide});const N=modelNodes(T,sheet,W,lod),{leaf}=N;m.positionNode=N.pos(false);if(lod){m.castShadowPositionNode=N.pos(true);m.maskShadowNode=N.maskS}m.maskNode=N.mask;
   const nm=lod===0||ENV.quality>1?texture(T.nor,V.uv).depth(N.L):vec4(.5,.5,.9,1);const nxy=nm.xy.mul(2).sub(1);
-  const nw=normalize(V.n);const up=nw.y;const snow=T.win?smoothstep(.12,.5,up.add(nm.b.sub(.7).mul(.5))).mul(leaf.oneMinus()).mul(U.snow):float(0);
+  const nw=normalize(V.n);const up=nw.y;const snow=T.win?smoothstep(.26,.60,up.add(nm.b.sub(.7).mul(.5))).mul(leaf.oneMinus()).mul(U.snow):float(0);
   const hue=V.k.z,ao=V.k.y;const red=step(.9,hue).mul(leaf.oneMinus());
-  const leafC=N.smp.rgb.mul(mix(vec3(.84,.93,.92),vec3(1.20,1.09,.96),hue)).mul(V.tint).mul(ao.mul(.45).add(.55)).mul(nm.b.mul(.5).add(.55)).mul(N.tone);
+  const leafC=N.smp.rgb.mul(mix(vec3(.84,.93,.92),vec3(1.20,1.09,.96),hue)).mul(V.tint).mul(ao.mul(.45).add(.55)).mul(nm.b.mul(.5).add(.55)).mul(N.tone).mul(T.win?V.k.x.greaterThan(Y.dogwood+.5).select(float(1),float(.62)):1);
   const barkC=N.smp.rgb.mul(mix(vec3(1),vec3(1.25,.34,.26),red)).mul(ao.mul(.6).add(.4)).mul(nm.b.mul(.75).add(.25)).mul(U.wet.mul(-.35).add(1));
   m.colorNode=vec4(mix(mix(barkC,leafC,leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.66),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.b,float(1),leaf));
   m.normalNode=facing(bend(viewN(nw),nxy.mul(snow.oneMinus()).add(N.tilt),V.uv,mix(float(1.05),float(1.0),leaf)),leaf);m.leaf=leaf;m.trans=leaf.mul(max(V.k.w,0)).mul(nm.b).mul(T.win?.25:1);
-  // sunlight that has bounced through many leaves fills the inside of a crown with soft green
-  m.emissiveNode=leafC.mul(vec3(.98,1.05,.52)).mul(U.sunCol).mul(ao.mul(ao).mul(.30).add(.05)).mul(leaf).mul(T.win?.3:1);
+  // sunlight that came down through the leaves above: a crown seen from below glows, most of all toward the sun
+  const sd=normalize(cameraViewMatrix.mul(vec4(U.sunDir,0)).xyz),into=positionViewDirection.dot(sd).negate().clamp().pow(3),thin=max(V.k.w,0);
+  m.emissiveNode=leafC.mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(ao.mul(.17).add(thin.mul(.30)).add(into.mul(thin.mul(.5).add(.12))).add(.055)).mul(leaf).mul(T.win?.12:1);
   return m}
 // ---------- far portraits, rasterised here from the street-distance models
 function portraits(set,T,TW,TH,VW){
@@ -95,9 +98,10 @@ function farMaterial(T,I){
     const vis=smoothstep(r1.mul(.88),r1,d).toVar(),out=float(1).sub(smoothstep(end.mul(.8),end,d)).toVar();V.fade.assign(vec2(vis,out));const P=vec3(0,-9000,0).toVar();
     If(vis.mul(out).mul(step(.001,A.w)).greaterThan(0),()=>{const to=shadow?U.sunDir:normalize(e.negate()),f=normalize(vec3(to.x,0,to.z.add(1e-5))).toVar(),r=vec3(f.z,0,f.x.negate()).toVar(),tilt=shadow?float(0):to.y.clamp(0,1).mul(.62),u=normalize(vec3(f.x.negate().mul(tilt),float(1),f.z.negate().mul(tilt)));rt.assign(r);fr.assign(f);
       const lean=windAt(vec3(0,g.y.mul(C.z.fract().mul(0).add(B.w)).mul(A.w),0),A.xyz,B.w.mul(A.w),float(0),F.t);
-      V.uv.assign(vec2(g.x.add(.5),g.y.oneMinus()));tileV.assign(B.y);yawV.assign(atan(f.x,f.z).sub(B.x).div(TAU));V.tint.assign(C.xyz);P.assign(A.xyz.add(r.mul(g.x.mul(B.z).mul(A.w))).add(u.mul(g.y.mul(B.w).mul(A.w))).add(lean))});
+      V.uv.assign(vec2(g.x.add(.5),g.y.oneMinus()));tileV.assign(B.y);V.k.assign(vec4(B.z.mul(A.w).mul(.62),0,0,0));yawV.assign(atan(f.x,f.z).sub(B.x).div(TAU));V.tint.assign(C.xyz);P.assign(A.xyz.add(r.mul(g.x.mul(B.z).mul(A.w))).add(u.mul(g.y.mul(B.w).mul(A.w))).add(lean))});
     positionPrevious.assign(P);return P})();
   m.positionNode=pos(false);m.castShadowPositionNode=pos(true);const n=dither();
+  m.receivedShadowPositionNode=positionWorld.add(U.sunDir.mul(V.k.x)); // a flat portrait stands across its own sun-facing shadow card: read the shadow in front of the crown
   // the nearest two portraits blend over a narrow seam, so turning around a tree never snaps
   const vw=float(I.VW),k=fract(yawV.negate().add(1)).mul(vw).add(n.sub(.5).mul(.5)).add(.5).floor().mod(vw),id=tileV.add(k),cell=vec2(id.mod(I.cols),floor(id.div(I.cols))),guv=cell.add(V.uv.clamp(.004,.996)).div(vec2(I.cols,I.rows));
   const g1=dFdx(V.uv).div(vec2(I.cols,I.rows)),g2=dFdy(V.uv).div(vec2(I.cols,I.rows)),c=texture(I.col,guv).grad(g1,g2),q=texture(I.nor,guv).grad(g1,g2);
@@ -120,6 +124,7 @@ function instanced(name,quads,cap,mat,shadow,billboard){
   const g=new THREE.InstancedBufferGeometry();if(billboard){g.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,.5,0,0,-.5,1,0,.5,1,0],3));g.setIndex([0,1,2,2,1,3])}else{g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(quads*12),3));const I=quads*4>65535?new Uint32Array(quads*6):new Uint16Array(quads*6);for(let i=0;i<quads;i++)I.set([i*4,i*4+1,i*4+2,i*4+2,i*4+1,i*4+3],i*6);g.setIndex(new THREE.BufferAttribute(I,1))}
   for(const k of['iA','iB','iC']){const a=new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a)}g.instanceCount=0;g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e6);
   const m=new THREE.Mesh(g,mat);m.name=name;m.frustumCulled=false;m.castShadow=shadow;m.receiveShadow=true;m.visible=false;m.userData.cap=cap;m.matrixAutoUpdate=false;return m}
+const COLD={cedar:[.66,.66,.60],juniper:[.72,.70,.62],spruce:[.86,.86,.84],blue:[.82,1.0,1.2],pine:[.85,.82,.76]};
 const TINT={elm:[1,1,1],ash:[1.04,1.02,.95],blue:[.98,1.16,1.42],spruce:[1,1,.94],pine:[1.04,1,.92]};
 export function buildFlora({trees=[],shrubs=[],beds=[],world=null,season=ENV.season,quality=ENV.quality}={}){
   const lib=library(season,quality),group=new THREE.Group();group.name='flora';const q=quality;F.R0.value=[26,46,58][q];F.R1.value=[95,150,176][q];
@@ -133,7 +138,7 @@ export function buildFlora({trees=[],shrubs=[],beds=[],world=null,season=ENV.sea
   function load(){n=items.length;A=new Float32Array(n*4);B=new Float32Array(n*4);C=new Float32Array(n*4);Ty=new Uint16Array(n);LK=new Float32Array(n);Dead=new Uint8Array(n);
     if(far){group.remove(far);far.geometry.dispose()}far=instanced('trees far',0,Math.max(1,n),lib.far,q>0,true);group.add(far);const a=far.geometry.attributes;
     items.forEach((o,i)=>{let k=String(o.kind??'elm'),v=null;const m=/^([a-z]+)(\d)$/.exec(k);if(m){k=m[1];v=+m[2]}k=lib.by[k]?k:ALIAS[k]||'elm';if(k==='elm'&&(o.s??1)<.3)k='youngelm';const l=lib.by[k],h=hash(i*7+(o.x*13|0)*31+(o.z*17|0)),h2=hash(i*11+(o.z*29|0)),h3=hash(i*17+(o.x*7|0)),t=l[(v??(h*97|0))%l.length];Ty[i]=lib.set.indexOf(t);
-      const s=(o.s??1)*(.94+.12*h2),y=o.y??world?.terrain?.(o.x,o.z)??0,b=.88+.26*h2,w=(h3-.5)*.20,c=TINT[k]||[1,1,1],e=o.tint||[1,1,1];
+      const s=(o.s??1)*(.94+.12*h2),y=o.y??world?.terrain?.(o.x,o.z)??0,b=.88+.26*h2,w=(h3-.5)*.20,c=(season==='winter'&&COLD[k])||TINT[k]||[1,1,1],e=o.tint||[1,1,1];
       A.set([o.x,y-.03,o.z,s],i*4);B.set([-(o.rot??h3*TAU),0,0,t.H],i*4);LK[i]=cl(t.H*s/13,.26,1);C.set([b*(1+w)*c[0]*e[0],b*c[1]*e[1],b*(1-w)*c[2]*e[2],LK[i]],i*4);
       a.iB.array.set([B[i*4],t.tile,t.fw,t.fh],i*4)});
     a.iA.array.set(A);a.iC.array.set(C);far.geometry.instanceCount=n;far.visible=n>0;for(const k of['iA','iB','iC'])a[k].needsUpdate=true}
