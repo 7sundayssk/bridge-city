@@ -42,24 +42,26 @@ function modelNodes(T,sheet,W,lod){
       const H=B.w.mul(A.w);out.assign(A.xyz.add(p).add(windAt(p,A.xyz,H,f.x,F.t)));if(!shadow)positionPrevious.assign(A.xyz.add(p).add(windAt(p,A.xyz,H,f.x,F.t0)))});
     return out})();
   const L=V.k.x.add(.5).floor().toInt(),leaf=step(V.k.x,BARK0-.5),solid=step(V.k.w,-.5),smp=texture(T.col,V.uv).depth(L);
-  const lm=max(log2(max(dot(dFdx(V.uv),dFdx(V.uv)),dot(dFdy(V.uv),dFdy(V.uv))).mul(T.n*T.n).add(1e-9)).mul(.5),0),alpha=max(smp.a.mul(lm.mul(.24).add(1)),max(solid,leaf.oneMinus()));
+  const lm=max(log2(max(dot(dFdx(V.uv),dFdx(V.uv)),dot(dFdy(V.uv),dFdy(V.uv))).mul(T.n*T.n).add(1e-9)).mul(.5),0),alpha=max(smp.a.mul(lm.mul(.11).add(1)),max(solid,leaf.oneMinus()));
   const n=dither();const mask=alpha.greaterThan(.42).and(n.greaterThanEqual(V.fade.x)).and(n.lessThan(V.fade.y));
-  const maskS=alpha.greaterThan(.42).and(n.lessThan(V.fade.y));
+  const maskS=max(smp.a,max(solid,leaf.oneMinus())).greaterThan(T.win?.40:.56).and(n.lessThan(V.fade.y));
   return{pos,smp,leaf,mask,maskS,L}
 }
 export const viewN=n=>normalize(cameraViewMatrix.mul(vec4(n,0)).xyz);
 // tilt a normal by a map without stored tangents
 export const bend=(N,map,uvn,k)=>{const dx=dFdx(positionView),dy=dFdy(positionView),ux=dFdx(uvn),uy=dFdy(uvn);const t=dx.mul(uy.y).sub(dy.mul(ux.y)),b=dy.mul(ux.x).sub(dx.mul(uy.x)),s=ux.x.mul(uy.y).sub(uy.x.mul(ux.y));const sg=select(s.lessThan(0),float(-1),float(1));const T=t.mul(sg).div(length(t).add(1e-8)),B=b.mul(sg).div(length(b).add(1e-8));return normalize(N.add(T.mul(map.x).mul(k)).sub(B.mul(map.y).mul(k)))};
+// leaves are thin: a crown normal that points away from the eye would only mirror the sky, so turn it back toward us
+export const facing=(N,k)=>{const v=positionViewDirection,d=dot(N,v);return normalize(N.add(v.mul(max(float(.42).sub(d),0).mul(k))))};
 const SNOW=vec3(.80,.86,.95);
 function treeMaterial(T,sheet,W,lod){
   const m=new PlantMaterial({side:THREE.DoubleSide});const N=modelNodes(T,sheet,W,lod),{leaf}=N;m.positionNode=N.pos(false);if(lod){m.castShadowPositionNode=N.pos(true);m.maskShadowNode=N.maskS}m.maskNode=N.mask;
   const nm=lod===0||ENV.quality>1?texture(T.nor,V.uv).depth(N.L):vec4(.5,.5,.9,1);const nxy=nm.xy.mul(2).sub(1);
   const nw=normalize(V.n);const up=nw.y;const snow=T.win?smoothstep(.12,.5,up.add(nm.b.sub(.7).mul(.5))).mul(leaf.oneMinus()).mul(U.snow):float(0);
   const hue=V.k.z,ao=V.k.y;const red=step(.9,hue).mul(leaf.oneMinus());
-  const leafC=N.smp.rgb.mul(mix(vec3(.84,.93,.92),vec3(1.20,1.09,.96),hue)).mul(V.tint).mul(ao.mul(.55).add(.45)).mul(nm.b.mul(.5).add(.55));
+  const leafC=N.smp.rgb.mul(mix(vec3(.84,.93,.92),vec3(1.20,1.09,.96),hue)).mul(V.tint).mul(ao.mul(.45).add(.55)).mul(nm.b.mul(.5).add(.55));
   const barkC=N.smp.rgb.mul(mix(vec3(1),vec3(1.25,.34,.26),red)).mul(ao.mul(.6).add(.4)).mul(nm.b.mul(.75).add(.25)).mul(U.wet.mul(-.35).add(1));
-  m.colorNode=vec4(mix(mix(barkC,leafC,leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.66),leaf);m.aoNode=ao.mul(.75).add(.25).mul(mix(nm.b,float(1),leaf));
-  m.normalNode=bend(viewN(nw),nxy.mul(snow.oneMinus()),V.uv,mix(float(1.05),float(.62),leaf));m.trans=leaf.mul(max(V.k.w,0)).mul(nm.b).mul(T.win?.25:1);
+  m.colorNode=vec4(mix(mix(barkC,leafC,leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.66),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.b,float(1),leaf));
+  m.normalNode=facing(bend(viewN(nw),nxy.mul(snow.oneMinus()),V.uv,mix(float(1.05),float(.75),leaf)),leaf);m.trans=leaf.mul(max(V.k.w,0)).mul(nm.b).mul(T.win?.25:1);
   return m}
 // ---------- far portraits, rasterised here from the street-distance models
 function portraits(set,T,TW,TH,VW){
@@ -91,7 +93,7 @@ function farMaterial(T,I){
   const lm=max(log2(max(dot(dFdx(V.uv),dFdx(V.uv)),dot(dFdy(V.uv),dFdy(V.uv))).mul(I.TW*I.TH).add(1e-9)).mul(.5),0),al=c.a.mul(lm.mul(.10).add(1.06));
   const n2=fract(n.mul(7.31).add(.37));const cut=al.greaterThan(T.win?n2.mul(.62).add(.14):n2.mul(.40).add(.28));
   m.maskNode=cut.and(n.greaterThanEqual(V.fade.x.oneMinus())).and(n.lessThan(V.fade.y));m.maskShadowNode=al.greaterThan(.4).and(n.greaterThanEqual(V.fade.x.oneMinus()));
-  m.colorNode=vec4(c.rgb.mul(V.tint),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z))));m.trans=q.a.mul(T.win?.2:.9);return m}
+  m.colorNode=vec4(c.rgb.mul(V.tint),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);return m}
 // ---------- the forest
 let LIB=null;
 function library(season,q){ // textures and models are kept between rebuilds of the same season

@@ -65,7 +65,7 @@ function spray(P,r,o,win,dens=1){
 }
 // a bough of many twigs: same leaves, half the size, so colour and grain agree when the models swap
 function bough(P,r,o,win,draw){
-  const N=win?14:19;for(let i=0;i<N;i++){const f=i/N,back=f<.4,a=((i*.618)%1-.5)*2.7+(r()-.5)*.2,R=(.10+.46*sqrt((i*.383+.13)%1))*(1-.13*abs(a)),x=.5+sin(a)*R*.98,y=.97-cos(a)*R*.98;if(win)P.line(.5,.99,x,y,.008,o.wood,.8,.5);P.push(x,y,a*.8+(r()-.5)*.5,win?.44:.42,back?.66:.86+.2*f,back?.55:.8+.2*f);P.push(-.5,-.97,0,1);draw();P.pop();P.pop()}
+  const N=win?14:15;for(let i=0;i<N;i++){const f=i/N,back=f<.4,a=((i*.618)%1-.5)*2.7+(r()-.5)*.2,R=(.10+.46*sqrt((i*.383+.13)%1))*(1-.13*abs(a)),x=.5+sin(a)*R*.98,y=.97-cos(a)*R*.98;if(win)P.line(.5,.99,x,y,.008,o.wood,.8,.5);P.push(x,y,a*.8+(r()-.5)*.5,win?.44:.36,back?.66:.86+.2*f,back?.55:.8+.2*f);P.push(-.5,-.97,0,1);draw();P.pop();P.pop()}
   if(!win)P.line(.5,.99,.5,.6,.010,o.wood,.7,.4)}
 const SC=['#22332a','#2d4136','#3b5145','#50675a'].map(rgb),PC=['#33442a','#435636','#566a45','#6e8158'].map(rgb),CC=['#2b3c22','#384b2a','#485d35','#5b7244'].map(rgb);
 function spruceTwig(P,r,win,dens=1){const wood=[70,58,44];const nd=(x,y,a,l,k,dep)=>P.line(x,y,x+sin(a)*l,y-cos(a)*l,.0036,SC[min(3,r()*4|0)],k,dep);
@@ -86,12 +86,12 @@ function tuft(P,r,win,seed){const G=win?[[150,122,78],[176,148,98],[196,170,120]
 // ---------- bark: periodic height fields, shaded into colour, normal and cavity
 function field(r,w,l){const a=Float32Array.from({length:w*l},r);return(u,v)=>{u=(u%1+1)%1*w;v=(v%1+1)%1*l;const i=floor(u),j=floor(v),x=i%w,z=(i+1)%w,y=j%l*w,b=(j+1)%l*w;let s=u-i,t=v-j;s*=s*(3-2*s);t*=t*(3-2*t);return(a[y+x]*(1-s)+a[y+z]*s)*(1-t)+(a[b+x]*(1-s)+a[b+z]*s)*t}}
 function bark(kind,n){
-  const r=rnd(911+kind*77),h=new Float32Array(n*n),C=new Float32Array(n*n*3),A=field(r,6,3),B=field(r,14,5),D=field(r,34,9),E=field(r,96,40),F=field(r,180,150),Q=field(r,5,5);
+  const r=rnd(911+kind*77),h=new Float32Array(n*n),C=new Float32Array(n*n*3),A=field(r,6,3),B=field(r,14,5),D=field(r,34,9),E=field(r,96,40),F=field(r,180,150),Q=field(r,5,5),P1=field(r,kind?26:19,kind?6:4),P2=field(r,kind?54:44,kind?13:9),P3=field(r,22,17),P4=field(r,150,26);
   const ridge=(x,k,p)=>1-Math.pow(abs(sin(PI*(k*x+p))),.8);
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i/n,v=j/n,k=j*n+i;let H,c;const f=F(u,v),e=E(u,v);
-    if(kind<2){ // furrows that split and rejoin: two leaning families of ridges
-      const wv=.055*(A(u,v)-.5)+.03*(B(u,v)-.5),K=kind?13:9,p=B(u*1,v)*.9;const a=abs(sin(PI*(K*(u+wv)+(kind?1.6:.9)*sin(TAU*v*2+p*3)*.5))),b=abs(sin(PI*(K*(u-wv*.8)-(kind?1.6:.9)*sin(TAU*v*2+p*3+1.3)*.5+.35)));const m=min(a,b)*.55+a*b*.6,crk=cl((D(u,v)-.33)*3);H=Math.pow(cl(m*1.25),.62)*(.62+.38*crk)+.14*e+.07*f;
-      const t=cl(H);c=kind?[62+92*t,57+86*t,48+76*t]:[52+88*t,45+80*t,37+70*t];const g=Q(u,v)*14-7;c=[c[0]+g,c[1]+g*.8,c[2]+g*.5]}
+    if(kind<2){ // long broken plates between dark furrows, each plate split again and grained along the trunk
+      const U=u+.030*(A(u,v)-.5)+.016*(B(u,v)-.5),pn=P1(U,v)*.62+P2(U+.004*(e-.5),v)*.38,br=P3(U,v),k=kind?.45:.47;const pl=cl((pn-k+.085)/.17),pl2=cl((P2(U+.31,v)-.36)/.2),crk=cl((br-.30)/.12);const t=pl*(.62+.38*pl2)*(.72+.28*crk);H=t*.78+.16*P4(U,v)*t+.10*f+.05*e;
+      const g=Q(u,v)-.5,lit=cl(.22+t*.62+(P4(U,v)-.5)*.42+(f-.5)*.22),lo=kind?[60,54,45]:[56,47,38],hi=kind?[172,163,146]:[164,150,131];c=lo.map((q,z)=>q+(hi[z]-q)*lit+g*[16,15,10][z]);const li=cl((Q(v,u)*.6+D(u,v)*.5-.72)*4)*pl*.3;c=c.map((q,z)=>q*(1-li)+[150,158,132][z]*li)}
     else if(kind===2){ // aspen: chalky skin, black scars and knots
       H=.62+.12*e+.05*f;const s=D(u,v*1),l=B(v,u);let d=cl((E(u*.25,v)-.66)*5)*cl((D(u,v)-.5)*6);const t=.8+.2*A(u,v);c=[186*t+18*f,184*t+16*f,158*t+14*f];const dk=d*.9;c=c.map((q,z)=>q*(1-dk)+[48,42,36][z]*dk);H-=d*.3}
     else if(kind===3){const s=D(u,v),t=B(u,v),z=cl((abs(E(u*.4,v*.6)-.5)-.04)*9);H=.35+.4*z*(.5+s*.5)+.16*f;c=[74+58*H+22*(t-.5),64+50*H+14*(t-.5),56+44*H]}
