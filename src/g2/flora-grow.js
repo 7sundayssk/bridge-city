@@ -67,7 +67,7 @@ function plant(S,v,sd,win){
   // twigs droop at the rim on elm and willow
   if(S.droop>0)for(let i=1;i<n;i++){const q=hypot(px[i]-t.cx,pz[i]-t.cz)/R;if(q>.5)py[i]-=S.droop*pow((q-.5)*2,2)*1.5*(py[i]/H)}
   const kids=Array.from({length:n},()=>[]);for(let i=1;i<n;i++)kids[pa[i]].push(i);const rr=new Float32Array(n),rt=S.bush?.004:.0075,E=2.35;for(let i=n-1;i>=0;i--){if(!kids[i].length){rr[i]=rt;continue}let s=0;for(const k of kids[i])s+=pow(rr[k],E);rr[i]=pow(s,1/E)*1.004}
-  const g=Math.log(TR/rt)/Math.log(max(rr[S.bush?1:0],rt*1.5)/rt);for(let i=0;i<n;i++)rr[i]=rt*pow(rr[i]/rt,g);
+  let top=rt*1.5;if(S.bush){for(const k of kids[0])top=max(top,rr[k])}else top=max(top,rr[0]);const g=Math.log(TR/rt)/Math.log(top/rt);for(let i=0;i<n;i++)rr[i]=min(TR*1.05,rt*pow(rr[i]/rt,g));
   for(let i=1;i<n;i++){const p=pa[i];if(p>=0&&!S.bush){let m=true;for(const k of kids[p])if(rr[k]>rr[i]||(rr[k]===rr[i]&&k<i))m=false;if(m)rr[i]=max(rr[i],rr[p]*(rr[p]>TR*.5?.90:.82))}}
   const main=i=>{let b=-1,m=-1;for(const k of kids[i])if(rr[k]>m){m=rr[k];b=k}return b};
   for(let q=0;q<3;q++){const X=px.slice(),Yy=py.slice(),Z=pz.slice();for(let i=1;i<n;i++){const m=main(i);if(m<0)continue;const p=pa[i];if(p<0)continue;px[i]=X[i]*.5+(X[p]+X[m])*.25;py[i]=Yy[i]*.5+(Yy[p]+Yy[m])*.25;pz[i]=Z[i]*.5+(Z[p]+Z[m])*.25}}

@@ -7,7 +7,7 @@ import {U,ENV} from './env.js';
 import {plantTextures,Y,NL,BARK0} from './flora-tex.js';
 import {growAll,SPEC} from './flora-grow.js';
 import {buildBeds} from './flora-beds.js';
-export {Grass,lawn} from './flora-grass.js';
+export {Grass} from './flora-grass.js';
 const {hypot,PI,round,ceil}=Math,TAU=PI*2,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v;
 const hash=i=>{let x=(i|0)*374761393+668265263;x=(x^(x>>>13))*1274126177;return((x^(x>>>16))>>>0)/4294967296};
 export const KINDS=Object.keys(SPEC);
@@ -15,6 +15,8 @@ export const KINDS=Object.keys(SPEC);
 const ALIAS={sapling:'young',shrub:'shrub',cottonwood:'poplar',bluespruce:'blue',scots:'pine',crabapple:'crab',caragana:'shrub',cotoneaster:'shrub',street:'young',linden:'young',tree:'elm'};
 // shared per-frame values: the player's eye (shadow passes have their own camera), clocks for wind, dither frame
 export const F={eye:uniform(new THREE.Vector3()),t:uniform(0),t0:uniform(0),frame:uniform(0),R0:uniform(56),R1:uniform(168),far:uniform(4200)};
+// last frame's view: frustum side planes, camera, picture height. Grass culls with it too
+export const VIEW={cam:null,n:0,pl:new Float32Array(16),h:900};
 export const dither=()=>interleavedGradientNoise(screenCoordinate.xy.add(F.frame.mul(5.588238)));
 export class LeafLight extends THREE.PhysicalLightingModel{
   constructor(tr,leaf){super();this.tr=tr;this.sheen=leaf.mul(-.72).add(1)}
@@ -105,7 +107,7 @@ function farMaterial(T,I){
   m.colorNode=vec4(c.rgb.mul(V.tint),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);return m}
 // ---------- the forest
 let LIB=null;
-function library(season,q){ // textures and models are kept between rebuilds of the same season
+export function library(season,q){ // textures and models are kept between rebuilds of the same season
   if(LIB&&LIB.season===season&&LIB.q===q)return LIB;LIB?.dispose();const T=plantTextures(season,q),set=growAll(season);let n=0;for(const t of set){t.b0=n;n+=t.near.count;t.b1=n;n+=t.mid.count}
   const W=2048,rows=ceil(n*8/W),D=new Float32Array(W*rows*4),o8=v=>round(cl(v)*4095);
   const pack=(Q,b)=>{for(let i=0;i<Q.count*4;i++){const o=(b*4+i)*8,p=i*3,k=i*5;let x=Q.n[p],y=Q.n[p+1],z=Q.n[p+2];const s=Math.abs(x)+Math.abs(y)+Math.abs(z)||1;x/=s;y/=s;z/=s;if(z<0){const a=(1-Math.abs(y))*(x<0?-1:1),c=(1-Math.abs(x))*(y<0?-1:1);x=a;y=c}
@@ -140,11 +142,11 @@ export function buildFlora({trees=[],shrubs=[],beds=[],world=null,season=ENV.sea
   // take single plants out (knocked down, building site); hit(x,z,i) -> true removes
   api.removeWhere=f=>{let k=0;for(let i=0;i<n;i++)if(!Dead[i]&&f(A[i*4],A[i*4+2],i)){Dead[i]=1;far.geometry.attributes.iA.array[i*4+3]=0;k++}if(k)far.geometry.attributes.iA.needsUpdate=true;return k};
   api.items=()=>items;api.dispose=()=>{for(const m of[...nears,mid,far])m?.geometry.dispose();bedGroup?.dispose()};
-  let cam=null;const grab=(r,s,c)=>{if(c.isPerspectiveCamera)cam=c};mid.onBeforeRender=grab;const pm=new THREE.Matrix4(),fr=new THREE.Frustum(),pl=new Float32Array(16),hist=new Float32Array(64),hist2=new Float32Array(64);let k0=1,k1=1,first=true;const R00=F.R0.value,R10=F.R1.value;
+  let cam=null;const grab=(r,s,c)=>{if(c.isPerspectiveCamera){cam=c;VIEW.h=r.domElement?.height||900}};mid.onBeforeRender=grab;const pm=new THREE.Matrix4(),fr=new THREE.Frustum(),pl=VIEW.pl,hist=new Float32Array(64),hist2=new Float32Array(64);let k0=1,k1=1,first=true;const R00=F.R0.value,R10=F.R1.value;
   api.update=(dt=0,eye,camera)=>{
-    F.t0.value=F.t.value;F.t.value+=Math.min(dt,.1);F.frame.value=(F.frame.value+1)%64;const c=camera||cam;if(!eye){if(!c)return;eye=c.position}F.eye.value.copy(eye);bedGroup?.update(dt,eye);if(!n)return;
-    let np=0;if(c){c.updateMatrixWorld();pm.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);fr.setFromProjectionMatrix(pm,c.coordinateSystem,c.reversedDepth);for(let i=0;i<4;i++){const p=fr.planes[i];pl[i*4]=p.normal.x;pl[i*4+1]=p.normal.y;pl[i*4+2]=p.normal.z;pl[i*4+3]=p.constant}np=4}
-    const ex=eye.x,ey=eye.y,ez=eye.z,set=lib.set;hist.fill(0);hist2.fill(0);const inside=(i,x,y,z,r)=>{for(let k=0;k<np;k++)if(pl[k*4]*x+pl[k*4+1]*y+pl[k*4+2]*z+pl[k*4+3]<-r)return false;return true};
+    F.t0.value=F.t.value;F.t.value+=Math.min(dt,.1);F.frame.value=(F.frame.value+1)%64;const c=camera||cam;if(!eye){if(!c)return;eye=c.position}F.eye.value.copy(eye);bedGroup?.update(dt,eye);
+    let np=0;if(c){c.updateMatrixWorld();pm.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);fr.setFromProjectionMatrix(pm,c.coordinateSystem,c.reversedDepth);for(let i=0;i<4;i++){const p=fr.planes[i];pl[i*4]=p.normal.x;pl[i*4+1]=p.normal.y;pl[i*4+2]=p.normal.z;pl[i*4+3]=p.constant}VIEW.n=np=4;VIEW.cam=c}
+    if(!n)return;const ex=eye.x,ey=eye.y,ez=eye.z,set=lib.set;hist.fill(0);hist2.fill(0);const inside=(i,x,y,z,r)=>{for(let k=0;k<np;k++)if(pl[k*4]*x+pl[k*4+1]*y+pl[k*4+2]*z+pl[k*4+3]<-r)return false;return true};
     // how much there is to draw at each distance decides how far the good models reach; the reach eases, never jumps
     const cn=[0,0,0];let cm=0,r0=R00*k0,r1=R10*k1;const nA=nears.map(m=>m.geometry.attributes),mA=mid.geometry.attributes;
     for(let i=0;i<n;i++){const o=i*4,x=A[o],z=A[o+2],dx=x-ex,dz=z-ez,lk=LK[i],R=R10*lk,q2=dx*dx+dz*dz;if(q2>R*R||Dead[i])continue;const y=A[o+1],d=Math.sqrt(q2+(y-ey)*(y-ey));if(d>R)continue;const t=set[Ty[i]],s=A[o+3],h=t.H*s,rad=Math.max(h*.55,t.R*s*1.2);const see=inside(i,x,y+h*.5,z,rad);
