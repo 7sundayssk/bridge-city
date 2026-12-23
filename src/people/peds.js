@@ -83,13 +83,13 @@ export class Peds {
       }else{
         p.pos.set(center.x+120*r()-60,0,center.z+120*r()-60);
       }
-      let valid=dist2(center,p.pos)>(initial?4:32*32);
+      let valid=dist2(center,p.pos)>(initial?4:this.mad?45*45:32*32)&&!(this.mad&&this.ctx.critters.visible(p.pos.x,p.pos.z));
       for(let i=0;valid&&i<this.list.length;i++)if(this.list[i]!==p&&dist2(this.list[i].pos,p.pos)<1.44)valid=false;
       if(valid)break;
     }while(++tries<22);
     p.pos.y=this.ctx.world.heightAt(p.pos.x,p.pos.z,center.y);
     p.pause=p.phone?this.rng()*8:this.rng()<.17?this.rng()*4:0;
-    p.flee=p.angry=p.down=p.stuck=0;p.vel.set(0,0,0);
+    p.flee=p.down=p.stuck=0;p.angry=this.mad?99:0;p.vel.set(0,0,0);
     p.char.group.position.copy(p.pos);p.char.group.rotation.y=-p.heading;
   }
   say(p,kind,fallback){
@@ -126,7 +126,16 @@ export class Peds {
     this.ctx.events?.emit('pedHit',{ped:p,byPlayer:player});
     if(this.cooldown<=0)this.say(p,'hit','Watch it, bud!');
   }
+  // Everybody, in the same frame. The crowd itself lives in game/critters-mob.js; it steers these people too.
+  rage(on){
+    this.mad=on;
+    for(const p of this.list){
+      if(on){p.angry=99;p.flee=p.pause=0;p.talk=6;}else if(p.angry){p.angry=0;p.flee=0;this.rejoin(p);p.pause=1+this.rng()*4;}
+    }
+  }
   hit(pos,dir,range=1.45){
+    if(this.ctx.school?.inside?.(pos))return null; // nobody swings inside the school
+    const cat=this.ctx.critters?.hit(pos,dir,range);if(cat)return cat;
     let target=null,best=range;
     for(const p of this.list){
       const x=p.pos.x-pos.x,z=p.pos.z-pos.z,d=hypot(x,z);
@@ -136,7 +145,6 @@ export class Peds {
     const cars=this.ctx.traffic?.bodies??empty;
     for(let i=0;i<cars.length;i++){
       const v=cars[i],s=sin(v.heading),c=cos(v.heading),x=pos.x-v.pos.x,z=pos.z-v.pos.z;
-      if(v.remote)continue;
       if(abs(pos.y-v.pos.y)>2.5||x*dir.x+z*dir.z>0)continue;
       const gap=hypot(Math.max(0,abs(x*c+z*s)-v.spec.width/2),Math.max(0,abs(x*s-z*c)-v.spec.length/2));
       if(gap>range)continue;
@@ -190,8 +198,13 @@ export class Peds {
       return;
     }
     let dx=0,dz=0,pace=p.pace;
+    if(this.mad&&p.angry<=0)p.angry=99;
     if(p.angry>0){
-      dx=center.x-pos.x;dz=center.z-pos.z;p.angry-=dt;pace=hypot(dx,dz)<2?0:3.3;
+      if(this.mad){
+        const d=this.ctx.critters.mob.steer(pos,this.aim??={x:0,z:0});dx=this.aim.x-pos.x;dz=this.aim.z-pos.z;p.angry=99;pace=d<1.05?0:4.45+p.pace*.45;
+      }else{
+        dx=center.x-pos.x;dz=center.z-pos.z;p.angry-=dt;pace=hypot(dx,dz)<2?0:3.3;
+      }
       if(p.angry<=0)this.rejoin(p);
     }else if(p.flee>0){
       dx=pos.x-p.scareX;dz=pos.z-p.scareZ;pace=4.45;p.flee-=dt;
@@ -218,7 +231,7 @@ export class Peds {
       const s=sin(v.heading),c=cos(v.heading),lat=x*c+z*s,long=x*s-z*c;
       const w=v.spec.width*.5,l=v.spec.length*.5,speed=v.speed??(v.vel.x*s-v.vel.z*c);
       if(abs(lat)<w+.21&&abs(long)<l+.2&&abs(speed)>2.6){
-        this.knock(p,s*Math.sign(speed),-c*Math.sign(speed),v===player.vehicle&&!v.remote);return;
+        this.knock(p,s*Math.sign(speed),-c*Math.sign(speed),v===player.vehicle);return;
       }
       if(abs(speed)>6&&abs(lat)<w+1.8&&long*speed>0&&abs(long)<l+9)this.scare(p,v.pos,3);
       if(abs(lat)<w+1.25&&abs(long)<l+1.35){
@@ -239,7 +252,7 @@ export class Peds {
     }
     p.stuck=pace>0&&p.speed<.14?p.stuck+dt:0;
     if(p.stuck>2&&p.edge){p.step*=-1;p.index=clamp(p.index+p.step,0,p.edge.pts.length-1);p.stuck=0;}
-    if(!player.vehicle&&p.distance<8&&p.talk<=0&&this.cooldown<=0)this.say(p,'idle','How’s it going?');
+    if(!this.mad&&!player.vehicle&&p.distance<8&&p.talk<=0&&this.cooldown<=0)this.say(p,'idle','How’s it going?');
   }
   update(dt){
     if(!(dt>0))return;
@@ -249,8 +262,8 @@ export class Peds {
     this.near.length=0;
     for(let i=0;i<this.list.length;i++){
       const p=this.list[i];p.distance=dist2(p.pos,center);
-      if(i>=this.quota&&!p.slot&&!p.down&&!p.angry&&p.distance>40**2){p.off=true;p.low.group.visible=false;p.pos.set(9e5,0,9e5);continue}
-      if(p.off){if(i>=this.quota)continue;p.off=false;p.low.group.visible=true;this.spawn(p,false);p.distance=dist2(p.pos,center);}
+      if(i>=this.quota&&!p.slot&&!p.down&&!p.angry&&!this.mad&&p.distance>40**2){p.off=true;p.low.group.visible=false;p.pos.set(9e5,0,9e5);continue}
+      if(p.off){if(i>=this.quota&&!this.mad)continue;p.off=false;p.low.group.visible=true;this.spawn(p,false);p.distance=dist2(p.pos,center);}
       if(p.distance>135**2&&!p.down){this.spawn(p,false);p.distance=dist2(p.pos,center);}
       if(p.distance<14*14){
         let j=this.near.length;

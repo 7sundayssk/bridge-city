@@ -3,6 +3,7 @@ import {createCarMesh,createCarLOD} from './models.js';
 import {Vehicle,boxContact} from './physics.js';
 import {Grid} from '../core/data.js';
 import {CurbCars} from './curb.js';
+import {carPush,level,walker,BODY,Solid} from './solid.js';
 
 const {abs,hypot,sin,cos,atan2,min,max}=Math;
 const {clamp,lerp}=THREE.MathUtils;
@@ -10,8 +11,8 @@ const colors=[0xe0e3de,0xc3cad1,0x5e676c,0x22252a,0x273855,0x7c2028,0xb03727,0x3
 const types=['pickup','sedan','suv','hatch','van','sedan','taxi','suv','pickup','sedan','pickup','suv','muscle','sport','super','super','gt','gt','tuner','tuner','hotrod',
   'lifted','lifted','lifted','bigsuv','bigsuv','bigsuv','offroad','offroad','sportbike','sportbike','cruiser','cruiser','dirtbike','quad'];
 const winterTypes=types.map(t=>t==='sportbike'||t==='cruiser'||t==='dirtbike'?'sled':t);
-// Settings > Cars. 'rush' is how busy the first release was; the default is half of it.
-export const CARS={few:.25,normal:.5,more:.75,rush:1};
+// Settings > Cars. 'rush' is how busy the first release was; the default is a quarter of it (Beckett: fewer cars).
+export const CARS={few:.12,normal:.25,more:.5,rush:1};
 const major=e=>typeof e.cls==='number'?e.cls>=4:/^(primary|secondary|tertiary|trunk|arterial|major|motorway)/.test(e.cls);
 const sq=(a,b)=>(a.x-b.x)**2+(a.z-b.z)**2;
 const busiest=45;
@@ -130,7 +131,7 @@ export class Traffic {
     ctx.events?.on('shot',scare);ctx.events?.on('gunshot',scare);
     ctx.events?.on('crash',e=>{if(e.force>4)scare(e)});
     ctx.events?.on('settings',e=>{if(e?.key==='cars'){this._thin(0);this.curb.dirty=true;this._cool=0}});
-    this.curb=new CurbCars(this);
+    this.curb=new CurbCars(this);this.solid=new Solid(ctx,this);this._spot=blank();
     const p=ctx.player?.vehicle?.pos||ctx.player?.pos;
     if(p){this._populate(p);this.curb.update(p,1)}
   }
@@ -295,6 +296,28 @@ export class Traffic {
     const gap=d-radius-v.spec.length*.5;
     if(gap<v.gap){v.gap=gap;v.leader=0}
   }
+  // Room before the front, side or tail of this car would touch a spot, following the line it will really drive, bends included.
+  _reach(v,x,z,look){
+    const a=this._spot,hw=v.spec.width*.5,hl=v.spec.length*.5;
+    for(let d=0;d<=look;d+=.9){
+      along(v,v.t+d,a);
+      const c=cos(a.heading),s=sin(a.heading),dx=x-a.x-c*v.offset,dz=z-a.z-s*v.offset,f=dx*s-dz*c,side=abs(dx*c+dz*s);
+      if(f>hl-.3?side<hw+BODY+.35&&f<hl+BODY+.1:side<hw+BODY+.04&&f>-hl-BODY){
+        if(!d&&f<hl)return Infinity; // already alongside: the guard on the step itself decides
+        return max(0,d-.9);
+      }
+    }
+    return Infinity;
+  }
+  _person(v,m){
+    const p=m.pos,q=v.pos,dx=p.x-q.x,dz=p.z-q.z;
+    if(dx*dx+dz*dz>46*46||!(p.y<q.y+3&&p.y>q.y-2.6))return;
+    const look=min(37,8+v.speed*1.2+v.speed*v.speed/7);
+    let gap=this._reach(v,p.x,p.z,look);
+    const w=hypot(m.vel.x,m.vel.z);
+    if(w>.5)for(const t of [.6,1.2])gap=min(gap,this._reach(v,p.x+m.vel.x*t,p.z+m.vel.z*t,look)); // about to step out
+    if(gap<v.gap){v.gap=gap;v.leader=0;v.person=true}
+  }
   _drive(v,dt){
     const l=v.lane,q=v.turn,p=v.pos,s=sin(v.heading),c=cos(v.heading);
     const head=v.spec.length*.5,stop=(q?q.entry:l.len)-v.t-head;
@@ -325,14 +348,16 @@ export class Traffic {
       if(gap<v.gap){v.gap=gap;v.leader=max(0,b.vel.x*s-b.vel.z*c)}
     }
     const player=this.ctx.player;
-    this._hazard(v,player?.vehicle?.pos||player?.pos,player?.vehicle?player.vehicle.spec.width*.56:.42,s,c);
+    const foot=walker(this.ctx);v.person=false;
+    if(foot)this._person(v,foot);
+    else this._hazard(v,player?.vehicle?.pos||player?.pos,player?.vehicle?player.vehicle.spec.width*.56:.42,s,c);
     const peds=this.ctx.peds,list=Array.isArray(peds)?peds:peds?.list||peds?.people||peds?.peds;
     for(let i=0;i<list?.length;i++)this._hazard(v,list[i].pos,.37,s,c);
     // Intelligent Driver Model with a hard stop-line guard for long frames.
     const a=v.kind==='bus'?1.49:v.flee>0?4.5:2.26;
     const gap=max(.01,v.gap),u=v.speed;
     const safe=1.22+max(0,u*(v.flee>0?.73:1.21)+u*(u-v.leader)/(2*Math.sqrt(a*3.12)));
-    const acc=clamp(a*(1-(u/max(.1,desired))**4-(safe/gap)**2),-8.6,a);
+    const acc=clamp(a*(1-(u/max(.1,desired))**4-(safe/gap)**2),v.person?-11:-8.6,a);
     let speed=max(0,u+acc*dt);
     if(!allow)speed=min(speed,max(0,stop-.1)/dt);
     if(speed<.065&&gap<1.28)speed=0;
@@ -345,7 +370,12 @@ export class Traffic {
     const trial=this._trial;
     trial.pos.set(at.x+offset*cos(at.heading),p.y,at.z+offset*sin(at.heading));
     trial.heading=at.heading;trial.spec=v.spec;
-    const blocked=this._overlaps(trial,.055,v);
+    let blocked=this._overlaps(trial,.055,v);
+    // Last guard: hold rather than move any part of the body further into the person.
+    if(!blocked&&foot&&level(foot.pos.y,v)){
+      const f=foot.pos,d=carPush(f.x,f.z,BODY,trial.pos.x,trial.pos.z,trial.heading,v.spec);
+      if(d>1e-4&&d>carPush(f.x,f.z,BODY,p.x,p.z,v.heading,v.spec))blocked=true;
+    }
     if(blocked)speed=0;
     else{
       const dh=at.heading-v.heading;
@@ -433,5 +463,7 @@ export class Traffic {
       if(this.cars.length<this.target)this._populate(p);
     }
     this.curb.update(p,dt,abs(this.ctx.player?.vehicle?.speed||0));
+    // A car that was shunted by another one may have been knocked against the player.
+    const foot=walker(this.ctx);if(foot&&!foot.transition)this.solid.push(foot.pos);
   }
 }

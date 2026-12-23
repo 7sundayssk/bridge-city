@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createCharacter } from './character.js';
 import { Animator } from './anim.js';
 import { applyEmote } from '../net/emotes.js';
+import { Solid } from '../vehicles/solid.js';
 
 const {sin,cos,hypot,atan2}=Math, clamp=THREE.MathUtils.clamp;
 const wrap=a=>atan2(sin(a),cos(a));
@@ -36,10 +37,10 @@ export class Player {
     return input.pressed?.(name)||down&&!was;
   }
   emit(event,data){this.ctx.events?.emit(event,data);}
-  damage(n){
+  damage(n,why){ // RAMPS: why
     if(this.health<=0)return;
     this.health=Math.max(0,this.health-n);
-    if(!this.health)this.emit('knockout');
+    if(!this.health)this.emit('knockout',{why});
   }
   // A blow from another player: a stagger, or a knockdown for the hook that ends a combination.
   struck(dx,dz,hard){
@@ -78,7 +79,14 @@ export class Player {
     const d=this.door(vehicle,-1,this.target).distanceToSquared(this.pos);
     this.side=this.door(vehicle,1,this.target).distanceToSquared(this.pos)<d?1:-1;
     this.from.copy(this.pos); this.transition=vehicle;this.timer=0;this.attack=0;
-    this.duration=clamp(Math.sqrt(Math.min(d,this.target.distanceToSquared(this.pos)))/4,.22,.76);
+    // From the bumper the way to the door goes round the corner.
+    const spec=vehicle.spec??vehicle.mesh?.userData?.spec??{width:2,length:4.4},c=cos(vehicle.heading),s=sin(vehicle.heading);
+    const lx=(this.pos.x-vehicle.pos.x)*c+(this.pos.z-vehicle.pos.z)*s,lz=(this.pos.z-vehicle.pos.z)*c-(this.pos.x-vehicle.pos.x)*s;
+    const out=spec.width/2+.45,end=spec.length/2+.4;
+    this.corner=lx*this.side<spec.width/2+.3?[this.side*out,Math.abs(lz)<end?(lz<0?-end:end):lz]:null;
+    this.door(vehicle,this.side,this.target);
+    const lap=this.corner?this.local(vehicle,this.corner[0],0,this.corner[1],this.dir).distanceTo(this.pos)+this.dir.distanceTo(this.target):this.target.distanceTo(this.pos);
+    this.duration=clamp(lap/4.6,.22,.86);
     this.vel.set(0,0,0);
     return true;
   }
@@ -97,7 +105,8 @@ export class Player {
     if(!v||this.transition)return false;
     this.side=this.seatAt?.x>0?1:-1;
     const p=this.door(v,this.side,this.target);
-    if(this.ctx.world.collide(p,.35,p.y))this.side*=-1;
+    const shut=()=>this.ctx.world.collide(p,.35,p.y)||this.cars&&this.cars.deepest(p,.3,v)>.05;
+    if(shut()){this.door(v,-this.side,p);if(!shut())this.side*=-1;}
     this.transition=v;this.timer=0;this.duration=.46;
     this.from.copy(this.seat(v,this.target));this.emit('doorOpen',{vehicle:v,side:this.side});
     return true;
@@ -108,9 +117,17 @@ export class Player {
     this.ctx.world.collide(door,.35,door.y);
     if(this.onFoot){
       if(t<=this.duration){
-        this.pos.lerpVectors(this.from,door,t/this.duration);
-        this.heading=atan2(door.x-this.from.x,this.from.z-door.z);
-        this.pose(dt,'foot',this.from.distanceTo(door)/this.duration,0);
+        let a=this.from,b=door,f=t/this.duration,L=a.distanceTo(b);
+        if(this.corner){
+          const q=this.local(v,this.corner[0],0,this.corner[1],this.dir),u=a.distanceTo(q),w=q.distanceTo(b);
+          L=u+w;f*=L;
+          if(f<u){b=q;f/=u;}else{a=q;f=(f-u)/(w||1);}
+        }
+        this.pos.lerpVectors(a,b,f);
+        this.pos.y=this.ctx.world.heightAt(this.pos.x,this.pos.z,this.pos.y);
+        this.heading=atan2(b.x-a.x,a.z-b.z);
+        this.cars?.push(this.pos,.3,v);
+        this.pose(dt,'foot',L/this.duration,0);
         return;
       }
       if(t-dt<=this.duration)this.emit('doorOpen',{vehicle:v,side:this.side});
@@ -131,6 +148,30 @@ export class Player {
       if(f<1)return;
       this.vehicle=this.transition=null;this.onFoot=true;this.grounded=true;
       this.vel.set(0,0,0);this.speed=0;this.release(v);
+    }
+  }
+  get cars(){const t=this.ctx.traffic;return t?.curb?t.solid??=new Solid(this.ctx,t):null;}
+  // Short steps, so a sprint cannot carry anyone through a door or a fender.
+  move(dt){
+    const {pos:p,vel,ctx}=this,cars=this.cars,n=Math.max(1,Math.ceil(hypot(vel.x,vel.z)*dt/.12)),h=dt/n;
+    const slide=hit=>{
+      if(!hit||!Number.isFinite(hit.nx)||!Number.isFinite(hit.nz))return;
+      const inward=Math.min(0,vel.x*hit.nx+vel.z*hit.nz);
+      vel.x-=hit.nx*inward;vel.z-=hit.nz*inward;
+    };
+    for(let i=0;i<n;i++){
+      const x=p.x,z=p.z;
+      p.x+=vel.x*h;p.z+=vel.z*h;
+      slide(ctx.world.collide(p,.35,p.y));
+      if(!cars)continue;
+      slide(cars.push(p));
+      // Wedged between a car and something else: stay where there was room.
+      const left=cars.deepest(p,.35);
+      if(left>.004){
+        const px=p.x,pz=p.z;p.x=x;p.z=z;
+        if(cars.deepest(p,.35)>=left){p.x=px;p.z=pz;}
+        vel.x=vel.z=0;break;
+      }
     }
   }
   pose(dt,mode,speed,turn){
@@ -193,12 +234,7 @@ export class Player {
     const acc=Math.min(1,(this.grounded?12:this.swimming?6:4)*dt/Math.max(1e-6,hypot(vx,vz)));
     vel.x+=vx*acc;vel.z+=vz*acc;
     const ox=p.x,oz=p.z;
-    p.x+=vel.x*dt;p.z+=vel.z*dt;
-    const hit=world.collide(p,.35,p.y);
-    if(hit&&Number.isFinite(hit.nx)&&Number.isFinite(hit.nz)){
-      const inward=Math.min(0,vel.x*hit.nx+vel.z*hit.nz);
-      vel.x-=hit.nx*inward;vel.z-=hit.nz*inward;
-    }
+    this.move(dt);
     this.speed=hypot(p.x-ox,p.z-oz)/dt;
     const h=world.heightAt(p.x,p.z,p.y), water=world.waterY;
     const river=world.surfaceAt(p.x,p.z,p.y)==='water'&&Number.isFinite(water)&&h<=water+.1;

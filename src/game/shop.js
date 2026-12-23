@@ -15,7 +15,7 @@ export const RIDES={
 export const PAINTS=[[RED,'Barn red'],['#d9472b','Rink orange'],['#e0a52a','Canola'],['#3f7d4e','Riverbank'],['#2f6fb0','Prairie sky'],['#6b4fa8','Northern lights'],['#f1ede2','Snowbank'],['#1d1f24','Black ice']]
 export const PAINT=60,FIX=50,VICO=5,DONUTS=50
 // Metres along the curb, nearest the shop door first.
-const DOOR=[21.8,20,24,17,27,13,31,8,36,0,44,-14,52]
+const DOOR=[21.8,20,24,17,27,13,11,31,8,36,0,44,-14,52]
 const money=n=>'$'+n.toLocaleString('en-CA')
 const css=`
 .bc.shop .panel{width:min(94vw,600px);padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;overflow:hidden}

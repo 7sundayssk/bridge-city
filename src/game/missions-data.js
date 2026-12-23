@@ -11,6 +11,8 @@ const locations={
 }
 export const PLACES=Object.fromEntries(Object.entries(locations).map(([key,[name,lat,lon]])=>
   [key,{name,x:(lon+106.662)*Math.cos(52.13*Math.PI/180)*111320,z:-(lat-52.13)*111320}]))
+// An invented shop on the grass by Willowgrove Square. In metres, and not moved to the nearest road.
+PLACES.butcher={name:'The Wobbly Cleaver',x:7151,z:-1986,exact:true}
 const talk=(at,line)=>({type:'talk',at,line})
 const go=(at,text)=>({type:'goto',at,text})
 const get=(at,text,line)=>({type:'collect',at,text,line})
@@ -18,6 +20,7 @@ const drive=(at,time,text)=>({type:'drive',at,time,text})
 const deliver=(at,text,line,time)=>({type:'deliver',at,text,line,time})
 const follow=(at,text,goose=false)=>({type:'follow',at,text,goose})
 const race=(via,time)=>({type:'race',via,time})
+const hunt=(round,time,text)=>({type:'hunt',at:'butcher',round,time,text})
 const evade=level=>({type:'evade',level,text:'Break sight and slip out of the search area.'})
 const jobs=[
   ['threads','A Bunnyhug for Two','home',125,[
@@ -70,6 +73,10 @@ const jobs=[
   ['goose','Honk If You’re Hungry','kinsmen',115,[
     talk('kinsmen','Lou — That goose took my toque. Follow him, but give the fellow some room.'),
     follow('hub','Keep the toque thief in sight.',true),
-    get('hub','Recover the abandoned toque.','Lou — He left us a feather. I think that’s an apology.')]]
+    get('hub','Recover the abandoned toque.','Lou — He left us a feather. I think that’s an apology.')]],
+  ['birds','Birds for the Butcher','butcher',350,[
+    talk('butcher','Orsen — I need birds. LIVE birds. Do not ask why. Take Zigzag, the cat with the tail like a bad road.'),
+    hunt(1,150,'Catch four sparrows.'),hunt(2,170,'Catch five pigeons.'),hunt(3,170,'Hug the goose.'),
+    deliver('butcher','Walk Old Thunderhonk back to the Wobbly Cleaver.','Orsen — EAT them? Eat THEM? I am a vegetarian!')]]
 ]
 export default jobs.map(([id,name,start,reward,steps],i)=>({id,name,start,reward,steps,side:i>=8}))

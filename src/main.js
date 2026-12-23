@@ -8,7 +8,7 @@ import {buildBridges} from './world/bridges.js';
 import {Scatter} from './world/scatter.js';
 import {LANDMARKS,landmarkMaterials} from './world/landmarks.js';
 import {createCarMesh} from './vehicles/models.js';
-import {Vehicle,SkidFX} from './vehicles/physics.js';import {parkRocket} from './vehicles/rocket.js';
+import {Vehicle,SkidFX} from './vehicles/physics.js';import {parkRocket} from './vehicles/rocket.js';import {installRamps,Ramps} from './world/ramps.js';
 import {Traffic,CARS} from './vehicles/traffic.js';
 import {Player} from './people/player.js';
 import {FollowCam} from './people/camera.js';
@@ -22,12 +22,15 @@ import {Input} from './game/input.js';
 import {Rivals,localLink} from './game/rivals.js';
 import {Duel} from './game/duel.js';
 import {showMenu} from './game/menu.js';
+import {Home} from './game/home.js'; // HOUSE
 import {Shop} from './game/shop.js';
 import {PadNav} from './game/pad-nav.js';
 import {buildBoutique} from './world/boutique.js';
 import {PEDS,DJ} from './lines.js';
 import {Post} from './render/post.js';
 import {Net} from './net/net.js';
+import {School} from './world/school.js';
+import {Critters} from './game/critters.js';
 const Q=new URLSearchParams(location.search);const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const HOME={x:-207,z:398,h:-.5};
@@ -41,7 +44,8 @@ async function boot(){
   const post=new Post(renderer,settings.quality);renderer.info.autoReset=true;
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.12,9000);
   addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-  const city=await loadCity();await step(`Surveying ${city.nodes.length.toLocaleString()} intersections`,16);const world=new World(city);world.makeMinimap();
+  const city=await loadCity();await step(`Surveying ${city.nodes.length.toLocaleString()} intersections`,16);const world=new World(city);world.makeMinimap();installRamps(world);/* RAMPS */
+  Home.clearLot(world); // HOUSE
   const ctx=window.__game={THREE,post,scene,camera,renderer,world,events:new Events(),rng:mulberry(306),settings,time:0,night:0,hour:settings.hour,timeOfDay:settings.hour,lines:{peds:PEDS,dj:DJ},paused:false,menuOpen:false};
   let vis={};
   const buildVisuals=async()=>{
@@ -78,6 +82,8 @@ async function boot(){
   const rocket=ctx.rocket=parkRocket(ctx,spawn,ctx.player.heading,Math.atan2(pickP.dx,-pickP.dz)); // SUPERBIKE
   ctx.peds=new Peds(ctx);await step('Tuning the radio',92);
   ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.shop=new Shop(ctx);ctx.padNav=new PadNav(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);ctx.rivals=new Rivals(ctx);ctx.duel=new Duel(ctx);if(Q.get('lobby')==='local')localLink(ctx.rivals);else ctx.rivals.borrow(ctx.net);
+  ctx.ramps=new Ramps(ctx);/* RAMPS */ctx.school=new School(ctx);ctx.critters=new Critters(ctx); // BECKETT'S LIST
+  ctx.home=new Home(ctx); // HOUSE
   const head=new THREE.SpotLight(0xfff0d2,0,70,.52,.55,1.1);head.target.position.set(0,0,-20);scene.add(head,head.target);
   await step('Painting your block',96);settle(ctx.player.pos.x,ctx.player.pos.z);
   // --- events
@@ -95,12 +101,13 @@ async function boot(){
     if(ko){ko.t-=dt;if(!ctx.net.on)dt*=.35;if(ko.t<=0){const k=ko;ko=null;const e=world.nearestEdge(...k.place);const c=k.place;ctx.player.respawn(c[0],c[1]);ctx.police.clear?.();settle(c[0],c[1])}}
     const live=!ctx.paused&&!ctx.menuOpen;
     ctx.input.update(dt);ctx.padNav.update(dt);ctx.net.before(dt);
+    if(ctx.home.inside){ctx.home.tick(now,forced);ctx.net.after(dt);ctx.audio.update(dt);return} // HOUSE
     if(live){
       ctx.time+=dt;world.time=ctx.time;acc+=dt;if(acc>1){setHour(ctx.net.hour??ctx.hour+acc/75);acc=0}
       const v=ctx.player.vehicle;if(v)world.breakVel=v.vel;
       ctx.player.update(dt);rocket.tick(dt);ctx.traffic.update(dt);
       if(ctx.truck!==ctx.player.vehicle&&!ctx.traffic.cars?.includes?.(ctx.truck)&&!ctx.traffic.parked?.includes?.(ctx.truck)&&Math.abs(ctx.truck.speed)>.02)ctx.truck.step(dt,{throttle:0,steer:0,handbrake:true});
-      ctx.peds.update(dt);ctx.police.update(dt);if(!ctx.net.quest.q)ctx.missions.update(dt);ctx.skid.update(dt);ctx.followCam.update(dt);ctx.duel.update(dt);
+      ctx.peds.update(dt);ctx.critters.update(dt);ctx.school.update(dt);ctx.police.update(dt);if(!ctx.net.quest.q)ctx.missions.update(dt);ctx.home.update(dt)/* HOUSE */;ctx.skid.update(dt);ctx.followCam.update(dt);ctx.duel.update(dt);
     }else if(ctx.menuOpen){ctx.time+=dt*.6;world.time=ctx.time;cine.t+=dt;ctx.traffic.update(dt);ctx.peds.update(dt);
       for(const q of ctx.peds.list){const o=q.char?.group||q.low?.group;if(o&&ctx.creating&&Math.hypot(q.pos.x-ctx.player.pos.x,q.pos.z-ctx.player.pos.z)<6)o.visible=false}
       if(ctx.creating){const p=ctx.player,h=p.heading;const a=h-.2+Math.sin(cine.t*.25)*.2;const w=innerWidth>innerHeight*1.1;const D=2.55;camera.fov=42;camera.updateProjectionMatrix();const cx=p.pos.x+Math.sin(a)*D,cz=p.pos.z-Math.cos(a)*D;camera.position.lerp(lookAt.set(cx,p.pos.y+1.35,cz),1-Math.exp(-dt*5));const rx=Math.cos(a),rz=Math.sin(a);const o=w?-.55:0;lookAt.set(p.pos.x+rx*o,p.pos.y+(w?.98:.72),p.pos.z+rz*o);camera.lookAt(lookAt);p.anim.update(dt,{mode:'foot',speed:0,vy:0,grounded:true,turn:0})}
@@ -116,6 +123,7 @@ async function boot(){
   };
   await step('Saskatoon is ready',100);
   if(Q.has('auto')||ctx.free){ctx.player.setLook({...BECKETT,...(lk||{}),faceImage:null})}else ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onStart:l=>{ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}});
+  ctx.home.onMenu(ctx.menu);if(Q.has('hangout')){ctx.menu?.start();ctx.home.enter()} // HOUSE
   $('load').hidden=true;if(Q.has('manual'))ctx.ready=true;else renderer.setAnimationLoop(t=>loop(t));ctx.ready=true;
 }
 boot().catch(e=>{console.error(e);const m=$('msg');if(m)m.textContent='Could not start: '+e.message});

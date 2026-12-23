@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {NAMES} from './models.js';
+import {carPush,contact,level,walker,BODY} from './solid.js';
 
 const H=1/120, G=9.81, DEG=Math.PI/180, clamp=THREE.MathUtils.clamp;
 const approach=(v,t,d)=>v+clamp(t-v,-d,d);
@@ -200,7 +201,7 @@ export class Vehicle {
       if(p.y<=this._floor+.00001){
         if(!this.grounded&&roadV-v.y>1){
           this._dc+=Math.min(3,(roadV-v.y)*.53);
-          if(roadV-v.y>8)this._crash(roadV-v.y-4,null);
+          if(roadV-v.y>8){this._crash(roadV-v.y-4,null);this.ctx.events?.emit('land',{vehicle:this,impact:roadV-v.y})} // RAMPS
         }
         p.y=this._floor;v.y=clamp(roadV,-18,18);this.grounded=true;
       }else this.grounded=false;
@@ -223,6 +224,7 @@ export class Vehicle {
     if(others&&others!==traffic)this._cars(others);
     const player=this.ctx.player?.vehicle;
     if(player&&player!==this)this._pair(player);
+    this._person();
     this.speed=project(this);this.wheelSpin-=this.speed*H/this.spec.wheelRadius;
   }
 
@@ -248,6 +250,24 @@ export class Vehicle {
         this.yawRate=clamp(this.yawRate+arm*impulse*this.mass/this.inertia,-3.8,3.8);
         this._crash(inward,h);
       }
+    }
+  }
+  // Nobody on foot ends up inside a body that is being driven or is rolling: shove them clear, or stop dead if they are pinned.
+  _person(){
+    const m=walker(this.ctx);
+    if(!m||m.vehicle===this||m.transition===this||m.transition)return;
+    const p=m.pos,q=this.pos;
+    if(abs(p.x-q.x)>8||abs(p.z-q.z)>8||!level(p.y,this)||!carPush(p.x,p.z,BODY,q.x,q.z,this.heading,this.spec))return;
+    const nx=contact.nx,nz=contact.nz,push=this.vel.x*nx+this.vel.z*nz;
+    p.x+=nx*contact.depth;p.z+=nz*contact.depth;
+    this.ctx.world.collide(p,BODY,p.y);
+    if(push>0){
+      const have=m.vel.x*nx+m.vel.z*nz;
+      if(have<push){m.vel.x+=nx*(push-have);m.vel.z+=nz*(push-have)}
+    }
+    if(carPush(p.x,p.z,BODY,q.x,q.z,this.heading,this.spec)>.002){
+      q.x-=contact.nx*contact.depth;q.z-=contact.nz*contact.depth;
+      this.vel.x=this.vel.z=this.yawRate=0;
     }
   }
   _cars(list){

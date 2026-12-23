@@ -1,0 +1,14 @@
+// PAGE=out/index.html node --import ./tools/nopad.mjs tools/jumps.mjs : every grass jump with the bike and the truck. Nobody should die at 50 to 80 km/h.
+import {chromium} from 'playwright-core';import http from 'http';import {readFileSync} from 'fs';
+const html=readFileSync(process.env.PAGE||'out/index.html');const srv=http.createServer((a,s)=>{s.setHeader('content-type','text/html');s.end(html)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
+const p=await b.newPage({viewport:{width:960,height:540}});const er=new Set();p.on('console',m=>m.type()==='error'&&er.add(m.text().slice(0,300)));p.on('pageerror',e=>er.add('PAGEERR '+e.stack.slice(0,400)));
+await p.goto(`http://127.0.0.1:${srv.address().port}/?auto&manual&shot&q=medium&hour=14&season=${process.env.SEASON||'summer'}`);await p.waitForFunction('window.__game&&__game.ready',null,{timeout:50000});
+await p.evaluate(()=>{const g=__game,w=g.world;window.T=0;g.events.on('land',e=>{if(e.vehicle===g.player.vehicle)window.hitv=Math.max(window.hitv||0,e.impact)});
+ window.put=(r,a,o,kmh,back)=>{const q=g.player,t=g.truck;if(q.health<=0||q.vehicle)q.respawn(r.x-r.s*a,r.z+r.c*a);t.health=100;t.engineOn=true;const h=r.h+(back||0);t.pos.set(r.x+r.s*a+r.c*o,0,r.z-r.c*a+r.s*o);t.pos.y=w.heightAt(t.pos.x,t.pos.z);t.heading=t._angle=h;t.vel.set(Math.sin(h)*kmh/3.6,0,-Math.cos(h)*kmh/3.6);t.yawRate=0;t._ground();t.pos.y=t._floor;t.grounded=true;t.sinking=false;t._prev.copy(t.pos);g.settle(t.pos.x,t.pos.z);
+  q.transition=null;q.pos.copy(t.pos);q.onFoot=false;q.vehicle=t;t.driver=q;t.occupied=true;q.health=100;window.hitv=0;g.followCam.started=false;return t};
+ // physics only: cars and people in the city stay out of it
+ window.go=(t,sec,thr,each)=>{for(let i=0;i<sec*60;i++){g.player.controls.throttle=thr;t.step(1/60,{throttle:thr,steer:0,handbrake:false});if(each&&each(t,i)===false)break;if(g.player.health<=0)break}}});
+const J=[[6830,-1936,345,2.6],[820,-616,285,3],[688,-312,285,3],[764,-202,210,2.6],[1220,-282,195,2.8],[974,-1162,165,3],[1708,-1224,270,3.4],[2784,-340,0,3.4],[5528,-2668,90,3.4],[-1000,1060,255,3]];J.push([6832,-1962,0,5.7]);
+const rows=await p.evaluate(J=>{const g=__game,out=[];for(const[x,z,deg,top]of J)for(const kmh of[50,80,110,150]){const h=deg*Math.PI/180,r={x,z,h,s:Math.sin(h),c:Math.cos(h)},t=put(r,top>5?-10:-46,0,kmh);let air=0,peak=0;go(t,8,.45,v=>{if(!v.grounded&&v.pos.y-v._floor>.15){air+=1/60;peak=Math.max(peak,v.pos.y-v._floor)}});out.push([x+','+z,kmh,'air '+air.toFixed(1)+'s','top '+peak.toFixed(1)+'m','impact '+hitv.toFixed(1),'hp '+Math.round(g.player.health)].join(' | '))}return out},J);
+rows.forEach(r=>console.log(r));console.log('errors',[...er]);await b.close();srv.close();

@@ -3,4 +3,5 @@ const r=await build({entryPoints:['src/main.js'],bundle:true,minify:!process.arg
 let js=r.outputFiles[0].text.replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--');
 const city=readFileSync('data/city.bin.gz').toString('base64');
 const [a,b]=readFileSync('src/shell.html','utf8').split('<!--CITY-->');const [c,d]=b.split('<!--GAME-->');
-mkdirSync('out',{recursive:true});writeFileSync('out/index.html',a+city+c+js+d);console.log('out/index.html',((a+city+c+js+d).length/1048576).toFixed(2)+' MB','js',(js.length/1024|0)+' KB');
+const html=a+city+c+js+d+'\n<!--\n'+readFileSync('docs/LICENSES.txt','utf8').replace(/--+/g,'-')+'\n-->\n';
+mkdirSync('out',{recursive:true});writeFileSync(process.env.OUT||'out/index.html',html);console.log('out/index.html',(html.length/1048576).toFixed(2)+' MB','js',(js.length/1024|0)+' KB');

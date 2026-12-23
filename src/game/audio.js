@@ -210,6 +210,79 @@ export class AudioSys {
     const t=this.ac.currentTime
     for(let i=0;i<2;i++) this.note(t+i*.26,'sawtooth',435-i*41,.235,.071/(1+d/14),this.fx,267)
   }
+  // ---- cats, small birds and the crowd (critters.js). All synthesised.
+  place(pos,near=9) {
+    const p=this.ctx.player.pos,d=this.distance(pos),h=this.ctx.followCam?.yaw??this.ctx.player.heading
+    const pan=this.ac.createStereoPanner();pan.pan.value=Math.max(-.9,Math.min(.9,((pos.x-p.x)*Math.cos(h)+(pos.z-p.z)*Math.sin(h))/(d+1.5)));pan.connect(this.fx)
+    return this.gain(1/(1+(d/near)**1.6),pan)
+  }
+  // A buzzing throat through two moving mouth resonances: m-ee-ah-oo.
+  meow(t,out,{hz=520,len=.62,vol=.34,shape=[.75,1.25,1.1,.72],mouth=[[420,900],[900,2300],[1000,1500],[480,900]],rough=0}) {
+    const ac=this.ac,o=ac.createOscillator(),o2=ac.createOscillator(),amp=this.gain(0,out),steps=shape.length
+    o.type='sawtooth';o2.type='triangle'
+    const a=this.filter('bandpass',mouth[0][0],3.2,amp),b=this.filter('bandpass',mouth[0][1],4.5,this.gain(.6,amp)),low=this.gain(.16,amp)
+    for(let i=0;i<steps;i++) {
+      const at=t+len*i/(steps-1)*.94
+      for(const q of [o,o2]) i?q.frequency.linearRampToValueAtTime(hz*shape[i],at):q.frequency.setValueAtTime(hz*shape[0],t)
+      const [x,y]=mouth[Math.min(i,mouth.length-1)]
+      i?a.frequency.linearRampToValueAtTime(x,at):a.frequency.setValueAtTime(x,t)
+      i?b.frequency.linearRampToValueAtTime(y,at):b.frequency.setValueAtTime(y,t)
+    }
+    const vib=ac.createOscillator(),dep=ac.createGain();vib.frequency.value=rough?34:6.2;dep.gain.value=hz*(rough||.018);vib.connect(dep);dep.connect(o.frequency);dep.connect(o2.frequency)
+    amp.gain.setValueAtTime(0,t);amp.gain.linearRampToValueAtTime(vol,t+len*.16);amp.gain.setValueAtTime(vol,t+len*.55);amp.gain.exponentialRampToValueAtTime(.0001,t+len)
+    o.connect(a);o.connect(b);o2.connect(low);for(const q of [o,o2,vib]) {q.start(t);q.stop(t+len+.02)}
+  }
+  critter(kind,pos,{pitch=1,kind:bird=0}={}) {
+    if(!this.ac) return
+    const t=this.ac.currentTime+.005,r=Math.random,out=this.place(pos,kind==='yowl'?26:kind==='purr'?2.4:9)
+    if(kind==='meow') this.meow(t,out,{hz:(430+r()*190)*pitch,len:.42+r()*.42,shape:r()<.35?[.8,1.1,1.35,1.3]:[.78,1.22,1.08,.7]})
+    else if(kind==='trill') for(let i=0;i<4;i++) this.meow(t+i*.055,out,{hz:(480+i*62)*pitch,len:.09,vol:.2,shape:[1,1.15],mouth:[[700,1500],[900,1900]]})
+    else if(kind==='grumble') this.meow(t,out,{hz:270*pitch,len:.5,vol:.24,shape:[1,1.1,.8],mouth:[[380,800],[520,1000],[360,700]],rough:.05})
+    else if(kind==='yowl') {this.meow(t,out,{hz:640*pitch,len:.95,vol:.5,shape:[.9,1.7,1.9,1.35,.8],mouth:[[700,1800],[1300,2800],[1400,3000],[1000,2200],[600,1200]],rough:.045});this.noise(t+.75,.35,.12,4200,'bandpass',out,.8)}
+    else if(kind==='hiss') {this.noise(t,.72,.26,5200,'bandpass',out,.7);this.noise(t+.03,.6,.13,8200,'highpass',out,.5)}
+    else if(kind==='purr') {
+      const n=this.ac.createBufferSource(),am=this.gain(0,out),f=this.filter('lowpass',310,1.4,am),beat=this.ac.createOscillator(),depth=this.ac.createGain(),env=am.gain
+      n.buffer=this.white;n.loop=true;n.connect(f);beat.type='sawtooth';beat.frequency.value=24.5*pitch;depth.gain.value=.34;beat.connect(depth);depth.connect(env)
+      env.setValueAtTime(0,t);env.linearRampToValueAtTime(.4,t+.3);env.linearRampToValueAtTime(.3,t+1.1);env.linearRampToValueAtTime(.42,t+1.5);env.linearRampToValueAtTime(0,t+2.2)
+      n.start(t,r());beat.start(t);n.stop(t+2.2);beat.stop(t+2.2)
+    }
+    else if(kind==='chirp'||kind==='alarm') {
+      const many=kind==='alarm'?5:2+(r()*2|0)
+      if(bird===2) for(let i=0;i<many+1;i++) this.noise(t+i*.085,.06,.24,2300+r()*300,'bandpass',out,5)            // magpie rattle
+      else if(bird===3) for(let i=0;i<2;i++) this.note(t+i*.3,'sine',330+r()*30,.28,.13,out,270,.05)                // pigeon coo
+      else if(bird===1&&kind==='chirp') {this.note(t,'sine',3900,.34,.07,out,3860,.02);this.note(t+.36,'sine',3350,.42,.07,out,3300,.02)} // chickadee, two notes down
+      else for(let i=0;i<many;i++) this.note(t+i*(.07+r()*.05),'sine',3100+r()*1300,.07,.09,out,4300+r()*700,.004)  // sparrow
+    }
+  }
+  flutter(pos) {
+    if(!this.ac) return
+    const t=this.ac.currentTime,out=this.place(pos,8)
+    for(let i=0;i<13;i++) this.noise(t+i*.041+Math.random()*.02,.045,.2*(1-i/15),900+Math.random()*900,'bandpass',out,.8)
+  }
+  bonk(pos) {
+    if(!this.ac) return
+    const t=this.ac.currentTime,out=this.place(pos,14),f=170+Math.random()*190
+    this.note(t,'sine',f*1.8,.16,.4,out,f*.55);this.noise(t,.05,.2,900+Math.random()*900,'bandpass',out,.8)
+    if(Math.random()<.4) this.note(t+.02,'triangle',700+Math.random()*500,.2,.09,out,1500)
+  }
+  thumpUp() {if(this.ac) this.sting([98,147,196,294],.07,'sawtooth')}
+  // One angry voice in the crowd: no words, just the shape of a shout.
+  shout(pos) {
+    if(!this.ac) return
+    const t=this.ac.currentTime,out=this.place(pos,20),hz=125+Math.random()*150
+    for(let i=0;i<2;i++) this.meow(t+i*.24,out,{hz:hz*(1+i*.12),len:.26,vol:.42,shape:[.9,1.25,.85],mouth:[[500,1100],[820,1500],[600,1200]],rough:.03})
+  }
+  mob(level) {
+    if(!this.ac) return
+    if(!this.roar) {
+      if(!level) return
+      this.roar=this.gain(0,this.fx);const a=this.filter('bandpass',560,.9,this.roar),b=this.filter('bandpass',1150,1.3,this.roar),c=this.filter('lowpass',190,.8,this.roar)
+      this.loop('noise',a,.5);this.loop('noise',b,.24);this.feet=this.loop('noise',c,.5)
+    }
+    const t=this.ac.currentTime
+    this.smooth(this.roar.gain,level*(.34+.07*Math.sin(t*3.1)+.06*Math.sin(t*7.7+1)),level?.09:.6)
+    this.smooth(this.feet.amp.gain,.45+.4*Math.abs(Math.sin(t*9)),.02)
+  }
   click() {if(this.ac) this.note(this.ac.currentTime,'triangle',850,.072,.097,this.fx,550)}
   sting(notes,beat,wave='triangle') {
     if(!this.ac) return

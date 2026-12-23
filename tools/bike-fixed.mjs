@@ -1,0 +1,17 @@
+// Superbike in the real city on fixed 1/60 s steps, so a busy Mac gives the same answer. Real key presses, no drawing between checks.
+import {chromium} from 'playwright-core';import http from 'http';import {readFileSync} from 'fs';
+const html=readFileSync('out/index.html');const srv=http.createServer((q,s)=>{s.setHeader('content-type','text/html');s.end(html)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
+const pg=await b.newPage({viewport:{width:960,height:540}});await pg.addInitScript(()=>{navigator.getGamepads=()=>[]});const errs=[];pg.on('console',m=>m.type()==='error'&&errs.push(m.text().slice(0,300)));pg.on('pageerror',e=>errs.push(e.stack.slice(0,500)));
+await pg.goto(`http://127.0.0.1:${srv.address().port}/?auto&manual&q=low&hour=14`);await pg.waitForFunction('window.__game?.ready',null,{timeout:60000});
+await pg.evaluate(()=>{const g=__game,R=g.post.render.bind(g.post);let T=performance.now();g.post.render=()=>{};window.crash=[];g.events.on('crash',e=>{if(e.vehicle===g.rocket||e.other===g.rocket)crash.push([+e.force.toFixed(1),e.other?.kind||'solid'])});window.run=n=>{for(let i=0;i<n;i++)g.tick(T+=1000/60,1/60)};window.draw=()=>{g.post.render=R;run(1);g.post.render=()=>{}};
+ window.st=()=>{const v=g.player.vehicle,r=g.rocket,p=g.player.pos;return JSON.stringify({on:v?.name,kmh:v&&Math.round(v.speed*3.6),hp:Math.round(r.health),far:+Math.hypot(p.x-r.pos.x,p.z-r.pos.z).toFixed(1),crash:crash.splice(0)})}});
+const run=(n)=>pg.evaluate(n=>{run(n);return st()},n),shot=async n=>{await pg.evaluate('draw()');await pg.screenshot({path:`shots/${n}.jpg`,type:'jpeg',quality:85})},log=(a,x)=>console.log(a,x);
+log('spawn',await run(90));await shot('c1');await pg.keyboard.press('KeyE');log('get on',await run(120));
+await pg.keyboard.down('KeyW');for(const s of[1,2,3])log('pull away '+s+'s',await run(60));await shot('c2');await pg.keyboard.up('KeyW');
+await pg.evaluate(()=>{const g=__game,v=g.rocket;let B=null;for(const e of g.world.graph.edges){const p=e.pts;for(let i=1;i<p.length;i++){const L=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if((!B||L>B.L)&&!e.bridge)B={L,a:p[i-1],b:p[i]}}}const{a,b,L}=B,dx=(b[0]-a[0])/L,dz=(b[1]-a[1])/L,x=a[0]+dx*8,z=a[1]+dz*8;v.pos.set(x,g.world.heightAt(x,z),z);v.heading=Math.atan2(dx,-dz);v.vel.set(0,0,0);v.yawRate=0;v.health=100;v._prev.copy(v.pos);v._angle=v.heading;g.settle(x,z);g.traffic._populate=()=>{};const t=g.traffic;while(t.cars.length)t._remove(t.cars[0],t.cars,0);crash.length=0;console.log(L)});
+await pg.keyboard.down('KeyW');for(const s of[2,4,6,8,10,12])log('empty straight '+s+'s',await run(120)),s===10&&await shot('c3');await pg.keyboard.up('KeyW');
+await pg.keyboard.down('KeyS');log('brake 3s',await run(180));await pg.keyboard.up('KeyS');
+await pg.evaluate(()=>{const g=__game;g.player.respawn(...g.spawnPoint);g.settle(...g.spawnPoint)});log('left it, back at shop',await run(60));await pg.keyboard.press('KeyE');log('get on again',await run(120));
+await pg.evaluate('__game.rocket.health=0');await run(30);await pg.evaluate(()=>{const g=__game;g.player.respawn(g.spawnPoint[0]+60,g.spawnPoint[1])});await run(400);await pg.evaluate(()=>{const g=__game;g.player.respawn(...g.spawnPoint)});log('after a wreck',await run(60));
+console.log('errors',errs);await b.close();srv.closeAllConnections();srv.close();

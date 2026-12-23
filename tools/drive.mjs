@@ -1,6 +1,6 @@
 // Autopilot road test: follows the in-game route with the real truck physics, drawing off. node tools/drive.mjs x0,z0 x1,z1 [x,z ...]
 import {chromium} from 'playwright-core';import http from 'http';import {readFileSync} from 'fs';
-const html=readFileSync('out/index.html');const srv=http.createServer((q,s)=>{s.setHeader('content-type','text/html');s.end(html)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const html=readFileSync(process.env.PAGE||'out/index.html');const srv=http.createServer((q,s)=>{s.setHeader('content-type','text/html');s.end(html)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
 const p=await b.newPage({viewport:{width:320,height:180}});const errs=new Map();const er=t=>errs.set(t.slice(0,300),(errs.get(t.slice(0,300))||0)+1);p.on('console',m=>m.type()==='error'&&er(m.text()));p.on('pageerror',e=>er('PAGEERR '+e.stack));
 await p.goto(`http://127.0.0.1:${srv.address().port}/?auto&manual&q=low`);await p.waitForFunction('window.__game?.ready',null,{timeout:90000});

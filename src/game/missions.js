@@ -48,7 +48,7 @@ export class Missions {
   constructor(ctx) {
     this.ctx=ctx; this.jobs=MISSIONS; this.active=null; this.failed=null
     this.places={}
-    for(const [id,p] of Object.entries(PLACES)) this.places[id]={name:p.name,...snap(ctx.world,p.x,p.z)}
+    for(const [id,p] of Object.entries(PLACES)) this.places[id]=p.exact?{name:p.name,x:p.x,z:p.z}:{name:p.name,...snap(ctx.world,p.x,p.z)}
     let save
     try { save=JSON.parse(localStorage.getItem(SAVE)) } catch {}
     this.completed=new Set(Array.isArray(save?.done)?save.done:[])
@@ -130,6 +130,12 @@ export class Missions {
       this.navigate(null)
       this.ctx.events.emit('crime',{type:'parade',severity:s.level,...this.ctx.player.pos})
     } else if(s.type==='race') return this.gate()
+    else if(s.type==='hunt') {
+      this.navigate({name:'Birds',kind:'follow',x:this.ctx.player.pos.x,z:this.ctx.player.pos.z})
+      this.ctx.hud?.clearWaypoint?.('mission')
+      this.marker.visible=false
+      return this.ctx.critters.job.begin(s)
+    }
     else {
       const at=s.choices?s.choices[Math.floor((this.ctx.rng??Math.random)()*s.choices.length)]:s.at
       this.navigate(this.places[at])
@@ -249,6 +255,12 @@ export class Missions {
       return
     }
     if(s.type==='follow') return this.follow(dt,pos)
+    if(s.type==='hunt') {
+      const job=this.ctx.critters.job
+      this.prompt=job.prompt
+      if(job.done) {job.done=false;this.next()}
+      return
+    }
     if(driving.has(s.type) && !car) {
       this.prompt='Find a vehicle  ·  E  /  Get in'
       return

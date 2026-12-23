@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {Grid,inRing,ringBox,hash} from '../core/data.js';
 import {frontEdge,frontGarage} from './lots.js';
+import {sculpt,HILL,JUMPS} from './relief.js';
 // ---- zones (hand-checked against the street grid; x,z metres)
 export const CORE=[[-385,-60],[-60,-255],[330,-215],[740,-175],[640,40],[470,175],[330,330],[235,470],[60,640],[-60,700],[-250,770],[-420,800],[-480,600],[-420,300]];
 const PLACES=[
@@ -19,6 +20,7 @@ export class World{
   constructor(d){
     this.d=d;this.waterY=0;this.bounds={minX:d.b[0],maxX:d.b[1],minZ:d.b[2],maxZ:d.b[3]};
     this.solid=[];this.hidden=new Set();
+    if(!d.sculpted){d.sculpted=true;sculpt(d)}this.sledHill=HILL;this.jumps=JUMPS; // relief first: buildings, decks and props all read the ground
     this.buildGraph();this.buildIndexes();this.buildDecks();this.buildWalks();
     this.pois=d.poi;this.time=0;
   }

@@ -81,10 +81,11 @@ export class HUD {
       if(!this.root) return
       set(this.$('.pass strong'),e.name);set(this.$('.pass span'),'+ $'+e.reward);this.flash('pass',4)
     })
-    for(const name of ['booked','knockout']) on(name,()=>{
+    for(const name of ['booked','knockout']) on(name,e=>{
       if(!this.root) return
-      set(this.$('.cinema b'),name==='knockout'?'Out cold':'Picked up')
-      set(this.$('.cinema .tag'),name==='knockout'?ctx.net?.on?'Hang on for a friend, or City Hospital':'Patched up at City Hospital':'Booked, then let go')
+      const fell=e?.why==='fall' // RAMPS
+      set(this.$('.cinema b'),fell?'You died':name==='knockout'?'Out cold':'Picked up')
+      set(this.$('.cinema .tag'),fell?ctx.net?.on?'Landed too hard. A friend can help you up':'Landed too hard':name==='knockout'?ctx.net?.on?'Hang on for a friend, or City Hospital':'Patched up at City Hospital':'Booked, then let go')
       this.flash('cinema',4.1)
     })
     on('outfit',()=>this.outfit())
@@ -296,6 +297,7 @@ export class HUD {
       g.lineWidth=3.8/scale;g.strokeStyle='#ffa658';g.stroke()
     }
     if(this.waypoint) badge(g,this.waypoint.x,this.waypoint.z,8/scale,'#ed92f3',true)
+    for(const r of this.ctx.world.ramps??[]) badge(g,r.x,r.z,6/scale,'#ff7a2f',false) // RAMPS
     if(missions) for(const b of missions.blips) badge(g,b.x,b.z,8/scale,b.kind==='side'?mint:gold,true)
     if(police) for(const u of police.units) badge(g,u.car.pos.x,u.car.pos.z,5/scale,this.time%1>.5?'#fa8190':'#7eaaff',false)
     for(const r of this.ctx.net?.players.values()??[]) if(!r.away) badge(g,r.pos.x,r.pos.z,(full?7:6)/scale,r.color,false)

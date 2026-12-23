@@ -207,7 +207,7 @@ function overlaps(a,b){
 {
   const ctx=context();grid(ctx);
   const t=ctx.traffic=new Traffic(ctx);
-  assert.equal(t.cars.length,22);
+  assert.equal(t.cars.length,11);
   for(const v of t.cars)assert.ok(v.pos.length()>=120&&v.pos.length()<=260);
   let curb=0,sum=0,n=0,error=0,turns=0,overlap=0,stops=0,minimum=Infinity,block=0;
   for(let i=0;i<6000;i++){
@@ -226,12 +226,12 @@ function overlaps(a,b){
       error=Math.max(error,dist);
       for(let k=0;k<j;k++)if(overlaps(v,all[k]))overlap++;
     }
-    if(i%600===599){minimum=Math.min(minimum,block/(600*22));block=0}
+    if(i%600===599){minimum=Math.min(minimum,block/(600*11));block=0}
   }
   console.log('300 s traffic',t.cars.length,'moving',t.parked.length,'parked, mean',(sum/n).toFixed(3),
     'm/s, slowest 30 s',minimum.toFixed(3),'m/s, max lane error',error.toFixed(3),'m, overlaps',overlap,'turn samples',turns,'stop samples',stops);
   assert.ok(sum/n>2&&minimum>2&&turns>0&&stops>0&&error<=3&&overlap===0);
-  assert.equal(t.cars.length,22);assert.ok(curb>=3&&t.parked.length>=3,'cars at the curb '+curb);
+  assert.equal(t.cars.length,11);assert.ok(curb>=1,'cars at the curb '+curb);
   const car=t.cars[0],park=t.parked[0];let ejected=0;
   ctx.events.on('ejectDriver',()=>ejected++);
   assert.equal(t.nearestEnterable(car.pos,.01),car);
@@ -269,8 +269,8 @@ function overlaps(a,b){
   assert.ok(t.bodies.every(v=>v.pos.distanceTo(ctx.player.pos)<=321));
 }
 {
-  // The Cars setting: half the old number unless someone asks for more or fewer, and it takes effect while playing.
-  for(const [cars,moving] of [[undefined,22],['few',11],['more',33],['rush',45]]){
+  // The Cars setting: a quarter of the first release unless someone asks for more or fewer, and it takes effect while playing.
+  for(const [cars,moving] of [[undefined,11],['few',5],['more',22],['rush',45]]){
     const ctx=context();grid(ctx);ctx.settings.cars=cars;const t=ctx.traffic=new Traffic(ctx);
     assert.ok(Math.abs(t.cars.length-moving)<=1,cars+' cars '+t.cars.length);
     ctx.settings.cars='few';ctx.events.emit('settings',{key:'cars',value:'few'});for(let i=0;i<400;i++){ctx.time+=.05;t.update(.05)}
