@@ -8,7 +8,7 @@ export const RAMPS=[
   {x:1524,z:-568,h:1.178,...BIG},{x:7010,z:-2302,h:.393,...SMALL},{x:6440,z:-2600,h:0,...BIG}
 ];
 // Speed straight into the ground, m/s. Under SAFE is free, DEAD and over is the end.
-export const SAFE=10,DEAD=17;
+export const SAFE=15,DEAD=20.5;
 const rise=(r,a)=>r.H*(a/r.L)**1.5;
 export function installRamps(world){
   for(const r of RAMPS){r.s=Math.sin(r.h);r.c=Math.cos(r.h);r.R=Math.hypot(r.L,r.W/2)+3}
@@ -61,8 +61,8 @@ export class Ramps{
   }
   land({vehicle:v,impact}){
     const p=this.ctx.player;if(v!==p.vehicle||impact<=SAFE)return;
-    if(impact<DEAD){p.damage((impact-SAFE)/(DEAD-SAFE)*100,'fall');return}
+    if(impact<DEAD){p.fall((impact-SAFE)/(DEAD-SAFE)*100);return}
     v.damage(Math.max(0,v.health-6)); // smashed, but it still runs when you come back for it
-    p.damage(100,'fall');
+    p.fall(100);
   }
 }

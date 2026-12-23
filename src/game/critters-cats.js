@@ -1,10 +1,13 @@
 import * as THREE from 'three';
 import {CatHerd} from './critters-cat.js';
 import {SIZE} from './critters-bird.js';
+import {PLACES} from './missions-data.js';
 import {lead} from './critters-steer.js';
 import {wrap,clamp,place} from './critters-rig.js';
 const {sin,cos,atan2,hypot,min,max,abs,PI,random}=Math,V3=THREE.Vector3;
 const aim=new V3(),q={x:0,y:0,z:0},M=new THREE.Matrix4(),rnd=(a,b)=>a+random()*(b-a);
+// ROAM = share of the cats that wander anywhere near you. The rest stay at the hangouts: butcher's yard, gnome garden, the bandshell park.
+const ROAM=.58,HANGOUTS=[['butcher',30],['garden',28],['vimy',34]].map(([k,r])=>({x:PLACES[k].x,z:PLACES[k].z,r}));
 const REST=['sit','sit','lick','lick','loaf','sleep','stand'];
 // Every cat is a small state machine: rest, wander, hunt, carry, sulk, visit, flee, tumble. Beckett's own cat adds follow and ride.
 const UM=new THREE.Matrix4(),US=new THREE.Vector3();
@@ -23,7 +26,10 @@ export class Cats{
     if(this.tick<=0){this.tick=.08;this.spawnNext(o)}
     const cars=ctx.traffic?.bodies??[];for(const c of this.list){if(!c.on)continue;c.dist=hypot(c.pos.x-o.x,c.pos.z-o.z);if(c.dist>110&&!c.pal)continue;this.think(c,dt,p,o,cars)}
     this.voices(dt)}
-  spawnNext(o){const{cr}=this,w=this.ctx.world,L=this.list,c=L[this.turn=((this.turn||0)+1)%(L.length-1)];if(!c.keep&&(!c.on||hypot(c.pos.x-o.x,c.pos.z-o.z)>95))for(let k=0;k<6;k++){const any=cr.fresh>0,a=random()*6.3,r=any?rnd(7,70):rnd(14,75),x=o.x+cos(a)*r,z=o.z+sin(a)*r;if(!any&&cr.visible(x,z,.6))continue;if(!this.ok(x,z)||w.surfaceAt(x,z)==='parking')continue;this.reset(c,x,z);break}}
+  // The first ROAM cats turn up around you anywhere. The rest live only at the hangouts, so the city is quiet and those spots are full of cats.
+  spawnNext(o){const{cr}=this,w=this.ctx.world,L=this.list,n=L.length-1,c=L[this.turn=((this.turn||0)+1)%n];if(c.keep||c.on&&hypot(c.pos.x-o.x,c.pos.z-o.z)<=95)return;
+    const local=c.id>=Math.round(n*ROAM),spot=local&&HANGOUTS.find(s=>hypot(s.x-o.x,s.z-o.z)<90);if(local&&!spot){if(c.on){this.let(c);c.on=false}return}
+    for(let k=0;k<6;k++){const any=cr.fresh>0,a=random()*6.3,r=spot?Math.sqrt(random())*spot.r:any?rnd(7,70):rnd(14,75),m=spot||o,x=m.x+cos(a)*r,z=m.z+sin(a)*r;if(!any&&cr.visible(x,z,.6))continue;if(!this.ok(x,z)||w.surfaceAt(x,z)==='parking')continue;this.reset(c,x,z);break}}
   think(c,dt,p,o,cars){const{cr,ctx}=this,w=ctx.world,B=cr.birds;c.t-=dt;c.cool-=dt;const foot=!p.vehicle,ps=foot?p.speed||0:0;c.look=0;c.gape=max(0,(c.gape||0)-dt*2.2);
     if(c.state==='pose'){c.pos.y=w.heightAt(c.pos.x,c.pos.z);this.mouth(c);return}
     // dangers first

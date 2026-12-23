@@ -42,6 +42,8 @@ export class Player {
     this.health=Math.max(0,this.health-n);
     if(!this.health)this.emit('knockout',{why});
   }
+  // Landings: only one truly hard hit (100) kills. Smaller ones never finish you off, however many you take.
+  fall(n){this.damage(n<100?Math.min(n,Math.max(0,this.health-10)):100,'fall');}
   // A blow from another player: a stagger, or a knockdown for the hook that ends a combination.
   struck(dx,dz,hard){
     if(this.stun>0||this.health<=0)return false;
@@ -252,7 +254,7 @@ export class Player {
         this.grounded=false;vel.y-=15.5*dt;p.y+=vel.y*dt;
         if(p.y<=h&&!river){
           const impact=-vel.y;p.y=h;vel.y=0;this.grounded=true;
-          if(impact>10)this.damage((impact-10)*8);
+          if(impact>14)this.fall((impact-14)*8);
         }
       }
     }

@@ -201,7 +201,8 @@ export class Vehicle {
       if(p.y<=this._floor+.00001){
         if(!this.grounded&&roadV-v.y>1){
           this._dc+=Math.min(3,(roadV-v.y)*.53);
-          if(roadV-v.y>8){this._crash(roadV-v.y-4,null);this.ctx.events?.emit('land',{vehicle:this,impact:roadV-v.y})} // RAMPS
+          if(roadV-v.y>8){this._crash(roadV-v.y-4,null,Math.min(roadV-v.y-4,.7+Math.max(0,this.health-20)/2.65)); // a landing alone never wrecks the car (a wreck kills the driver)
+            this.ctx.events?.emit('land',{vehicle:this,impact:roadV-v.y})} // RAMPS
         }
         p.y=this._floor;v.y=clamp(roadV,-18,18);this.grounded=true;
       }else this.grounded=false;
