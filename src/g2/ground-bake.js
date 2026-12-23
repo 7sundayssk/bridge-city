@@ -1,6 +1,6 @@
 // What lies where: the GPU draws the map (walks, lanes, lots, grass, paint, tar seals) into a few distance-field textures around the player.
 // A texel holds "metres inside the edge", so an edge stays razor sharp at any distance. Bytes: 0.5 = on the edge, range +-R metres.
-//   F  atlas 2x2 of S1: sets A,B,C at 0.3 m a texel; last quarter: A,B,C,D at 0.125 m.   W  whole city at 5 m: sets A,B,D stacked.   P  paint: 5 cm and 15 cm side by side.
+//   N  sets A,B,C,D (2x2) at 0.125 m a texel, 128 m wide.   F  the same at 0.36 m, 550 m wide.   W  whole city at 5 m: sets A,B,D stacked.   P  paint: 5 cm and 15 cm side by side.
 //   A: road, lot asphalt, gravel lane, open concrete   B: park path, bare dirt, walks and driveways, building   C: unit pavers, rink/pool, mulch bed, rail ballast   D: park, woods, field, pitch
 //   P: white, yellow, slab joint sawtooth, tar seal
 import * as THREE from 'three/webgpu';
@@ -34,10 +34,10 @@ const q0=(s,b,sg)=>sg*(s.half-b.d+.22+(b.d+.75)/2);
 // gravel lots the map does not know: south of the Flint, west of the Bessborough, by the red tower
 const GRAVEL=[[-229.5,452,-262,442.5,15],[104,452,146,464,17],[122,443,150,451,16]];
 export class Fields{
-  constructor(w,r,q){this.w=w;this.r=r;this.q=q;const S1=this.S1=q?2048:1024,S0=this.S0=S1/2,SP=this.SP=q?2048:1024;this.t1=.3*2048/S1;this.t0=.125*1024/S0;
+  constructor(w,r,q){this.w=w;this.r=r;this.q=q;const S1=this.S1=q?1536:768,S0=this.S0=q?1024:512,SP=this.SP=q?2048:1024;this.t1=.36*1536/S1;this.t0=.125*1024/S0;
     const mk=(a,b)=>{const t=new THREE.RenderTarget(a,b,{depthBuffer:false,format:THREE.RGBAFormat,type:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});t.texture.colorSpace=THREE.NoColorSpace;return t};
     const b=w.bounds,cw=b.maxX-b.minX,ch=b.maxZ-b.minZ;this.cw=q?2112:1056;this.ch=Math.ceil(this.cw*ch/cw);
-    this.F=mk(S1*2,S1*2);this.W=mk(this.cw,this.ch*3);this.P=mk(SP*2,SP);this.E=mk(S1,Math.max(S1,this.ch));this.I=mk(S1,Math.max(S1,this.ch));this.E2=null;
+    this.F=mk(S1*2,S1*2);this.N=mk(S0*2,S0*2);this.W=mk(this.cw,this.ch*3);this.P=mk(SP*2,SP);this.E=mk(S1,Math.max(S1,this.ch));this.I=mk(S1,Math.max(S1,this.ch));this.E2=null;
     this.c0=uniform(new THREE.Vector2(1e6,1e6));this.c1=uniform(new THREE.Vector2(1e6,1e6));this.p0=uniform(new THREE.Vector2(1e6,1e6));this.p1=uniform(new THREE.Vector2(1e6,1e6));this.org=new THREE.Vector2(b.minX,b.minZ);this.ext=new THREE.Vector2(cw,ch);
     this.sp0=.05*2048/SP;this.sp1=.15*2048/SP;
     this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.uH=uniform(new THREE.Vector2(1,1));this.uR=uniform(3);this.uS=uniform(new THREE.Vector2(1,1));
@@ -94,9 +94,9 @@ export class Fields{
   city(){const b=this.w.bounds,W=this.cw,H=this.ch,hx=(b.maxX-b.minX)/2,hz=(b.maxZ-b.minZ)/2,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;if(W>this.E.width){this.E.setSize(W,this.E.height);this.I.setSize(W,this.I.height)}['A','B','D'].forEach((k,i)=>this.set(k,this.W,0,H*i,W,H,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/W))}
   update(x,z,force){const S1=this.S1,S0=this.S0,snap=(v,t)=>Math.round(v/(t*8))*t*8;let n=0;const go=(c,tex,S,slack,f)=>{const h=tex*S/2;if(!force&&Math.max(Math.abs(x-c.value.x),Math.abs(z-c.value.y))<slack||n&&!force)return;n++;const cx=snap(x,tex),cz=snap(z,tex);c.value.set(cx,cz);f(cx,cz,h)};
     go(this.p0,this.sp0,this.SP,9,(a,b,h)=>this.paint(0,a,b,h,this.sp0));
-    go(this.c0,this.t0,S0,14,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.F,S1+(i&1)*S0,S1+(i>>1)*S0,S0,S0,a,b,h,h,RNG.near,this.t0)));
+    go(this.c0,this.t0,S0,14,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.N,(i&1)*S0,(i>>1)*S0,S0,S0,a,b,h,h,RNG.near,this.t0)));
     go(this.p1,this.sp1,this.SP,34,(a,b,h)=>this.paint(1,a,b,h,this.sp1));
-    go(this.c1,this.t1,S1,60,(a,b,h)=>['A','B','C'].forEach((k,i)=>this.set(k,this.F,(i&1)*S1,(i>>1)*S1,S1,S1,a,b,h,h,RNG.mid,this.t1)));return n}
+    go(this.c1,this.t1,S1,60,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.F,(i&1)*S1,(i>>1)*S1,S1,S1,a,b,h,h,RNG.mid,this.t1)));return n}
   paint(lv,cx,cz,h,res){const L=this.L;L.reset();const R=RNG.paint;this.uH.value.set(h,h);this.uR.value=R;const wd=v=>Math.max(v/2,res*.62),P=(ax,az,bx,bz,hw,ch,t=1,k=0)=>L.add(ax-cx,az-cz,bx-cx,bz-cz,hw,ch,t,k);const w=this.w,d=w.d,nd=w.graph.nodes;const B=[cx-h-1,cx+h+1,cz-h-1,cz+h+1];const hit=(a,b,c,e)=>!(Math.max(a,c)<B[0]||Math.min(a,c)>B[1]||Math.max(b,e)<B[2]||Math.min(b,e)>B[3]);
     const ln=(s,o,a,b,wdt,ch,dash)=>along(s.pts,o,a,b,dash,(x0,z0,x1,z1)=>{if(hit(x0,z0,x1,z1))P(x0,z0,x1,z1,wd(wdt),ch)});
     for(const i of w.gS.box(...B)){const s=w.streets[i];if(s.ys)continue;const T=s.tA?s.tA+3.4:0,U=s.tB?s.tB+3.4:0,ang=s.angle;
@@ -119,6 +119,6 @@ export class Fields{
     for(const i of w.gL.box(...B)){const l=d.land[i];if(l.k===2)for(const[a,b,c,e,q]of field(l).lines)if(hit(a,b,c,e))P(a,b,c,e,wd(q),0)}
     if(!lv)for(const i of w.gP.box(...B)){const s=d.paths[i];if(s.k)continue;let v=0;for(let j=1;j<s.pts.length;j++){const a=s.pts[j-1],b=s.pts[j],l=hyp(b[0]-a[0],b[1]-a[1]);if(l>.02&&hit(a[0],a[1],b[0],b[1])&&!inCore((a[0]+b[0])/2,(a[1]+b[1])/2))P(a[0],a[1],b[0],b[1],s.half,2,2,v+1.5*(i*37%701));v+=l}}
     this.load(this.mp,L);this.draw(this.sP,this.P,lv*this.SP,0,this.SP,this.SP,false)}
-  dispose(){for(const t of[this.F,this.W,this.P,this.E,this.I])t.dispose();for(const m of[this.ms,this.me,this.mf,this.mp,this.mr,this.mb]){m.geometry.dispose();m.material.dispose()}}
+  dispose(){for(const t of[this.F,this.N,this.W,this.P,this.E,this.I])t.dispose();for(const m of[this.ms,this.me,this.mf,this.mp,this.mr,this.mb]){m.geometry.dispose();m.material.dispose()}}
 }
 const slen=s=>{if(s.L)return s.L;let L=0;for(let i=1;i<s.pts.length;i++)L+=hyp(s.pts[i][0]-s.pts[i-1][0],s.pts[i][1]-s.pts[i-1][1]);return s.L=L};

@@ -11,7 +11,7 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
   const rd=attribute('rd','vec4'),ex=attribute('ex','vec4');
   m.colorNode=Fn(()=>{
     const pw=positionWorld,xz=pw.xz.toVar(),dx=dFdx(xz).toVar(),dy=dFdy(xz).toVar(),dist=length(positionView).toVar(),ng=normalWorldGeometry.toVar();
-    const kind=floor(ex.x.mul(255/28).add(.5)).toVar(),is=k=>step(abs(kind.sub(k)),.5),crest=ex.y.mul(255/127).sub(128/127).toVar(),cut=ex.z,core=step(.502,ex.w).toVar(),age=fract(ex.w.mul(255/128*.9999)).toVar(),lane=crest.mul(16).toVar();
+    const kind=floor(ex.x.mul(255/28).add(.5)).toVar(),is=k=>step(abs(kind.sub(k)),.5),crest=ex.y.mul(255/127).sub(128/127).toVar(),cut=ex.z,core=step(.497,ex.w).toVar(),age=fract(ex.w.mul(255/128).add(.0005)).toVar(),lane=crest.mul(16).toVar();
     const px=max(length(dx),length(dy)).toVar(),pn=min(length(dx),length(dy)).toVar(),aa=clamp(px.mul(.6),.003,4).toVar(); // metres per pixel, long and short way
     const near=(a,b)=>smoothstep(a,b,dist),cov=(d,s=1)=>smoothstep(aa.negate().mul(s),aa.mul(s),d);
     // ---- noise: big shapes, middle, hand size
@@ -29,12 +29,12 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
     const vl=vec2(age.mul(7.3),rd.z.div(190)).toVar(),lng=raw(texture(T.galb,vl).depth(int(G.noise)).grad(vec2(0,sx.y.mul(.37)),vec2(0,sy.y.mul(.37)))).toVar(); // one value per stretch of street
     // ---- fields
     const A=vec4(-3).toVar(),B=vec4(-3).toVar(),C=vec4(-3).toVar(),D=vec4(-16).toVar(),Pt=vec4(-.5,-.5,0,-.5).toVar();
-    const S1=F.S1,S0=F.S0,FS=S1*2,h0=S0*F.t0/2,hh1=S1*F.t1/2,dz=interleavedGradientNoise(screenCoordinate.xy).mul(.05);
+    const S1=F.S1,S0=F.S0,h0=S0*F.t0/2,hh1=S1*F.t1/2,dz=interleavedGradientNoise(screenCoordinate.xy).mul(.05);
     const q0=xz.sub(F.c0).div(h0).toVar(),q1=xz.sub(F.c1).div(hh1).toVar(),l0=max(abs(q0.x),abs(q0.y)).add(dz),l1=max(abs(q1.x),abs(q1.y)).add(dz);
     const smp=(tex,q,x,y,s,W,H,R)=>texture(tex.texture,q.mul(.5).add(.5).mul(s).add(vec2(x,y)).div(vec2(W,H))).level(0).sub(.5).mul(2*R);
     const uW=clamp(xz.sub(vec2(F.org.x,F.org.y)).div(vec2(F.ext.x,F.ext.y)),.001,.999).toVar(),city=(i)=>texture(F.W.texture,vec2(uW.x,uW.y.add(i).div(3))).level(0).sub(.5).mul(2*RNG.city);
-    If(l0.lessThan(.98),()=>{A.assign(smp(F.F,q0,S1,S1,S0,FS,FS,RNG.near));D.assign(smp(F.F,q0,S1+S0,S1+S0,S0,FS,FS,RNG.near));B.assign(smp(F.F,q0,S1+S0,S1,S0,FS,FS,RNG.near));C.assign(smp(F.F,q0,S1,S1+S0,S0,FS,FS,RNG.near))})
-    .ElseIf(l1.lessThan(.98),()=>{A.assign(smp(F.F,q1,0,0,S1,FS,FS,RNG.mid));B.assign(smp(F.F,q1,S1,0,S1,FS,FS,RNG.mid));C.assign(smp(F.F,q1,0,S1,S1,FS,FS,RNG.mid));D.assign(city(2))})
+    const four=(tex,q,s)=>{[A,B,C,D].forEach((v,i)=>v.assign(smp(tex,q,(i&1)*s,(i>>1)*s,s,s*2,s*2,RNG.near)))};
+    If(l0.lessThan(.98),()=>{four(F.N,q0,S0)}).ElseIf(l1.lessThan(.98),()=>{four(F.F,q1,S1)})
     .Else(()=>{A.assign(city(0));B.assign(city(1));D.assign(city(2))});
     const s0=F.SP*F.sp0/2,s1=F.SP*F.sp1/2,r0=xz.sub(F.p0).div(s0).toVar(),r1=xz.sub(F.p1).div(s1).toVar(),m0=max(abs(r0.x),abs(r0.y)),m1=max(abs(r1.x),abs(r1.y)).toVar();
     const pt=(q,i)=>{const t=texture(F.P.texture,q.mul(.5).add(.5).add(vec2(i,0)).div(vec2(2,1))).level(0);return vec4(t.x.sub(.5),t.y.sub(.5),t.z,t.w.sub(.5))};
@@ -145,8 +145,8 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
       const pq=vec2(us.div(3.1),v.div(8.3)).toVar(),ci=floor(pq),pf=fract(pq),hp=h2(ci.add(floor(age.mul(40)))).toVar(),pe=min(min(pf.x,pf.x.oneMinus()).mul(3.1).sub(hp.mul(7.3).fract().mul(.7)),min(pf.y,pf.y.oneMinus()).mul(8.3).sub(hp.mul(3.1).fract().mul(3.2))).toVar(),pg=step(.90,hp).mul(st).mul(near(120,45)).mul(cutT).toVar(),pp=cov(pe).mul(pg);
       t.mulAssign(mix(vec3(1),mix(vec3(.72,.73,.74),vec3(1.12,1.10,1.07),step(.5,hp.mul(31).fract())),pp.mul(.8)));const rim=smoothstep(.030,.010,abs(pe.sub(.01))).mul(pg).mul(clamp(float(.05).div(aa),0,1));
       // cracks: hairline maps where the road is tired, sealed ones everywhere
-      const ck=raw(tap(T.galb,G.roadcrack,1/11,.15)).toVar(),tired=smoothstep(.42,.70,n1.w.mul(.6).add(n2.y.mul(.4)).add(worn.mul(.16)).sub(fresh.mul(.5))).toVar(),cr=ck.x.mul(tired).mul(near(80,20)).mul(pp.oneMinus()).toVar();
-      t.assign(mix(t,vec3(.045,.041,.037),cr.mul(.75)));so.mulAssign(cr.mul(.4).oneMinus());
+      const ck=raw(tap(T.galb,G.roadcrack,1/11,.15)).toVar(),tired=smoothstep(.46,.72,n1.w.mul(.6).add(n2.y.mul(.4)).add(worn.mul(.16)).sub(fresh.mul(.5))).toVar(),cr=smoothstep(.45,.95,ck.x).mul(tired).mul(near(60,14)).mul(pp.oneMinus()).toVar();
+      t.assign(mix(t,vec3(.048,.044,.040),cr.mul(.62)));so.mulAssign(cr.mul(.4).oneMinus());
       const tw=n3.x.sub(.5).mul(.016),tar=max(cov(Pt.w.add(tw)).mul(step(-.4,Pt.w)).mul(clamp(float(.05).div(aa),0,1)).mul(fresh.mul(1.6).oneMinus().max(0)),rim.mul(.6)).mul(cutT).toVar();
       t.assign(mix(t,vec3(.043,.041,.039).mul(n3.z.mul(.6).add(.75)),tar.mul(.80)));sr.assign(mix(sr,float(.5),tar.mul(.7)));sg.mulAssign(tar.mul(.7).oneMinus());
       // gutter pan, then sand and grit that washes to the edge

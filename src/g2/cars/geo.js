@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const V = (x, y, z) => new THREE.Vector3(x, y, z);
+V.sub = (a, b) => a.map((v, i) => v - b[i]); V.cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; V.norm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
 export const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 export const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * t * (t * (t * 6 - 15) + 10); };
 export const smax = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + h * h * h * k / 6; };

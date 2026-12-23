@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import {createCarLOD,carGeo,carPaint,carModel,carEye,wheelInfo,COLS} from './models.js';
+import {createCarLOD,carGeo,carPaint,carModel,carEye,wheelInfo,inset,shadeMat,SHADE,COLS} from './models.js';
 import {miscMat,glassMat} from '../g2/cars/mat.js';
 import {ANGLE,at} from '../g2/ground-bake.js';
 import {prof} from '../g2/ground-geo.js';
@@ -25,11 +25,14 @@ export class CurbCars{
     if(this.ctx.scene?.isScene)this.meshes();
   }
   meshes(){
-    const q=({low:0,medium:1})[this.ctx.settings?.quality]??2;this.g=new THREE.Group();this.g.name='curb';this.b=new Map();[this.near,this.mid,this.far]=[[0,45,150],[13,60,220],[17,75,260]][q];this.ctx.scene.add(this.g)}
+    const q=({low:0,medium:1})[this.ctx.settings?.quality]??2;this.g=new THREE.Group();this.g.name='curb';this.b=new Map();[this.near,this.mid,this.far]=[[0,45,150],[11,50,220],[14,60,260]][q];this.ctx.scene.add(this.g);
+    // near cars throw the shadow of their simple body: the shadow cameras get a layer of their own
+    const e=this.ctx.engine;if(e?.sun?.shadow){for(const s of[e.sun.shadow,...(e.csm?.C||[]).map(c=>c.lamp?.shadow)])s?.camera.layers.enable(SHADE);carEye.shade=true}}
   // the drawn copies of one body style at one level of detail
-  bucket(k,l){const id=k+l;let b=this.b.get(id);if(b)return b;const g=l?carGeo(k,l):whole(k);if(!g)return null;const max=l?200:24,e=wheelInfo(g.D),ic=new THREE.InstancedBufferAttribute(new Float32Array(max*4),4);b={max,ic,list:[],items:[],at:new Map(),want:new Set()};
+  bucket(k,l){const id=k+l;let b=this.b.get(id);if(b)return b;if(l==='s'){const g=carGeo(k,2),m=new THREE.InstancedMesh(inset(solid(k,g)),shadeMat(),160);m.count=0;m.visible=m.frustumCulled=false;m.castShadow=true;m.layers.set(SHADE);this.g.add(m);b={max:160,list:[m],items:[],at:new Map(),want:new Set()};this.b.set(id,b);return b}
+    const g=l?carGeo(k,l):whole(k);if(!g)return null;const max=l?200:24,e=wheelInfo(g.D),ic=new THREE.InstancedBufferAttribute(new Float32Array(max*4),4);b={max,ic,list:[],items:[],at:new Map(),want:new Set()};
     for(const n of['paint','misc','glass']){if(!g.parts[n])continue;const f=new THREE.BufferGeometry();for(const a in g.parts[n].attributes)f.setAttribute(a,g.parts[n].attributes[a]);f.setIndex(g.parts[n].index);f.setAttribute('ic',ic);
-      const m=new THREE.InstancedMesh(f,n==='paint'?carPaint(k,{inst:true,far:l>0}):n==='misc'?miscMat({inst:true}):glassMat({inst:true}),max);m.count=0;m.visible=m.frustumCulled=false;m.castShadow=n==='paint'||n==='misc'&&l<2;m.receiveShadow=true;m.userData.vs={e};if(n==='glass')m.renderOrder=2;this.g.add(m);b.list.push(m)}
+      const m=new THREE.InstancedMesh(f,n==='paint'?carPaint(k,{inst:true,far:l>0}):n==='misc'?miscMat({inst:true}):glassMat({inst:true}),max);m.count=0;m.visible=m.frustumCulled=false;m.castShadow=carEye.shade?l>1&&n==='paint':n==='paint'||n==='misc'&&l<2;m.receiveShadow=true;m.userData.vs={e};if(n==='glass')m.renderOrder=2;this.g.add(m);b.list.push(m)}
     this.b.set(id,b);return b}
   // side = [metres right of the centre line, right vector x, z, half width] on a street: the drawn road dips toward the gutter
   push(x,z,h,id,lane,t,lot,side){let r=hash(id*7.13+3)*TOTAL,m=MIX[2];for(const q of MIX)if((r-=q[2])<0){m=q;break}if(BIKES.has(m[0])&&this.ctx.settings?.season==='winter')m=MIX[2];const w=this.w;
@@ -75,12 +78,12 @@ export class CurbCars{
   // Which copies stand where. A car keeps its place in the buffer from one fill to the next, so the motion vectors stay true.
   fill(px,pz){if(!this.g)return;this.at=[px,pz];this.dirty=false;for(const b of this.b.values())b.want.clear();const F=this.far,E=this._e||(this._e=new THREE.Euler(0,0,0,'YXZ')),C=this._cl||(this._cl=new THREE.Color()),l=[];
     for(const i of this.grid.box(px-F,px+F,pz-F,pz+F)){const s=this.slots[i];if(!this.shown(s)||s.live&&s.live.free)continue;const d=Math.hypot(s.x-px,s.z-pz);if(d<F)l.push([d,s])}l.sort((a,b)=>a[0]-b[0]);
-    for(const[d,s]of l){const k=carModel(s.kind,s.color),h=s.lod??3;let n=d<this.near+(h<1?2:0)?0:d<this.mid+(h<2?4:0)?1:2,b=this.bucket(k,n);if(!b){this.dirty=true;b=this.bucket(k,n=1)}if(b.want.size>=b.max)b=this.bucket(k,n=n<2?n+1:2);if(b.want.size<b.max){b.want.add(s);s.lod=n}}
-    for(const b of this.b.values()){const it=b.items,put=(s,i)=>{it[i]=s;b.at.set(s,i);E.set(s.pitch,-s.h,-s.roll);this._q.setFromEuler(E);this._m.compose(this._v.set(s.x,s.y,s.z),this._q,this._s);C.set(s.color);for(const m of b.list)m.setMatrixAt(i,this._m);b.ic.setXYZW(i,C.r,C.g,C.b,s.q);ch=true};let ch=false;const free=[];
+    for(const[d,s]of l){const k=carModel(s.kind,s.color),h=s.lod??3;let n=d<this.near+(h<1?2:0)?0:d<this.mid+(h<2?4:0)?1:2,b=this.bucket(k,n);if(!b){this.dirty=true;b=this.bucket(k,n=1)}if(b.want.size>=b.max)b=this.bucket(k,n=n<2?n+1:2);if(b.want.size<b.max){b.want.add(s);s.lod=n;if(n<2&&carEye.shade)this.bucket(k,'s').want.add(s)}}
+    for(const b of this.b.values()){const it=b.items,put=(s,i)=>{it[i]=s;b.at.set(s,i);E.set(s.pitch,-s.h,-s.roll);this._q.setFromEuler(E);this._m.compose(this._v.set(s.x,s.y,s.z),this._q,this._s);C.set(s.color);for(const m of b.list)m.setMatrixAt(i,this._m);b.ic?.setXYZW(i,C.r,C.g,C.b,s.q);ch=true};let ch=false;const free=[];
       for(let i=0;i<it.length;i++){const s=it[i];if(!b.want.has(s)){b.at.delete(s);free.push(i)}else if(s.fresh){s.fresh=false;put(s,i)}}
       for(const s of b.want)if(!b.at.has(s))put(s,free.length?free.shift():it.length);
       while(free.length){const i=free.pop();if(i===it.length-1){it.pop();ch=true;continue}const s=it.pop();put(s,i)}
-      for(const m of b.list){m.count=it.length;m.visible=it.length>0;if(ch)m.instanceMatrix.needsUpdate=true}if(ch)b.ic.needsUpdate=true}}
+      for(const m of b.list){m.count=it.length;m.visible=it.length>0;if(ch)m.instanceMatrix.needsUpdate=true}if(ch&&b.ic)b.ic.needsUpdate=true}}
   update(p,dt,speed=0){
     if(this.g&&this.ctx.camera){carEye.pos.copy(this.ctx.camera.position);carEye.on=true}
     this._c-=dt;const R=Math.min(74,27+speed*1.25);if(this._c>0&&!this.dirty)return;this._c=speed>8?.1:.2;const nt=this.ctx.night>.5;if(nt!==this._nt){this._nt=nt;this.dirty=true}
@@ -93,6 +96,9 @@ export class CurbCars{
   }
   release(v){const s=v.slot;if(!s||v.free&&this.g)return;v.free=true;s.gone=true;v.mesh.visible=true;this.dirty=true} // it moved, burned or was taken: the drawn copy goes away
 }
+// paint and parts of the far version in one piece
+const solids=new Map();
+function solid(k,g){if(!solids.has(k)){const a=g.parts.paint,b=g.parts.misc,j=(n)=>{const x=a.attributes[n],y=b.attributes[n],o=new x.array.constructor(x.array.length+y.array.length);o.set(x.array);o.set(y.array,x.array.length);return new THREE.BufferAttribute(o,x.itemSize,x.normalized)},f=new THREE.BufferGeometry(),c=a.attributes.position.count;f.setAttribute('position',j('position'));f.setAttribute('normal',j('normal'));f.setIndex([...a.index.array,...Array.from(b.index.array,i=>i+c)]);f.computeBoundingSphere();solids.set(k,f)}return solids.get(k)}
 // the detailed car with its wheels on, as one set of parts; null while its file is on the way
 const wholes=new Map();
 function whole(k){if(wholes.has(k))return wholes.get(k);const g=carGeo(k,0);if(!g)return null;const D=g.D,l=[[g.parts.misc,0,0,0]];g.wheels?.forEach((w,i)=>{for(const s of D.two?[0]:[0,1])for(const p of[w.spin,w.hub])if(p?.[s])l.push([p[s],D.two?0:(s?.5:-.5)*(i&&D.trackR||D.track),D.R,(i?.5:-.5)*D.wb])});

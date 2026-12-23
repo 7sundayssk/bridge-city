@@ -38,17 +38,23 @@ const specs=new Map();
 export function carSpec(type){let s=specs.get(type);if(!s){const D=carGeo(type,1).D,[x,y,z]=D.seat;s={length:D.len,width:D.wid,height:D.hgt,wheelbase:D.wb,track:D.track,wheelRadius:D.R,seat:{x:-x,y,z:-z},doorL:{x:-D.wid/2-.42,z:-z}};if(D.ride)s.ride=D.ride;specs.set(type,s)}return s}
 
 // Where the eye is. curb.js keeps it current; until then every car shows full detail.
-export const carEye={pos:new THREE.Vector3(),on:false};
+export const carEye={pos:new THREE.Vector3(),on:false,shade:false};
+// Layer that only the sun's shadow cameras see: the simple body stands in for the detailed one there.
+export const SHADE=2;
 const NEAR=20,view=new THREE.Vector3(),still={value:0};let count=0;
 const pool=(()=>{let g;return()=>{if(!g){g=new THREE.PlaneGeometry(1,1,1,1).rotateX(-Math.PI/2)}return g}})();
 function fan(D){const g=new THREE.BufferGeometry(),P=[],Uv=[],I=[],zf=-D.len/2+.15,zr=D.len/2-.1;const quad=(z0,w0,z1,w1,v0,v1)=>{const n=8;for(let i=0;i<=n;i++){const b=P.length/3,t=i/n;for(const u of[0,1]){P.push((u-.5)*(w0+(w1-w0)*t),.045+(i?.02*t:0),z0+(z1-z0)*t);Uv.push(u,v0+(v1-v0)*t)}if(i<n)I.push(b,b+2,b+1,b+1,b+2,b+3,b,b+1,b+2,b+1,b+3,b+2)}};
   quad(zf,D.wid*1.1,zf-15,8.5,0,.819);quad(zr,D.wid*.95,zr+3.4,3.4,.821,1);g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(Uv,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(P.map((_,i)=>i%3===1?1:0),3));g.setIndex(I);return g}
 const fans=new Map();
 
+// the same skin pulled 25 mm inwards, so it never shades the detailed body standing around it
+const insets=new Map();export function inset(g){let q=insets.get(g);if(!q){const P=g.attributes.position.array.slice(),N=g.attributes.normal,n=N.itemSize,a=N.array;for(let i=0;i<P.length/3;i++)for(let k=0;k<3;k++)P[i*3+k]-=a[i*n+k]/32767*.025;q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(P,3));q.setIndex(g.index);q.boundingSphere=g.boundingSphere;insets.set(g,q)}return q}
+let _shade;export const shadeMat=()=>_shade||=new THREE.MeshBasicNodeMaterial();
+
 class Car extends THREE.Group{
   constructor(type,color,low,opts){
     super();this.name=type;const S=carSpec(type),D=carGeo(type,1).D;let seed=opts.seed??(++count*.6180339887)%1;const c=new THREE.Color(D.fixed??color??0x903832);
-    const vs=this.vs={a:new THREE.Vector4(c.r,c.g,c.b,seed),b:new THREE.Vector4(opts.dirt??.25+.75*((seed*7.31)%1)**2,0,0,0),c:new THREE.Vector4(),d:new THREE.Vector4(),e:wheelInfo(D)};
+    const vs=this.vs={a:new THREE.Vector4(c.r,c.g,c.b,seed),b:new THREE.Vector4(opts.dirt??.25+.75*((seed*7.31)%1)**2,0,0,0),c:new THREE.Vector4(0,0,0,0),d:new THREE.Vector4(0,0,0,0),e:wheelInfo(D)};
     this.D=D;this.low=low;this.shadows=opts.shadows!==false;this.near=null;this.far=null;this.bodyColor=c.clone();this.at=new THREE.Vector3(1e9,0,0);this.hot=0;this.head=false;this.brk=false;
     const wheels=[];if(!low)for(let i=0;i<4;i++){const n=new THREE.Group();n.position.set(D.two?0:(i%2?.5:-.5)*(i>1?D.trackR||S.track:S.track),S.wheelRadius,(i<2?-.5:.5)*S.wheelbase);wheels.push(n)}
     const me=this;this.userData={spec:S,type,low,wheels,frontWheels:wheels.slice(0,2),slide:!!D.sled,vs,
@@ -64,7 +70,8 @@ class Car extends THREE.Group{
   detail(g){
     const n=this.near=new THREE.Group(),t=this.name;this.mesh(g.parts.paint,carPaint(t),n);this.mesh(g.parts.misc,miscMat(),n);const gl=this.mesh(g.parts.glass,glassMat(),n,false);if(gl)gl.renderOrder=2;
     this.hubs=[];if(g.wheels)this.userData.wheels.forEach((w,i)=>{const q=g.wheels[i<2?0:1];if(!q||this.D.two&&i%2)return;const s=i%2;this.mesh(q.spin?.[s],miscMat(),w);const h=this.mesh(q.hub?.[s],miscMat(),w);if(h)this.hubs.push([w,h]);n.add(w)});
-    if(g.driver){this.person=this.mesh(g.driver,miscMat(),n);this.person.visible=false}this.add(n)}
+    if(g.driver){this.person=this.mesh(g.driver,miscMat(),n);this.person.visible=false}
+    if(carEye.shade&&this.shadows){n.traverse(o=>{if(o!==this.person)o.castShadow=false});const s=carGeo(t,1).parts;for(const k of['paint','misc'])this.mesh(inset(s[k]),shadeMat(),n).layers.set(SHADE)}this.add(n)}
   simple(){const f=this.far=new THREE.Group(),g=carGeo(this.name,1);this.mesh(g.parts.paint,carPaint(this.name,{far:true}),f);this.mesh(g.parts.misc,miscMat({wheels:true}),f);if(g.driver){this.person1=this.mesh(g.driver,miscMat(),f);this.person1.visible=false}this.add(f)}
   lights(){const run=this.head||this.hot>0||this.rider?.visible?1:0,c=this.vs.c;c.set(this.head?1:0,this.head?.8:run*.7,this.head?.8:run*.14,this.brk&&(run||this.head)?1:0);if(this.vs.b.z>.72)c.multiplyScalar(.25);
     if(this.head&&!this.wash&&!this.D.noWash){const k=this.name;if(!fans.has(k))fans.set(k,fan(this.D));this.wash=this.mesh(fans.get(k),poolMat(),this,false);this.wash.receiveShadow=false;this.wash.renderOrder=1}if(this.wash)this.wash.visible=this.head}

@@ -40,3 +40,11 @@ _p=os.path.join(T,'ref/spec/citypark_e.json')
 if os.path.exists(_p):
     _s=open(_p).read();_n=_re.sub(r',\s*"bg":\s*"none"','',_s)
     if _n!=_s:open(_p,'w').write(_n);print('ok sign background none removed')
+import shutil as _sh
+_sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'river.js'),os.path.join(T,'src/world/river.js'))
+cut('src/world/sky.js',"const m=new THREE.ShaderMaterial({uniforms:this.u,fog:true","#include <fog_fragment>\n}`});","const m=this.mat=riverMaterial(sky,wn);",'river as a node material',"import {riverMaterial} from './river.js';")
+cut('src/world/sky.js',"  update(t){this.u.uT.value=t}","\n","  update(t){this.mat.tick(t)}\n",'river clock')
+_p=os.path.join(T,'src/g2/cars/geo.js');_s=open(_p).read();_a="export const V = (x, y, z) => new THREE.Vector3(x, y, z);"
+if 'V.sub' not in _s and 'V.sub(' in open(os.path.join(T,'src/g2/cars/body.js')).read():
+    if _a in _s:open(_p,'w').write(_s.replace(_a,_a+"\nV.sub = (a, b) => a.map((v, i) => v - b[i]); V.cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; V.norm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };",1));print('ok car vector helpers')
+    else:print('DOES NOT FIT cars/geo.js V helpers')
