@@ -1,0 +1,20 @@
+{
+"seven":{"cam":"-197,419,-224,411,1.9,3.6,62","ref":"secondave_s-dominion-building-escape-manor","what":"Seven Sundays, 249 2nd Ave S, from across the street"},
+"seven-near":{"cam":"-209,414,-224,412,1.65,2.2,60","ref":"own/s019_1","what":"Seven Sundays shop front, close"},
+"second-s":{"cam":"-213,436,-187,346,1.7,4,60","ref":"secondave_s-royal-bank-243-closeup","what":"2nd Ave S looking north from mid block"},
+"second-20th":{"cam":"-219,474,-196,398,1.7,5,58","ref":"secondave_s-cibc-corner","what":"2nd Ave S from 20th St looking north"},
+"second-21st":{"cam":"-160,300,-188,342,1.7,5,62","ref":"secondave_s-congress-petvalu","what":"2nd Ave and 21st St corner"},
+"clubhouse":{"cam":"-44,333,-78,357,1.8,7,72","ref":"third_21st-avenue-building-corner-clubhouse","what":"Clubhouse corner, Avenue Building, 3rd Ave and 21st St"},
+"third-21st":{"cam":"-84,333,-40,362,1.8,6,66","ref":"third_21st-intersection-from-nw","what":"3rd and 21st intersection from the north-west"},
+"twentyfirst":{"cam":"-30,356,171,414,1.8,16,45","ref":"spadina_s-bess-front-elevation-from-21st","what":"21st St looking east to the Bessborough"},
+"bess":{"cam":"150,452,190,405,1.8,20,70","ref":"spadina_s-bess-SW-corner-from-S","what":"Bessborough from Spadina"},
+"park-bandshell":{"cam":"215,560,300,500,1.7,4,60","ref":"spadina_s-park-20th-boulevard-elms-lamp-bandshell","what":"Kiwanis Park, Vimy bandshell and elms"},
+"spadina-n":{"cam":"560,20,700,-130,1.7,5,58","ref":"spadina_n-24th-looking-W","what":"Spadina Cres at 24th"},
+"kinsmen":{"cam":"760,-330,860,-470,1.8,6,58","ref":"spadina_n-wonderhub-approach-from-S","what":"Wonderhub and Kinsmen Park"},
+"citypark-6th":{"cam":"569,-960,569,-1040,1.7,4,60","ref":"citypark_e-6th-600blk-looking-N","what":"6th Ave N, 600 block, elms"},
+"citypark-7th":{"cam":"674,-1130,690,-1170,1.7,4,66","ref":"citypark_e-6th-714-716-E-summer-porches","what":"City Park character houses"},
+"second-n":{"cam":"-68,-20,-35,-160,1.7,5,60","ref":"","what":"2nd Ave N from 23rd"},
+"midtown":{"cam":"-205,295,-300,270,1.8,9,62","ref":"","what":"21st St looking west to Midtown"},
+"river":{"cam":"420,700,250,480,2,14,50","ref":"spadina_s-bess-river-elevation-garden","what":"Bessborough and downtown from the river side"},
+"skyline":{"cam":"640,900,100,380,60,20,45","ref":"spadina_s-sat-overview-20th-22nd","what":"Downtown from above the river"}
+}
