@@ -1,0 +1,11 @@
+// node tools/bake-spec.mjs : every building entry in ref/spec/*.json -> data/spec.json (what src/g2/arch/index.js imports). Safe to run as often as you like.
+// A photographed entry (seen:true) is never replaced by a guess; of two photographed ones the fuller stays and the other only fills its gaps.
+import {readdirSync,readFileSync,writeFileSync} from 'fs';
+const D=new URL('../ref/spec/',import.meta.url),out={},from={},bad=[];const isId=k=>/^[wrn]\d{4,}$/.test(k);
+const fill=(a,b)=>{for(const k in b){if(a[k]===undefined||a[k]===null)a[k]=b[k];else if(typeof a[k]==='object'&&!Array.isArray(a[k])&&typeof b[k]==='object'&&!Array.isArray(b[k])&&b[k])fill(a[k],b[k])}return a};
+const walk=(o,f,d=0)=>{if(!o||typeof o!=='object'||d>3)return;if(Array.isArray(o)){for(const e of o)if(e&&isId(e.id||''))take(e.id,e,f);else walk(e,f,d+1);return}for(const k in o){const id=k.split(/[ :#]/)[0];if(isId(id)&&o[k]&&typeof o[k]==='object')take(id,o[k],f);else if(typeof o[k]==='object')walk(o[k],f,d+1)}};
+const round=v=>typeof v==='number'?Math.round(v*1000)/1000:Array.isArray(v)?v.map(round):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([k,q])=>q!==null&&!(k==='notes'||k==='addr'||k==='src'||k==='source'||k==='photo'||k==='photos')&&!(Array.isArray(q)&&!q.length&&k!=='signs')&&!(q===''&&k!=='street')).map(([k,q])=>[k,round(q)])):v;
+function take(id,e,f){if(!e.wall&&!e.faces&&!e.roof&&!e.height&&!e.signs)return;e=structuredClone(e);delete e.id;const p=out[id];if(!p){out[id]=e;from[id]=f;return}const full=q=>(q.seen?1e6:0)+(q.faces?.length?1e5:0)+JSON.stringify(q).length;const[a,b]=full(e)>full(p)?[e,p]:[p,e];if(a===e)from[id]=f;out[id]=fill(a,b)}
+for(const f of readdirSync(D).filter(f=>f.endsWith('.json')).sort()){if(/streetkit|stores_inside|bridges_river/.test(f))continue;try{walk(JSON.parse(readFileSync(new URL(f,D),'utf8')),f)}catch(e){bad.push(f+': '+e.message)}}
+const o={};for(const k of Object.keys(out).sort())o[k]=round(out[k]);const j=JSON.stringify(o);writeFileSync(new URL('../data/spec.json',import.meta.url),j);
+const n=Object.values(o),c={};for(const k in from)c[from[k]]=(c[from[k]]||0)+1;console.log(n.length,'buildings,',n.filter(e=>e.seen).length,'photographed,',(j.length/1024|0)+' kB',JSON.stringify(c));for(const b of bad)console.log('BAD FILE',b);
