@@ -23,6 +23,7 @@ import {Rivals,localLink} from './game/rivals.js';
 import {Duel} from './game/duel.js';
 import {showMenu} from './game/menu.js';
 import {Home} from './game/home.js'; // HOUSE
+import {Meewasin} from './game/meewasin.js';
 import {Shop} from './game/shop.js';
 import {PadNav} from './game/pad-nav.js';
 import {buildBoutique} from './world/boutique.js';
@@ -84,6 +85,7 @@ async function boot(){
   ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.shop=new Shop(ctx);ctx.padNav=new PadNav(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);ctx.rivals=new Rivals(ctx);ctx.duel=new Duel(ctx);if(Q.get('lobby')==='local')localLink(ctx.rivals);else ctx.rivals.borrow(ctx.net);
   ctx.ramps=new Ramps(ctx);/* RAMPS */ctx.school=new School(ctx);ctx.critters=new Critters(ctx);ctx.quests=new Quests(ctx); // BECKETT'S LIST
   ctx.home=new Home(ctx); // HOUSE
+  ctx.meewasin=new Meewasin(ctx);
   const head=new THREE.SpotLight(0xfff0d2,0,70,.52,.55,1.1);head.target.position.set(0,0,-20);scene.add(head,head.target);
   await step('Painting your block',96);settle(ctx.player.pos.x,ctx.player.pos.z);
   // --- events
@@ -102,12 +104,13 @@ async function boot(){
     const live=!ctx.paused&&!ctx.menuOpen;
     ctx.input.update(dt);ctx.padNav.update(dt);ctx.net.before(dt);
     if(ctx.home.inside){ctx.home.tick(now,forced);ctx.net.after(dt);ctx.audio.update(dt);return} // HOUSE
+    if(ctx.meewasin.inside){ctx.net.after(dt);return}
     if(live){
       ctx.time+=dt;world.time=ctx.time;acc+=dt;if(acc>1){setHour(ctx.net.hour??ctx.hour+acc/75);acc=0}
       const v=ctx.player.vehicle;if(v)world.breakVel=v.vel;
       ctx.player.update(dt);rocket.tick(dt);ctx.traffic.update(dt);
       if(ctx.truck!==ctx.player.vehicle&&!ctx.traffic.cars?.includes?.(ctx.truck)&&!ctx.traffic.parked?.includes?.(ctx.truck)&&Math.abs(ctx.truck.speed)>.02)ctx.truck.step(dt,{throttle:0,steer:0,handbrake:true});
-      ctx.peds.update(dt);ctx.critters.update(dt);ctx.quests.update(dt);ctx.school.update(dt);ctx.police.update(dt);if(!ctx.net.quest.q)ctx.missions.update(dt);ctx.home.update(dt)/* HOUSE */;ctx.skid.update(dt);ctx.followCam.update(dt);ctx.duel.update(dt);
+      ctx.peds.update(dt);ctx.critters.update(dt);ctx.quests.update(dt);ctx.school.update(dt);ctx.police.update(dt);if(!ctx.net.quest.q)ctx.missions.update(dt);ctx.home.update(dt)/* HOUSE */;ctx.meewasin.update();ctx.skid.update(dt);ctx.followCam.update(dt);ctx.duel.update(dt);
     }else if(ctx.menuOpen){ctx.time+=dt*.6;world.time=ctx.time;cine.t+=dt;ctx.traffic.update(dt);ctx.peds.update(dt);
       for(const q of ctx.peds.list){const o=q.char?.group||q.low?.group;if(o&&ctx.creating&&Math.hypot(q.pos.x-ctx.player.pos.x,q.pos.z-ctx.player.pos.z)<6)o.visible=false}
       if(ctx.creating){const p=ctx.player,h=p.heading;const a=h-.2+Math.sin(cine.t*.25)*.2;const w=innerWidth>innerHeight*1.1;const D=2.55;camera.fov=42;camera.updateProjectionMatrix();const cx=p.pos.x+Math.sin(a)*D,cz=p.pos.z-Math.cos(a)*D;camera.position.lerp(lookAt.set(cx,p.pos.y+1.35,cz),1-Math.exp(-dt*5));const rx=Math.cos(a),rz=Math.sin(a);const o=w?-.55:0;lookAt.set(p.pos.x+rx*o,p.pos.y+(w?.98:.72),p.pos.z+rz*o);camera.lookAt(lookAt);p.anim.update(dt,{mode:'foot',speed:0,vy:0,grounded:true,turn:0})}

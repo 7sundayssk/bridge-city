@@ -9,6 +9,7 @@ An original open-world browser game on the real street map of Saskatoon: downtow
 - Map checks: `node tools/drive.mjs x,z x,z ...` drives the real route on autopilot and lists crashes and bumps, `node tools/lanes.mjs` scans every lane for obstacles, `node tools/east.mjs` tests the cab, traffic and walkers in the new area, `node tools/turns.mjs "Road" x0 z0 x1 z1` lists a road's cross streets.
 - Walk-in store at Seven Sundays: `src/world/store.js` (room, furniture, where each key works). Check: `node tools/store.mjs`.
 - Controller in the store: `src/game/pad-nav.js` (stick or D-pad moves, A picks, B leaves; Y opens). Check: `node tools/shop-pad.mjs`.
+- Meewasin X at Kinsmen Park (the washroom and canteen building): `src/game/meewasin.js` is the door, `data/meewasin-x.html` is the finished games page, copied to `out/` by the build and shown over the city. Check: `node tools/meewasin.mjs`.
 - The Shop (B at the till inside): `src/game/shop.js`, prices at the top. Purchases save on the device under `bridge.city.shop.1`. Checks: `node tools/shop.mjs`, `node tools/shop-touch.mjs`, and `node tools/shop-online.mjs` with the lobby server running.
 - Useful address options: `?auto` skips the menu, `?hour=22`, `?season=winter`, `?q=low|medium|high`
 - Code: `src/world` (map, buildings, landmarks), `src/vehicles`, `src/people`, `src/game` (jobs, police, HUD, audio). Rules every part follows: `docs/CONTRACT.md`

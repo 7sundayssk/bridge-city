@@ -1,0 +1,24 @@
+// The Meewasin X door at Kinsmen Park: node tools/meewasin.mjs [season] [hour] [WxH]. Walks in with real keys, starts an event, comes back. BASE=url tests a running server.
+import {chromium} from 'playwright-core';import http from 'http';import {readFileSync,mkdirSync} from 'fs';
+const [season='summer',hour='15',size='1280x720']=process.argv.slice(2),[width,height]=size.split('x').map(Number),tag=`shots/mx-${season}-${hour}-${size}`;mkdirSync('shots',{recursive:true});
+const srv=http.createServer((q,s)=>{const f=q.url.startsWith('/meewasin-x')?'out/meewasin-x.html':'out/index.html';s.setHeader('content-type','text/html');s.end(readFileSync(f))});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const base=process.env.BASE||`http://127.0.0.1:${srv.address().port}`,phone=width<900;
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--enable-unsafe-webgpu','--mute-audio']});
+const kill=setTimeout(()=>{console.log('GAVE UP');process.exit(3)},110000);let bad=0;const ok=(n,v)=>{console.log(v?'pass':'FAIL',n);if(!v)bad++};
+const c=await b.newContext({viewport:{width,height},hasTouch:phone,isMobile:phone});await c.addInitScript(()=>{navigator.getGamepads=()=>[]});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto(`${base}/?auto&season=${season}&hour=${hour}&q=${phone?'low':'medium'}`);await p.waitForFunction('window.__game?.ready',null,{timeout:60000});
+await p.evaluate(()=>{const g=__game;g.player.respawn(726.5,-461);g.player.heading=0;g.settle(726.5,-461);g.followCam.started=false});await p.waitForTimeout(1200);await p.screenshot({path:tag+'-1door.png'});
+await p.keyboard.down('KeyW');await p.waitForFunction('__game.missions.prompt?.includes("Meewasin")',null,{timeout:9000}).catch(()=>{});await p.waitForTimeout(250);await p.keyboard.up('KeyW');await p.waitForTimeout(400);
+ok('prompt at the door',await p.evaluate(()=>/Meewasin/.test(__game.missions.prompt||'')));await p.screenshot({path:tag+'-2prompt.png'});
+const enter=async()=>{await p.keyboard.press('KeyG');await p.waitForSelector('iframe',{timeout:20000})};
+await enter();await p.waitForTimeout(500);const early=p.locator('button',{hasText:'Back to Bridge City'}).first();ok('way out while loading',await early.isVisible());await early.click();await p.waitForSelector('iframe',{state:'detached',timeout:5000});await p.waitForTimeout(700);ok('left while loading',await p.evaluate(()=>!__game.meewasin.inside&&!__game.menuOpen));
+await enter();const t=Date.now();const f=await(await p.$('iframe')).contentFrame();await p.waitForFunction(()=>__game.meewasin.back?.hidden,null,{timeout:60000});console.log('games ready in',((Date.now()-t)/1000).toFixed(1)+'s',f.url().split('?')[1]);await p.waitForTimeout(900);await p.screenshot({path:tag+'-3menu.png'});
+ok('season carried over',await f.evaluate(s=>document.querySelector('.mx').dataset.season===s,season));
+const n0=await p.evaluate(()=>__game.time);
+if(phone)await f.locator('.play').tap();else await p.keyboard.press('Enter');await p.waitForTimeout(2500);ok('an event starts',await f.evaluate(()=>document.querySelector('.menu').hidden));await p.screenshot({path:tag+'-4event.png'});
+ok('city stands still',await p.evaluate(t=>__game.time===t,n0));
+await p.keyboard.press('Escape',{delay:90});await p.waitForTimeout(500);await f.locator('.pau .bt',{hasText:'Quit to menu'}).click({timeout:6000});await p.waitForTimeout(900);
+if(phone)await f.locator('.bk').tap();else await p.keyboard.press('Escape');await p.waitForSelector('iframe',{state:'detached',timeout:6000});await p.waitForTimeout(900);
+const z0=await p.evaluate(()=>__game.player.pos.z);await p.keyboard.down('KeyW');await p.waitForTimeout(900);await p.keyboard.up('KeyW');
+const s=await p.evaluate(()=>({z:__game.player.pos.z,inside:__game.meewasin.inside,menu:__game.menuOpen,hud:!__game.hud.root.hidden,fps:Math.round(__game.fps)}));ok('back in the city and walking',!s.inside&&!s.menu&&s.hud&&s.z>z0+1);console.log(JSON.stringify(s));await p.screenshot({path:tag+'-5back.png'});
+ok('no errors',!errs.length);for(const e of new Set(errs))console.log('  ',e.slice(0,300));await b.close();srv.close();clearTimeout(kill);process.exit(bad?1:0);
