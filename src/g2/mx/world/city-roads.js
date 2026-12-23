@@ -1,0 +1,32 @@
+// Roads, curbs, windrows, paths, driveways, all draped on the terrain.
+import * as THREE from 'three/webgpu';import {Geo,Chunks} from './city-geo.js';import {L} from './city-tex.js';import {seedOf} from './city-plan.js';import {noise2} from '../core/math.js';
+export class RoadGeo{constructor(){this.P=[];this.N=[];this.U=[];this.R=[];this.I=[];this.n=0}
+  build(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(this.U,2));g.setAttribute('rd',new THREE.Float32BufferAttribute(this.R,4));g.setIndex(this.I);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g}}
+// resample a polyline: Catmull-smoothed corners, even step
+export function resample(p,step){const n=p.length/2,out=[];const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));const T=cum[n-1];if(T<.5)return out;const k=Math.max(1,Math.round(T/step));let j=0;for(let i=0;i<=k;i++){const s=T*i/k;while(j<n-2&&cum[j+1]<s)j++;const t=(s-cum[j])/((cum[j+1]-cum[j])||1);out.push([p[j*2]+(p[j*2+2]-p[j*2])*t,p[j*2+1]+(p[j*2+3]-p[j*2+1])*t,s])}
+  for(let it=0;it<2;it++)for(let i=1;i<out.length-1;i++){const a=out[i-1],b=out[i],c=out[i+1];b[0]=b[0]*.5+(a[0]+c[0])*.25;b[1]=b[1]*.5+(a[1]+c[1])*.25}
+  for(let i=0;i<out.length;i++){const a=out[Math.max(0,i-1)],b=out[Math.min(out.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;out[i][3]=(b[0]-a[0])/l;out[i][4]=(b[1]-a[1])/l}return out}
+export function ribbon(C,all,hw,cross,kind,seed,base,lift,prof){const N=Math.ceil(300/Math.max(1,(all[1]?all[1][2]-all[0][2]:1)));for(let a=0;a<all.length-1;a+=N)strip(C,all.slice(a,a+N+1),hw,cross,kind,seed,base,lift,prof)}
+function strip(C,pts,hw,cross,kind,seed,base,lift,prof){const mid=pts[pts.length>>1],R=C.at(mid[0],mid[1]),b=R.n;for(const p of pts)for(const c of cross){const a=c*hw,x=p[0]-p[4]*a,z=p[1]+p[3]*a;R.P.push(x,base(x,z)+lift+(prof?prof(a,p[2]):0),z);R.U.push(a,p[2]);R.R.push(hw/20,kind/16,seed,1);R.n++}const m=cross.length;for(let i=0;i<pts.length-1;i++)for(let j=0;j<m-1;j++){const q=b+i*m+j;R.I.push(q,q+m+1,q+m,q,q+1,q+m+1)}}
+export function buildRoads(ctx,pl,near,base,drives){
+  const W=ctx.season==='winter',park=ctx.world.park,A=new Chunks(640,()=>new RoadGeo()),B=new Chunks(9000,()=>new RoadGeo()),EC=new Chunks(480);let E=null;const hero=r=>r.n==='Whiteswan Drive';
+  // Whiteswan pieces joined into one spline
+  const wp=[];for(const r of park.roads)if(hero(r))for(let i=0;i<r.p.length;i+=2)if(!wp.length||Math.hypot(r.p[i]-wp[wp.length-2],r.p[i+1]-wp[wp.length-1])>.5)wp.push(r.p[i],r.p[i+1]);
+  const heroPts=resample(wp,2);const heroHW=6;
+  const seq=[-1,-.97,-.86,-.72,-.58,-.44,-.3,-.15,0,.15,.3,.44,.58,.72,.86,.97,1];
+  const rut=a=>{const l=Math.abs(Math.abs(a)-heroHW*.36);return W?(.05-.045*Math.exp(-Math.pow((l-.82)/.3,2))+.03*Math.max(0,Math.abs(a)-4.4)):(.07-.0022*a*a)};
+  ribbon(A,heroPts,heroHW,W?seq:[-1,-.6,-.2,.2,.6,1],1,.37,base,.10,rut);
+  park.roads.forEach((r,i)=>{if(hero(r))return;const c=r.p,mx=c[0],mz=c[1],nr=near(mx,mz)<330||near(c[c.length-2],c[c.length-1])<330;const pts=resample(c,nr?8:16);if(!pts.length)return;const hw=r.w/2;ribbon(nr?A:B,pts,hw,nr?[-1,-.4,.4,1]:[-1,0,1],0,((i*.37)%1),base,.06+(i%5)*.006,a=>.05*(1-(a/hw)**2))});
+  for(const p of park.paths){const nr=near(p.p[0],p.p[1])<360;if(!nr&&p.w<2.5)continue;const k=p.w>=2.5?2:p.w>1.6?3:4;const pts=resample(p.p,k===2?(nr?3:9):nr?4:8);if(!pts.length)continue;let run=[];const end=()=>{if(run.length>1)ribbon(nr?A:B,run,p.w/2,nr?[-1.12,-1,0,1,1.12]:[-1,0,1],k,.5,base,k===2?.07:.05,a=>Math.abs(a)>p.w/2+.01?-.16:k===2?.03*(1-(a/(p.w/2))**2):0);run=[]};for(const q of pts)if((pl.at(q[0],q[1])|pl.at(q[0]+q[3]*1.8,q[1]+q[4]*1.8)|pl.at(q[0]-q[3]*1.8,q[1]-q[4]*1.8))&2)end();else run.push(q);end()}
+  // driveways: garage door to street edge
+  for(const d of drives){if(d.tier>1)continue;const a=d.w.p(d.s,0,.05),n=d.w.n;const nr=pl.near(a[0]+n[0]*4,a[2]+n[2]*4);if(!nr)continue;let D=0;while(D<26&&!(pl.at(a[0]+n[0]*D,a[2]+n[2]*D)&2))D+=.5;if(D>=26||D<2)continue;d.len=D;const pts=[];const k=Math.ceil(D/1.6)+1;for(let i=0;i<=k;i++){const s=D*i/k+(i===k?.4:0);pts.push([a[0]+n[0]*s,a[2]+n[2]*s,s,n[0],n[2]])}const y0=d.y0;ribbon(A,pts,d.wd/2,[-1,-.5,0,.5,1],5,.2,(x,z)=>base(x,z),.055,(q,s)=>{return Math.max(0,(1-s/3))*Math.max(0,y0-base(a[0],a[2]))})}
+  const drv=new Set();for(const d of drives)if(d.len){const n=d.w.n,a=d.w.p(d.s,0,.05);for(let s=-d.wd/2-.6;s<=d.wd/2+.6;s+=1)for(let e=-2.5;e<2.5;e+=1)drv.add(Math.round((a[0]+n[0]*(d.len+e)+d.w.rx*s)/1.5)+','+Math.round((a[2]+n[2]*(d.len+e)+d.w.rz*s)/1.5))}
+  const isDrv=(x,z)=>drv.has(Math.round(x/1.5)+','+Math.round(z/1.5));
+  // curbs, and in winter ploughed windrows
+  const edge=(pts,hw,isHero,own)=>{for(const sd of[-1,1]){let run=[];const flush=()=>{if(run.length>2){const m=run;const md=m[m.length>>1];E=EC.at(md[0],md[1]);const seg=(prof,lay,col,uvk)=>{E.m(lay,col,0,1);E.sheet(prof.length,m.length,(i,j)=>{const p=m[j],q=prof[i](p,j,m.length);const a=(hw+q[0])*sd,x=p[0]-p[4]*a,z=p[1]+p[3]*a;const y=base(x,z)+q[1];return[x,y,z,(x+y*.7)*uvk,(z+y*.5)*uvk]})};
+        E.gy=-99;if(!W||isHero){E.gy=-99;const lo=p=>p.drv?.03:.17;seg([p=>[-.03,.0],p=>[-.02,.105],p=>[.02,lo(p)+.06],p=>[.17,lo(p)+.07],p=>[.2,-.05]],L.concrete,[.78,.77,.74],.12)}
+        if(W){const f=(p,j,n)=>{const e=Math.min(1,Math.min(j,n-1-j)/2.2);const h=(isHero?.5:.34)*(.55+.9*noise2(p[2]*.23+own*7,sd*5+3))*e*(p.drv?.12:1);p.h=h;p.w=.55+h*1.25;return p};m.forEach((p,j)=>f(p,j,m.length));const nz=(p,k)=>1+.35*(noise2(p[2]*1.1+own,k*3.3+sd)-.5)*2;const S=[[0,0],[.1,.42],[.27,.82],[.46,1],[.66,.86],[.86,.4],[1.08,0]];const prof=S.map(([u,v],k)=>p=>[-.75+u*p.w*2.2*nz(p,k*.3)+(isHero?(noise2(p[2]*1.7+k*5.1,own+sd)-.5)*.16:0),v*p.h*nz(p,k+9)+(isHero&&k&&k<6?(noise2(p[2]*2.1+k*3.7,own*3+sd)-.35)*.16*Math.min(1,p.h*3):0)+(k===0||k===6?-.06:.04)]);seg(prof,L.snow,isHero?[.86,.87,.9]:[.93,.94,.97],.25)}}run=[]};
+      for(const p of pts){const a=(hw+1.15)*sd,x=p[0]-p[4]*a,z=p[1]+p[3]*a,a2=(hw+2.1)*sd,x2=p[0]-p[4]*a2,z2=p[1]+p[3]*a2;if((pl.at(x,z)&2)||(pl.at(x2,z2)&2)){flush();continue}const q=p.slice();q.drv=isDrv(x,z);if(run.length>220){flush()}run.push(q)}flush()}};
+  edge(resample(wp,W?1.4:3),heroHW,true,1);park.roads.forEach((r,i)=>{if(hero(r))return;const c=r.p,m=Math.floor(c.length/4)*2;if(near(c[0],c[1])<170||near(c[m],c[m+1])<140)edge(resample(c,W?3.2:6),r.w/2,false,i)});
+  return {A,B,E:EC,heroPts,heroHW};
+}

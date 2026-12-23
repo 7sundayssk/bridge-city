@@ -1,0 +1,45 @@
+// Everything man-made around the real Meewasin Park.
+import * as THREE from 'three/webgpu';
+import {attribute,uv,vec3,vec4,float,mix,smoothstep,fract,sin,time,positionLocal,positionGeometry,cameraPosition,normalize,cross,length,mx_noise_float,vec2,instanceIndex,instancedBufferAttribute} from 'three/tsl';
+import {cityMaterials} from './city-mat.js';import {plan} from './city-plan.js';import {buildHouses} from './city-houses.js';import {buildRoads} from './city-roads.js';import {buildProps,buildSigns} from './city-props.js';import {buildFar} from './city-far.js';import {rng} from '../core/math.js';
+export function buildCity(ctx){
+  const t0=performance.now(),W=ctx.season==='winter',park=ctx.world.park,group=new THREE.Group();group.name='city';// same triangles as the core terrain (4 m inside, 12 m outside) so nothing sinks or floats
+  const grids=[[-420,560,-760,760,4],[-1190,1390,-1464,1584,12]].map(([a,b,c,d,s])=>({a,b,c,d,s,n:Math.round((b-a)/s)+1,m:Math.round((d-c)/s)+1,h:null}));for(const g of grids){g.h=new Float32Array(g.n*g.m);for(let j=0,k=0;j<g.m;j++)for(let i=0;i<g.n;i++)g.h[k++]=ctx.world.base(g.a+i*g.s,g.c+j*g.s)}
+  const base=(x,z)=>{const n=grids[0],g=x>n.a+2&&x<n.b-2&&z>n.c+2&&z<n.d-2?n:grids[1];let u=(x-g.a)/g.s,v=(z-g.c)/g.s;u=u<0?0:u>g.n-1.001?g.n-1.001:u;v=v<0?0:v>g.m-1.001?g.m-1.001:v;const i=u|0,j=v|0,k=j*g.n+i,H=g.h;u-=i;v-=j;return u+v<1?H[k]+(H[k+1]-H[k])*u+(H[k+g.n]-H[k])*v:H[k+g.n+1]+(H[k+g.n]-H[k+g.n+1])*(1-u)+(H[k+1]-H[k+g.n+1])*(1-v)};
+  const M=cityMaterials(ctx),pl=plan(park);if(ctx.scene.fog||ctx.scene.fogNode)M.hazeOn.value=0;
+  const near=(x,z)=>Math.hypot(Math.max(-300-x,0,x-450),Math.max(-700-z,0,z-700));
+  // distance to Whiteswan decides who gets full detail
+  const ws=park.roads.filter(r=>r.n==='Whiteswan Drive').flatMap(r=>{const o=[];for(let i=0;i<r.p.length;i+=2)o.push([r.p[i],r.p[i+1]]);return o});
+  const dW=(x,z)=>{let b=1e9;for(let i=0;i<ws.length-1;i++){const a=ws[i],c=ws[i+1],dx=c[0]-a[0],dz=c[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));b=Math.min(b,Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return b};
+  const q=ctx.quality??2,tierOf=(x,z)=>{const d=near(x,z);if(q>0&&d<190&&dW(x,z)<58)return 0;return d<(q>1?230:140)&&dW(x,z)<(q>1?165:110)?1:2};
+  const H=buildHouses(ctx,pl,tierOf,base);
+  const ranged=[],CAST={proxy:300,posts:100},VIS={detail:170,edge:300};const mesh=(g,m,cast,k)=>{const recv=true;if(!g.v&&!g.n)return;const o=new THREE.Mesh(g.build(),m);o.castShadow=cast;o.receiveShadow=recv;o.userData={k,cast:cast?CAST[k]:0,vis:VIS[k]};if(cast||VIS[k])ranged.push(o);group.add(o);return o};
+  H.chunks.forEach((c,t)=>{for(const g of c.m.values())mesh(g,M.city,false,'tier'+t)});
+  const xm=new THREE.MeshBasicNodeMaterial({side:THREE.DoubleSide,colorWrite:false,depthWrite:false});for(const g of H.proxy.m.values())mesh(g,xm,true,'proxy');
+  const R=buildRoads(ctx,pl,near,base,H.drives);for(const g of R.A.m.values())mesh(g,M.road,false,'roadA');for(const g of R.B.m.values())mesh(g,M.road,false,'roadB');
+  const S=buildSigns(ctx,M,base,R,pl);group.add(S.signs);mesh(S.posts,M.city,true,'posts');for(const g of R.E.m.values())mesh(g,M.city,false,'edge');for(const g of H.detail.m.values())mesh(g,M.city,false,'detail');
+  const P=buildProps(ctx,M,pl,near,base,R,H.drives);group.add(P.group);
+  const F=buildFar(ctx,M,base,{x0:-1186,z0:-1460,x1:1386,z1:1580});group.add(F.group);
+  // traffic over the bridge
+  const N=26,r=rng(5),tr=[],cars=[];const BS=new THREE.Vector3(-245,18,1750);for(const k of['suvLo','pickupLo']){const m=P.mesh(k,N/2,false);for(let i=0;i<N/2;i++)m.geometry.attributes.icol.array.set([...[[.75,.76,.78],[.05,.05,.06],[.4,.03,.03],[.1,.16,.3]][i%4],0],i*4);m.boundingSphere.set(BS,460);cars.push(m)}
+  for(let i=0;i<N;i++){const d=i%2?1:-1;tr.push({m:cars[i>>1&1],i:i>>2<<1|(i&1),d,o:d*-(5+(r()<.5?0:4.2)+1.6),s:r()*1100,v:19+r()*6})}{let c=[0,0];for(const t of tr){const k=cars.indexOf(t.m);t.i=c[k]++%(N/2)}}
+  const glow=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.55,1),new THREE.MeshBasicNodeMaterial(),N),gc=new Float32Array(N*3);for(let i=0;i<N;i++)gc.set(tr[i].d>0?[9,7.6,5.4]:[7,.35,.2],i*3);glow.geometry.setAttribute('gc',new THREE.InstancedBufferAttribute(gc,3));glow.material.colorNode=attribute('gc','vec3');glow.boundingSphere=new THREE.Sphere(BS,460);group.add(glow);
+  // furnace vapour
+  let puffs=null;if(W&&q>0){const V=H.vents.filter(v=>near(v[0],v[2])<300);const n=5,cnt=V.length*n,g=new THREE.InstancedBufferGeometry(),pg=new THREE.PlaneGeometry(1,1);g.index=pg.index;g.setAttribute('position',pg.attributes.position);g.setAttribute('uv',pg.attributes.uv);const a=new Float32Array(cnt*4),b=new Float32Array(cnt*2);V.forEach((v,i)=>{for(let k=0;k<n;k++){a.set([v[0],v[1],v[2],v[3]],(i*n+k)*4);b.set([k/n+((i*.618)%1)/n,(i*.37)%1],(i*n+k)*2)}});g.setAttribute('va',new THREE.InstancedBufferAttribute(a,4));g.setAttribute('vb',new THREE.InstancedBufferAttribute(b,2));g.instanceCount=cnt;
+    const m=new THREE.MeshBasicNodeMaterial({transparent:true,depthWrite:false});const va=attribute('va','vec4'),vb=attribute('vb','vec2'),t=fract(time.mul(.11).add(vb.x)),sz=t.mul(2.6).add(.35).mul(va.w);const c=va.xyz.add(vec3(t.mul(t).mul(3.4).add(sin(t.mul(9).add(vb.y.mul(6))).mul(.25)),t.pow(.7).mul(5.2),t.mul(t).mul(2.2)).mul(va.w));const f=normalize(cameraPosition.sub(c)),rt=normalize(cross(vec3(0,1,0),f)),up=cross(f,rt);m.positionNode=c.add(rt.mul(positionGeometry.x.mul(sz))).add(up.mul(positionGeometry.y.mul(sz)));
+    const d=length(uv().sub(.5)).mul(2),nz=mx_noise_float(vec3(uv().mul(2.6),t.mul(2).add(vb.y.mul(40)))).mul(.5).add(.5);m.colorNode=mix(vec3(.62,.68,.78),vec3(1.05,.95,.85),uv().x.mul(.6).add(uv().y.mul(.4)));m.opacityNode=smoothstep(1,.15,d.add(nz.mul(.5)).sub(.1)).mul(smoothstep(0,.06,t)).mul(t.oneMinus().pow(1.4)).mul(.42);puffs=new THREE.Mesh(g,m);puffs.frustumCulled=false;group.add(puffs)}
+  const mx=new THREE.Matrix4(),qn=new THREE.Quaternion(),q2=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),ps=new THREE.Vector3(),sc=new THREE.Vector3(1.15,1.15,1.15),one=new THREE.Vector3(1,1,1),br=F.bridge;qn.setFromAxisAngle(Y,br.yaw);q2.setFromAxisAngle(Y,br.yaw+Math.PI);const ax=br.p(0,0,0),dx=br.p(1,0,0),ox=br.p(0,1,0);
+  // event courses replace the ground: sink roads, curbs and furniture that would poke through them
+  const soft=[];group.traverse(o=>{if(o.isMesh&&['roadA','edge','posts'].includes(o.userData.k)){const p=o.geometry.attributes.position;soft.push({o,p,y:Float32Array.from({length:p.count},(_,i)=>p.array[i*3+1])})}});
+  let seen=[];const fitKey=()=>{const c=ctx.world.courses;if(c.length===seen.length){let i=0;while(i<c.length&&c[i]===seen[i])i++;if(i===c.length)return false}return true};
+  const covered=(x,z)=>{for(const c of seen){const r=c.bounds;if(x<r[0]||x>r[1]||z<r[2]||z>r[3])continue;const g=ctx.world.ground(x,z),y=c.height(x,z,g);if(y!==null&&y!==undefined&&Math.abs(y-g)>.04)return y}return null};
+  const refit=()=>{seen=ctx.world.courses.slice();for(const{o,p,y}of soft){const a=p.array,b=o.geometry.boundingBox;let hit=false;for(const c of seen){const r=c.bounds;if(r[1]>b.min.x&&r[0]<b.max.x&&r[3]>b.min.z&&r[2]<b.max.z)hit=true}if(!hit&&!o.userData.sunk)continue;o.userData.sunk=hit;for(let i=0;i<y.length;i++){const h=hit?covered(a[i*3],a[i*3+2]):null;a[i*3+1]=h===null?y[i]:Math.min(y[i],h)-1.4}p.needsUpdate=true}P.mask(covered)};
+  const update=(dt,cam)=>{if(cam){if(ctx.world.courses&&fitKey())refit();P.update(cam);for(const o of ranged){const d=o.geometry.boundingBox.distanceToPoint(cam);if(o.userData.cast)o.castShadow=d<o.userData.cast;if(o.userData.vis)o.visible=d<o.userData.vis}}const L=br.len+240;for(let i=0;i<N;i++){const t=tr[i];t.s+=t.v*dt*t.d;if(t.s>L)t.s-=L;else if(t.s<0)t.s+=L;const s=t.s-120,y=br.y(s);ps.set(ax[0]+(dx[0]-ax[0])*s+(ox[0]-ax[0])*t.o,y+.05,ax[2]+(dx[2]-ax[2])*s+(ox[2]-ax[2])*t.o);t.m.setMatrixAt(t.i,mx.compose(ps,t.d>0?qn:q2,sc));ps.y+=.9;ps.x+=(dx[0]-ax[0])*3*t.d;ps.z+=(dx[2]-ax[2])*3*t.d;glow.setMatrixAt(i,mx.compose(ps,qn,one))}cars[0].instanceMatrix.needsUpdate=cars[1].instanceMatrix.needsUpdate=glow.instanceMatrix.needsUpdate=true};update(0,ctx.camera.position);
+  group.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh){o.matrixAutoUpdate=false;o.updateMatrix()}});
+  const free=()=>group.traverse(o=>{if(o.isMesh)o.geometry.dispose()});group.addEventListener('removed',free);
+  let tris=0,calls=0;group.traverse(o=>{if(o.isMesh){calls++;tris+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:o.geometry.isInstancedBufferGeometry?o.geometry.instanceCount:1)}});
+  const by={};group.traverse(o=>{if(o.isMesh){const n=o.userData.k||(o.isInstancedMesh?'inst':'?');by[n]=(by[n]||0)+Math.round((o.geometry.index?o.geometry.index.count:0)/3*(o.isInstancedMesh?o.count:o.geometry.isInstancedBufferGeometry?o.geometry.instanceCount:1))}});for(const k in P.lists)by['#'+k]=P.lists[k].length;
+  const stats={by,tris:Math.round(tris),calls,ms:Math.round(performance.now()-t0),houses:H.count};
+  return {group,update,stats,haze:M.hazeCol,hazeOn:M.hazeOn,occupied:pl.at,
+    dispose:free};
+}

@@ -1,0 +1,12 @@
+// node tools/view.mjs <js entry that default-exports async (ctx)=>void | null> <outPrefix> [shots json] [W H]
+// Bundles entry with esbuild into a studio page. In entry: export default async ({THREE,scene,camera,renderer,season,quality,addUpdate})=>{...; return [{pos:[x,y,z],look:[x,y,z],fov?,t?}]}  <- one screenshot per returned view
+import {slot} from './slot.mjs';import {build} from 'esbuild';import {chromium} from 'playwright-core';import http from 'http';import {readFileSync} from 'fs';import path from 'path';
+const [entry,out,opt='{}',W=1280,H=720]=process.argv.slice(2);const O=JSON.parse(opt);
+const r=await build({stdin:{contents:`import setup from ${JSON.stringify(path.resolve(entry))};import {studio} from './tools/studio.js';studio(setup,${JSON.stringify(O)}).catch(e=>{console.error('FATAL '+(e.stack||e));window.__err=1})`,resolveDir:process.cwd()},bundle:true,format:'esm',write:false,target:'es2022',loader:{'.json':'json'},logLevel:'error'});
+const js=r.outputFiles[0].text;const srv=http.createServer((q,s)=>{if(q.url==='/a.js'){s.setHeader('content-type','text/javascript');s.end(js)}else{s.setHeader('content-type','text/html');s.end('<body style="margin:0;background:#000"><canvas id=c style="width:100vw;height:100vh;display:block"></canvas><script type=module src=/a.js></script>')}});
+await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+await slot();const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--enable-unsafe-webgpu','--mute-audio']});
+const p=await b.newPage({viewport:{width:+W,height:+H}});await p.addInitScript(()=>{navigator.getGamepads=()=>[]});const errs=new Map();p.on('console',m=>{if(['error','warning'].includes(m.type())){const t=m.text().slice(0,600);errs.set(t,(errs.get(t)||0)+1)}else if(m.text().startsWith('LOG'))console.log(m.text())});p.on('pageerror',e=>errs.set('PAGEERR '+(e.stack||e).slice(0,700),1));
+await p.goto(`http://127.0.0.1:${srv.address().port}/`);await p.waitForFunction('window.__views||window.__err',null,{timeout:90000}).catch(()=>console.log('TIMEOUT'));
+const n=await p.evaluate('window.__views?window.__views.length:0');for(let i=0;i<n;i++){const st=await p.evaluate(i=>window.__show(i),i);await p.screenshot({path:`shots/${out}-${i}.jpg`,type:'jpeg',quality:85});console.log(`shots/${out}-${i}.jpg`,JSON.stringify(st))}
+for(const[k,v]of errs)console.log('ERR x'+v,k);await b.close();srv.close();
