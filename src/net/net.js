@@ -48,7 +48,7 @@ export class Net {
     if(ws) {try {if(ws.readyState===1) ws.send('{"t":"leave"}');ws.close()} catch {}}
     if(!this.on) return
     this.on=false;this.unride();for(const r of this.players.values()) r.dispose()
-    this.players.clear();this.quest.set(null);this.board=[];this.prompt='';this.ctx.player.emote=null;this.ui.close()
+    this.players.clear();this.quest.set(null);this.board=[];this.prompt='';this.ctx.player.emote=null;this.ui.close();this.ctx.home.hang.lobby(null)
   }
   add(p) {
     this.players.get(p.id)?.dispose()
@@ -62,10 +62,10 @@ export class Net {
         const first=!m.back
         for(const q of this.players.values()) q.dispose()
         this.players.clear();this.on=true;this.tries=0;this.id=m.id;this.slot=m.slot;this.me=m.name;this.color=COLORS[m.slot];this.lobby=m.lobby;this.done=m.done;this.board=m.board
-        this.offset=m.now-performance.now();this.sent='';this.sentLook=JSON.stringify(cleanLook(this.ctx.player.look))
+        this.offset=m.now-performance.now();this.sent='';this.pins=[];this.sentLook=JSON.stringify(cleanLook(this.ctx.player.look))
         for(const p of m.players) this.add(p)
         if(first) this.arrive()
-        const s=this.settle;this.settle=null;s?.yes(m);this.ui.open(first)
+        const s=this.settle;this.settle=null;s?.yes(m);this.ui.open(first);this.ctx.home.hang.lobby(this)
         break
       }
       case 'join':this.add(m.p);this.ui.system(m.p.name+' joined');break
@@ -78,8 +78,10 @@ export class Net {
         break
       case 'pong':this.ping=performance.now()-m.n;break
       case 'look':r?.setLook(m.look);break
-      case 'chat':if(!this.muted.has(m.id)) this.ui.chat(m.id,m.id===this.id?this.me:r?.name??'?',m.text);break
-      case 'note':this.ui.system(m.text);break
+      case 'in':if(r) r.room=m.p;break
+      case 'pins':this.pins=m.pins;this.ctx.home.hang.drawBoard();break
+      case 'chat':if(!this.muted.has(m.id)) this.ctx.home.hang.heard(m.id,m.text),this.ui.chat(m.id,m.id===this.id?this.me:r?.name??'?',m.text);break
+      case 'note':this.ui.system(m.text);if(this.ctx.home.inside) this.ctx.home.hang.note(m.text);break
       case 'emote':if(r&&!this.muted.has(m.id)) r.emote={e:m.e,t:0};break
       case 'pvp':this.ctx.rivals.heard(m);break
       case 'helped':if(this.ctx.revive()) this.ui.toast((r??this.players.get(m.by))?.name+' helped you up','Back on your feet');break
@@ -113,7 +115,7 @@ export class Net {
   // ---- abilities
   near(range,test) {
     const p=this.ctx.player.pos;let best=null,d=range
-    for(const r of this.players.values()) {const at=test(r);if(!at||r.away) continue;const k=Math.hypot(at.x-p.x,at.z-p.z);if(k<d&&Math.abs(at.y-p.y)<2.8) {best=r;d=k}}
+    for(const r of this.players.values()) {const at=test(r);if(!at||r.away||r.room) continue;const k=Math.hypot(at.x-p.x,at.z-p.z);if(k<d&&Math.abs(at.y-p.y)<2.8) {best=r;d=k}}
     return best
   }
   downed() {return this.near(2.8,r=>r.mode==='ragdoll'&&r.pos)}
@@ -187,6 +189,6 @@ export class Net {
       const d=this.downed(),r=d?null:this.rideable()
       if(d) this.prompt='E  —  Help '+d.name+' up';else if(r) this.prompt='E  —  Ride with '+r.name
     }
-    this.quest.update(dt);this.ui.update(dt)
+    this.ctx.home.hang.crowd(this);this.quest.update(dt);this.ui.update(dt)
   }
 }

@@ -1,5 +1,5 @@
 // Used by both sides: the game (src/net) and the lobby server (online).
-export const VERSION = 2, MAX_PLAYERS = 16, CHAT_MAX = 140, NAME_MAX = 20
+export const VERSION = 2, MAX_PLAYERS = 16, CHAT_MAX = 140, NOTE_MAX = 180, NAME_MAX = 20
 export const LOBBIES = [['broadway','Broadway'],['riversdale','Riversdale'],['nutana','Nutana'],['sutherland','Sutherland'],['city-park','City Park'],['caswell','Caswell']]
 export const EMOTES = ['wave','dance','cheer','clap','point','shrug']
 export const MODES = ['foot','drive','sit','swim','ragdoll','punch','handsup','phone','ride','hurt']
@@ -39,6 +39,9 @@ export function cleanState(s) {
     Array.isArray(c) && c.length === 13 && CARS.includes(c[0]) ? [c[0], hex(c[1], '#7d1f1c'), ...at(c, 2), n2(c[5], -1e3, 1e3), n2(c[6], -1.6, 1.6), n2(c[7], -1.6, 1.6), n2(c[8], -1, 1), n2(c[9], -90, 90), c[10] ? 1 : 0, num(c[11], 0, 9, 0) | 0, num(c[12], 0, 1e6, 0) | 0] : 0,
     Array.isArray(r) && r.length === 2 && Number.isInteger(r[0]) ? [r[0], num(r[1], 0, 2, 0) | 0] : 0]
 }
+
+// Where someone is inside the house, in house metres: [x,y,z,yaw,sitting]. Anything else means outside.
+export const cleanIndoors = a => Array.isArray(a) && a.length === 5 && a.every(Number.isFinite) ? [n2(a[0], -20, 30), n2(a[1], -3, 4), n2(a[2], -32, 20), n2(a[3], -4, 4), a[4] ? 1 : 0] : null
 
 // The whole city shares one clock: a day lasts 30 minutes.
 export const cityHour = ms => ms / 75000 % 24

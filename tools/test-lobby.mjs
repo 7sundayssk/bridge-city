@@ -78,4 +78,16 @@ test('leaving mid-quest: host moves on, too few ends it', () => {
   a.say({ t: 'q', a: 'start', id: 'bandshell' }); const id = a.last('quest').q.id; b.say({ t: 'q', a: 'join', id }); c.say({ t: 'q', a: 'join', id }); a.say({ t: 'q', a: 'go' })
   a.say({ t: 'q', a: 'leave' }); assert.equal(b.last('quest').q.host, b.last('hi').id); b.say({ t: 'leave' }); assert.match(c.last('quest').why, /enough/)
 })
+test('the house: who is inside travels, bad places do not, newcomers see it', () => {
+  const r = new Room({ now }), a = join(r, 'Ana'), b = join(r, 'Ben'); a.say({ t: 'in', p: [1, .55, -9, 0, 1] }); assert.deepEqual(b.last('in').p, [1, .55, -9, 0, 1])
+  const c = join(r, 'Cy'); assert.deepEqual(c.last('hi').players.find(p => p.name === 'Ana').in, [1, .55, -9, 0, 1])
+  a.say({ t: 'in', p: [1, 2, '<b>', 0, 1] }); assert.equal(b.last('in').p, null)
+})
+test('the board: shared, cleaned, own notes only, ten each', () => {
+  const r = new Room({ now }), a = join(r, 'Ana'), b = join(r, 'Ben'); a.say({ t: 'pin', text: 'call 306 555 0199  or\nwww.x.com' }); const n = b.last('pins').pins[0]
+  assert.equal(n.name, 'Ana'); assert.ok(!/306|www/.test(n.text)); assert.equal(n.key, undefined)
+  a.say({ t: 'pin', text: 'too soon' }); assert.equal(b.last('pins').pins.length, 1); b.say({ t: 'unpin', i: n.i }); assert.equal(b.last('pins').pins.length, 1)
+  const c = join(r, 'Cy'); assert.equal(c.last('pins').pins.length, 1); a.say({ t: 'unpin', i: n.i }); assert.equal(b.last('pins').pins.length, 0)
+  for (let i = 0; i < 12; i++) { run(r, 5100); a.say({ t: 'pin', text: 'note ' + i }) } assert.deepEqual([b.last('pins').pins.length, b.last('pins').pins[0].text], [10, 'note 2'])
+})
 console.log(ok + ' passed')

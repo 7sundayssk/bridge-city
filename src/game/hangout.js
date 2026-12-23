@@ -2,6 +2,7 @@
 // Position, pose and the last few chat lines travel in room presence (the one thing everyone admitted may send). The board is one db document per person.
 import * as THREE from 'three';
 import {cityPlayers,safeLook} from './lobby.js';
+import {cleanLook} from '../../shared/online.js';
 import {createCharacter,DEFAULT_LOOK} from '../people/character.js';
 import {Animator} from '../people/anim.js';
 const CHAT=160,NOTE=180,KEEP=6,MINE=10,BOARD='bridge.city.board.1';
@@ -69,6 +70,16 @@ export class Hangout{
     this.drawBoard()
   }
   alone(){this.off=true;this.who();this.note('It’s just you in here for now. Look around, have a seat, or leave a note on the board. Chat with your lobby out on the street.')}
+  // The online lobby (src/net/net.js) carries the house too: who is inside, the lobby's chat, and a wall that lasts as long as the lobby.
+  lobby(net){
+    if(net===this.net&&!net)return;const was=this.net;this.net=net;this.off=!net;this.sent='';this.boardErr='';this.seenAt=0;
+    this.room=net?{presence:async q=>net.send({t:'in',p:q.p})}:null;
+    if(!net){this.peers([]);this.note('You left the lobby. It’s just you in here now.')}else if(!was)this.note('Everyone in '+net.lobby+' can read what you say here. The board is shared too.');
+    this.push();this.drawBoard()}
+  crowd(net){const now=performance.now();if(now-(this.seenAt||0)<(this.home.inside?100:1000))return;this.seenAt=now;
+    this.peers([...net.players.values()].filter(r=>!r.away).map(r=>({peer:r.id,kind:'viewer',presence:{n:r.name,l:cleanLook(r.char.look),p:r.room}})))}
+  heard(id,text){const p=this.people.get(id),m=clean(text,CHAT);if(id===this.net.id)return this.add({mine:true,t:Date.now(),m});
+    this.add({peer:id,nick:p?.nick??this.net.nameOf(id),t:Date.now(),m});if(p){p.line=m;p.lineT=performance.now();this.tag(p)}}
   local(){let l=[];try{l=JSON.parse(localStorage.getItem(BOARD))||[]}catch{}this.mine=Array.isArray(l)?l:[]}
   async resolve(){const ids=[...new Set([...this.posts.keys(),...[...this.people.values()].map(p=>p.by).filter(Boolean),...(this.uid?[this.uid]:[])])];if(!this.user||!ids.length)return;const p=await this.user.profiles(ids);let ch=false;for(const id of ids){const n=clean(p[id]?.name,28);if(n&&this.names[id]!==n){this.names[id]=n;ch=true}}if(ch){this.who();this.drawBoard();this.drawLog();for(const q of this.people.values())this.tag(q)}}
   look(l){return safeLook(l)}
@@ -103,23 +114,23 @@ export class Hangout{
   push(){const r=this.room;if(!r)return;const h=this.home.inside&&this.house,l=this.ctx.player.look||{},look={};for(const k of LOOK)look[k]=l[k];
     const patch={n:clean(l.name,24),l:look,s:this.said,p:h?[h.me.x,h.me.y,h.me.z,Math.atan2(Math.sin(h.me.yaw),Math.cos(h.me.yaw))].map(v=>+v.toFixed(2)).concat(h.sitting?1:0):null};
     const key=JSON.stringify(patch);if(key===this.sent)return;this.sent=key;r.presence(patch).catch(()=>{this.sent=''})}
-  say(text){const m=clean(text,CHAT);if(!m)return false;if(Date.now()-this.lastSay<700)return false;this.lastSay=Date.now();
+  say(text){const m=clean(text,CHAT);if(!m)return false;if(Date.now()-this.lastSay<700)return false;this.lastSay=Date.now();if(this.net){this.net.send({t:'chat',text:m});return true}
     this.said=[...this.said,{i:++this.n,t:Date.now(),m}].slice(-KEEP);while(bytes(this.said)>2600)this.said=this.said.slice(1);this.add({mine:true,t:Date.now(),m});this.push();return true}
   add(l){this.lines.push(l);this.lines.sort((a,b)=>a.t-b.t);if(this.lines.length>120)this.lines.splice(0,this.lines.length-120);this.drawLog()}
   note(m){this.lines.push({note:true,t:Date.now(),m});this.drawLog()}
   drawLog(){const el=this.$('.log'),end=el.scrollHeight-el.scrollTop-el.clientHeight<40;el.replaceChildren(...this.lines.map(l=>{const p=document.createElement('p');if(l.note){p.className='note';p.textContent=l.m;return p}if(l.mine)p.className='me';const b=document.createElement('b');b.textContent=(l.mine?'You':this.name(l))+'  ';p.append(b,l.m);return p}));if(end)el.scrollTop=el.scrollHeight}
   who(){const el=this.$('.who'),mk=(t,i)=>{const s=document.createElement('span');s.textContent=t;if(i)s.className='in';return s};const l=[...this.people.values()];el.replaceChildren(mk('You',true),...l.sort((a,b)=>b.in-a.in).map(p=>mk(this.name(p)+(p.in?'':' · out in the city'),p.in)))}
   // ---- the board
-  all(){const o=[];if(this.db)for(const[by,l]of this.posts)for(const p of l)o.push({...p,by,mine:by===this.uid});else for(const p of this.mine)o.push({i:String(p.i),t:p.t,m:clean(p.m,NOTE),mine:true});return o.sort((a,b)=>b.t-a.t)}
+  all(){const o=[];if(this.net){const off=this.net.offset+performance.now()-Date.now();for(const p of this.net.pins)if(!this.net.muted.has(p.by))o.push({i:p.i,t:p.t-off,m:clean(p.text,NOTE),nick:p.name,mine:p.by===this.net.id})}else if(this.db)for(const[by,l]of this.posts)for(const p of l)o.push({...p,by,mine:by===this.uid});else for(const p of this.mine)o.push({i:String(p.i),t:p.t,m:clean(p.m,NOTE),mine:true});return o.sort((a,b)=>b.t-a.t)}
   async save(by,list){if(!this.db){this.mine=list;try{localStorage.setItem(BOARD,JSON.stringify(list))}catch{}return}
     const d=this.db.doc('board/'+by);if(list.length)await d.set({posts:list});else await d.delete()}
-  async post(text){const m=clean(text,NOTE);if(!m||this.saving)return false;
+  async post(text){const m=clean(text,NOTE);if(!m||this.saving)return false;if(this.net){this.net.send({t:'pin',text:m});return true}
     if(this.db&&(!this.boardOK||!this.uid)){this.boardErr=this.uid?'The board can’t be reached yet. Your note is still in the box.':'You can read the board. Posting needs a signed-in person invited to this page.';this.drawBoard();return false}
     this.saving=true;const old=this.db?this.posts.get(this.uid)||[]:this.mine;let ok=true;try{await this.save(this.uid,[...old,{i:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),m}].slice(-MINE));this.boardErr=''}catch(e){ok=false;this.boardErr=e?.code==='invalid_argument'?'You can read the board, but this page was shared with you as view only.':'That didn’t save. Try again in a moment.'}this.saving=false;this.drawBoard();return ok}
-  async remove(p){if(this.saving)return;this.saving=true;try{const old=this.db?this.posts.get(p.by)||[]:this.mine;await this.save(p.by,old.filter(q=>String(q.i)!==p.i))}catch{this.boardErr='That didn’t come down. Try again in a moment.'}this.saving=false;this.drawBoard()}
+  async remove(p){if(this.net)return this.net.send({t:'unpin',i:p.i});if(this.saving)return;this.saving=true;try{const old=this.db?this.posts.get(p.by)||[]:this.mine;await this.save(p.by,old.filter(q=>String(q.i)!==p.i))}catch{this.boardErr='That didn’t come down. Try again in a moment.'}this.saving=false;this.drawBoard()}
   drawBoard(){
-    const l=this.all(),who=p=>p.mine?'You':p.by&&this.names[p.by]||'Someone';
-    this.$('.state').textContent=this.boardErr||(this.db?'Notes stay up for everyone who can open this page. Each person keeps their last '+MINE+'.':'Notes here are saved on this device only.');
+    const l=this.all(),who=p=>p.mine?'You':p.by&&this.names[p.by]||p.nick||'Someone';
+    this.$('.state').textContent=this.boardErr||(this.net?'Your lobby shares this board. Notes come down when everyone has left.':this.db?'Notes stay up for everyone who can open this page. Each person keeps their last '+MINE+'.':'Notes here are saved on this device only.');
     this.$('.notes').replaceChildren(...l.slice(0,60).map((p,i)=>{const a=document.createElement('article');a.style.background=COLORS[p.t%5];const t=document.createElement('div');t.textContent=p.m;const f=document.createElement('footer'),s=document.createElement('span');s.textContent=who(p)+' · '+ago(p.t);f.append(s);if(p.mine||this.owner&&this.db){const b=document.createElement('button');b.textContent='Take down';b.onclick=()=>this.remove(p);f.append(b)}a.append(t,f);return a}));
     if(!this.house)return;const c=this.house.boardCanvas,g=c.getContext('2d'),W=c.width,H=c.height;g.fillStyle='#b98d5c';g.fillRect(0,0,W,H);for(let i=0;i<2600;i++){g.fillStyle=i%2?'#a77c4c':'#c79c6b';g.fillRect((i*7919)%W,(i*104729)%H,3,3)}
     g.textAlign='left';g.textBaseline='middle';g.fillStyle='#fff5de';g.fillRect(34,24,330,74);g.fillStyle='#2b2420';g.font='italic 800 44px Georgia,serif';g.fillText('The board',58,63);

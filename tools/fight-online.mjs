@@ -16,8 +16,8 @@ try {
   await A.keyboard.press('KeyK');await until(B,'!!__game.duel.offer');console.log('ok  K sends the challenge:',await B.evaluate('__game.duel.prompt'))
   await B.keyboard.press('KeyK');await until(A,"__game.duel.view?.state==='fight'");await until(B,"__game.duel.view?.state==='fight'")
   assert.equal(await A.evaluate('document.querySelector(".bc.net").hidden'),true);console.log('ok  both are in the ring, lobby panel is out of the way')
-  await A.keyboard.down('KeyD');await B.keyboard.down('KeyA');await W(900);await A.keyboard.up('KeyD');await B.keyboard.up('KeyA');for(let i=0;i<4;i++){await A.keyboard.press('KeyJ',{delay:50});await W(180)}await W(800)
-  const hp=p=>p.evaluate('__game.duel.view.f.map(a=>a.hp)'),ha=await hp(A),hb=await hp(B);assert.deepEqual(ha,hb);assert.ok(Math.min(...ha)<100);console.log('ok  both screens agree on the score',ha)
+  await A.keyboard.down('KeyD');await B.keyboard.down('KeyA');await W(900);await A.keyboard.up('KeyD');await B.keyboard.up('KeyA');for(let i=0;i<4;i++){await A.keyboard.press('KeyJ',{delay:50});await W(180)}
+  const hp=p=>p.evaluate('__game.duel.view.f.map(a=>a.hp)');let ha,hb,n=0;do{await W(400);[ha,hb]=await Promise.all([hp(A),hp(B)])}while((String(ha)!==String(hb)||Math.min(...ha)===100)&&++n<20);assert.deepEqual(ha,hb);assert.ok(Math.min(...ha)<100);console.log('ok  both screens agree on the score',ha)
   await A.screenshot({path:'shots/fight-online.jpg',type:'jpeg'})
   assert.ok(await A.evaluate('__game.net.on'));await A.evaluate('__game.duel.leave()');await until(B,'__game.duel.gone||!__game.duel.active');await B.evaluate('__game.duel.active&&__game.duel.leave()');await until(B,'!__game.duel.active')
   assert.equal(await B.evaluate('__game.net.players.size'),1);console.log('ok  leaving the fight puts both back in the same lobby')

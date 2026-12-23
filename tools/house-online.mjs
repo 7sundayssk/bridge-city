@@ -1,0 +1,20 @@
+// Two real players in the house through the real lobby server: see each other, sit, chat, share the board, leave. node tools/house-online.mjs
+import {chromium} from 'playwright-core';import assert from 'assert/strict'
+const U=process.env.URL??'http://127.0.0.1:8799',b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']}),errs=[]
+const player=async name=>{const c=await b.newContext({viewport:{width:960,height:540}}),p=await c.newPage();p.on('pageerror',e=>errs.push(name+' '+e.stack));await p.addInitScript(()=>{navigator.getGamepads=()=>[]});await p.goto(U+'/?auto&shot&q=low&hour=14&cars=few');await p.waitForFunction('window.__game?.ready',null,{timeout:60000});return p}
+const until=(p,f)=>p.waitForFunction(f,null,{timeout:20000,polling:50}),W=ms=>new Promise(r=>setTimeout(r,ms)),other='[...__game.net.players.values()][0]',guest='[...__game.home.hang.people.values()][0]'
+try {
+  const [A,B]=await Promise.all([player('Ana'),player('Ben')])
+  await A.evaluate(()=>__game.net.join({crew:'HVSE22'},'Ana').then(()=>1));await B.evaluate(()=>__game.net.join({crew:'HVSE22'},'Ben').then(()=>1))
+  await until(A,'__game.net.players.size===1');await until(B,'__game.net.players.size===1')
+  await A.evaluate('__game.home.enter().then(()=>1)');await until(B,`!!${other}.room`);await W(400);assert.equal(await B.evaluate(`${other}.char.group.visible`),false);console.log('ok  Ana goes in and is gone from the street')
+  await B.evaluate('__game.home.enter().then(()=>1)');await until(A,`${guest}?.in&&!!${guest}.char`);await until(B,`${guest}?.in&&!!${guest}.char`);console.log('ok  both are inside and drawn for each other')
+  assert.deepEqual(await A.evaluate(()=>[document.querySelector('.bc.net').hidden,document.querySelector('.hang .who').textContent.includes('Ben')]),[true,true])
+  await A.keyboard.press('KeyT');await A.keyboard.type('hello from the couch');await A.keyboard.press('Enter');await until(B,"document.querySelector('.hang .log').textContent.includes('Ana  hello from the couch')");await until(A,"document.querySelector('.hang .log').textContent.includes('You  hello from the couch')");console.log('ok  chat reaches the room once each:',await A.evaluate("document.querySelector('.hang .log').textContent.split('hello from the couch').length-1"))
+  await A.keyboard.press('Escape');await A.evaluate("__game.home.hang.post('Pizza at six')");await until(B,"document.querySelector('.hang .notes').textContent.includes('Pizza at six')");assert.equal(await B.evaluate("document.querySelectorAll('.hang .notes button').length"),0);assert.equal(await A.evaluate("document.querySelectorAll('.hang .notes button').length"),1);console.log('ok  the note is on both walls, only Ana can take it down')
+  await A.evaluate(()=>{const h=__game.home.house,s=h.SEATS[0];h.sit(s)});await until(B,`${guest}.sit===true`);console.log('ok  Ben sees Ana sit')
+  await B.evaluate(()=>{const h=__game.home.house,q=[...__game.home.hang.people.values()][0],[x,y,z]=q.to;h.me.x=x;h.me.z=z+2.2;h.me.y=y;h.me.yaw=0;h.me.pitch=-.1});await W(700);await B.screenshot({path:'shots/house-online.jpg',type:'jpeg'})
+  await A.evaluate(()=>{const n=__game.net.pins[0];__game.home.hang.remove(n)});await until(B,'__game.net.pins.length===0');console.log('ok  taking it down clears both')
+  await A.evaluate('__game.home.leave().then(()=>1)');await until(B,`${guest}.in===false`);await until(A,'!__game.menuOpen');await B.evaluate('__game.home.leave().then(()=>1)');await until(B,`${other}.char.group.visible`);console.log('ok  out again, back on the street together')
+  assert.deepEqual(errs,[]);console.log('HOUSE ONLINE PASS, no page errors')
+} catch(e) {console.log('FAIL',e.stack.split('\n').slice(0,6).join('\n'),errs.slice(0,3));process.exitCode=1} finally {await b.close()}

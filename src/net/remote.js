@@ -21,7 +21,7 @@ export function seatOn(group,mesh,seat,scale) {
 }
 export class Remote {
   constructor(ctx,p) {
-    this.ctx=ctx;this.id=p.id;this.slot=p.slot;this.name=p.name;this.done=p.done;this.away=p.away;this.color=COLORS[p.slot%COLORS.length]
+    this.ctx=ctx;this.id=p.id;this.slot=p.slot;this.name=p.name;this.done=p.done;this.away=p.away;this.room=p.in??null;this.color=COLORS[p.slot%COLORS.length]
     this.char=createCharacter({...p.look,name:p.name,faceImage:null});this.anim=new Animator(this.char);this.char.group.visible=false
     ctx.scene.add(this.char.group)
     this.buf=[];this.pos=new THREE.Vector3();this.heading=0;this.mode='foot';this.ride=null;this.car=null;this.emote=null
@@ -65,7 +65,7 @@ export class Remote {
   // Step 2, after the local player moved: seat or walk their character.
   show(dt,ridden,distance) {
     const g=this.char.group,p=this.pose
-    g.visible=!!this.buf.length&&!this.away&&distance<320
+    g.visible=!!this.buf.length&&!this.away&&!this.room&&distance<320
     if(!g.visible) return
     const car=this.mode==='sit'?ridden:this.driving?this.car:null
     if(car) {

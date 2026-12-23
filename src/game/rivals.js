@@ -28,7 +28,7 @@ export class Rivals {
     for(const q of l.players.values()){
       let p=this.peers.get(q.id)
       if(!p)this.peers.set(q.id,p={id:q.id,body:q,pos:q.pos,goal:q.pos,busy:false,get look(){return cleanLook({...q.char?.look,name:this.name})}})
-      p.name=cleanName(q.name);p.mode=q.mode;p.heading=q.heading;p.known=!q.away&&q.mode!=='sit'
+      p.name=cleanName(q.name);p.mode=q.mode;p.heading=q.heading;p.known=!q.away&&!q.room&&q.mode!=='sit'
     }
   }
   detach(){for(const id of [...this.peers.keys()])this.drop(id);this.link=null}

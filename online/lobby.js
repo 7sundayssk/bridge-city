@@ -1,26 +1,26 @@
 // One lobby: who is here, where they are, chat and co-op quests. No Cloudflare code in here, so it runs in a plain test.
 import { RegExpMatcher, TextCensor, asteriskCensorStrategy, englishDataset, englishRecommendedTransformers } from 'obscenity'
 import { pvp } from './pvp.js'
-import { VERSION, MAX_PLAYERS, CHAT_MAX, NAME_MAX, EMOTES, PLACES, QUESTS, cleanLook, cleanState, cleanText } from '../shared/online.js'
+import { VERSION, MAX_PLAYERS, CHAT_MAX, NOTE_MAX, NAME_MAX, EMOTES, PLACES, QUESTS, cleanIndoors, cleanLook, cleanState, cleanText } from '../shared/online.js'
 
-const GRACE = 15e3, SILENT = 60e3, IDLE = 15 * 60e3, FORMING = 30e3
+const GRACE = 15e3, SILENT = 60e3, IDLE = 15 * 60e3, FORMING = 30e3, NOTES = 10, BOARD = 60
 const matcher = new RegExpMatcher({ ...englishDataset.build(), ...englishRecommendedTransformers })
 const censor = new TextCensor().setStrategy(asteriskCensorStrategy())
 const rude = s => matcher.hasMatch(s)
 // Links, emails and phone numbers never go out. Strangers and kids share these lobbies.
 const PRIVATE = /(?:https?:\/\/|www\.)\S+|\S+@\S+\.\S+|\b[\w-]+\.(?:com|ca|net|org|gg|io|me|co|xyz|app|dev|link|tv)\b\S*|(?:\+?\d[\s().-]*){7,}/gi
-export const cleanChat = s => {
-  s = cleanText(s, CHAT_MAX).replace(PRIVATE, '***')
+export const cleanChat = (s, max = CHAT_MAX) => {
+  s = cleanText(s, max).replace(PRIVATE, '***')
   return censor.applyTo(s, matcher.getAllMatches(s))
 }
 const spot = k => ({ name: PLACES[k][0], x: PLACES[k][1], z: PLACES[k][2] })
 // mode numbers: 1 drive, 2 passenger, 8 riding a bike, quad or sled
-const wheels = p => p.s[4] === 1 || p.s[4] === 8, near = (p, s, foot = 11, car = 18) => p.s && Math.hypot(p.s[0] - s.x, p.s[2] - s.z) < (wheels(p) || p.s[4] === 2 ? car : foot)
+const own = p => p.key ?? p.id, wheels = p => p.s[4] === 1 || p.s[4] === 8, near = (p, s, foot = 11, car = 18) => p.s && Math.hypot(p.s[0] - s.x, p.s[2] - s.z) < (wheels(p) || p.s[4] === 2 ? car : foot)
 
 export class Room {
   constructor({ name = '', now = Date.now, rng = Math.random } = {}) {
     this.name = name; this.now = now; this.rng = rng
-    this.players = new Map(); this.quests = new Map(); this.waiting = new Set(); this.nextId = 1; this.nextQuest = 1; this.questTick = 0
+    this.players = new Map(); this.quests = new Map(); this.notes = []; this.waiting = new Set(); this.nextId = 1; this.nextQuest = 1; this.questTick = 0
   }
   get count() { let n = 0; for (const p of this.players.values()) if (p.conn) n++; return n }
   get empty() { return !this.players.size && !this.waiting.size }
@@ -50,6 +50,9 @@ export class Room {
     else if (m.t === 'look') { if (now - p.lookAt < 500) return; p.lookAt = now; p.look = this.look(m.look); this.all({ t: 'look', id: p.id, look: p.look }, p) }
     else if (m.t === 'chat') this.chat(p, m.text, now)
     else if (m.t === 'emote') { if (EMOTES.includes(m.e) && now - p.emoteAt > 400) { p.emoteAt = p.active = now; this.all({ t: 'emote', id: p.id, e: m.e }, p) } }
+    else if (m.t === 'in') { const at = cleanIndoors(m.p); if (at || p.in) { p.in = at; p.active = now; this.all({ t: 'in', id: p.id, p: at }, p) } }
+    else if (m.t === 'pin') this.pin(p, m.text, now)
+    else if (m.t === 'unpin') { const n = this.notes.length; this.notes = this.notes.filter(q => q.i !== m.i || q.key !== own(p)); if (this.notes.length !== n) this.pins() }
     else if (m.t === 'pvp') pvp(this, p, m, now)
     else if (m.t === 'help') {
       const q = this.players.get(m.id)
@@ -78,10 +81,11 @@ export class Room {
     }
     this.waiting.delete(conn); conn.player = p; p.conn = conn; p.seen = p.active = now; p.gone = 0; p.look = this.look(m.look)
     this.send(p, { t: 'hi', id: p.id, slot: p.slot, name: p.name, lobby: this.name, now, back, done: p.done, players: [...this.players.values()].filter(q => q !== p).map(q => this.card(q)), board: this.board(now) })
+    if (this.notes.length) this.pins(p)
     this.all({ t: back ? 'back' : 'join', p: this.card(p) }, p)
     if (p.quest) this.show(p.quest, true)
   }
-  card(p) { return { id: p.id, slot: p.slot, name: p.name, look: p.look, done: p.done, away: !p.conn, s: p.s } }
+  card(p) { return { id: p.id, slot: p.slot, name: p.name, look: p.look, done: p.done, away: !p.conn, s: p.s, in: p.in ?? null } }
   disconnect(conn) {
     this.waiting.delete(conn)
     const p = conn.player
@@ -102,6 +106,20 @@ export class Room {
     p.words.push(now); p.active = now
     this.all({ t: 'chat', id: p.id, text })
   }
+
+  // The wall in the house. Notes live as long as the lobby: when the last player leaves, the wall is bare again.
+  pin(p, raw, now) {
+    const text = cleanChat(raw, NOTE_MAX)
+    if (!text) return
+    if (now - (p.pinAt ?? -1e9) < 5e3) return this.send(p, { t: 'note', text: 'One note at a time. Try again in a few seconds' })
+    p.pinAt = p.active = now
+    this.notes.push({ i: this.nextNote = (this.nextNote ?? 0) + 1, by: p.id, name: p.name, key: own(p), t: now, text })
+    const mine = this.notes.filter(q => q.key === own(p))
+    if (mine.length > NOTES) this.notes.splice(this.notes.indexOf(mine[0]), 1)
+    if (this.notes.length > BOARD) this.notes.shift()
+    this.pins()
+  }
+  pins(to) { const m = { t: 'pins', pins: this.notes.map(({ key, ...q }) => q) }; if (to) this.send(to, m); else this.all(m) }
 
   // ---- co-op quests
   board(now) { return [...this.quests.values()].map(q => ({ id: q.id, quest: q.def.id, name: q.def.name, host: q.host, crew: q.crew.map(p => p.id), open: this.open(q), left: q.phase === 'forming' ? Math.max(0, q.until - now) : 0 })) }
