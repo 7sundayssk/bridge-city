@@ -25,3 +25,9 @@ export class Air{
   // mean sky colour over the dome at one ladder place
   mean(n,sunEl){const c=[0,0,0],o=[0,0,0];let W=0;for(let j=0;j<12;j++)for(let i=0;i<12;i++){const e=(j+.5)/12*Math.PI/2,w=Math.cos(e)*Math.sin(e);this.at(e,(i+.5)/12*Math.PI,n,sunEl,o);W+=w;for(let q=0;q<3;q++)c[q]+=o[q]*w}return c.map(v=>v/W)}
 }
+// one block of tiling gradient noise, side N texels, C cycles: the clouds and northern lights read it instead of working noise out per pixel
+export function noiseBlock(N=64,C=6,seed=7){const G=[1,1,0,-1,1,0,1,-1,0,-1,-1,0,1,0,1,-1,0,1,1,0,-1,-1,0,-1,0,1,1,0,-1,1,0,1,-1,0,-1,-1],g=new Uint8Array(C*C*C);let s=seed;for(let i=0;i<g.length;i++){s=Math.imul(s,1103515245)+12345>>>0;g[i]=(s>>>16)%12*3}
+  const o=new Float32Array(N*N*N),I=[],F=[],W=[];for(let i=0;i<N;i++){const v=i/N*C,k=Math.floor(v),f=v-k;I.push(k);F.push(f);W.push(f*f*f*(f*(f*6-15)+10))}
+  const h=(x,y,z,a,b,c)=>{const k=g[((z%C)*C+y%C)*C+x%C];return G[k]*a+G[k+1]*b+G[k+2]*c};
+  for(let z=0,q=0;z<N;z++)for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=I[x],Y=I[y],Z=I[z],a=F[x],b=F[y],c=F[z],u=W[x],v=W[y],w=W[z],L=(p,q,t)=>p+(q-p)*t;o[q++]=.982*L(L(L(h(X,Y,Z,a,b,c),h(X+1,Y,Z,a-1,b,c),u),L(h(X,Y+1,Z,a,b-1,c),h(X+1,Y+1,Z,a-1,b-1,c),u),v),L(L(h(X,Y,Z+1,a,b,c-1),h(X+1,Y,Z+1,a-1,b,c-1),u),L(h(X,Y+1,Z+1,a,b-1,c-1),h(X+1,Y+1,Z+1,a-1,b-1,c-1),u),v),w)}
+  return o}
