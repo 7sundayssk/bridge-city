@@ -35,16 +35,16 @@ export function randomLook(rng=Math.random, season='summer') {
   const winter=season==='winter', body=pick('m f'), hairColor=pick('#241914 #573623 #17171a #b38650 #884129 #d6be92 #544737 #a39a90');
   return {...DEFAULT_LOOK, name:pick('Alex Sam Quinn Riley Charlie Taylor Blair Drew Jordan Jules Robin Avery'),
     height:(body==='m'?1.66:1.54)+rng()*.28, build:rng(), body,
-    skin:pick('#79442d #b67754 #e6b793 #f0c9ac #cc936a #59372b #a2684c #dda782'),
-    hairColor, hairStyle:pick(body==='m'?'fade messy short buzz bald bun long':'long bun messy short long fade'),
-    beard:body==='f'?'none':pick('none none stubble short full'), beardColor:hairColor,
+    skin:pick('#79442d #b67754 #e6b793 #eec2a2 #cc936a #59372b #a2684c #dda782 #e3ae88'),
+    hairColor, hairStyle:pick(body==='m'?'fade messy short buzz bald curls long short messy':'long bun messy ponytail long curls ponytail'), face:rng(),
+    beard:body==='f'?'none':pick('none none stubble short full moustache'), beardColor:hairColor,
     eyes:pick('#4c3328 #755331 #76919a #68856f'), glasses:pick('none none none none clear shades'),
-    top:winter?pick('parka parka parka jacket'):pick('hoodie jacket tee tee plaid jersey'),
+    top:winter?pick('parka parka parka jacket'):pick('hoodie crew jacket tee tee plaid jersey'),
     topColor:pick('#415650 #722737 #293c55 #c28b32 #b73829 #a3b3b2 #efddc8 #725f85 #447d95 #303038 #82786a'),
-    topText:'', bottom:pick(winter?'jeans cargo joggers':'jeans cargo jeans shorts joggers'),
+    topText:rng()<.14?'SEVEN SUNDAYS':'', bottom:pick(winter?'jeans cargo joggers':'jeans cargo jeans shorts joggers'),
     bottomColor:pick('#22334e #545965 #434439 #86745d #28333b #66819b'),
     shoes:winter?'boots':pick('sneakers sneakers boots'), shoeColor:pick('#ede3d1 #40342b #212126 #915738'),
-    hat:winter?pick('toque toque toque none'):pick('none none cap trucker none'), hatColor:pick('#24374a #bf4d32 #a68855 #372f32 #efe0c4')};
+    hat:winter?pick('toque toque toque none'):pick('none none none cap trucker backcap'), hatColor:pick('#24374a #bf4d32 #a68855 #372f32 #efe0c4')};
 }
 const clamp=THREE.MathUtils.clamp;
 export function createCharacter(look={}, {lod=0}={}) {

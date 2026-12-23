@@ -41,7 +41,7 @@ function paint(g,n,back,i){const leg=TILES.indexOf(n)>7,[w,y0,h]=leg?LEGR:TOPR,c
  g.save();g.beginPath();g.rect(cx,cy,tw,512);g.clip();g.lineCap='round';g.lineJoin='round';
  const path=P=>{g.beginPath();P.forEach((p,k)=>p.length>2?g.quadraticCurveTo(X(p[0]),Y(p[1]),X(p[2]),Y(p[3])):k?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])))};
  const col=(a,b,c)=>`rgb(${a},${b},${c})`,line=(P,mm,s,dash)=>{path(P);g.lineWidth=mm/1000*sx;g.strokeStyle=s;g.setLineDash(dash?dash.map(q=>q/1000*sx):[]);g.stroke();g.setLineDash([])};
- const seam=(P,mm=3)=>{line(P,mm*2.6,col(136,116,0));line(P,mm,col(96,84,0))},st=(P,d=0)=>line(P,1.9,col(150,122,128),[4.2,2.2]);
+ const seam=(P,mm=3)=>{line(P,mm*2.8,col(140,108,0));line(P,mm,col(84,70,0))},st=(P,d=0)=>line(P,2.3,col(160,124,150),[4.6,2.0]);
  const both=(P,f)=>{f(P);f(P.map(p=>p.map((v,k)=>k%2?v:-v)))},off=(P,dx,dy)=>P.map(p=>p.map((v,k)=>k%2?v+dy:v+dx));
  const blob=(x,y,rx,ry,s)=>{g.save();g.translate(X(x),Y(y));g.scale(rx*sx,ry*sy);const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,s);q.addColorStop(1,s.replace(/[\d.]+\)$/,'0)'));g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore()};
  const dot=(x,y,r,s)=>{g.beginPath();g.arc(X(x),Y(y),r/1000*sx,0,7);g.fillStyle=s;g.fill()},btn=(x,y,r=5.5,m=255)=>{dot(x,y,r+1.6,col(100,78,0));dot(x,y,r,col(190,132,m));dot(x,y,r*.45,col(150,96,m))};

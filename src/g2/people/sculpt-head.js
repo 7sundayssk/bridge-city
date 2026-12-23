@@ -4,7 +4,7 @@ import {sin,cos,abs,hypot,max,min,atan2,PI,sqrt,cl,mix,ss,gs,smin,smax,ell,cap,r
 export const FACE={
  m:{ex:.0335,ey:1.6900,ez:.0680,R:.0165,w:.0182,hu:.0076,hl:.0066,tilt:.05,cr:[.0755,.0810,.0970],cy:1.7340,jw:.0500,jy:1.6370,jr:.0165,chin:[.0215,.0150,.0150],chy:1.5905,chz:.0785,brow:.0042,browy:1.7135,cheek:.0150,nose:1,nw:1,lip:1,mw:.0250,smile:.0034,my:1.6265,neck:.0485,ear:.95,fw:.0650},
  f:{ex:.0338,ey:1.6885,ez:.0662,R:.0181,w:.0200,hu:.0098,hl:.0072,tilt:.10,cr:[.0745,.0805,.0955],cy:1.7345,jw:.0410,jy:1.6390,jr:.0140,chin:[.0145,.0130,.0125],chy:1.5945,chz:.0745,brow:.0018,browy:1.7150,cheek:.0155,nose:.74,nw:.74,lip:1.50,mw:.0232,smile:.0044,my:1.6270,neck:.0430,ear:.85,fw:.0630},
- k:{ex:.0355,ey:1.6830,ez:.0640,R:.0200,w:.0219,hu:.0112,hl:.0094,tilt:.04,cr:[.0830,.0830,.0970],cy:1.7340,jw:.0480,jy:1.6330,jr:.0200,chin:[.0170,.0130,.0130],chy:1.5945,chz:.0690,brow:.0010,browy:1.7150,cheek:.0240,nose:.70,nw:.86,lip:.85,mw:.0270,smile:.0066,my:1.6240,neck:.0360,ear:1.05,fw:.0730}};
+ k:{ex:.0355,ey:1.6830,ez:.0640,R:.0200,w:.0219,hu:.0112,hl:.0094,tilt:.04,cr:[.0830,.0830,.0970],cy:1.7340,jw:.0480,jy:1.6330,jr:.0200,chin:[.0170,.0130,.0130],chy:1.5945,chz:.0690,brow:.0010,browy:1.7150,cheek:.0240,nose:.70,nw:.86,lip:.85,mw:.0270,smile:.0066,my:1.6240,neck:.0400,ear:1.05,fw:.0730}};
 // eye opening in eye space: u to the outside, v up. <0 inside the opening
 export const almond=(P,u,v)=>{v-=u*P.tilt;const q=u/P.w,s=1-min(1,abs(q))**2.2,up=P.hu*(s**.70)*(1-.14*q)-.0007,lo=-P.hl*(s**.80)*(1+.20*q)+.0004;return max(max(v-up,lo-v)*.86,abs(u)-P.w)};
 export const mouthY=(P,x)=>P.my+P.smile*(min(1.25,abs(x)/P.mw)**2)-.0008*gs(x,0,.005);

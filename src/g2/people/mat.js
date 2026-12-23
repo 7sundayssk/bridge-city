@@ -65,14 +65,14 @@ export function peopleMaterial(lod){if(M[lod])return M[lod];const hq=!lod,m=new 
     const th=smoothstep(.22,.48,S.a).mul(smoothstep(.93,.72,S.a)).toVar(),me=smoothstep(.72,.95,S.a).toVar(),sheetK=step(.001,f1.x);
     if(hq){const L=mix(lay,float(3),step(.5,rib)),d=texture(dt,f0.xy.div(.06283)).depth(L.toInt()).toVar(),w=texture(dt,f0.xy.div(vec2(.5341,.55))).depth(int(7));
       const sg=sign(dot(vec2(dFdx(f1.x),dFdy(f1.x)),vec2(dFdx(f0.x),dFdy(f0.x)))),flat=float(1).sub(max(th,me));
-      bump.assign(d.rg.sub(.5).mul(near).mul(flat).mul(1.7));bump.addAssign(w.rg.sub(.5).mul(fold.mul(1.9).add(.25)).mul(flat).mul(float(1).sub(rib)));bump.addAssign(vec2(S.r.sub(.5).mul(sg),S.g.sub(.5)).mul(2.1).mul(sheetK));
+      bump.assign(d.rg.sub(.5).mul(near).mul(flat).mul(1.7));bump.addAssign(w.rg.sub(.5).mul(fold.mul(1.7).add(.30)).mul(flat).mul(float(1).sub(rib)));bump.addAssign(vec2(S.r.sub(.5).mul(sg),S.g.sub(.5)).mul(2.1).mul(sheetK));
       col.mulAssign(d.b.sub(.5).mul(mix(float(.35),float(1.0),near)).add(1));col.mulAssign(w.b.sub(.5).mul(.7).mul(fold).add(1));
       // denim: worn white on raised thread
       col.assign(mix(col,col.mul(1.55).add(.018),is(lay,1).mul(smoothstep(.55,.95,d.b)).mul(near).mul(.55)))}
     const p=c3.w;If(p.lessThan(.9),()=>{const q=print(pr,f1.zw,p,1);col.assign(col.mul(float(1).sub(q.a)).add(q.rgb.mul(hq?bump.x.mul(.3).add(1):1)));rough.assign(mix(rough,float(.62),q.a.mul(.8)));bump.mulAssign(float(1).sub(q.a.mul(.55)))});
     col.mulAssign(mix(float(1),S.b.mul(1.9922),sheetK));col.assign(mix(col,Bc,th.mul(sheetK)));col.assign(mix(col,vec3(.52,.50,.46),me.mul(sheetK)));metal.assign(me.mul(sheetK).mul(.85));rough.assign(mix(rough,float(.32),me.mul(sheetK)));
     // fuzz catches light at the rim
-    col.mulAssign(pow(float(1).sub(nv),3).mul(c1.a).mul(2.4).add(1));shade.assign(ao.mul(.78).add(.22));
+    col.mulAssign(pow(float(1).sub(nv),3).mul(c1.a).mul(2.4).add(1));shade.assign(ao.mul(.80).add(.20));col.mulAssign(mix(float(.72),float(1.04),smoothstep(.15,.85,ao)));
   });
   // rags: holes, frayed dirt, scratches
   const rg=is(kind,KIND.rag).add(is(kind,KIND.ragskin)).toVar();If(rg.greaterThan(.5),()=>{const p=positionGeometry,n=texture3D(gr,p.mul(.21)).r.mul(.65).add(texture3D(gr,p.mul(.55)).r.mul(.35)).toVar(),rs=is(kind,KIND.ragskin);

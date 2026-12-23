@@ -40,7 +40,7 @@ const upperW=(x,y,z,am,W,F)=>{const a=arm(x,y,z),k=am*ss(-.07,.03,a.s);if(k>.01)
 export function top(name){const F=TOP[name],fk=F.fold,puff=F.puff;
  const T=F.T,cuffS=F.cuff,R0=F.neck;
  const torsoD=(x,y,z)=>torso(x,y,z,T,2.35);
- const sleeveD=(x,y,z)=>{const a=arm(x,y,z);tab(F.sleeve,a.s,o4);let r=o4[0],f=0;const dn=.0200*ss(.17,.0,a.s);a.c1+=dn;a.r=hypot(a.c1,a.c2);if(a.r<.17&&a.s>-.06){const an=atan2(a.c2,a.c1),sd=x>0?0:2.7,sB=min(F.end,cuffS);
+ const sleeveD=(x,y,z)=>{const a=arm(x,y,z);tab(F.sleeve,a.s,o4);let r=o4[0],f=0;const dn=.0270*ss(.19,.0,a.s);a.c1+=dn;a.r=hypot(a.c1,a.c2);if(a.r<.17&&a.s>-.06){const an=atan2(a.c2,a.c1),sd=x>0?0:2.7,sB=min(F.end,cuffS);
    f=fold(a.s,an,sd+1,puff?9:17)*fk*(.0030+.0085*gs(a.s,UA,.075)+.0062*gs(a.s,sB-.045,.055)+.0042*gs(a.s,.07,.07));f+=crease(a.c1,a.s,a.c2,17,sd+5)*fk*.0040*ss(.02,.12,a.s);
    if(puff){const q=(a.s+.02)/.098,b=abs(q-Math.round(q));f+=.0085*(1-gs(b,0,.10))-.006}
    if(a.s>cuffS){f*=.12;f+=.0011*sin(an*30)*0;}
