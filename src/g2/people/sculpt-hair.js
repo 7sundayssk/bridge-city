@@ -40,8 +40,8 @@ export const HAIR={
   for(const[az,el,a,b,c]of roots(250,31,-.75,1.5)){const p=scalp(az,el),h=hairline(...p);if(h<.002)continue;const top=ss(1.700,1.800,p[1]),sd=p[0]>pt?1:-1,bk=ss(.02,-.05,p[2]),lo=ss(1.72,1.65,p[1]);
    grow(F,p,{n:11,len:mix(.056,.098,top)*(.8+.45*a),r:mix(.0100,.0116,top)*(.8+.4*b),lift:mix(.10,.36,top),flow:[mix(p[0]*2,sd*(.55+.4*b),top),mix(-.85,.05,top),mix(mix(.10,-.35,bk),mix(.35,-.55,bk)+(c-.5)*.5,top)],grav:mix(.09,.26,top),seed:a,wave:[.0050+.003*b,1.05+.5*c,a*6.28],hug:.8,out:.003,k:.0040,tip:.20,bend:(q,t)=>{const o=nor(q),k=.42*ss(.60,1,t)*(q[1]<1.70?1:.30);return[o[0]*k,.18*k,o[2]*k]}})}
   for(let i=0;i<11;i++){const u=i/10*2-1,sd=u>.2?1:-1,p=scalp(u*.60,.74-.12*u*u);grow(F,p,{n:11,len:.074+.02*r(),r:.0112,lift:.70,flow:[sd*(.80+.2*r()),.25,.34],grav:.27,seed:r(),k:.0040,wave:[.0045,1.1,r()*6],hug:1.0,tip:.2})}return F},
- cowlick(){const F=box(1.62),r=rnd(77);const fl=(x,y,z)=>[x*2,-.3,.6];cap0(F,.0075,.005,fl);
-  for(const[az,el,a,b,c]of roots(210,41,-.6,1.5)){const p=scalp(az,el),h=hairline(...p,-.004);if(h<.002)continue;const top=ss(1.71,1.795,p[1]);
+ cowlick(){const F=box(1.575),r=rnd(77);const fl=(x,y,z)=>[x*2,-.3,.6];cap0(F,.0075,.005,fl);
+  for(const[az,el,a,b,c]of roots(230,41,-1.0,1.5)){const p=scalp(az,el),h=hairline(...p,-.004)+.030*ss(-.045,-.075,p[2]);if(h<.002)continue;const top=ss(1.71,1.795,p[1]);
    grow(F,p,{len:mix(.036,.060,top)*(.8+.45*a),r:mix(.0090,.0115,top)*(.8+.4*b),lift:mix(.12,.42,top),flow:[mix(p[0]*2,p[0]*6+(b-.5)*1.0,top),mix(-.85,.05,top),mix(-.10+(a-.5)*.4,.75+(c-.5)*.6,top)],grav:mix(.08,.24,top),seed:a,wave:[.0030,1,b*6],hug:.75,out:.002,k:.0032,tip:.10})}
   const len=[.034,.030,.044,.033,.050,.060,.052,.036,.046,.031,.034];for(let i=0;i<11;i++){const u=i/10*2-1,p=scalp(u*.62,.74-.10*u*u);grow(F,p,{len:len[i]+.022,r:.0112,lift:.62,flow:[u*.55+(i%2?.26:-.20),.15,.66],grav:.30,seed:r(),k:.0030,wave:[.0028,.9,r()*6],hug:1,tip:.08})}
   for(const[x,y,l,q]of[[.10,.55,.062,.0092],[-.12,.45,.050,.0078],[.30,.30,.046,.0070]])grow(F,scalp(2.6+x,1.25),{len:l,r:q,lift:2,flow:[x*3,.4,-.2],grav:.040,seed:q*99,k:.0024,tip:.06,bend:(p,t)=>[.10*t,0,.04]});return F},
@@ -49,10 +49,11 @@ export const HAIR={
   for(const[az,el,a,b,c]of roots(330,51,-.62,1.55)){const p=scalp(az,el),h=hairline(...p,-.003);if(h<.002)continue;const top=ss(1.72,1.79,p[1]);
    grow(F,p,{n:16,len:mix(.050,.078,top)*(.8+.45*a),r:.0086*(.85+.35*b),lift:1.0,flow:[(b-.5)*1.1,(c-.5)*.5,(a-.5)*1.1],grav:.15,seed:a,wave:[.0095,2.1+c,b*6.28],hug:1.0,k:.0034,tip:.72,tp:3})}return F},
  long(){const F=new Field([-.165,1.300,-.215],[.165,1.880,.165],.0036),r=rnd(8),pt=.012;cap0(F,.0085,.005,(x,y,z)=>[x>pt?1:-1,-.6,z<0?-.6:.1]);
-  const lay=(az,el,q)=>{const p=scalp(az,el),fr=ss(-.01,.05,p[2]),sd=(p[0]>pt?1:-1)*(fr<.2&&p[1]<1.79?.35+7*abs(p[0]):1),[a,b,c]=q;grow(F,p,{n:20,len:mix(.42,.37,fr)+.05*a-(p[1]-1.73)*.2-(1.80-p[1])*.6*0-ss(1.78,1.66,p[1])*.09,r:.0132*(.85+.3*b),lift:.10,flow:[sd*.85,.02,mix(-.60,.12,fr)],grav:.20,seed:a,wave:[.0060,2.1+.7*c,a*2.5+sd],hug:.85,out:.0045,k:.0042,tip:.30,tp:2.6,body:1,
+  const lay=(az,el,q)=>{const p=scalp(az,el),fr=ss(-.01,.05,p[2]),sd=(p[0]>pt?1:-1)*(p[2]<-.03?min(1,abs(p[0]-pt)*9):1),[a,b,c]=q;grow(F,p,{n:20,len:mix(.42,.37,fr)+.05*a-(p[1]-1.73)*.2-(1.80-p[1])*.6*0-ss(1.78,1.66,p[1])*.09,r:.0120*(.85+.3*b),lift:.10,flow:[sd*.85,.02,mix(-.60,.12,fr)],grav:.20,seed:a,wave:[.0060,2.1+.7*c,a*2.5+sd],hug:.85,out:.0045,k:.0042,tip:.30,tp:2.6,body:1,
     bend:(q2,t)=>{const o=[q2[0],0,q2[2]+.02],l=hypot(...o)||1,y=q2[1];let k=0,bz=0;if(y<1.70&&y>1.56){k=-.045*sd*(abs(q2[0])>.076?1:0);if(fr<.5)bz=-.030}if(y<1.52)k+=.018*sd*(fr>.5?-.3:1);const f=.10*ss(.80,1,t);return[k-(o[0]/l)*f*.7,0,bz+(fr>.5&&q2[2]<.075&&y<1.60?.030:0)-(o[2]/l)*f*.4]}})};
   for(const[az,el,a,b,c]of roots(210,61,-.35,1.5)){const p=scalp(az,el);if(hairline(...p)<.004)continue;if(abs(az)<.95&&el<.55&&abs(az)<.5)continue;lay(az,el,[a,b,c])}
   for(let i=0;i<7;i++)for(const s of[1,-1]){lay(s*(.10+i*.13)+.05,.80-i*.045,[r(),r(),r()])}
+  for(let i=0;i<9;i++)lay(PI+(i-4)*.13,.42+.06*(i%3),[r(),r(),r()]);
   F.cut((x,y,z)=>-face(FACE.f,{ears:false})(x,y,z)-.0005,.003);return F},
  bun(){const F=new Field([-.115,1.60,-.215],[.115,1.895,.125],.0030),r=rnd(4),B=[0,1.792,-.132];cap0(F,.0060,.004,(x,y,z)=>[B[0]-x,B[1]-y,B[2]-z]);
   for(const[az,el,a,b]of roots(170,71,-.7,1.5)){const p=scalp(az,el);if(hairline(...p)<.002)continue;const to=N3([B[0]-p[0],B[1]-p[1],B[2]+.02-p[2]]),L=hypot(B[0]-p[0],B[1]-p[1],B[2]-p[2]);grow(F,p,{n:9,len:L*1.12,r:.0074*(.85+.3*b),lift:.25,flow:to,grav:0,hug:.75,seed:a,k:.0022,tip:.5,bend:q=>{const t=N3([B[0]-q[0],B[1]-q[1],B[2]-q[2]]);return[t[0]*.6,t[1]*.6,t[2]*.6]}})}

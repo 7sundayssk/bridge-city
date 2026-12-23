@@ -24,12 +24,13 @@ function plan(l,lod){const P=[],cells=[],F=l.kid?'k':l.body==='f'?'f':'m',skin=C
  const print=(key,draw,box,zone,tall)=>{if(typeof document==='undefined')return null;const c=cell(key,draw,tall);if(c===255)return null;cells.push(c);return{c,x:box[0],y:box[1],w:box[2],h:box[3],zone}};
  const lipc=F==='f'?mul(mixc(skin,C('#a83a44'),.45),.80,.62,.64):mul(skin,.78,.46,.46),add=(name,o)=>{for(const p of part(name,lod))P.push({p,...o,...(o.sub?.[p.sub]||{})})};
  // head
- const lined=['buzz','fade','short'].includes(l.hairStyle)?.80:l.hairStyle==='bald'?(l.kid||F==='f'?0:.10):.30,photo=l.faceImage?.width?print('face'+(l.faceImage.__id||=(Math.random()*1e9|0)),(g,w,h)=>photoCell(g,w,h,l),[0,1.68,.232,.266],-1,true):null;
- add('head_'+F,{a:skin,b:lipc,c:mixc(l.beard==='none'?hair:beard,INK,.35),kind:flesh,rough:.50,sheen:0,lay:DET.skin,w:'head',face:F,stub:photo?0:l.beard==='stubble'?1:l.beard==='short'||l.beard==='full'?.85:0,scalp:photo?0:lined,freck:l.kid?1:l.freckles||0,photo,hue:hair});
+ const lined=['buzz','fade','short'].includes(l.hairStyle)?.80:l.kid?.10:l.hairStyle==='bald'?(l.kid||F==='f'?0:.10):.30,photo=l.faceImage?.width?print('face'+(l.faceImage.__id||=(Math.random()*1e9|0)),(g,w,h)=>photoCell(g,w,h,l),[0,1.68,.232,.266],-1,true):null;
+ add('head_'+F,{a:skin,b:lipc,c:mixc(l.beard==='none'?hair:beard,INK,.35),kind:flesh,rough:.50,sheen:0,lay:DET.skin,w:'head',face:F,stub:photo?0:l.beard==='stubble'?1:l.beard==='short'||l.beard==='full'?.85:0,scalp:photo?0:lined,freck:l.kid&&l.freckles!==0?.85:0,photo,hue:hair});
+ if(F==='k'&&!photo)add('teeth_k',{a:C('#f4efe4'),kind:KIND.shoe,rough:.22,w:'head',lay:6});
  P.push({eyes:F,a:C(l.eyes),b:skin,c:mul(hair,.35),w:'head',lash:F==='f'?1:.55});
  if(!photo)add('brow_'+F,{a:mul(mixc(hair,INK,F==='k'?.05:.25),.85),kind:KIND.hair,rough:.6,w:'head',lay:7,pole:2});
  const under=hat==='cap'||hat==='trucker'||hat==='backcap'?1:hat==='toque'?2:0;
- if(l.hairStyle!=='bald')add('hair_'+l.hairStyle,{a:hair,kind:KIND.hair,rough:.6,w:'head',lay:7,under,kidhair:l.kid,back:hat==='backcap',pony:l.hairStyle==='ponytail',pole:l.hairStyle==='bun'||l.hairStyle==='ponytail'?1:0});
+ if(l.hairStyle!=='bald')add('hair_'+l.hairStyle,{a:hair,kind:KIND.hair,rough:.6,w:'head',lay:7,under,kidhair:l.kid,back:hat==='backcap',pony:l.hairStyle==='ponytail',pole:l.hairStyle==='bun'||l.hairStyle==='ponytail'?1:0,hood:l.hairStyle==='long'||l.hairStyle==='ponytail'?({hoodie:.050,parka:.085,jacket:.022,crew:.006}[l.top]||0):0});
  if(!l.kid&&F==='m'&&['short','full','moustache'].includes(l.beard)&&!photo)add('beard_'+l.beard,{a:beard,kind:KIND.hair,rough:.6,w:'head',lay:7});
  // hats
  if(hat){const tq=hat==='toque',tr=hat==='trucker',txt=l.hatText??(/seven/i.test(l.topText||'')||l.topBadge==='7'?'7':''),ink=lum(hatC)>.35?'#20242c':'#f3ecdc';
@@ -39,7 +40,7 @@ function plan(l,lod){const P=[],cells=[],F=l.kid?'k':l.body==='f'?'f':'m',skin=C
  if(l.glasses&&l.glasses!=='none')add('glasses',{a:l.glasses==='shades'?C('#0d0d0f'):C('#1c1714'),kind:KIND.shoe,rough:.25,w:'head',lay:6,gl:1,sub:{lens:l.glasses==='shades'?{kind:KIND.lens,a:C('#0a0c10')}:{skip:1}}});
  // upper body
  const T=TILES.includes(l.top)?l.top:'hoodie',dark=lum(top)<.16,ink=l.topInk||(lum(top)>.30?(/seven/i.test(l.topText||'')?'#1b2a55':'#23262e'):'#f4eddd');let fp=null,bp=null;
- if(l.topText||l.topBadge){const bx=l.topBadge?[0,1.300,.36,.18]:[0,T==='hoodie'?1.290:1.315,T==='tee'?.27:.28,T==='tee'?.135:.14];if(T!=='parka')fp=print(['top',T,l.topText,l.topBadge,ink,l.topBadgeColor].join('|'),(g,w,h)=>chest(g,w,h,l,ink),bx,1);if(T==='parka')fp=print(['tops',l.topText,ink].join('|'),(g,w,h)=>chest(g,w,h,{...l,topBadge:''},ink),[.115,1.335,.10,.05],1)}
+ if(l.topText||l.topBadge){const bx=l.topBadge?[0,1.300,.36,.18]:[0,T==='hoodie'?1.290:1.315,T==='tee'?.27:.28,T==='tee'?.135:.14];if(T!=='parka'&&T!=='jacket')fp=print(['top',T,l.topText,l.topBadge,ink,l.topBadgeColor].join('|'),(g,w,h)=>chest(g,w,h,l,ink),bx,1);else fp=print(['tops',l.topText,ink].join('|'),(g,w,h)=>chest(g,w,h,{...l,topBadge:''},ink),[.115,1.335,.10,.05],1)}
  if(T==='jersey'){const n=l.topBadge||String(1+(abs(round(top.r*997+bot.g*631))%97));bp=print('num'+n+ink,(g,w,h)=>{g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';g.font='900 270px "Arial Black", Arial, sans-serif';g.strokeStyle=lum(top)>.3?'#e8e2d2':'#20232b';g.lineWidth=16;g.strokeText(n,w/2,h*.54,w*.94);g.fillText(n,w/2,h*.54,w*.94)},[0,1.255,.34,.17],2)}
  const mats={crew:{lay:DET.fleece,sheen:.42,rough:.90,b:mul(top,.8),c:mul(top,.90)},hoodie:{lay:DET.fleece,sheen:.42,rough:.90,b:dark?WHITE:mixc(top,WHITE,.6),c:mul(top,.90)},tee:{lay:DET.fleece,sheen:.18,rough:.86,b:rags?skin:mul(top,.75),c:mul(top,.93)},
   jersey:{lay:DET.nylon,sheen:.15,rough:.66,b:lum(top)>.35?C('#22315c'):WHITE,c:lum(top)>.35?C('#b3262b'):mixc(top,INK,.6)},plaid:{lay:DET.wool,sheen:.30,rough:.88,b:mul(mixc(top,INK,.72),1),c:mixc(WHITE,top,.25)},jacket:{lay:DET.nylon,sheen:.10,rough:.55,b:mul(top,1.3),c:mul(mixc(top,INK,.45),.9)},parka:{lay:DET.nylon,sheen:.08,rough:.50,b:mul(top,.7),c:mul(top,.6)}}[T];
@@ -69,7 +70,7 @@ function make(l,lod){const{P,cells,F}=plan(l,lod),lean=leanOf(l),{mass,f,shoulde
  // space warps, the same for everything worn on the head or body
  const head=(x,y,z)=>{const jaw=ss(1.660,1.600,y);x*=1+fv[0]+fv[1]*jaw+mass*(.05+.13*ss(1.70,1.62,y));if(y<1.60){const n=ss(1.60,1.55,y);z*=1+mass*.22*n;x*=1+mass*.12*n}z-=fat*.010*ss(1.62,1.585,y)*ss(0,-.04,z);y-=fv[2]*jaw*ss(1.52,1.58,y);
   if(z<-.07){const g=gs(y,1.660,.020)*ss(-.075,-.092,z);z-=fv[3]*g;x*=1+fv[4]*g}
-  if(kid){const k=1+(KID_HEAD-1)*ss(1.500,1.588,y);x*=k;z*=k;y=1.596+(y-1.596)*k}else{const k=1+(BIG-1)*ss(1.500,1.60,y);x*=k;z*=k;y=1.636+(y-1.636)*k}o[0]=x;o[1]=y;o[2]=z};
+  if(kid){const k=1+(KID_HEAD-1)*ss(1.525,1.600,y);x*=k;z*=k;y=1.596+(y-1.596)*k}else{const k=1+(BIG-1)*ss(1.500,1.60,y);x*=k;z*=k;y=1.636+(y-1.636)*k}o[0]=x;o[1]=y;o[2]=z};
  const body=(x,y,z,am,lm)=>{const sg=x<0?-1:1,ax=abs(x);let dx=0,dy=0,dz=0;if(am>0){const px=ax-.202,py=y-1.455,c=-px*DY+py*DX,k=ka-1;dx+=am*sg*(dS+k*c*-DY);dy+=am*k*c*DX;dz+=am*k*z}
   if(lm>0){const px=ax-.094,py=y-.972,c=-px*LY+py*LX,k=kl-1;dx+=lm*sg*(dL+k*c*-LY);dy+=lm*k*c*LX;dz+=lm*k*z}
   const tw=1-am-lm;if(tw>0){const be=gs(y,1.08,.15);let kx=1+mass*.27+fat*.20*be,kz=1+mass*.25;if(f)kx*=1-.085*ss(1.2,1.4,y)-.10*gs(y,1.17,.09)+.045*gs(y,.95,.10);if(kid){kx*=.95;kz*=1.06}if(y>1.44){const n=ss(1.44,1.50,y);kx+=(1+mass*.14-kx)*n;kz+=(1+mass*.18-kz)*n}
@@ -82,6 +83,7 @@ function make(l,lod){const{P,cells,F}=plan(l,lod),lean=leanOf(l),{mass,f,shoulde
   for(let j=0;j<p.nv;j++){const i=v0+j;let x=p.pos[j*3],y=p.pos[j*3+1],z=p.pos[j*3+2],nx=p.nor[j*3],ny=p.nor[j*3+1],nz=p.nor[j*3+2],tx=p.tan[j*4],ty=p.tan[j*4+1],tz=p.tan[j*4+2],tw=p.tan[j*4+3],p0=p.pp[j*2],p1=p.pp[j*2+1],u=p.uv[j*2],w=p.uv[j*2+1],ao=p.ao[j],fo=p.fold[j],zn=p.zone[j];const X0=-x,Y0=y;
    if(mir){x=-x;nx=-nx;tx=-tx;tw=-tw}
    if(hd){
+    if(q.hood&&z>-.02){const t=ss(1.60,1.51,y)*ss(-.02,.05,z);z+=q.hood*t;y+=q.hood*.25*t}
     if(q.kidhair){x*=1.085;z=(z-.0135)*1.02+.0135}
     if(q.under){let zz=q.back?-z:z;const r=q.under===2?1.7260-ss(-.03,.08,z)*.040+.004:1.7480-(zz>0?.010*ss(0,.09,zz):0)+.004,t=q.pony&&z>.105&&y<1.79?0:ss(r-.022,r+.002,y);if(t>0){const Z=z-.0135,Y=y-1.7340,kx=.0755*(q.kidhair?1.085:1)+.0035,e=1/(hypot(x/kx,Y/.0845,Z/.1005)||1);const k=1+(min(1,e)-1)*t;x*=k;y=1.7340+Y*k;z=.0135+Z*k}keep[j]=y>r+.016&&t>0?1:0}
     if(q.hat){if(q.spin){x=-x;z=.024-z;nx=-nx;nz=-nz;tx=-tx;tz=-tz}if(kid){x*=1.10;z=(z-.012)*1.03+.012;y+=.001}if(q.kind!==KIND.fur){x*=1.012}}

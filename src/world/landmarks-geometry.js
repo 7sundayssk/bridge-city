@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { Geo } from '../g2/geo.js';
+import { L, TILE } from '../g2/tex.js';
+import { materials } from '../g2/mat.js';
 
 export const TAU = Math.PI * 2;
 export function random(seed) {
@@ -27,10 +30,14 @@ export function edges(p, fn) {
 
 // Flat-shaded indexed faces. Keep material bins separate until final packing.
 export class Batch {
-  constructor(glazing=false){ this.bins=[]; this.mat=0; this.glazing=glazing; }
+  constructor(glazing=false){ this.bins=[]; this.mat=0; this.glazing=glazing; this.layer=null; this.room='work'; }
   use(mat){ this.mat=mat; return this; }
-  face(c,a,b,d,e,pane=false) {
-    const bin=this.bins[this.mat]??={pos:[],col:[],idx:[]};
+  // name a scanned layer for the faces that follow (null = picked from the colour)
+  lay(layer=null){ this.layer=layer; return this; }
+  // uv (glass only) = share of one opening per corner, seed = which room is behind it
+  face(c,a,b,d,e,pane=false,uv=null,seed=0) {
+    const bin=this.bins[this.mat]??={pos:[],col:[],idx:[],f:[]};
+    bin.f.push(e?4:3,pane,this.layer,uv,seed);
     const {pos,col,idx}=bin, n=pos.length/3, {r,g,b:blue}=rgb(c);
     if(this.glazing && this.mat===1){
       const panes=bin.panes??=[];
@@ -121,13 +128,62 @@ export class Batch {
     g.setIndex(idx);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
     return g;
   }
-  group(materials) {
-    const group=new THREE.Group();
-    this.bins.forEach((b,i)=>{
-      const mesh=new THREE.Mesh(this.geometry([b]),materials[i]);
-      mesh.castShadow=mesh.receiveShadow=true;
-      group.add(mesh);
+  /** the scanned materials: masonry, brick and glass in one Geo, lamps in another */
+  geos(gy=0) {
+    const g=new Geo(4096),lamp=new Geo(64);g.gy=lamp.gy=gy;
+    this.bins.forEach((bin,mat)=>{
+      let v=0;
+      for(let k=0;k<bin.f.length;k+=5){
+        const n=bin.f[k],P=[];
+        for(let i=0;i<n;i++)P.push(bin.pos.slice((v+i)*3,(v+i)*3+3));
+        this.emit(mat===2?lamp:g,mat,bin.col.slice(v*3,v*3+3),P,bin.f[k+1],bin.f[k+2],bin.f[k+3],bin.f[k+4]);
+        v+=n;
+      }
     });
+    return [g,lamp];
+  }
+  emit(g,mat,col,P,pane,layer,uv,seed) {
+    const [a,b,d,e]=P,A=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],D=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];
+    const n=[A[1]*D[2]-A[2]*D[1],A[2]*D[0]-A[0]*D[2],A[0]*D[1]-A[1]*D[0]],l=Math.hypot(...n);
+    if(l<1e-9)return;
+    n[0]/=l;n[1]/=l;n[2]/=l;
+    const flat=Math.abs(n[1])>.95,h=Math.hypot(n[0],n[2])||1,r=flat?[1,0,0]:[n[2]/h,0,-n[0]/h],
+      t=flat?[0,0,-1]:[n[1]*r[2]-n[2]*r[1],n[2]*r[0]-n[0]*r[2],n[0]*r[1]-n[1]*r[0]],dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+    let Q=P.map(p=>[dot(p,r),dot(p,t)]);
+    const us=Q.map(q=>q[0]),vs=Q.map(q=>q[1]),u0=Math.min(...us),v0=Math.min(...vs),w=Math.max(...us)-u0,H=Math.max(...vs)-v0;
+    if(mat===1&&n[1]<.9){
+      const m=Math.max(...col,.02),s=seed||Math.abs(Math.sin(a[0]*57.33+a[1]*81.217+a[2]*32.7)*4151)%1;
+      g.m(L.glass,col.map(k=>.45+.55*k/m),0,Math.abs(n[1])>.3?.2:pane?.7:.5);g.seed=Geo.room(this.room,s);
+      if(pane&&e&&!uv){g.pane(a,e,d,b,n);return}
+      if(uv)Q=uv;else Q=Q.map(q=>[(q[0]-u0)/(w||1),(q[1]-v0)/(H||1)]);
+    } else {
+      const lay=layer??pickLayer(mat,col,n[1],Math.min(w,H),w*H,this.glazing),k=lay===L.membrane||lay===L.gravel;
+      const grey=(col[0]+col[1]+col[2])/3,c=k?col.map(q=>Math.min(.42,grey*.7+q*.2)):col;
+      g.m(lay,c,mat===2?.6:0,1);g.seed=0;
+      const s=TILES(lay);Q=Q.map(q=>[q[0]/s,q[1]/s]);
+    }
+    const i=g.v;P.forEach((p,j)=>g.vert(p[0],p[1],p[2],n[0],n[1],n[2],Q[j][0],Q[j][1]));
+    g.tri(i,i+1,i+2);if(e)g.tri(i,i+2,i+3);
+  }
+  group() {
+    const M=materials(),group=new THREE.Group(),[g,lamp]=this.geos(this.glazing?0:-1000);
+    for(const [q,m] of [[g,M.arch],[lamp,M.emit]])if(q.v){
+      const mesh=new THREE.Mesh(q.build(),m);
+      mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);
+    }
     return group;
   }
+}
+const TILES=lay=>TILE[lay]||1;
+// Which scan suits a colour of the older hand-made models. town = a building (else a bridge: concrete and painted steel).
+function pickLayer(mat,[r,g,b],ny,small,area,town){
+  const lum=r*.21+g*.72+b*.07,hi=Math.max(r,g,b),sat=(hi-Math.min(r,g,b))/(hi||1);
+  if(mat===2)return L.plain;
+  if(mat===3)return r>b*2.6?L.brick_red:L.brick_buff;
+  if(!town)return lum<.09||sat>.7?L.plain:L.concrete;
+  if(ny>.9&&area>14&&small>1.5)return lum>.16?L.membrane:L.gravel;
+  if(ny>.25&&small>1.2)return g>r*1.2?L.copper:lum>.2?L.membrane:L.seam;
+  if(sat>.78||small<.13||lum<.075)return L.plain;
+  if(g>r*1.25&&lum<.35)return L.copper;
+  return sat>.3?(lum>.42?L.tyndall:L.precast):lum>.5?L.precast:L.concrete;
 }

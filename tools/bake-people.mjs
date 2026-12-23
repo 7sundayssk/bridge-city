@@ -1,7 +1,7 @@
 // node tools/bake-people.mjs [part-name-filter]   sculpts every body part of the people and writes src/g2/people/pack.js (about 2 minutes, plain CPU).
 // Parts are cached in node_modules/.people-cache; delete a file there (or pass its name) to sculpt it again.
 import {polygonize,simplify,normals,hypot,max,min,abs,ss,ell,smin} from '../src/g2/people/sdf.js';
-import {FACE,head,face,DENSE} from '../src/g2/people/sculpt-head.js';
+import {FACE,head,face,teeth,DENSE} from '../src/g2/people/sculpt-head.js';
 import * as Bd from '../src/g2/people/sculpt-body.js';
 import * as Hr from '../src/g2/people/sculpt-hair.js';
 import {B} from '../src/g2/people/rig.js';
@@ -12,6 +12,7 @@ const body=(p,t0,t1,o={})=>({p,t0,t1,...o});
 const LIST={};const add=(n,fn,dep)=>LIST[n]={fn,dep:H(src[0],src[1],...dep.map(i=>src[i]),self,o2s(fn))},o2s=f=>f.toString();
 const one=(n,list)=>list.map(q=>({name:n,...q}));
 for(const k of['m','f','k'])add('head_'+k,()=>one('head_'+k,[{p:{f:head(FACE[k]),mn:[-.13,1.43,-.13],mx:[.13,1.84,.15],h:.0030,dense:DENSE,at:(x,y,z,a,b,c,o)=>{const h=ss(1.50,1.60,y),n=ss(1.45,1.53,y);o.w.push([B.head,h],[B.neck,(1-h)*n],[B.chest,(1-h)*(1-n)]);o.uv=[x,y];o.p0=z;o.p1=0;o.fold=0;o.zone=0}},t0:6400,t1:420,e:.0011,e1:.004,w:(x,y,z)=>(z>.045&&y>1.6&&y<1.715?7:1)*(z>.04&&abs(y-1.689)<.016?2.2:1)*(abs(x)>.062&&abs(y-1.68)<.045&&z<.02?3.5:1)*(y<1.55?.35:1),w1:(x,y,z)=>z>.05&&y>1.6&&y<1.71?4:1}]),[2]);
+add('teeth_k',()=>one('teeth_k',[{p:teeth(FACE.k),t0:260,t1:24,e:.0006,e1:.001}]),[2]);
 for(const t of Object.keys(Bd.TOP))add('top_'+t,()=>Bd.top(t).map((p,i)=>({name:'top_'+t,sub:p.name||'body',p,t0:i?(p.name==='hood'?900:p.name==='fur'?900:420):3000,t1:i?(p.name==='hood'?110:90):430,e:p.name==='fur'?.002:.0022,e1:.007})),[3]);
 for(const t of Object.keys(Bd.LEGS))add('leg_'+t,()=>Bd.bottom(t).map(p=>({name:'leg_'+t,p,t0:t==='shorts'?1500:2500,t1:t==='shorts'?220:330,e:.0022,e1:.007})),[3]);
 add('skin_leg',()=>one('skin_leg',[{p:Bd.legSkin(),t0:900,t1:130,e:.002,e1:.006}]),[3]);add('skin_arm',()=>one('skin_arm',[{p:Bd.foreSkin(),t0:800,t1:110,e:.002,e1:.006}]),[3]);

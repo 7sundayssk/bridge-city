@@ -8,9 +8,9 @@ export function slab(b,e,c,s,y,w,h,d=.18,out=.06){
   b.box(c,x,y,z,w,h,d,e.a);
 }
 // Lightweight projected elevations. Edge winding determines the street-facing side.
-export function panel(b,e,c,s,y,w,h,out=.05,mat=1){
+export function panel(b,e,c,s,y,w,h,out=.05,mat=1,uv=null,seed=0){
   const [x,z]=e.at(s-e.sign*w/2,out),[u,v]=e.at(s+e.sign*w/2,out);
-  b.use(mat).face(c,[x,y-h/2,z],[x,y+h/2,z],[u,y+h/2,v],[u,y-h/2,v],true);b.use(0);
+  b.use(mat).face(c,[x,y-h/2,z],[x,y+h/2,z],[u,y+h/2,v],[u,y-h/2,v],true,uv,seed);b.use(0);
 }
 export function band(b,p,c,y,h=.32,d=.34){
   edges(p,e=>slab(b,e,c,e.l/2,y,e.l+.06,h,d,0));
@@ -68,11 +68,13 @@ export function archWindow(b,e,s,lo,w,h,trim=stone,fill=glass,pointed=true,bars=
   const coords=(u,y,t)=>{const [x,z]=e.at(s+e.sign*u,t);return [x,y,z];};
   const top=u=>spring+rise*(pointed?Math.sqrt(Math.max(0,1-Math.abs(u)**1.44)):Math.sqrt(Math.max(0,1-u*u)));
   const half=w/2;
-  panel(b,e,fill,s,(lo+spring)/2,w,spring-lo,out);
+  // the pane and the fan above it are one opening: same room, shared 0..1 span
+  const sd=Math.abs(Math.sin(s*12.9+lo*7.7+e.a*31+e.i*3.3)*4375)%1||.5,vs=(spring-lo)/h,uv=(k,t)=>[.5+k/2,t];
+  panel(b,e,fill,s,(lo+spring)/2,w,spring-lo,out,1,[[0,0],[0,vs],[1,vs],[1,0]].map(q=>uv(q[0]*2-1,q[1])),sd);
   for(let i=0;i<12;i++){
     const a=i/6-1,k=(i+1)/6-1;
     const p=coords(a*half,top(a),out),q=coords(k*half,top(k),out);
-    b.use(1).face(fill,coords(0,spring,out),p,q);
+    b.use(1).face(fill,coords(0,spring,out),p,q,undefined,true,[uv(0,vs),uv(a,(top(a)-lo)/h),uv(k,(top(k)-lo)/h)],sd);
     b.use(0).face(trim,p,coords(a*(half+.22),top(a)+.24,out),coords(k*(half+.22),top(k)+.24,out),q);
   }
   for(const sign of [-1,1])slab(b,e,trim,s+sign*(half+.11),(lo+spring)/2,.22,spring-lo,.24,out);

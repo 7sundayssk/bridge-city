@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {SpriteNodeMaterial} from 'three/webgpu';import {instancedDynamicBufferAttribute as instN,uv as uvN,length as lenN,smoothstep as stepN,float as fN,vec3 as v3N} from 'three/tsl';
 import {NAMES} from './models.js';
 import {carPush,contact,level,walker,BODY} from './solid.js';
 
@@ -332,27 +333,14 @@ class Particles {
   constructor(scene,n,sparks){
     this.n=n;this.spark=sparks;this.next=0;this.life=new Float32Array(n);
     this.v=new Float32Array(n*3);
-    const g=new THREE.BufferGeometry();
-    this.p=new THREE.BufferAttribute(new Float32Array(n*3),3).setUsage(THREE.DynamicDrawUsage);
-    this.a=new THREE.BufferAttribute(new Float32Array(n),1).setUsage(THREE.DynamicDrawUsage);
-    g.setAttribute('position',this.p);g.setAttribute('life',this.a);
-    const mat=new THREE.ShaderMaterial({
-      transparent:true,depthWrite:false,blending:sparks?THREE.AdditiveBlending:THREE.NormalBlending,
-      vertexShader:`attribute float life; varying float fade;
-        void main(){
-          vec4 p=modelViewMatrix*vec4(position,1.);
-          gl_Position=projectionMatrix*p; fade=life;
-          gl_PointSize=clamp(${sparks?'39.':'(590.-490.*life)'}/max(1.,-p.z),1.,124.);
-        }`,
-      fragmentShader:`varying float fade;
-        void main(){
-          float d=length(gl_PointCoord-.5);
-          gl_FragColor=vec4(${sparks?'1.,.49,.09,fade':'.52,.54,.56,.19*fade'}*(1.-smoothstep(.04,.5,d)));
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }`
-    });
-    this.mesh=new THREE.Points(g,mat);this.mesh.frustumCulled=false;scene.add(this.mesh);
+    // One instanced sprite per family: WebGPU draws plain points one pixel wide.
+    this.p=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3).setUsage(THREE.DynamicDrawUsage);
+    this.a=new THREE.InstancedBufferAttribute(new Float32Array(n),1).setUsage(THREE.DynamicDrawUsage);
+    const mat=new SpriteNodeMaterial({transparent:true,depthWrite:false,blending:sparks?THREE.AdditiveBlending:THREE.NormalBlending});
+    const life=instN(this.a),soft=stepN(.04,.5,lenN(uvN().sub(.5))).oneMinus();
+    mat.positionNode=instN(this.p);mat.scaleNode=sparks?fN(.062):life.mul(-.78).add(.94);
+    mat.colorNode=sparks?v3N(3,1.47,.27):v3N(.52,.54,.56);mat.opacityNode=soft.mul(life).mul(sparks?1:.19);
+    this.mesh=new THREE.Sprite(mat);this.mesh.count=n;this.mesh.frustumCulled=false;scene.add(this.mesh);
   }
   put(x,y,z,dx,dy,dz){
     const n=this.next++%this.n,i=n*3;

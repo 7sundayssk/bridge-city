@@ -1,7 +1,7 @@
 // Textures for people, all made here at first use: `sheet` = garment trims (seams, pockets, stitching, zips) and face make-up maps, `detail` = cloth, denim, skin grain, `grain` = hair noise, `prints` = lettering, badges, photos.
 import * as THREE from 'three/webgpu';
 import {ENV} from '../env.js';
-export const FACES={m:{my:1.6265,mw:.0250,smile:.0034,lip:1,ey:1.6900,ex:.0335,w:.0182,h:.0076},f:{my:1.6270,mw:.0232,smile:.0044,lip:1.50,ey:1.6885,ex:.0338,w:.0200,h:.0098},k:{my:1.6240,mw:.0270,smile:.0066,lip:.85,ey:1.6830,ex:.0355,w:.0219,h:.0112}};
+export const FACES={m:{my:1.6265,mw:.0250,smile:.0034,lip:1,ey:1.6900,ex:.0335,w:.0182,h:.0076},f:{my:1.6270,mw:.0232,smile:.0044,lip:1.50,ey:1.6885,ex:.0338,w:.0200,h:.0098},k:{my:1.6235,mw:.0285,smile:.0086,lip:.85,ey:1.6830,ex:.0355,w:.0219,h:.0112}};
 export const TILES=['crew','hoodie','tee','jersey','plaid','jacket','parka','blank','jeans','cargo','joggers','shorts'];
 export const COLS=6,TW=1/6,CW=2048,CH=2560,TH=512/CH,FY=2048/CH;
 export const TOPR=[.56,.66,.90],LEGR=[.68,.08,.98];                       // width, lowest y, height covered by a tile
@@ -29,13 +29,15 @@ let _s=null;export function sheet(){if(_s)return _s;const W=CW,H=CH,D=new Uint8A
  if(typeof document!=='undefined'){const c=document.createElement('canvas');c.width=2048;c.height=2048;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='rgb(128,128,0)';g.fillRect(0,0,2048,2048);TILES.forEach((n,i)=>{for(const back of[0,1])paint(g,n,back,i*2+back)});
   const I=g.getImageData(0,0,2048,2048).data;for(let y=0;y<2048;y++)for(let x=0;x<2048;x++){const s=((2047-y)*2048+x)*4,o=(y*W+x)*4,L=x?s-4:s,R=x<2047?s+4:s,Dn=y?s+8192:s,Up=y<2047?s-8192:s;D[o]=Math.max(0,Math.min(255,128+(I[L]-I[R])*1.5));D[o+1]=Math.max(0,Math.min(255,128+(I[Dn]-I[Up])*1.5));D[o+2]=I[s+1];D[o+3]=I[s+2]}}
  // faces: u = angle round the head 0..pi, v = 1.50..1.84. r lips, g flush, b beard, a scalp
+ const DOT=[];for(let i=0,s=7;i<64;i++){const r=()=>(s=s*16807%2147483647)/2147483647,x=.004+r()**.8*.052,y=1.6600+(r()+r()-1)*.017-(x>.03?.002:0);DOT.push([x,y,.00055+r()*.00075,.45+r()*.55])}
+ const freck=(X,Y,f)=>{let m=0;if(f&&Y>1.638&&Y<1.682)for(const d of DOT){const e=Math.hypot(X-d[0],Y-d[1]);if(e<.003)m=Math.max(m,d[3]*ss(d[2]*1.5,d[2]*.5,e))}return m};
  ['m','f','k'].forEach((k,i)=>{const P=FACES[k],w=680;for(let y=0;y<512;y++)for(let x=0;x<w;x++){const a=x/(w-1)*Math.PI,Y=1.5+y/511*.34,r=.082,X=Math.sin(a)*r*.93,front=Math.cos(a),o=((2048+y)*W+i*w+x)*4,q=X/P.mw,my=P.my+P.smile*Math.min(1.56,q*q)-.0008*gs(X,0,.005),v=Y-my,f=front>0?1:0;
    const up=(.0074*P.lip)*(1-.22*gs(X,0,.0036))*Math.pow(Math.max(0,1-q*q*.93),.55),lo=(.0098*P.lip)*Math.pow(Math.max(0,1-q*q*.95),.6);
    const lip=f*(v>0?ss(up+.0007,up-.0009,v):ss(lo+.0008,lo-.0012,-v))*ss(1.03,.94,q),ey=(X-P.ex)/P.w,ev=(Y-P.ey)/P.h;
    const fl=f*(.75*gs(X,.043,.017)*gs(Y,1.660,.015)+.55*gs(X,0,.013)*gs(Y,1.655,.011)+.35*gs(X,.004,.02)*gs(Y,1.592,.012)+.5*gs(Math.hypot(ey,ev),1.05,.22))+.75*gs(a,1.62,.20)*gs(Y,1.682,.034);
    const line=1.6430+ss(.55,1.15,a)*.030,jaw=ss(1.560,1.580,Y)*ss(line+.006,line-.006,Y)*ss(1.75,1.55,a),mu=gs(Y,P.my+.0125,.0065)*ss(P.mw*1.30,P.mw*.95,X)*f,bald=(1-ss(1.02,.86,q)*ss(.013,.009,Math.abs(v)))*(1-.75*gs(X,.021,.006)*gs(Y,P.my-.016,.008));
    const hf=1.7880-.0065*gs(X,0,.022)-ss(.70,.95,a)*.045,hl=a<1.35?hf:a<1.95?1.722:1.64;
-   D[o]=lip*255;D[o+1]=Math.min(1,fl)*255;D[o+2]=Math.max(jaw*bald,mu*bald)*255*.95;D[o+3]=ss(hl-.004,hl+.012,Y)*255}});
+   D[o]=lip*255;D[o+1]=Math.min(1,fl)*255;D[o+2]=(i===2?freck(X,Y,f):Math.max(jaw*bald,mu*bald))*255*.95;D[o+3]=ss(hl-.004,hl+.012,Y)*255}});
  const t=new THREE.DataTexture(D,W,H,THREE.RGBAFormat);arr(t);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return _s=t}
 function paint(g,n,back,i){const leg=TILES.indexOf(n)>7,[w,y0,h]=leg?LEGR:TOPR,cx=(i%COLS)*2048/COLS,cy=Math.floor(i/COLS)*512,tw=2048/COLS,sx=tw/w,sy=512/h,X=x=>cx+(x/w+.5)*tw,Y=y=>cy+512-(y-y0)/h*512;
  g.save();g.beginPath();g.rect(cx,cy,tw,512);g.clip();g.lineCap='round';g.lineJoin='round';

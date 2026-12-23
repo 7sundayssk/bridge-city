@@ -2,7 +2,7 @@
 // tools/assets.mjs uses it in node to bake the layers that have no scan. gen('L'|'G', id, size) -> {a, n} RGBA bytes, row 0 = bottom.
 // a = colour (sRGB) + tint mask (L) or height 0..1 (G);  n = normal x, normal y, roughness, ambient occlusion.
 import {rng} from './math.js';
-export const L={brick_red:0,brick_buff:1,brick_dark:2,ashlar:3,tyndall:4,stone_rough:5,stucco:6,concrete:7,precast:8,panel:9,ribbed:10,siding:11,shake:12,batten:13,tile:14,granite:15,marble:16,wood:17,cmu:18,shingle:19,gravel:20,membrane:21,seam:22,copper:23,plain:24,door:25,garage:26,woodfloor:27,carpet:28,tinceiling:29,limeplaster:30,tread:31,room0:32,room1:33,room2:34,room3:35,room4:36,room5:37,room6:38,room7:39,grime:40,glass:41,winfar:42};
+export const L={brick_red:0,brick_buff:1,brick_dark:2,ashlar:3,tyndall:4,stone_rough:5,stucco:6,concrete:7,precast:8,panel:9,ribbed:10,siding:11,shake:12,batten:13,tile:14,granite:15,marble:16,wood:17,cmu:18,shingle:19,gravel:20,membrane:21,seam:22,copper:23,plain:24,door:25,garage:26,woodfloor:27,carpet:28,tinceiling:29,limeplaster:30,tread:31,room0:32,room1:33,room2:34,room3:35,room4:36,room5:37,room6:38,room7:39,grime:40,glass:41,winfar:42,sign:42};
 export const G={asphalt:0,asphalt_old:1,concrete_walk:2,pavers:3,brick_paver:4,gravel:5,dirt:6,grass:7,grass_dry:8,forest_floor:9,sand:10,snow:11,snow_packed:12,ice:13,roadcrack:14,noise:15,concrete_smooth:16,mulch:17};
 export const NL=43,NG=18,NLN=32; // NLN: building layers 0..31 have a normal map, the rest use 'plain'
 // metres covered by one repeat; 0 = uv is given as 0..1 over the whole thing

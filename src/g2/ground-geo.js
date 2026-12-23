@@ -8,13 +8,14 @@ const sm=(a,b,v)=>{v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)};
 export const prof=e=>{const t=e<0?1:e>2.6?0:1-e/2.6;return .014+.119*t*t}; // how far the road lies under the terrain, e = metres in from the curb
 const EDGE=prof(0),CB=ringBox(CORE);
 export const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]&&inRing(x,z,CORE);
+export const MID=6.2; // half length of a mid-block bulb
 // corners that step out into the parking strip: the road is narrow near the crossing, wide between. d = metres inside the full width, v = metres along
-function bulb(q,d,v){const n=d-q.d,t=min(q.A?v-q.A:99,q.B?q.L-q.B-v:99),r=1.5;let w=min(d,t);if(d<r&&t<r)w=max(r,w)-hypot(r-d,r-t);const R=2.4,A=R+n,B=R+w;let e=max(n,w);if(A>0&&B>0){const f=sqrt(A*A+B*B)-max(R,min(-n,-w));if(f>e)e=f}return e}
+function bulb(q,d,v){const n=d-q.d,r=1.5;let t=min(q.A?v-q.A:99,q.B?q.L-q.B-v:99);if(q.M)for(const m of q.M)t=min(t,abs(v-m)-MID);let w=min(d,t);if(d<r&&t<r)w=max(r,w)-hypot(r-d,r-t);const R=2.4,A=R+n,B=R+w;let e=max(n,w);if(A>0&&B>0){const f=sqrt(A*A+B*B)-max(R,min(-n,-w));if(f>e)e=f}return e}
 // ---------------------------------------------------------------- where the roads are
 export class RoadField{
   constructor(w){this.w=w;this.g=new Grid(32);this.seg=[];
     w.streets.forEach((s,k)=>{if(s.ys)return;let L=0;const par=s.oneway?(s.lanes%2?1.7:0):0;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;const n=this.seg.length;
-      this.seg.push({age:s.age??.5,park:Math.min(1,(max(1.6,s.half-(s.park??2.2))+par)/16),b:s.bulb?{...s.bulb,L:s.len}:null,ax:a[0],az:a[1],dx:(b[0]-a[0])/l,dz:(b[1]-a[1])/l,l,h:s.half,k,v:L,par});L+=l;const p=s.half+FAR;this.g.add(n,min(a[0],b[0])-p,max(a[0],b[0])+p,min(a[1],b[1])-p,max(a[1],b[1])+p)}});
+      this.seg.push({pave:(s.pave||0)/4,age:s.age??.5,park:Math.min(1,(max(1.6,s.half-(s.park??2.2))+par)/16),b:s.bulb?{...s.bulb,L:s.len}:null,ax:a[0],az:a[1],dx:(b[0]-a[0])/l,dz:(b[1]-a[1])/l,l,h:s.half,k,v:L,par});L+=l;const p=s.half+FAR;this.g.add(n,min(a[0],b[0])-p,max(a[0],b[0])+p,min(a[1],b[1])-p,max(a[1],b[1])+p)}});
     this.D=new Float64Array(64);this.S=new Array(64);this.V=new Float64Array(64);this.U=new Float64Array(64);this.X=new Float64Array(64);this.Z=new Float64Array(64);
     this.o={e:0,u:0,v:0,x:0,s:null};this.cg=new Map();this.cuts=[];this._cb=[]}
   list(x0,x1,z0,z1){return this.g.box(x0,x1,z0,z1).sort((a,b)=>a-b).map(i=>this.seg[i])}
@@ -55,11 +56,11 @@ const WO=[-1.45,-1.12,-.78,-.42,-.08,.22,.5],WY=[-.03,.42,.86,1,.82,.42,-.06];
 export function buildTile(F,size,ox,oz,winter){
   const w=F.w,d=w.d,B=w.bounds,c=size/N,cut=c<=4.01,M=N+3,A=M*M;const T=w.terrain.bind(w);
   const cx=i=>min(ox+i*c,B.maxX),cz=j=>min(oz+j*c,B.maxZ);
-  const W=new Float32Array(A),PK=new Float32Array(A),E=new Float32Array(A),U=new Float32Array(A),V=new Float32Array(A),I=new Float32Array(A),Y=new Float32Array(A),D=new Float32Array(A);
+  const W=new Float32Array(A),PK=new Float32Array(A),PV=new Float32Array(A),E=new Float32Array(A),U=new Float32Array(A),V=new Float32Array(A),I=new Float32Array(A),Y=new Float32Array(A),D=new Float32Array(A);
   let any=false,cuts=[];
   if(cut){const all=F.list(ox-c-1,ox+size+c+1,oz-c-1,oz+size+c+1);
     if(all.length){const q=8;for(let bj=0;bj<M;bj+=q)for(let bi=0;bi<M;bi+=q){const i1=min(M,bi+q),j1=min(M,bj+q);const l=all.length>4?F.near(all,cx(bi-1),cx(i1-2),cz(bj-1),cz(j1-2)):all;
-        for(let j=bj;j<j1;j++)for(let i=bi;i<i1;i++){const k=j*M+i,o=F.at(l,cx(i-1),cz(j-1));let e=o.e;if(abs(e)<2e-3)e=e<0?-2e-3:2e-3;E[k]=e;U[k]=o.u;V[k]=o.v;I[k]=o.x;if(o.s){W[k]=o.s.age;PK[k]=o.s.park}if(e>0)any=true}}}
+        for(let j=bj;j<j1;j++)for(let i=bi;i<i1;i++){const k=j*M+i,o=F.at(l,cx(i-1),cz(j-1));let e=o.e;if(abs(e)<2e-3)e=e<0?-2e-3:2e-3;E[k]=e;U[k]=o.u;V[k]=o.v;I[k]=o.x;if(o.s){W[k]=o.s.age;PK[k]=o.s.park;PV[k]=o.s.pave}if(e>0)any=true}}}
     else E.fill(-FAR);
     if(any&&c<=2.01)cuts=F.cutsIn(ox-4,ox+size+4,oz-4,oz+size+4)}
   for(let j=0;j<M;j++)for(let i=0;i<M;i++){const k=j*M+i;Y[k]=T(cx(i-1),cz(j-1));if(cut){if(E[k]>0)D[k]=prof(E[k]);else if(cuts.length&&E[k]>-2.8)D[k]=F.drop(cuts,cx(i-1),cz(j-1))}}
@@ -73,11 +74,11 @@ export function buildTile(F,size,ox,oz,winter){
   const vid=new Int32Array(A).fill(-1),SL=new Float32Array(A*2);
   for(let j=1;j<=N+1;j++)for(let i=1;i<=N+1;i++){const k=j*M+i,x=cx(i-1),z=cz(j-1),g=gT(x,z);SL[k*2]=g[0];SL[k*2+1]=g[1];let gx=g[0],gz=g[1];
     if(cut){if(E[k]>0){const t=E[k]>2.6?0:1-E[k]/2.6,q=G(k,E);gx+=.0915*t*q[0];gz+=.0915*t*q[1]}else if(D[k]>0){const q=G(k,D);gx-=max(-.12,min(.12,q[0]));gz-=max(-.12,min(.12,q[1]))}}
-    vid[k]=push(x,Y[k]-D[k],z,-gx,1,-gz,cut?E[k]:99,U[k],V[k],cut&&E[k]>0?I[k]:wetAt(x,z,Y[k]),0,D[k]>0&&E[k]<0?D[k]/EDGE:0,(cb&&inCore(x,z)?1:0)+W[k]*.98,cut&&E[k]>0?PK[k]:crestAt(x,z))}
+    vid[k]=push(x,Y[k]-D[k],z,-gx,1,-gz,cut?E[k]:99,U[k],V[k],cut&&E[k]>0?I[k]:wetAt(x,z,Y[k]),0,D[k]>0&&E[k]<0?D[k]/EDGE:0,(cb&&inCore(x,z)?1:0)+W[k]*.98,cut&&E[k]>0?PK[k]:cb&&inCore(x,z)?PV[k]:crestAt(x,z))}
   const iso=new Map(),near=c<=1.01,KS=near?5:c<=2.01?3:2,sel=KS===5?[0,1,2,3,4]:KS===3?[0,2,4]:[0,4];
   const isoAt=(a,b)=>{const key=a<b?a*A+b:b*A+a;let q=iso.get(key);if(q)return q;const f=E[a]/(E[a]-E[b]),L=(S,s=1,o=0)=>S[a*s+o]+(S[b*s+o]-S[a*s+o])*f;const ia=a%M-1,ja=floor(a/M)-1,ib=b%M-1,jb=floor(b/M)-1;
     const x=cx(ia)+(cx(ib)-cx(ia))*f,z=cz(ja)+(cz(jb)-cz(ja))*f,y=L(Y);const ga=G(a,E),gb=G(b,E);let gx=ga[0]+(gb[0]-ga[0])*f,gz=ga[1]+(gb[1]-ga[1])*f;const gl=hypot(gx,gz)||1;gx/=gl;gz/=gl;
-    const sx=L(SL,2,0),sz=L(SL,2,1),dr=cuts.length?F.drop(cuts,x,z):0,v=abs(V[a]-V[b])<c*3?L(V):V[a],it=L(I),cr=crestAt(x,z),co=(cb&&inCore(x,z)?1:0)+W[a]*.98;
+    const sx=L(SL,2,0),sz=L(SL,2,1),dr=cuts.length?F.drop(cuts,x,z):0,v=abs(V[a]-V[b])<c*3?L(V):V[a],it=L(I),ic=cb&&inCore(x,z),cr=ic?PV[a]:crestAt(x,z),co=(ic?1:0)+W[a]*.98;
     const o=push(x,y-dr,z,-sx,1,-sz,0,0,v,it,0,dr/EDGE,co,cr),n=push(x,y-EDGE,z,-sx-.0915*gx,1,-sz-.0915*gz,0,abs(U[a]-U[b])<c*3?L(U):U[a],v,it,0,0,co,PK[E[a]>0?a:b]);
     const s=P.length/3,kk=(EDGE-dr)/EDGE;for(const m of sel){const[na,nb]=PN[m];push(x+gx*PO[m],y-dr+PY[m]*kk,z+gz*PO[m],gx*na-sx*nb,nb,gz*na-sz*nb,-PO[m],PY[m]*kk+dr,v,it,1,dr/EDGE,co,cr)}
     q={o,n,s,x,z,gx,gz,y,dr,v,it,sx,sz,co,w:-1};iso.set(key,q);return q};

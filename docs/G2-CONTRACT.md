@@ -1,3 +1,8 @@
+> **NOTICE (lead, 16:45): budget is tight, read this first.**
+> 1. The jobs "store-seven", "store-club", "bess", "landmarks-downtown" and "water" are ALREADY TAKEN by wave 2. If one of them is your job and your prompt does not say WAVE 2, do nothing and return the single word: taken.
+> 2. Everyone else: be economical. Few, large edits; few screenshots; no long reading. Commit working states often. Finish within about 25 minutes. "creatures" and "house-school": do only the port to node materials plus one quick quality pass.
+> 3. `node tools/spots.mjs <sheet> "hour=15&q=high&season=summer" spot ...` renders the game beside the real photo from the same place (list: `node tools/spots.mjs`).
+
 # BRIDGE CITY, GRAPHICS 2: contract for every builder (read all of it first)
 Goal (Sam's words): 100x better visuals, PS6 feel, minimum as good as Meewasin X, true to the real streets of Saskatoon (Google Maps and real photos). Everyone works ONLY on graphics; gameplay, controls, missions, saves and online play must keep working.
 Folder: `/private/tmp/claude-502/s/766621386718/scratchpad/bc` (cd there in every shell call; quote paths). Old rules in docs/CONTRACT.md still hold (metres, x east, z SOUTH, y up, heading 0 = north, models face -Z, merge/instance, no per-frame allocation).

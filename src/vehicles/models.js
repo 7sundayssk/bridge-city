@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import {BUILD, makeCar} from '../g2/cars/index.js';
 import {paintMat, miscMat, glassMat, poolMat, livery} from '../g2/cars/mat.js';
 import {LIVERY, RUSTY} from '../g2/cars/livery.js';
-import {U} from '../g2/env.js';
+import {decode} from '../g2/cars/codec.js';
 export const NAMES={super:'Bridge City V10',gt:'Broadway GT',tuner:'Circle Drive Turbo',hotrod:'Eighth Street Hot Rod',lifted:'Lifted 4x4',monster:'Grid Road Monster',
   bigsuv:'Lake Season XL',offroad:'Bush Road 4x4',dirtbike:'Dirt bike',sportbike:'Sport bike',superbike:'Sunday Rocket',cruiser:'Cruiser motorcycle',quad:'Quad',sled:'Snowmobile'};
 export const CAR_TYPES=Object.keys(BUILD);
@@ -17,11 +17,7 @@ export function carModel(type,color){if(color==null)return type==='police'?cops+
 // ---- geometry: baked files when they are there, built on the spot when not
 const packs=new Map(),geos=new Map(),pending=new Map();let base='assets/cars/';
 const KEYS=[['position',Float32Array,3],['normal',Int16Array,4],['uv',Uint16Array,2],['col',Uint8Array,4],['pbr',Uint8Array,4]];
-async function unpack(url){const r=await fetch(url);if(!r.ok)throw Error(r.status+' '+url);let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  const n=new DataView(b.buffer).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n))),o=4+n+3&~3;
-  const part=p=>{const q={};for(const[k,T]of KEYS)q[k]=new T(b.buffer,o+p[k][0],p[k][1]);q.index=new(p.wide?Uint32Array:Uint16Array)(b.buffer,o+p.index[0],p.index[1]);return q};
-  const walk=v=>!v?v:v.index?part(v):Array.isArray(v)?v.map(walk):Object.fromEntries(Object.entries(v).map(([k,w])=>[k,w&&typeof w==='object'&&k!=='D'?walk(w):w]));
-  for(const k in head)packs.set(k,walk(head[k]))}
+async function unpack(url){const r=await fetch(url);if(!r.ok)throw Error(r.status+' '+url);let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());for(const[k,v]of Object.entries(decode(b)))packs.set(k,v)}
 // Call once before the first car: reads the simple versions of everything. Without it (or without the files) cars are still built, only slower.
 export async function loadCars(dir=base){base=dir;try{await unpack(base+'simple.bin');baked=true}catch(e){console.info('cars: no baked files, building here')}}
 let baked=false;

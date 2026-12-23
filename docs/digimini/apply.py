@@ -14,4 +14,24 @@ sub('src/world/world.js',"return inRing(x,z,CORE)?'sidewalk':'grass'","return in
 g=open(os.path.join(T,'src/g2/ground-bake.js')).read()
 m=re.search(r"import \{([^}]*)\bCORE\b([^}]*)\} from '([^']*world\.js)'",g)
 if m and 'PAVED as CORE' not in g:open(os.path.join(T,'src/g2/ground-bake.js'),'w').write(g.replace(m.group(0),"import {%sPAVED as CORE%s} from '%s'"%m.groups(),1));print('ok ground paint uses it')
-elif not m and 'PAVED as CORE' not in g:print('DOES NOT FIT ground-bake.js import')
+elif not m and 'PAVED as CORE' not in g and 'inCore' not in g:print('DOES NOT FIT ground-bake.js import')
+
+# ---- old GLSL materials the WebGPU renderer refuses, rewritten as node materials (same look, same .uniforms handles)
+def cut(path,a,b,new,why,imp=None):
+    p=os.path.join(T,path);s=open(p).read()
+    if new in s:return
+    i=s.find(a);j=s.find(b,i) if i>=0 else -1
+    if i<0 or j<0:print('DOES NOT FIT',path,why);return
+    s=s[:i]+new+s[j+len(b):]
+    if imp and imp not in s:k=s.index("import * as THREE from 'three';")+len("import * as THREE from 'three';");s=s[:k]+'\n'+imp+s[k:]
+    open(p,'w').write(s);print('ok',why)
+cut('src/game/quests.js',"new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:2,blending:THREE.AdditiveBlending,uniforms:{t:{value:0},k:{value:0}}","}'})","beamMaterial()",'quest beam',"import {MeshBasicNodeMaterial} from 'three/webgpu';import {uniform as uni,uv as uvN,sin as sinN,vec3 as v3N} from 'three/tsl';\nconst beamMaterial=()=>{const t=uni(0),k=uni(0),m=new MeshBasicNodeMaterial({transparent:true,depthWrite:false,side:2,blending:THREE.AdditiveBlending,fog:false}),r=sinN(uvN().y.mul(46).sub(t.mul(9))).mul(.45).add(.55);m.colorNode=v3N(.35,1.4,.95).mul(r.mul(.22).add(.1)).mul(uvN().y.mul(.65).add(.35)).mul(k);m.uniforms={t,k};return m};")
+cut('src/vehicles/physics.js',"    const g=new THREE.BufferGeometry();\n    this.p=new THREE.BufferAttribute","this.mesh=new THREE.Points(g,mat);","""    // One instanced sprite per family: WebGPU draws plain points one pixel wide.
+    this.p=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3).setUsage(THREE.DynamicDrawUsage);
+    this.a=new THREE.InstancedBufferAttribute(new Float32Array(n),1).setUsage(THREE.DynamicDrawUsage);
+    const mat=new SpriteNodeMaterial({transparent:true,depthWrite:false,blending:sparks?THREE.AdditiveBlending:THREE.NormalBlending});
+    const life=instN(this.a),soft=stepN(.04,.5,lenN(uvN().sub(.5))).oneMinus();
+    mat.positionNode=instN(this.p);mat.scaleNode=sparks?fN(.062):life.mul(-.78).add(.94);
+    mat.colorNode=sparks?v3N(3,1.47,.27):v3N(.52,.54,.56);mat.opacityNode=soft.mul(life).mul(sparks?1:.19);
+    this.mesh=new THREE.Sprite(mat);this.mesh.count=n;""",'sparks and smoke',"import {SpriteNodeMaterial} from 'three/webgpu';import {instancedDynamicBufferAttribute as instN,uv as uvN,length as lenN,smoothstep as stepN,float as fN,vec3 as v3N} from 'three/tsl';")
+cut('src/g2/cars/trucks.js',"P.plateRear(B, () => -9,"," Y(.64));","/* rear plate: next line only */",'second licence plate 6.5 m behind pickups')

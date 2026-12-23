@@ -1,0 +1,3095 @@
+{
+ "w544563807": {
+  "addr": "430 3rd Ave N",
+  "seen": true,
+  "storeys": 14,
+  "height": 41,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.0,
+   "cornice": "none",
+   "corniceCol": "#4a4744",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8f7b62"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#8f7b62",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 4.2
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 1.8,
+       "mat": "brick",
+       "col": "#8f7b62"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#8f7b62"
+      },
+      {
+       "type": "doors2",
+       "w": 2.6
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#8f7b62"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 1.8,
+       "mat": "brick",
+       "col": "#8f7b62"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 4.2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 13,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#8f7b62",
+      "win": {
+       "type": "fixed",
+       "n": 5,
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#23262b",
+       "spandrel": {
+        "h": 1.3,
+        "mat": "panel",
+        "col": "#23262b"
+       }
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ],
+    "awnings": [
+     {
+      "x": 0.35,
+      "w": 7,
+      "y": 2.7,
+      "h": 0.7,
+      "out": 2.2,
+      "shape": "flat",
+      "col": "#1d2430",
+      "text": ""
+     }
+    ]
+   }
+  ],
+  "notes": "map height 10.4 is wrong, tall tower: 5 dark window strips run unbroken to the roof between brick piers; stacked wedge balconies with brown metal rails at both street corners, one per floor; paved forecourt with planters, blue Private Parking sign on the ramp along the north wall; storey count is an estimate (top cut off in the view)"
+ },
+ "w544563808": {
+  "addr": "431 3rd Ave N",
+  "seen": true,
+  "storeys": 14,
+  "height": 41,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.0,
+   "cornice": "none",
+   "corniceCol": "#4a4744",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8f7b62"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#8f7b62",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 4.2
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 1.8,
+       "mat": "brick",
+       "col": "#8f7b62"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#8f7b62"
+      },
+      {
+       "type": "doors2",
+       "w": 2.6
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "brick",
+       "col": "#8f7b62"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "pier",
+       "w": 1.8,
+       "mat": "brick",
+       "col": "#8f7b62"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.6,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 4.2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 13,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#8f7b62",
+      "win": {
+       "type": "fixed",
+       "n": 5,
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#23262b",
+       "spandrel": {
+        "h": 1.3,
+        "mat": "panel",
+        "col": "#23262b"
+       }
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ],
+    "awnings": [
+     {
+      "x": 0.35,
+      "w": 7,
+      "y": 2.7,
+      "h": 0.7,
+      "out": 2.2,
+      "shape": "flat",
+      "col": "#1d2430",
+      "text": ""
+     }
+    ]
+   }
+  ],
+  "notes": "map height 10.4 is wrong, tall tower: 5 dark window strips run unbroken to the roof between brick piers; stacked wedge balconies with brown metal rails at both street corners, one per floor; lawn in front with a blue pylon sign; spruce at the north corner; storey count is an estimate (top cut off in the view)"
+ },
+ "w544563809": {
+  "addr": "3rd Ave N and 26th St E, southwest corner",
+  "seen": true,
+  "storeys": 3,
+  "height": 10.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "stonecap",
+   "corniceCol": "#c9bfa9",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a4537"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.5,
+     "mat": "brick",
+     "col": "#8a4537",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.5,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "recess",
+       "w": 1.8,
+       "depth": 0.8,
+       "door": "wood",
+       "frame": "#5b4332"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 1.5,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.1,
+      "mat": "brick",
+      "col": "#8a4537",
+      "win": {
+       "type": "sash",
+       "n": 5,
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#efece4",
+       "lintel": "stone",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "26th Street East",
+    "ground": {
+     "h": 3.5,
+     "mat": "brick",
+     "col": "#8a4537",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.1,
+      "mat": "brick",
+      "col": "#8a4537",
+      "win": {
+       "type": "sash",
+       "n": 8,
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#efece4",
+       "lintel": "stone",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "old red-brick walk-up, cream stone sills and lintels, arched entry on 3rd Ave, short brick piers break the parapet, recessed light well on the 26th St side; chain-link fence round the lawn"
+ },
+ "w544563810": {
+  "addr": "501 3rd Ave N",
+  "seen": true,
+  "storeys": 8,
+  "height": 23,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "none",
+   "corniceCol": "#4a4744",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#84694f"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 2.9,
+     "mat": "concrete",
+     "col": "#3a3632",
+     "bays": [
+      {
+       "type": "arcade",
+       "w": 4.5
+      },
+      {
+       "type": "arcade",
+       "w": 4.5
+      },
+      {
+       "type": "doors2",
+       "w": 2.4
+      },
+      {
+       "type": "arcade",
+       "w": 4.5
+      },
+      {
+       "type": "arcade",
+       "w": 4.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 7,
+      "h": 2.85,
+      "mat": "brick",
+      "col": "#84694f",
+      "win": {
+       "type": "slider",
+       "n": 4,
+       "w": 1.5,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#d9d9d4",
+       "spandrel": {
+        "h": 1.5,
+        "mat": "panel",
+        "col": "#6f8391"
+       }
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "map height 10.4 is wrong; stands on posts with open parking under it; middle 10 m is a recessed double stack of balconies with white panels, 7 rows; one blue-grey window strip each side; plain brick outside that"
+ },
+ "w544563811": {
+  "addr": "500 blk 3rd Ave N, west side",
+  "seen": true,
+  "storeys": 8,
+  "height": 23.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#4b4b4d",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b9ae93"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "concrete",
+     "col": "#5a5753",
+     "bays": [
+      {
+       "type": "garage",
+       "w": 5
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "metal",
+       "col": "#3f4246"
+      },
+      {
+       "type": "garage",
+       "w": 6
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "metal",
+       "col": "#3f4246"
+      },
+      {
+       "type": "recess",
+       "w": 4,
+       "depth": 2,
+       "door": "glass",
+       "frame": "#33363a"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "metal",
+       "col": "#3f4246"
+      },
+      {
+       "type": "blank",
+       "w": 8
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.2,
+       "sill": 1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 7,
+      "h": 2.85,
+      "mat": "brick",
+      "col": "#b5a78a",
+      "win": {
+       "type": "slider",
+       "n": 8,
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "frame": "#3f4246",
+       "spandrel": {
+        "h": 0.7,
+        "mat": "panel",
+        "col": "#cfc9a4"
+       }
+      },
+      "piers": {
+       "n": 6,
+       "w": 0.7,
+       "out": 0.4,
+       "mat": "metal",
+       "col": "#3f4246"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "map height 10.4 is wrong; 6 dark vertical fins run full height; dark entrance canopy near the middle; north side wall is off-white stucco with 3 columns of small windows"
+ },
+ "w544563812": {
+  "addr": "3rd Ave N and Queen St, southwest corner",
+  "seen": true,
+  "storeys": 4,
+  "height": 11.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a3f36",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7d6450"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 2.6,
+     "mat": "brick",
+     "col": "#7d6450",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "doors2",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.75,
+      "mat": "brick",
+      "col": "#7d6450",
+      "win": {
+       "type": "slider",
+       "n": 11,
+       "w": 1.6,
+       "h": 1.1,
+       "sill": 0.9,
+       "frame": "#d8d4ca"
+      },
+      "bands": [
+       {
+        "y": 0.9,
+        "h": 1.1,
+        "out": 0.03,
+        "mat": "stucco",
+        "col": "#cfc3a6"
+       }
+      ]
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "lowest floor is a garden level half a metre into the ground; cream stucco panels between the windows in each row; balcony stack with dark rails at the south end; big cedar at the wall"
+ },
+ "w544582108": {
+  "addr": "520 3rd Ave N",
+  "seen": true,
+  "storeys": 4,
+  "height": 13.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#6b5a50",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b3a292"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#8a5341",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 6
+      },
+      {
+       "type": "arcade",
+       "w": 3
+      },
+      {
+       "type": "doors2",
+       "w": 3.2
+      },
+      {
+       "type": "arcade",
+       "w": 3
+      },
+      {
+       "type": "blank",
+       "w": 6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 3.2,
+      "mat": "stucco",
+      "col": "#b3a292",
+      "win": {
+       "type": "slider",
+       "n": 14,
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "frame": "#4a4642"
+      },
+      "piers": {
+       "n": 8,
+       "w": 0.9,
+       "out": 0.25,
+       "mat": "brick",
+       "col": "#8f4a37"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   }
+  ],
+  "notes": "centre 9 m is a full-height glass atrium under a low gable, red-brick posts and three brick arches at the door; balconies with white rails both sides of it and again near the ends; name sign on a small brick arch on the lawn"
+ },
+ "w544641309": {
+  "addr": "430 blk 3rd Ave N, east side",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3532",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "cedar",
+   "col": "#9a6a35"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.2,
+     "mat": "cedar",
+     "col": "#9a6a35",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.8,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.8,
+       "sill": 0.6,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "cedar",
+      "col": "#9a6a35",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 3.0,
+       "h": 1.8,
+       "sill": 0.6,
+       "frame": "#2b2a29"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "modern flat-roofed infill, orange cedar with dark brown panels, seen at an angle and blurred; map height 10.4 looks too tall"
+ },
+ "w544641310": {
+  "addr": "440 blk 3rd Ave N, east side",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#4c4a48",
+   "porch": {
+    "w": 6.5,
+    "d": 2.0,
+    "cover": true,
+    "posts": 3
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#66705f"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#66705f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#66705f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#eceae4"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "shake",
+      "col": "#58624f",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.9,
+       "h": 1.1,
+       "sill": 0.7,
+       "frame": "#eceae4"
+      },
+      "gable": true
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "eave": 6,
+  "trim": "#eceae4",
+  "notes": "sage-green house, front gable, covered porch across the front with dark posts, white trim"
+ },
+ "w544641311": {
+  "addr": "436 3rd Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#6b5a4c"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b7a48f"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#b7a48f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.7,
+       "mull": 1
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.7,
+       "mull": 1
+      },
+      {
+       "type": "recess",
+       "w": 1.3,
+       "depth": 0.8,
+       "door": "wood",
+       "frame": "#5b4332"
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.7,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.6,
+      "mat": "stucco",
+      "col": "#b7a48f",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.7,
+       "frame": "#5b4a3c"
+      },
+      "gable": true
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "vines"
+    ]
+   }
+  ],
+  "eave": 3.2,
+  "notes": "tan stucco storybook cottage, steep front gable, round-topped arches on the enclosed front porch, picket fence and hedge"
+ },
+ "w544641312": {
+  "addr": "430 blk 3rd Ave N, east side",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.2,
+  "roof": {
+   "type": "hip",
+   "pitch": 15,
+   "mat": "shingle",
+   "col": "#6e6a66"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c9c5bd"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.2,
+     "mat": "stucco",
+     "col": "#c9c5bd",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "low off-white 1950s bungalow, wide eaves, small covered entry; map height 5.6 looks a little tall"
+ },
+ "w544563806": {
+  "addr": "420 blk 3rd Ave N, east side",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#76726d"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#9c948c"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#9c948c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.6,
+      "mat": "stucco",
+      "col": "#9c948c",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 0.7,
+       "frame": "#e8e6e0"
+      },
+      "gable": true
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "eave": 3.2,
+  "notes": "grey-brown stucco cottage with a smaller front gable, seen blurred from the northwest"
+ },
+ "w544560788": {
+  "addr": "3rd Ave N, west side, north of 25th St",
+  "seen": true,
+  "storeys": 3,
+  "height": 9.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#23262b",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#2f3338"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.1,
+     "mat": "panel",
+     "col": "#2f3338",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.0,
+      "mat": "panel",
+      "col": "#2f3338",
+      "win": {
+       "type": "slider",
+       "n": 4,
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "frame": "#e6e6e2"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "reclad walk-up, charcoal panels with small white-framed windows, parking lot along its north side"
+ },
+ "w544582110": {
+  "addr": "532 3rd Ave N",
+  "seen": true,
+  "storeys": 4,
+  "height": 10.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 1.0,
+   "cornice": "simple",
+   "corniceCol": "#1f1f21",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#dcdad5"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 2.0,
+     "mat": "panel",
+     "col": "#26272a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8,
+       "mat": "panel",
+       "col": "#26272a"
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8,
+       "mat": "panel",
+       "col": "#26272a"
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8,
+       "mat": "panel",
+       "col": "#26272a"
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "doors2",
+       "w": 2.2
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8,
+       "mat": "panel",
+       "col": "#26272a"
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8,
+       "mat": "panel",
+       "col": "#26272a"
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.75,
+      "mat": "siding",
+      "col": "#dcdad5",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 2.4,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#222326"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "white painted walk-up with a garden level; black boxed balconies with thin black rails, one stack per flat, 3 rows; black mansard fascia 1 m tall with small brackets; black panels between the basement windows"
+ },
+ "w544582114": {
+  "addr": "540 blk 3rd Ave N, east side",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#7b6a58"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c4a77e"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#c4a77e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.6,
+      "mat": "stucco",
+      "col": "#c4a77e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.8,
+       "h": 1.1,
+       "sill": 0.7,
+       "frame": "#efe9dc",
+       "group": 2
+      },
+      "gable": true
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "eave": 3.2,
+  "trim": "#8a6a48",
+  "notes": "tan stucco cottage, wide front gable, low front wing; tall cedars hide the north side"
+ },
+ "w544582118": {
+  "addr": "536 3rd Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#7b6a58"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c9ae86"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#c9ae86",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "mat": "stucco",
+      "col": "#c9ae86",
+      "win": {
+       "type": "none",
+       "n": 0,
+       "w": 0,
+       "h": 0,
+       "sill": 0.9,
+       "frame": "#e8e6e0"
+      },
+      "gable": true
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "eave": 3.2,
+  "trim": "#8a6a48",
+  "notes": "tan stucco twin of the house to the north, plain steep gable, mostly hidden by cedars; address read from the map pin, window layout is a guess"
+ },
+ "w544641304": {
+  "addr": "410 blk 4th Ave N, west side",
+  "seen": true,
+  "storeys": 3,
+  "height": 10,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#5a2a24",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#9a3f34"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3.2,
+     "mat": "brick",
+     "col": "#9a3f34",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.4
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.0,
+      "mat": "brick",
+      "col": "#9a3f34",
+      "win": {
+       "type": "slider",
+       "n": 4,
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "frame": "#e4ded4"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "red brick walk-up, plain north wall with a few small windows; half hidden by trees and seen blurred"
+ },
+ "w544641305": {
+  "addr": "428 4th Ave N",
+  "seen": true,
+  "storeys": 4,
+  "height": 10.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#3d3d3e",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#83817c"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 2.2,
+     "mat": "brick",
+     "col": "#83817c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.8
+      },
+      {
+       "type": "doors2",
+       "w": 2.2
+      },
+      {
+       "type": "blank",
+       "w": 1.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.75,
+      "mat": "brick",
+      "col": "#83817c",
+      "win": {
+       "type": "balcony",
+       "n": 4,
+       "w": 2.4,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#e6e6e2"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   }
+  ],
+  "notes": "grey walk-up with a garden level, 4 stacks of balconies with pale rails, white window frames between; trees in front, seen blurred"
+ },
+ "w544641306": {
+  "addr": "440 blk 4th Ave N, west side",
+  "seen": true,
+  "storeys": 3,
+  "height": 9.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#1f2022",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#33353a"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "panel",
+     "col": "#33353a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "doors2",
+       "w": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.0,
+      "mat": "panel",
+      "col": "#33353a",
+      "win": {
+       "type": "slider",
+       "n": 4,
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "frame": "#1d1e20"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "charcoal walk-up behind trees; only the colour and storey count are sure, the window layout is a guess"
+ },
+ "w544641307": {
+  "addr": "4th Ave N and 26th St E, southwest corner",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "roof": {
+   "type": "hip",
+   "pitch": 12,
+   "mat": "shingle",
+   "col": "#3d3a37"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b8a78e"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "stucco",
+     "col": "#b8a78e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 1.4,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.2
+      },
+      {
+       "type": "window",
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 1.4,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "stucco",
+      "col": "#b8a78e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 0.9,
+       "frame": "#e9e4d8"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "26th Street East",
+    "ground": {
+     "h": 3.4,
+     "mat": "stucco",
+     "col": "#b8a78e",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 1.3,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 1.3,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 1.3,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 1.3,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "stucco",
+      "col": "#b8a78e",
+      "win": {
+       "type": "slider",
+       "n": 8,
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "frame": "#e9e4d8"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "ramp"
+    ]
+   }
+  ],
+  "notes": "beige stucco row flats raised 1.2 m on a basement; along 26th St four entries with small flat canopies on white posts, white steps and rails; low dark hip roof with wide eaves; map height 10.4 is too tall"
+ },
+ "w544589805": {
+  "addr": "3rd Ave N and 26th St E, southeast corner",
+  "seen": true,
+  "storeys": 3,
+  "height": 10.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.7,
+   "cornice": "stonecap",
+   "corniceCol": "#b9ab94",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8f4a3a"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "26th Street East",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#8f4a3a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.2
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.2
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.2
+      },
+      {
+       "type": "door",
+       "w": 1.4
+      },
+      {
+       "type": "blank",
+       "w": 2.2
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.2
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.2
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.1,
+      "mat": "brick",
+      "col": "#8f4a3a",
+      "win": {
+       "type": "sash",
+       "n": 7,
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#e8e2d6",
+       "lintel": "brick",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#8f4a3a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.3,
+       "h": 1.6,
+       "sill": 1.0,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.1,
+      "mat": "brick",
+      "col": "#8f4a3a",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#e8e2d6",
+       "lintel": "brick",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "red-brick walk-up seen from 4th Ave only; brick colour and 3 storeys are sure, bay count is a guess"
+ },
+ "w544579937": {
+  "addr": "4th Ave N, east side, 400 block",
+  "seen": true,
+  "storeys": 3,
+  "height": 10.4,
+  "roof": {
+   "type": "hip",
+   "pitch": 20,
+   "mat": "shingle",
+   "col": "#5f5c59",
+   "dormers": 3
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d9d5cb"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3.2,
+     "mat": "stucco",
+     "col": "#d9d5cb",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.7,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.7,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.7,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 1.5,
+       "door": "glass",
+       "frame": "#e8e6e0"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.7,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.7,
+       "sill": 0.6,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.7,
+       "sill": 0.6,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.0,
+      "mat": "stucco",
+      "col": "#d9d5cb",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 2.6,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#ece9e2"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "off-white 1990s condo, three small front gables with peak trim over the balcony bays, recessed balconies with dark rails; big spruce near the south end; ground floor was hidden by a truck"
+ },
+ "w544582126": {
+  "addr": "513 4th Ave N",
+  "seen": true,
+  "storeys": 4,
+  "height": 11,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#26272a",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8f8b80"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 2.2,
+     "mat": "stucco",
+     "col": "#8f8b80",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 2.2,
+       "mat": "panel",
+       "col": "#2a2b2e"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 2.2,
+       "mat": "panel",
+       "col": "#2a2b2e"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 3.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 2.2,
+       "mat": "panel",
+       "col": "#2a2b2e"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 2.2,
+       "mat": "panel",
+       "col": "#2a2b2e"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 3.4
+      },
+      {
+       "type": "doors2",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      },
+      {
+       "type": "pier",
+       "w": 2.2,
+       "mat": "panel",
+       "col": "#2a2b2e"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.5,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.9,
+      "mat": "stucco",
+      "col": "#8f8b80",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 2.8,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#26272a"
+      },
+      "piers": {
+       "n": 3,
+       "w": 2.2,
+       "out": 0.5,
+       "mat": "panel",
+       "col": "#2a2b2e"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   }
+  ],
+  "notes": "renovated walk-up with a garden level: charcoal panel towers 1.2 m above the roof, a balcony each side of each tower with green-tinted glass rails, taupe stucco with pairs of small black windows between; tall glazed entry near the south end; gravel and boulder beds in front"
+ },
+ "w552668273": {
+  "addr": "521 4th Ave N, east side",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.2,
+  "roof": {
+   "type": "hip",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#5b5a57"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8d948a"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#8d948a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#8d948a",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#eceae4"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "eave": 5.6,
+  "notes": "grey-green two-storey box house, white trim, shrubs in front; map height 3.4 is too low; address estimated from the next door number"
+ },
+ "w552668270": {
+  "addr": "520 blk 4th Ave N, east side",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6a6157"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8b8878"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#8b8878",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "eave": 3,
+  "notes": "low house with a wide porch roof in front, seen at an angle"
+ },
+ "w544582123": {
+  "addr": "537 4th Ave N",
+  "seen": true,
+  "storeys": 4,
+  "height": 11,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#26272a",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#4a4643"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 2.4,
+     "mat": "brick",
+     "col": "#4a4643",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "doors2",
+       "w": 2.6
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.4,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.85,
+      "mat": "brick",
+      "col": "#4a4643",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 3.0,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#d9d7d0"
+      },
+      "piers": {
+       "n": 4,
+       "w": 1.6,
+       "out": 0.6,
+       "mat": "panel",
+       "col": "#3b3a3a"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "dark charcoal walk-up; full-width balconies with thin dark rails between flat panel towers; stone-framed name sign on the front walk, second word PLACE; river-stone beds in front"
+ }
+}
