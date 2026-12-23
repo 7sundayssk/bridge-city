@@ -145,6 +145,7 @@ export class Peds {
     const cars=this.ctx.traffic?.bodies??empty;
     for(let i=0;i<cars.length;i++){
       const v=cars[i],s=sin(v.heading),c=cos(v.heading),x=pos.x-v.pos.x,z=pos.z-v.pos.z;
+      if(v.remote)continue;
       if(abs(pos.y-v.pos.y)>2.5||x*dir.x+z*dir.z>0)continue;
       const gap=hypot(Math.max(0,abs(x*c+z*s)-v.spec.width/2),Math.max(0,abs(x*s-z*c)-v.spec.length/2));
       if(gap>range)continue;
@@ -231,7 +232,7 @@ export class Peds {
       const s=sin(v.heading),c=cos(v.heading),lat=x*c+z*s,long=x*s-z*c;
       const w=v.spec.width*.5,l=v.spec.length*.5,speed=v.speed??(v.vel.x*s-v.vel.z*c);
       if(abs(lat)<w+.21&&abs(long)<l+.2&&abs(speed)>2.6){
-        this.knock(p,s*Math.sign(speed),-c*Math.sign(speed),v===player.vehicle);return;
+        this.knock(p,s*Math.sign(speed),-c*Math.sign(speed),v===player.vehicle&&!v.remote);return;
       }
       if(abs(speed)>6&&abs(lat)<w+1.8&&long*speed>0&&abs(long)<l+9)this.scare(p,v.pos,3);
       if(abs(lat)<w+1.25&&abs(long)<l+1.35){

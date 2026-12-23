@@ -74,7 +74,7 @@ export class Hangout{
   lobby(net){
     if(net===this.net&&!net)return;const was=this.net;this.net=net;this.off=!net;this.sent='';this.boardErr='';this.seenAt=0;
     this.room=net?{presence:async q=>net.send({t:'in',p:q.p})}:null;
-    if(!net){this.peers([]);this.note('You left the lobby. It’s just you in here now.')}else if(!was)this.note('Everyone in '+net.lobby+' can read what you say here. The board is shared too.');
+    if(!net){this.peers([]);this.note('You left the lobby. It’s just you in here now.')}else if(!was){this.lines=[];this.note('Everyone in '+net.lobby+' can read what you say here. The board is shared too.')}
     this.push();this.drawBoard()}
   crowd(net){const now=performance.now();if(now-(this.seenAt||0)<(this.home.inside?100:1000))return;this.seenAt=now;
     this.peers([...net.players.values()].filter(r=>!r.away).map(r=>({peer:r.id,kind:'viewer',presence:{n:r.name,l:cleanLook(r.char.look),p:r.room}})))}

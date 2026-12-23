@@ -56,6 +56,12 @@ export class CurbCars{
     for(const i of this.dg.box(x-R,x+R,z-R,z+R)){const k=1e7+i;if(this.done.has(k))continue;this.done.add(k);const b=this.drv[i],d=b.drv,L=Math.hypot(d[2]-d[0],d[3]-d[1]);if(L<6.6||hash(b.i*17+2)>.5)continue;const dx=(d[2]-d[0])/L,dz=(d[3]-d[1])/L,w2=d[4]>4.6,o=w2?(hash(b.i)<.5?-1.3:1.3):0;const e=3.3;this.push(d[0]+dx*e-dz*o,d[1]+dz*e+dx*o,Math.atan2(-dx,dz)+(hash(b.i*3)<.15?Math.PI:0),b.i*13+5,null,0,true)}}
   lineup(){const p=this.ctx.spawnPoint;if(this.stars||!p)return;const near=this.slots.filter(s=>!s.lot&&!s.live&&Math.hypot(s.x-p[0],s.z-p[1])<130).sort((a,b)=>Math.hypot(a.x-p[0],a.z-p[1])-Math.hypot(b.x-p[0],b.z-p[1]));if(!near.length)return;
     this.stars=[];for(const kind of LINEUP){const i=near.findIndex(s=>kind!=='monster'||!s.lane||s.lane.edge.half-curbGap-s.lane.offset>2.5);if(i<0)continue;const s=near.splice(i,1)[0];s.kind=kind;s.color=PAINT[kind];s.star=true;this.stars.push(s)}this.dirty=true}
+  // Keep a straight stretch of curb free (the lobby's start line). Show cars parked there move to the next open spot.
+  clear([ax,az],[bx,bz]){
+    const p=this.ctx.player.pos,L=Math.hypot(bx-ax,bz-az),s=(bx-ax)/L,c=(bz-az)/L;this.update(p,1);
+    for(const q of this.slots){const x=q.x-ax,z=q.z-az,u=x*s+z*c;if(u>-3&&u<L+3&&Math.abs(x*c-z*s)<2.6)q.gone=true}
+    for(const q of this.stars||[]){if(!q.gone)continue;let to=null,d=130;for(const r of this.slots){if(r.gone||r.star||r.live||r.lot||q.kind==='monster'&&r.lane&&r.lane.edge.half-curbGap-r.lane.offset<=2.5)continue;const k=Math.hypot(r.x-p.x,r.z-p.z);if(k<d){d=k;to=r}}if(to){to.kind=q.kind;to.color=q.color;to.star=true;q.star=false;this.stars[this.stars.indexOf(q)]=to}}
+    this.dirty=true;this.update(p,1)}
   spec(k){const m=this._sp||(this._sp={});return m[k]||(m[k]=createCarLOD(k,0xffffff).userData.spec)}
   shown(s){return!s.gone&&(s.star||s.d<this.t.density)&&(s.star||s.lot||!(this.ctx.night>.5)||s.q<.55)}
   fill(px,pz){if(!this.g)return;this.at=[px,pz];this.dirty=false;for(const k in this.m)this.m[k].n=0;const F=this.far;const l=this.grid.box(px-F,px+F,pz-F,pz+F).map(i=>this.slots[i]);const c=[];for(const s of l){if(!this.shown(s)||s.live&&s.live.free)continue;const d=Math.hypot(s.x-px,s.z-pz);if(d<F)c.push([d,s])}c.sort((a,b)=>a[0]-b[0]);

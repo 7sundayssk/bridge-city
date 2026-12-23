@@ -109,7 +109,7 @@ export class Net {
     const t=ctx.truck
     const mesh=createCarMesh('pickup',this.color),[x,z]=ctx.curb(-1.25,-8-7*row);ctx.scene.remove(t.mesh);ctx.scene.add(mesh)
     t.mesh=mesh;t.color=this.color;t.health=100;t.engineOn=true;t.sinking=false;t.pos.set(x,ctx.world.heightAt(x,z),z);t.heading=ctx.curbHeading;t.speed=t.steer=0;t.vel.set(0,0,0);t._prev.copy(t.pos);t._angle=t.heading;t._ground();t.grounded=true;t.render(1)
-    this.car=t
+    this.car=t;ctx.traffic.curb.clear(ctx.curb(-1.25,-60),ctx.curb(-1.25,3))
   }
 
   // ---- abilities
