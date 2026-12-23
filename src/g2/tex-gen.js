@@ -6,8 +6,8 @@ export const L={brick_red:0,brick_buff:1,brick_dark:2,ashlar:3,tyndall:4,stone_r
 export const G={asphalt:0,asphalt_old:1,concrete_walk:2,pavers:3,brick_paver:4,gravel:5,dirt:6,grass:7,grass_dry:8,forest_floor:9,sand:10,snow:11,snow_packed:12,ice:13,roadcrack:14,noise:15,concrete_smooth:16,mulch:17};
 export const NL=43,NG=18,NLN=32; // NLN: building layers 0..31 have a normal map, the rest use 'plain'
 // metres covered by one repeat; 0 = uv is given as 0..1 over the whole thing
-export const TILE=[2.03,2.03,2.03,2.4,2.4,2.4,2.4,3,2.4,2.4,2,2.03,2,2.4,1.2,2.4,2.4,2,2.44,2.6,2.4,4,2.4,2.4,2,0,0,2,2,1.2,2.4,1,0,0,0,0,0,0,0,0,9,0,0];
-export const GTILE=[2.4,3,3,2,2,2,2.5,2,2,2.5,2.5,3,3,3.6,11,37,3,2];
+export const TILE=[1.4,1.9,1.9,3,2.4,2.2,2,2.7,2,2.4,2,2,3,2.4,1.2,1.2,2.4,1.5,2.44,2.6,2,4,2.4,2.4,2,0,0,1.7,1.2,1.2,2,1,0,0,0,0,0,0,0,0,9,0,0];
+export const GTILE=[2,3.4,2,1.8,2,2.2,2.1,1.6,2,2,2,3,3,3.6,11,37,3,2];
 const cl=v=>v<0?0:v>1?1:v,st=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)},fr=v=>v-Math.floor(v),TAU=Math.PI*2,mx=(a,b,t)=>a+(b-a)*t;
 const hs=(a,b=0)=>{let n=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967296};
 const s2l=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,l2s=v=>v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055;
@@ -26,12 +26,12 @@ function kit(S){if(CX&&CX.S===S)return CX;const M=S-1,SS=S*S;
 const DEF={L:{},G:{}};
 const g3=(o,v)=>{o.r=o.g=o.b=v};
 // brick courses: rows, bricks per row, joint half width in metres; tone(f) per brick
-const brick=(R,C,dark,mort,rug)=>(k,T)=>{const{big,mid,fine,grit,b2}=k,jw=.0045;return(u,v,o,i)=>{const w=(fine[i]-.5)*.0016+(mid[i]-.5)*.0014,q=v*R,r=Math.floor(q),f=q-r,p=u*C+(r&1?.5:0),c=Math.floor(p),e=p-c,id=((c%C)+C)%C;
+const brick=(R0,C0,dark,mort,rug)=>(k,T)=>{const R=R0||2*Math.round(T/.0677/2),C=C0||Math.round(T/.203),{big,mid,fine,grit,b2}=k,jw=.0045;return(u,v,o,i)=>{const w=(fine[i]-.5)*.0016+(mid[i]-.5)*.0014,q=v*R,r=Math.floor(q),f=q-r,p=u*C+(r&1?.5:0),c=Math.floor(p),e=p-c,id=((c%C)+C)%C;
     const dx=Math.min(e,1-e)/C*T+w,dy=Math.min(f,1-f)/R*T+w,rad=.004,ex=Math.max(0,rad+jw-dx),ey=Math.max(0,rad+jw-dy),d=rad-Math.hypot(ex,ey);const br=st(-.0012,.0022,d);
     const t=hs(id+r*C,5),t2=hs(id+r*C,17),t3=hs(id+r*C,29);const drag=rug?k.at(grit,u*1,v*.22+t):grit[i];const s=.70+.30*(t-.5)+.16*(fine[i]-.5)+.18*(drag-.5)+.10*(big[i]-.5)-(t2>1-dark?.22:0)+(t2<.07?.12:0);
     o.r=mx(mort[0]*(.86+.28*grit[i]),s*(1+.05*(t3-.5)),br);o.g=mx(mort[1]*(.86+.28*grit[i]),s,br);o.b=mx(mort[2]*(.86+.28*grit[i]),s*(1-.08*(t3-.5)),br);o.a=br;
     o.h=br*.0055+(t-.5)*.0016*br+(rug?drag*.0018:grit[i]*.0009)*br+fine[i]*.0009+(1-br)*grit[i]*.0012;o.k=.84-.10*t*br+.08*(1-br);o.o=.5+.5*st(-.004,.004,d)}};
-DEF.L.brick_red=brick(30,10,.14,[.70,.67,.62],0);DEF.L.brick_buff=brick(30,10,.10,[.72,.69,.63],1);DEF.L.brick_dark=brick(30,10,.2,[.60,.57,.53],1);
+DEF.L.brick_red=brick(0,0,.14,[.70,.67,.62],0);DEF.L.brick_buff=brick(0,0,.10,[.72,.69,.63],1);DEF.L.brick_dark=brick(0,0,.2,[.60,.57,.53],1);
 // coursed stone
 const blocks=(rows,joint,face,tone)=>(k,T)=>{const{big,mid,fine,grit,b2}=k,R=rows.length;let y=0;const Y=rows.map(r=>{const o=[y,y+r[0],r[1],r[2]||0];y+=r[0];return o});return(u,v,o,i)=>{let z=Y[R-1],n=R-1;for(let j=0;j<R;j++)if(v<Y[j][1]){z=Y[j];n=j;break}const C=z[2],p=u*C+z[3],c=Math.floor(p),e=p-c,id=((c%C)+C)%C;const dx=Math.min(e,1-e)/C*T,dy=Math.min(v-z[0],z[1]-v)*T,d=Math.min(dx,dy);const m=st(joint*.5,joint*.5+.003,d),t=hs(id,n+40),t2=hs(id,n+80);tone(o,k,u,v,i,m,t,t2,d,T)}};
 DEF.L.ashlar=blocks([[.25,3,0],[.25,3,.5],[.25,3,.2],[.25,3,.7]],.005,0,(o,k,u,v,i,m,t,t2,d)=>{const s=.80+.12*(t-.5)+.07*(k.mid[i]-.5)+.06*(k.fine[i]-.5)+.05*(k.grit[i]-.5);o.r=mx(.52,s*(1+.03*(t2-.5)),m);o.g=mx(.50,s,m);o.b=mx(.46,s*(1-.04*(t2-.5)),m);o.a=mx(.3,1,m);o.h=m*.004+st(0,.012,d)*.0015+k.fine[i]*.0008+k.grit[i]*.0005;o.k=.78+.1*k.grit[i];o.o=.6+.4*st(0,.012,d)});

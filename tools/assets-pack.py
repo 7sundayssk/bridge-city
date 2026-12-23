@@ -49,8 +49,8 @@ def room(j):
     return np.clip(srgb(c),0,1)
 def tyndall(c,n,j):
     # cream dolomitic limestone: branching, slightly darker tan burrows 1-3 cm wide with soft edges, plus small pale fossils
-    a=noise(7,5,3);b=noise(7,5,4);w=noise(24,4,5);d=np.abs(a+.22*w);d2=np.abs(b+.22*np.roll(w,97,0));z=noise(4,3,9)
-    m=np.maximum(sm(.30,.10,d)*sm(-.5,.5,z),sm(.24,.08,d2)*sm(-.4,.6,-z));m=blur(m,1.4)*(.72+.18*noise(48,3,6)).clip(.3,1);t=np.array([.60,.49,.36],np.float32);c=c*(1-(1-t)*(m*.72)[...,None])
+    a=noise(13,5,3);b=noise(13,5,4);w=noise(40,4,5);d=np.abs(a+.30*w);d2=np.abs(b+.30*np.roll(w,97,0));z=noise(5,3,9);z2=noise(18,3,10)
+    m=np.maximum(sm(.46,.22,d)*sm(-.35,.25,z2+.4*z),sm(.38,.18,d2)*sm(-.15,.45,-z2+.4*z));m=blur(m,1.2)*(.78+.16*noise(56,3,6)).clip(.4,1);t=np.array([.66,.54,.40],np.float32);c=c*(1-(1-t)*(m*.78)[...,None])
     f=sm(2.3,2.7,noise(64,2,12));return c*(1+.10*f[...,None]),m
 def scan(j):
     f=j['f'];G=j['key'][0]=='G';c=lin(rd(f['c'])).astype(np.float32);n=rd(f['n']) if 'n' in f else np.full((S,S,3),(.5,.5,1),np.float32);r=rd(f['r'],'L') if 'r' in f else np.full((S,S),.7,np.float32)
