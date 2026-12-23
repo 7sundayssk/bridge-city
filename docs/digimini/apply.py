@@ -35,3 +35,8 @@ cut('src/vehicles/physics.js',"    const g=new THREE.BufferGeometry();\n    this
     mat.colorNode=sparks?v3N(3,1.47,.27):v3N(.52,.54,.56);mat.opacityNode=soft.mul(life).mul(sparks?1:.19);
     this.mesh=new THREE.Sprite(mat);this.mesh.count=n;""",'sparks and smoke',"import {SpriteNodeMaterial} from 'three/webgpu';import {instancedDynamicBufferAttribute as instN,uv as uvN,length as lenN,smoothstep as stepN,float as fN,vec3 as v3N} from 'three/tsl';")
 cut('src/g2/cars/trucks.js',"P.plateRear(B, () => -9,"," Y(.64));","/* rear plate: next line only */",'second licence plate 6.5 m behind pickups')
+import re as _re
+_p=os.path.join(T,'ref/spec/citypark_e.json')
+if os.path.exists(_p):
+    _s=open(_p).read();_n=_re.sub(r',\s*"bg":\s*"none"','',_s)
+    if _n!=_s:open(_p,'w').write(_n);print('ok sign background none removed')

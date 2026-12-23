@@ -10698,7 +10698,6 @@
      {
       "text": "CITY PARK SCHOOL",
       "style": "letters",
-      "bg": "none",
       "fg": "#e6dcc2",
       "w": 7,
       "h": 0.4,
@@ -10884,7 +10883,6 @@
      {
       "text": "Affinity Credit Union",
       "style": "letters",
-      "bg": "none",
       "fg": "#ffffff",
       "w": 6,
       "h": 0.7,
@@ -11016,7 +11014,6 @@
      {
       "text": "Saskatoon City Hospital",
       "style": "letters",
-      "bg": "none",
       "fg": "#2b4a7e",
       "w": 14,
       "h": 1,
@@ -11184,7 +11181,6 @@
      {
       "text": "Nutrien Wonderhub",
       "style": "letters",
-      "bg": "none",
       "fg": "#2a6fb8",
       "w": 6,
       "h": 0.8,
@@ -11193,7 +11189,6 @@
      {
       "text": "MENDEL ART GALLERY",
       "style": "ghost",
-      "bg": "none",
       "fg": "#7b5a4e",
       "w": 5,
       "h": 0.3,
