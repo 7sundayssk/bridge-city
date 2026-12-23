@@ -9,7 +9,7 @@
 "twentyfirst":{"cam":"-30,356,171,414,1.8,16,45","ref":"spadina_s-bess-front-elevation-from-21st","what":"21st St looking east to the Bessborough"},
 "bess":{"cam":"150,452,190,405,1.8,20,70","ref":"spadina_s-bess-SW-corner-from-S","what":"Bessborough from Spadina"},
 "park-bandshell":{"cam":"215,560,300,500,1.7,4,60","ref":"spadina_s-park-20th-boulevard-elms-lamp-bandshell","what":"Kiwanis Park, Vimy bandshell and elms"},
-"spadina-n":{"cam":"560,20,700,-130,1.7,5,58","ref":"spadina_n-24th-looking-W","what":"Spadina Cres at 24th"},
+"spadina-n":{"cam":"592,-28,500,-60,1.7,5,62","ref":"spadina_n-24th-looking-W","what":"Spadina Cres at 24th"},
 "kinsmen":{"cam":"760,-330,860,-470,1.8,6,58","ref":"spadina_n-wonderhub-approach-from-S","what":"Wonderhub and Kinsmen Park"},
 "citypark-6th":{"cam":"569,-960,569,-1040,1.7,4,60","ref":"citypark_e-6th-600blk-looking-N","what":"6th Ave N, 600 block, elms"},
 "citypark-7th":{"cam":"674,-1130,690,-1170,1.7,4,66","ref":"citypark_e-6th-714-716-E-summer-porches","what":"City Park character houses"},
