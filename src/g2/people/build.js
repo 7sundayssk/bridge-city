@@ -13,7 +13,7 @@ const C=c=>new THREE.Color(c),mul=(c,k,g=k,b=k)=>new THREE.Color(min(1,c.r*k),mi
 const WHITE=C('#efe9dc'),INK=C('#17171b');
 export const leanOf=l=>{const mass=l.build-.45,f=l.body==='f'&&!l.kid;return{mass,f,shoulder:.189*(1+mass*.26-(f?.085:0)-(l.kid?.05:0))+(l.top==='parka'?.014:0),leg:.094*(1+mass*.27+(f?.05:0)-(l.kid?.04:0))}};
 // ---- lettering
-const fontFor=t=>/seven sundays/i.test(t)?'700 {}px Optima, "Gill Sans", Candara, Georgia, serif':'900 {}px "Arial Black", Impact, Arial, sans-serif';
+const fontFor=t=>/^(seven|sundays|seven sundays)$/i.test(t)?'700 {}px Optima, "Gill Sans", Candara, Georgia, serif':'900 {}px "Arial Black", Impact, Arial, sans-serif';
 function letters(g,t,x,y,w,h,ink){g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';const f=fontFor(t);let s=h;g.font=f.replace('{}',s);const m=g.measureText(t).width;if(m>w)s*=w/m;g.font=f.replace('{}',s);g.fillText(t,x,y+s*.04);
  g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.16)';for(let i=0;i<260;i++)g.fillRect(x-w/2+(i*97.13%1)*w+((i*61.7)%w),y-h/2+((i*37.7)%h),1.6,1);g.globalCompositeOperation='source-over';return s}
 function chest(g,w,h,l,ink){const t=l.topText,words=t.trim().split(/\s+/);if(l.topBadge){const pocket=l.top==='tee';g.save();g.translate(w*.745,h*.36);if(pocket){g.strokeStyle='rgba(20,16,14,.42)';g.lineWidth=2.4;g.beginPath();g.moveTo(-52,-62);g.lineTo(52,-62);g.lineTo(52,40);g.lineTo(0,64);g.lineTo(-52,40);g.closePath();g.fillStyle='rgba(0,0,0,.05)';g.fill();g.stroke();g.setLineDash([5,4]);g.lineWidth=1.6;g.strokeStyle='rgba(255,250,240,.6)';g.beginPath();g.moveTo(-46,-50);g.lineTo(46,-50);g.moveTo(-47,-56);g.lineTo(-47,37);g.lineTo(0,58);g.lineTo(47,37);g.lineTo(47,-56);g.stroke();g.setLineDash([])}
@@ -24,12 +24,12 @@ function plan(l,lod){const P=[],cells=[],F=l.kid?'k':l.body==='f'?'f':'m',skin=C
  const print=(key,draw,box,zone,tall)=>{if(typeof document==='undefined')return null;const c=cell(key,draw,tall);if(c===255)return null;cells.push(c);return{c,x:box[0],y:box[1],w:box[2],h:box[3],zone}};
  const lipc=F==='f'?mul(mixc(skin,C('#a83a44'),.45),.80,.62,.64):mul(skin,.78,.46,.46),add=(name,o)=>{for(const p of part(name,lod))P.push({p,...o,...(o.sub?.[p.sub]||{})})};
  // head
- const lined=['buzz','fade','short'].includes(l.hairStyle)?.85:l.hairStyle==='bald'?(l.kid||F==='f'?0:.10):.95,photo=l.faceImage?.width?print('face'+(l.faceImage.__id||=(Math.random()*1e9|0)),(g,w,h)=>photoCell(g,w,h,l),[0,1.68,.232,.266],-1,true):null;
- add('head_'+F,{a:skin,b:lipc,c:l.beard==='none'?hair:beard,kind:flesh,rough:.50,sheen:0,lay:DET.skin,w:'head',face:F,stub:photo?0:l.beard==='stubble'?.62:l.beard==='short'||l.beard==='full'?.85:0,scalp:photo?0:lined,freck:l.kid?1:l.freckles||0,photo,hue:hair});
+ const lined=['buzz','fade','short'].includes(l.hairStyle)?.80:l.hairStyle==='bald'?(l.kid||F==='f'?0:.10):.30,photo=l.faceImage?.width?print('face'+(l.faceImage.__id||=(Math.random()*1e9|0)),(g,w,h)=>photoCell(g,w,h,l),[0,1.68,.232,.266],-1,true):null;
+ add('head_'+F,{a:skin,b:lipc,c:mixc(l.beard==='none'?hair:beard,INK,.35),kind:flesh,rough:.50,sheen:0,lay:DET.skin,w:'head',face:F,stub:photo?0:l.beard==='stubble'?1:l.beard==='short'||l.beard==='full'?.85:0,scalp:photo?0:lined,freck:l.kid?1:l.freckles||0,photo,hue:hair});
  P.push({eyes:F,a:C(l.eyes),b:skin,c:mul(hair,.35),w:'head',lash:F==='f'?1:.55});
- if(!photo)add('brow_'+F,{a:mul(mixc(hair,INK,F==='k'?.05:.25),.85),kind:KIND.hair,rough:.6,w:'head',lay:7});
+ if(!photo)add('brow_'+F,{a:mul(mixc(hair,INK,F==='k'?.05:.25),.85),kind:KIND.hair,rough:.6,w:'head',lay:7,pole:2});
  const under=hat==='cap'||hat==='trucker'||hat==='backcap'?1:hat==='toque'?2:0;
- if(l.hairStyle!=='bald')add('hair_'+l.hairStyle,{a:hair,kind:KIND.hair,rough:.6,w:'head',lay:7,under,kidhair:l.kid,back:hat==='backcap',pony:l.hairStyle==='ponytail'});
+ if(l.hairStyle!=='bald')add('hair_'+l.hairStyle,{a:hair,kind:KIND.hair,rough:.6,w:'head',lay:7,under,kidhair:l.kid,back:hat==='backcap',pony:l.hairStyle==='ponytail',pole:l.hairStyle==='bun'||l.hairStyle==='ponytail'?1:0});
  if(!l.kid&&F==='m'&&['short','full','moustache'].includes(l.beard)&&!photo)add('beard_'+l.beard,{a:beard,kind:KIND.hair,rough:.6,w:'head',lay:7});
  // hats
  if(hat){const tq=hat==='toque',tr=hat==='trucker',txt=l.hatText??(/seven/i.test(l.topText||'')||l.topBadge==='7'?'7':''),ink=lum(hatC)>.35?'#20242c':'#f3ecdc';
@@ -61,7 +61,7 @@ const keyOf=(l,lod)=>[lod,l.kid?1:0,l.rags?1:0,l.body,l.build.toFixed(2),l.skin,
 export function take(l,lod){const k=keyOf(l,lod);let e=cache.get(k);if(!e){e=make(l,lod);e.key=k;e.n=0;cache.set(k,e)}e.n++;e.t=++tick;return e}
 export function drop(e){if(!e)return;e.n--;if(cache.size<70)return;let o=null;for(const q of cache.values())if(q.n<=0&&(!o||q.t<o.t))o=q;if(o){cache.delete(o.key);o.cells.forEach(free);o.geo.dispose()}}
 function make(l,lod){const{P,cells,F}=plan(l,lod),lean=leanOf(l),{mass,f,shoulder,leg}=lean,kid=!!l.kid,fat=max(0,mass),EY=EYE[F],FP=FACES[F];
- let nv=0,ni=0;for(const q of P){if(q.eyes){nv+=lod?120:640;ni+=lod?600:3600}else{nv+=q.p.nv;ni+=q.p.idx.length}}
+ let nv=0,ni=0;for(const q of P){if(q.eyes){nv+=lod?120:760;ni+=lod?600:3800}else{nv+=q.p.nv;ni+=q.p.idx.length}}
  const pos=new Float32Array(nv*3),nor=new Int16Array(nv*4),tan=new Int8Array(nv*4),si=new Uint8Array(nv*4),sw=new Uint8Array(nv*4),fl=new Float32Array(nv*8),cb=new Uint8Array(nv*16),idx=new Uint16Array(ni);let v0=0,i0=0;
  const dS=shoulder-.202,dL=leg-.094,ka=1+mass*.34-(f?.07:0)+(kid?.05:0),kl=1+mass*.28+(f?.02:0)+(kid?.07:0),hk=f?.92:kid?1.14:1+mass*.08,fk=f?.93:kid?1.13:1;
  const s=l.face,R=k=>{if(s===undefined||s===null)return 0;const x=sin((s*977.1+k*37.7))*43758.5453;return(x-Math.floor(x))*2-1},fv=[R(1)*.045,R(2)*.085,R(3)*.0060,R(4)*.0045,R(5)*.20,R(6)*.0030],bust=f?(l.top==='parka'?.012:.026)*(1+mass*.8):0;
@@ -98,7 +98,7 @@ function make(l,lod){const{P,cells,F}=plan(l,lod),lean=leanOf(l),{mass,f,shoulde
     if(bust&&am<.6&&nz<0&&!q.leg){const g=bust*gs(abs(x),.074,.052)*gs(y,1.312,.056)*(1-am),gx=-2*(abs(x)-.074)/.0027*(x<0?-1:1)*g,gy=-2*(y-1.312)/.00314*g;nx+=gx*nz;ny+=gy*nz}}
    put(i,o[0],o[1],o[2],nx,ny,nz,tx,ty,tz,tw);
    if(tile>=0&&!q.leg&&p1>-.004&&y>1.42&&zn<3)u*=.39;const F8=i*8;let c255=255;fl[F8]=u;fl[F8+1]=w;fl[F8+2]=p0;fl[F8+3]=p1;fl[F8+4]=0;fl[F8+5]=.5;fl[F8+6]=-9;fl[F8+7]=-9;
-   if(hair){fl[F8+2]=p0;fl[F8+3]=p1}
+   if(hair){fl[F8]=fl[F8+1]=fl[F8+2]=0;fl[F8+3]=p1;fl[F8+4]=q.pole||0}
    else if(q.face){fl[F8+2]=q.scalp;fl[F8+3]=q.stub;fo=q.freck*255;const a=abs(atan2(x,-(z-.010)))/PI,fi=q.face==='m'?0:q.face==='f'?1:2;fl[F8+4]=(fi*680+2+cl(a)*675)/CW;fl[F8+5]=FY+(2+cl((y-1.5)/.34)*507)/CH;if(ph&&z<-.012){fl[F8+6]=(-p.pos[j*3])/.232+.5;fl[F8+7]=(y-1.68)/.266+.5;c255=ph.c}else if(ph)c255=ph.c}
    else if(tile>=0&&(zn===1||zn===2)){const t=tile*2+zn-1,X=zn===1?X0:-X0;fl[F8+4]=((t%COLS)+min(.997,max(.003,X/TR[0]+.5)))*TW;fl[F8+5]=(4-Math.floor(t/COLS)-1+min(.997,max(.003,(Y0-TR[1])/TR[2])))*TH}
    const pr=zn===1?q.print:zn===2?q.print2:null;if(pr){const X=zn===1?X0:-X0;fl[F8+6]=(X-pr.x)/pr.w+.5;fl[F8+7]=(Y0-pr.y)/pr.h+.5;c255=pr.c}

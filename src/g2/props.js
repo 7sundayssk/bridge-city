@@ -262,3 +262,4 @@ export const spec=S=>({
   bladeCore:{f:bladePost(true)},blade:{f:bladePost(false)}});
 const fin=g=>g.v?g.build():null;
 export function make(def){const g=new Geo(3000),w=new Geo(200),d=new Dec(),p=new Geo(64);w.m(L.plain,WARM,1);p.m(L.plain,[.78,.92,.88]);def.f(g,w,d,p);const o={base:fin(g),glow:fin(w),dec:d.build(),glass:fin(p),lo:null,glowLo:null};if(def.lo){const q=new Geo(400);def.lo(q);o.lo=fin(q)}if(def.glo){const q=new Geo(100);q.m(L.plain,WARM,1);def.glo(q);o.glowLo=fin(q)}return o}
+export {paint,tinted,mat,rot,skin,arc,ball,rod,curve,bez,ring,bolt,B,loLamp,loGlow,castBase,collar,BLK,IRON,CHAR,GAL,GAL2,CON,WARM,snowCap,bell};

@@ -20,6 +20,17 @@ export function along(p,o,tA,tB,dash,f){let L=0;for(let i=1;i<p.length;i++)L+=hy
 export const at=(p,t)=>{let s=0;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],l=hyp(b[0]-a[0],b[1]-a[1]);if(l<.01)continue;if(s+l>=t||i===p.length-1){const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l;return[a[0]+dx*(t-s),a[1]+dz*(t-s),dx,dz]}s+=l}};
 // nose-in stalls: 60 degrees to the curb, as on 2nd Avenue and 21st Street
 export const ANGLE={deg:60,pitch:3.0,depth:5.1};
+// what is painted or skinned on a playing field: sport 1 ball, 2 soccer, 3 tennis, 4 basketball
+export function field(l){if(l._f)return l._f;const r=l.ring,n=r.length,o=l._f={lines:[],home:null};let bl=0,ux=1,uz=0;for(let i=0;i<n;i++){const a=r[i],b=r[(i+1)%n],q=hyp(b[0]-a[0],b[1]-a[1]);if(q>bl){bl=q;ux=(b[0]-a[0])/q;uz=(b[1]-a[1])/q}}
+  let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const p of r){const a=p[0]*ux+p[1]*uz,b=-p[0]*uz+p[1]*ux;a0=Math.min(a0,a);a1=Math.max(a1,a);b0=Math.min(b0,b);b1=Math.max(b1,b)}
+  const L=(a,b,c,d,w=.1)=>o.lines.push([a*ux-b*uz,a*uz+b*ux,c*ux-d*uz,c*uz+d*ux,w]),rect=(x0,y0,x1,y1,w)=>{L(x0,y0,x1,y0,w);L(x1,y0,x1,y1,w);L(x1,y1,x0,y1,w);L(x0,y1,x0,y0,w)},arc=(x,y,R,f0,f1,w)=>{const k=Math.max(6,Math.ceil(R*(f1-f0)/.8));for(let i=0;i<k;i++){const f=f0+(f1-f0)*i/k,g=f0+(f1-f0)*(i+1)/k;L(x+Math.cos(f)*R,y+Math.sin(f)*R,x+Math.cos(g)*R,y+Math.sin(g)*R,w)}};
+  const LL=a1-a0,WW=b1-b0,mx=(a0+a1)/2,my=(b0+b1)/2;
+  if(l.sport===1&&n>4){let best=-1e9,h=null;for(let i=0;i<n;i++){const p=r[(i+n-1)%n],a=r[i],b=r[(i+1)%n],x=p[0]-a[0],z=p[1]-a[1],X=b[0]-a[0],Z=b[1]-a[1],q=hyp(x,z),Q=hyp(X,Z),c=Math.abs((x*X+z*Z)/(q*Q)),s=Math.min(q,Q,45)-c*60;if(s>best){best=s;h=[a[0],a[1],x/q,z/q,X/Q,Z/Q]}}
+    const[hx,hz,ax,az,bx,bz]=h,D=hyp(ax+bx,az+bz)||1,cx=(ax+bx)/D,cz=(az+bz)/D,x=hx+cx*3,z=hz+cz*3;o.home=[x+cx*13,z+cz*13,19.5];for(const[u,v]of[[ax,az],[bx,bz]]){o.lines.push([x,z,x+u*55,z+v*55,.09]);const px=x+u*18.3,pz=z+v*18.3;o.lines.push([px-u*.2,pz-v*.2,px+u*.2,pz+v*.2,.4])}o.lines.push([x+(ax+bx)*18.3-cx*.2,z+(az+bz)*18.3-cz*.2,x+(ax+bx)*18.3+cx*.2,z+(az+bz)*18.3+cz*.2,.4],[x-cx*.2,z-cz*.2,x+cx*.2,z+cz*.2,.42])}
+  else if(l.sport===2&&LL>60&&WW>34){const i=2.5,x0=a0+i,x1=a1-i,y0=b0+i,y1=b1-i;rect(x0,y0,x1,y1,.12);L(mx,y0,mx,y1,.12);arc(mx,my,Math.min(9.15,WW*.14),0,6.2832,.12);for(const[g,s]of[[x0,1],[x1,-1]]){const A=Math.min(16.5,LL*.16),H=Math.min(20.15,WW*.3);rect(Math.min(g,g+s*A),my-H,Math.max(g,g+s*A),my+H,.12);rect(Math.min(g,g+s*A/3),my-H*.45,Math.max(g,g+s*A/3),my+H*.45,.12)}}
+  else if(l.sport===3){const k=Math.max(1,Math.round(LL/18.3)),long=LL/k>28||LL/k<13,N=long?Math.max(1,Math.round(WW/18.3)):k;for(let i=0;i<N;i++){const[cx,cy]=long?[mx,b0+WW*(i+.5)/N]:[a0+LL*(i+.5)/N,my];const R=(x0,y0,x1,y1)=>long?L(cx+x0,cy+y0,cx+x1,cy+y1,.06):L(cx+y0,cy+x0,cx+y1,cy+x1,.06),H=11.885,V=5.485,S=4.115,T=6.4;for(const s of[-1,1]){R(-H,s*V,H,s*V);R(-H,s*S,H,s*S);R(s*H,-V,s*H,V);R(s*T,-S,s*T,S)}R(-T,0,T,0)}}
+  else if(l.sport===4){const x0=Math.max(a0+.8,mx-14),x1=Math.min(a1-.8,mx+14),y0=Math.max(b0+.8,my-7.5),y1=Math.min(b1-.8,my+7.5);rect(x0,y0,x1,y1,.06);L(mx,y0,mx,y1,.06);arc(mx,my,1.8,0,6.2832,.06);for(const[g,s]of[[x0,1],[x1,-1]]){rect(Math.min(g,g+s*5.8),my-2.45,Math.max(g,g+s*5.8),my+2.45,.06);arc(g+s*1.5,my,Math.min(6.75,(y1-y0)/2-.4),s>0?-1.5708:1.5708,s>0?1.5708:4.7124,.06)}}
+  return o}
 export class Fields{
   constructor(w,r,q){this.w=w;this.r=r;this.q=q;const S1=this.S1=q?2048:1024,S0=this.S0=S1/2,SP=this.SP=q?2048:1024;this.t1=.3*2048/S1;this.t0=.125*1024/S0;
     const mk=(a,b)=>{const t=new THREE.RenderTarget(a,b,{depthBuffer:false,format:THREE.RGBAFormat,type:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});t.texture.colorSpace=THREE.NoColorSpace;return t};
@@ -64,14 +75,14 @@ export class Fields{
     if(k==='A'){for(const i of box(w.gS)){const s=w.streets[i];if(!s.ys)this.path(s.pts,s.half,0,cx,cz)}
       for(const i of box(w.gV)){const s=d.svc[i];this.path(s.pts,s.half,s.alley?2:1,cx,cz)}
       for(const i of box(w.gB,10)){const b=d.bld[i];if(b.k===7)this.ring(b,9,1,cx,cz);else if(b.k===3||b.k===4)this.ring(b,5,3,cx,cz);else if(b.k===5||b.k===6)this.ring(b,2.5,3,cx,cz)}
-      for(const i of box(w.gL)){const l=d.land[i];if(l.k===3)this.poly(l,1,cx,cz)}
+      for(const i of box(w.gL)){const l=d.land[i];if(l.k===3||l.k===2&&l.sport>2)this.poly(l,1,cx,cz)}
       this.poly(K,3,cx,cz)}
     else if(k==='B'){for(const i of box(w.gP)){const s=d.paths[i];this.path(s.pts,wide(s.half),[2,0,1][s.k],cx,cz)}
       for(const i of box(w.gB)){const q=d.bld[i].drv;if(q){rel(q[0],q[1],q[2],q[3],q[4]/2,2,1);if(!far&&q[5]!==undefined)rel(q[5],q[6],q[7],q[8],.55,2,1)}}
-      for(const i of box(w.gL)){const l=d.land[i];if(l.k===5)this.poly(l,1,cx,cz)}
+      for(const i of box(w.gL)){const l=d.land[i];if(l.k===5)this.poly(l,1,cx,cz);else if(l.k===2&&l.sport===1){const h=field(l).home;if(h)rel(h[0],h[1],h[0],h[1],h[2],1)}}
       if(!far)for(const i of box(w.gB)){const b=d.bld[i];if(!b.skip)this.poly(b,3,cx,cz)}}
     else if(k==='C'){for(const s of this.bands(cx,cz,hx,hz))rel(s[0],s[1],s[2],s[3],s[4],0,1);
-      for(const i of box(w.gL)){const l=d.land[i];if(l.k===8||l.k===6)this.poly(l,1,cx,cz);else if(l.k===4)this.poly(l,2,cx,cz)}
+      for(const i of box(w.gL)){const l=d.land[i];if(l.k===8||l.k===6)this.poly(l,1,cx,cz);else if(l.k===4)this.poly(l,2,cx,cz);else if(l.k===2&&l.sport>2)this.poly(l,1,cx,cz)}
       if(w.pitGrid)for(const i of w.pitGrid.box(cx-hx,cx+hx,cz-hz,cz+hz)){const q=w.pits[i],c=Math.cos(q[2]),n=Math.sin(q[2]);rel(q[0]-c*.62,q[1]-n*.62,q[0]+c*.62,q[1]+n*.62,.62,2,1)}
       for(const i of box(w.gR)){this.path(w.gRl[i].pts,2.2,3,cx,cz)}}
     else for(const i of box(w.gL)){const l=d.land[i],ch=l.k===1?0:l.k===7?1:l.k===10?2:l.k===2?3:-1;if(ch>=0)this.poly(l,ch,cx,cz)}}
@@ -103,6 +114,7 @@ export class Fields{
       if(hash(s.id*11)>.35){const o0=(hash(s.id*13)<.5?-1:1)*(s.half*.5+(hash(s.id*19)-.5));let e=0,px,pz,q=0;for(let v=(s.tA||0)*.5;v<s.len-(s.tB||0)*.5;v+=1.1,q++){e=e*.94+wob(977,q)*.2;const g=at(s.pts,v);if(!g)break;const x=g[0]-g[3]*(o0+e),z=g[1]+g[2]*(o0+e);if(q&&hash(s.id+(v/14|0)*7)>.3&&hit(px,pz,x,z))P(px,pz,x,z,Math.max(.022,res*.45),3,0);px=x;pz=z}}}
     for(const i of w.gC.box(...B)){const c=d.cross[i],p=c.pts;if(p.length<2)continue;const core=inCore(p[0][0],p[0][1]);if(c.zebra&&!core){along(p,0,.2,.2,[.5,1.12],(a,b,e,f)=>{const mx=(a+e)/2,mz=(b+f)/2,l=hyp(e-a,f-b)||1,nx=-(f-b)/l*1.35,nz=(e-a)/l*1.35;P(mx-nx,mz-nz,mx+nx,mz+nz,l/2,0)})}else if(core)for(const o of[-1.55,1.55])along(p,o,.25,.25,null,(a,b,e,f)=>P(a,b,e,f,wd(.3),0))}
     for(const i of w.gV.box(...B)){const s=d.svc[i];if(s.alley||s.half!==2.9)continue;for(const o of[-1,1])for(let t=4,L=slen(s);t<L-4;t+=2.76){const g=at(s.pts,t);if(!g)break;const nx=-g[3]*o,nz=g[2]*o;P(g[0]+nx*3,g[1]+nz*3,g[0]+nx*8,g[1]+nz*8,wd(.1),0)}}
+    for(const i of w.gL.box(...B)){const l=d.land[i];if(l.k===2)for(const[a,b,c,e,q]of field(l).lines)if(hit(a,b,c,e))P(a,b,c,e,wd(q),0)}
     if(!lv)for(const i of w.gP.box(...B)){const s=d.paths[i];if(s.k)continue;let v=0;for(let j=1;j<s.pts.length;j++){const a=s.pts[j-1],b=s.pts[j],l=hyp(b[0]-a[0],b[1]-a[1]);if(l>.02&&hit(a[0],a[1],b[0],b[1])&&!inCore((a[0]+b[0])/2,(a[1]+b[1])/2))P(a[0],a[1],b[0],b[1],s.half,2,2,v+1.5*(i*37%701));v+=l}}
     this.load(this.mp,L);this.draw(this.sP,this.P,lv*this.SP,0,this.SP,this.SP,false)}
   dispose(){for(const t of[this.F,this.W,this.P,this.E,this.I])t.dispose();for(const m of[this.ms,this.me,this.mf,this.mp,this.mr,this.mb]){m.geometry.dispose();m.material.dispose()}}

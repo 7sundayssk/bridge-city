@@ -4,7 +4,7 @@
 //   S.panelGeo(lod) -> BufferGeometry|null      the atlas quads collected for that lod (call once per lod, then use S.mat)
 //   letters(g,w,s,y,h,text,{font,o,depth,col,side,glow,width,align})   extruded letters anywhere else (landmarks, boutique): s = centre along the wall, y = bottom of capitals
 import * as THREE from 'three/webgpu';
-import {texture,uv,attribute,float,vec3,mix,step,smoothstep,max,fwidth} from 'three/tsl';
+import {materialReference,attribute,float,mix,smoothstep} from 'three/tsl';
 import {U,hex} from '../env.js';import {L} from '../tex.js';
 export const FONT={sans:['600','"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif'],bold:['800','"Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif'],condensed:['700','"Avenir Next Condensed","DIN Condensed","Roboto Condensed","Arial Narrow",sans-serif'],serif:['700','Baskerville,Georgia,"Times New Roman",serif'],flare:['600','Optima,Candara,"Gill Sans","Segoe UI",sans-serif'],script:['700','"Snell Roundhand","Brush Script MT","Segoe Script",cursive'],slab:['700','Rockwell,"Roboto Slab","American Typewriter",Georgia,serif'],western:['700','Copperplate,"Copperplate Gothic Bold",Rockwell,Georgia,serif']};
 const EM=160;let cx=null;
@@ -53,6 +53,9 @@ export class SignSet{
   panelGeo(lod){const Q=this.q[lod];if(!Q.length)return null;this.bake();const n=Q.length,P=new Float32Array(n*12),N=new Float32Array(n*12),T=new Float32Array(n*8),K=new Float32Array(n*4),I=new Uint16Array(n*6);Q.forEach((q,i)=>{const c=q.cell,u0=c.x/this.W,u1=(c.x+c.w)/this.W,v0=c.y/this.H,v1=(c.y+c.h)/this.H;for(let j=0;j<4;j++){P.set(q.p[j],i*12+j*3);N.set(q.n,i*12+j*3);K[i*4+j]=q.lit}T.set([u0,v1,u1,v1,u1,v0,u0,v0],i*8);const k=i*4;I.set([k,k+1,k+2,k,k+2,k+3],i*6)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(T,2));g.setAttribute('lit',new THREE.BufferAttribute(K,1));g.setIndex(new THREE.BufferAttribute(I,1));g.computeBoundingSphere();this.q[lod]=[];return g}
   dispose(){this.tex?.dispose();this.mat?.dispose();this.tex=this.mat=null;this.items=[];this.keys.clear()}
 }
-function signMaterial(t){const m=new THREE.MeshStandardNodeMaterial();const c=texture(t,uv()).toVar(),lit=attribute('lit','float');m.colorNode=c.rgb;m.opacityNode=smoothstep(.12,.5,c.a);m.alphaTestNode=float(.5);m.roughnessNode=mix(float(.5),float(.16),U.wet);m.metalnessNode=float(0);m.emissiveNode=c.rgb.mul(lit).mul(U.night.mul(2.6).add(.05));return m}
+// one shader for every sign in the city: only the picture differs, so a new chunk never waits for a compile
+let NG=null;
+function signMaterial(t){if(!NG){const c=materialReference('map','texture').toVar(),lit=attribute('lit','float');NG={colorNode:c.rgb,opacityNode:smoothstep(.12,.5,c.a),alphaTestNode:float(.5),roughnessNode:mix(float(.5),float(.16),U.wet),metalnessNode:float(0),emissiveNode:c.rgb.mul(lit).mul(U.night.mul(2.6).add(.05))}}
+  const m=new THREE.MeshStandardNodeMaterial();m.map=t;return Object.assign(m,NG)}
 function write(x,text,f,col,w,h,k){x.fillStyle=col;x.textAlign='center';x.textBaseline='alphabetic';const cap=capOf(f);let px=h*k/cap;x.font=fnt(f,px);let W=x.measureText(text).width,sx=1;const max=w*.92;if(W>max){sx=Math.max(.8,max/W);px*=Math.min(1,max/(W*sx));x.font=fnt(f,px);W=x.measureText(text).width;sx=Math.min(1,max/W)}x.save();x.translate(w/2,h/2+px*cap/2);x.scale(sx,1);x.fillText(text,0,0);x.restore()}
 function wrap(x,text,f,col,w,h){const T=text.split(' '),lines=[];const n=T.length>1?Math.min(3,T.length):1,per=text.length/n;let c='';for(const t of T){if(c&&(c+' '+t).length>per*1.25&&lines.length<n-1){lines.push(c);c=t}else c=c?c+' '+t:t}lines.push(c);const H=h*.8/lines.length;lines.forEach((l,i)=>{x.save();x.translate(0,h*.1+H*i);write(x,l,f,col,w*.94,H,.62);x.restore()})}

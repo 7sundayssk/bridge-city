@@ -41,7 +41,7 @@ export function sedan(B, lod, o = {}) {
   recess(b, frontD(flow([[.66, .29, .03], [.82, .31, .03], [.83, .44, .03], [.70, .47, .03]]), 1.4), .04);
   taillamp(b, rearD(flow([[.40, .825, .02], [.92, .80, .03], [.93, .945, .03], [.60, .935, .04], [.42, .905, .02]]), -2.06), {band: .014, white: (x, y) => Math.max(x - .54, y - .87)}); recess(b, rearD(flow([[-1, .20, 0], [.50, .20, .04], [.60, .35, .05], [-1, .37, 0]]), -1.7), .03, {col: PLAS}); b.finish();
   P.mirror(B, .80, .955, .66, {lod}); if (o.kit) o.kit(B, b, F, D); if (lod) return D;
-  P.hexGrille(B, F, low, {x1: .6, y0: .25, y1: .54, c: .030, back: .030}); P.bar(B, F, .648, .012, 1, .375, CHR, .012, [.12, 1], {n: 10}); P.handle(B, F, .80, .05); P.handle(B, F, .815, -.86); P.wiper(B, F, .56, .02, .985, 1.02); P.wiper(B, F, -.06, -.58, .985, 1.03); P.fin(B, 0, 1.408, -1.02); P.plateRear(B, F, .775); P.pipeTip(B, .56, .285, -2.36, .036, true, .7);
+  P.hexGrille(B, F, low, {x1: .6, y0: .25, y1: .54, c: .030, back: .030}); P.bar(B, F, .648, .012, 1, .375, CHR, .012, [.12, 1], {n: 10}); P.handle(B, F, .80, .05); P.handle(B, F, .815, -.86); P.wiper(B, F, .56, .02, .985, 1.02); P.wiper(B, F, -.06, -.58, .985, 1.03); P.fin(B, 0, 1.408, -1.02); P.plateRear(B, F, .775); P.pipeTip(B, .56, .285, -2.28, .036, true, .7);
   cabin(B, D, {by: .935, bz: 1.0, hw: .70, col: o.seats, shelf: [1.3, .45, 1.0, -1.45]}); return D;
 }
 

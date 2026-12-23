@@ -41,7 +41,7 @@ function paint(g,n,back,i){const leg=TILES.indexOf(n)>7,[w,y0,h]=leg?LEGR:TOPR,c
  g.save();g.beginPath();g.rect(cx,cy,tw,512);g.clip();g.lineCap='round';g.lineJoin='round';
  const path=P=>{g.beginPath();P.forEach((p,k)=>p.length>2?g.quadraticCurveTo(X(p[0]),Y(p[1]),X(p[2]),Y(p[3])):k?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])))};
  const col=(a,b,c)=>`rgb(${a},${b},${c})`,line=(P,mm,s,dash)=>{path(P);g.lineWidth=mm/1000*sx;g.strokeStyle=s;g.setLineDash(dash?dash.map(q=>q/1000*sx):[]);g.stroke();g.setLineDash([])};
- const seam=(P,mm=3)=>{line(P,mm*2.6,col(136,116,0));line(P,mm,col(96,84,0))},st=(P,d=0)=>line(P,1.9,col(150,122,128),[4.2,2.2]);
+ const seam=(P,mm=3)=>{line(P,mm*2.8,col(140,108,0));line(P,mm,col(84,70,0))},st=(P,d=0)=>line(P,2.3,col(160,124,150),[4.6,2.0]);
  const both=(P,f)=>{f(P);f(P.map(p=>p.map((v,k)=>k%2?v:-v)))},off=(P,dx,dy)=>P.map(p=>p.map((v,k)=>k%2?v+dy:v+dx));
  const blob=(x,y,rx,ry,s)=>{g.save();g.translate(X(x),Y(y));g.scale(rx*sx,ry*sy);const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,s);q.addColorStop(1,s.replace(/[\d.]+\)$/,'0)'));g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore()};
  const dot=(x,y,r,s)=>{g.beginPath();g.arc(X(x),Y(y),r/1000*sx,0,7);g.fillStyle=s;g.fill()},btn=(x,y,r=5.5,m=255)=>{dot(x,y,r+1.6,col(100,78,0));dot(x,y,r,col(190,132,m));dot(x,y,r*.45,col(150,96,m))};
@@ -49,7 +49,7 @@ function paint(g,n,back,i){const leg=TILES.indexOf(n)>7,[w,y0,h]=leg?LEGR:TOPR,c
  const cord=(P)=>{line(P,8.5,col(112,92,0));line(P,5.2,col(196,134,128));line(P,1.6,col(220,146,128))};
  if(n==='crew'&&!back){line([[-.026,1.452],[0,1.420],[.026,1.452]],2.6,col(96,92,0));line([[-.026,1.456],[0,1.424],[.026,1.456]],1.8,col(150,122,0),[3,2])}
  if((n==='crew'||n==='hoodie')&&back)seam([[-.15,1.436],[0,1.425,.15,1.436]],2);
- if(n==='tee'||n==='jersey'){const y=n==='tee'?.886:.846;line([[-.27,y],[.27,y]],2,col(104,108,0));st([[-.27,y+.003],[.27,y+.003]]);if(!back){st([[-.082,1.476],[-.060,1.418,0,1.414],[.060,1.418,.082,1.476]])}}
+ if(n==='tee'||n==='jersey'){const y=n==='tee'?.886:.846;line([[-.27,y],[.27,y]],2,col(104,108,0));st([[-.27,y+.003],[.27,y+.003]]);}
  if(n==='hoodie'&&!back){both([[.030,1.442],[.034,1.36,.028,1.268]],cord);both([[.028,1.270],[.028,1.250]],P=>line(P,6,col(200,128,255)));for(const s of[1,-1]){dot(s*.030,1.447,5.5,col(180,126,255));dot(s*.030,1.447,2.6,col(70,50,0))}
   both([[.127,.985],[.127,1.045],[.074,1.150],[0,1.150]],P=>st(off(P,-.004,-.004)))}
  if(n==='plaid'){st([[-.28,.880],[.28,.880]]);if(back)seam([[-.19,1.372],[0,1.366,.19,1.372]],2.6);else{line([[.0155,.80],[.0155,1.50]],2.6,col(92,84,0));st([[-.013,.80],[-.013,1.5]]);st([[.011,.80],[.011,1.5]]);for(let y=.915;y<1.47;y+=.088)btn(0,y,5.2,200);

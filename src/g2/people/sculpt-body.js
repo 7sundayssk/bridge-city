@@ -40,7 +40,7 @@ const upperW=(x,y,z,am,W,F)=>{const a=arm(x,y,z),k=am*ss(-.07,.03,a.s);if(k>.01)
 export function top(name){const F=TOP[name],fk=F.fold,puff=F.puff;
  const T=F.T,cuffS=F.cuff,R0=F.neck;
  const torsoD=(x,y,z)=>torso(x,y,z,T,2.35);
- const sleeveD=(x,y,z)=>{const a=arm(x,y,z);tab(F.sleeve,a.s,o4);let r=o4[0],f=0;const dn=.0200*ss(.17,.0,a.s);a.c1+=dn;a.r=hypot(a.c1,a.c2);if(a.r<.17&&a.s>-.06){const an=atan2(a.c2,a.c1),sd=x>0?0:2.7,sB=min(F.end,cuffS);
+ const sleeveD=(x,y,z)=>{const a=arm(x,y,z);tab(F.sleeve,a.s,o4);let r=o4[0],f=0;const dn=.0270*ss(.19,.0,a.s);a.c1+=dn;a.r=hypot(a.c1,a.c2);if(a.r<.17&&a.s>-.06){const an=atan2(a.c2,a.c1),sd=x>0?0:2.7,sB=min(F.end,cuffS);
    f=fold(a.s,an,sd+1,puff?9:17)*fk*(.0030+.0085*gs(a.s,UA,.075)+.0062*gs(a.s,sB-.045,.055)+.0042*gs(a.s,.07,.07));f+=crease(a.c1,a.s,a.c2,17,sd+5)*fk*.0040*ss(.02,.12,a.s);
    if(puff){const q=(a.s+.02)/.098,b=abs(q-Math.round(q));f+=.0085*(1-gs(b,0,.10))-.006}
    if(a.s>cuffS){f*=.12;f+=.0011*sin(an*30)*0;}
@@ -65,7 +65,7 @@ export function top(name){const F=TOP[name],fk=F.fold,puff=F.puff;
  const parts=[];
  const slopeOf=(y,z)=>y-F.top+(z+.02)*.16;
  parts.push({f,mn:[-.72,F.hem-.05,-.27],mx:[.72,1.60,.27],h:.0068,at:(x,y,z,nx,ny,nz,o)=>{const dT=torsoD(x,y,z),dA=sleeveD(x,y,z),am=ss(-.012,.045,dT-dA),a=arm(x,y,z),ax=abs(x),as=a.s,slv=o.force?+(o.force>2):am*ss(-.01,.05,as);upperW(x,y,z,am,o.w,F);arm(x,y,z);
-   if(slv>.5){o.ang=atan2(F1.c2,F1.c1);o.per=2*PI*.075;o.uv=[o.ang*.075,as];o.zone=x>0?3:4}else{o.ang=atan2(-x,-z);o.per=2*PI*.17;o.uv=[o.ang*.17,y];o.zone=nz>=0||0?1:2;if(abs(nz)<.12)o.zone=z>-.01?1:2}
+   if(slv>.5){o.ang=atan2(F1.c2,F1.c1);o.per=2*PI*.075;o.uv=[o.ang*.075,as];o.zone=x>0?3:4}else{o.ang=atan2(x,z);o.per=2*PI*.17;o.uv=[o.ang*.17,y];o.zone=nz>=0||0?1:2;if(abs(nz)<.12)o.zone=z>-.01?1:2}
    const cu=slv>.5?as-cuffS:F.rib?F.rib-y:-1,ck=slv>.5?-1:(!F.hood&&!F.stand&&!F.collar?min(slopeOf(y,z)+.0195,.0205-(hypot(x/R0[0],(z-R0[2])/R0[1])*R0[1]-R0[1])):-1);
    o.p1=max(cu,ck);if(slv<=.5&&F.collar)o.p1=-1;
    o.p0=slv>.5?as:y;                                              // distance used for stripes and seams
@@ -81,17 +81,17 @@ function hoodDown(){const f=(x,y,z)=>{const ax=abs(x),t=(y-1.47);
   const roll=hypot(q*1.0,(y-cy)*.62)-.0205-.003*noise(a*2.2,y*9,3);d=smin(d,roll,.030);
   d-=fold(x*1.2+y*.7,t*4+x*8,2,12)*.0065+crease(x,y,z,13,8)*.0045;
   d=smax(d,-(hypot(x,(z+.012)*1.04)-.0660),.008);return d};
- return{name:'hood',f,mn:[-.17,1.33,-.20],mx:[.17,1.60,.13],h:.0062,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.35);o.ang=atan2(-x,-z);o.per=2*PI*.1;o.uv=[o.ang*.1,y];o.zone=0;const r=hypot(x,z+.018);o.p1=.0800-r-(y-1.50)*.2;o.p0=0;o.fold=.8;o.hid=0}}}
+ return{name:'hood',f,mn:[-.17,1.33,-.20],mx:[.17,1.60,.13],h:.0062,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.35);o.ang=atan2(x,z);o.per=2*PI*.1;o.uv=[o.ang*.1,y];o.zone=0;const r=hypot(x,z+.018);o.p1=.0800-r-(y-1.50)*.2;o.p0=0;o.fold=.8;o.hid=0}}}
 function kanga(body){const shape=(x,y)=>{const ax=abs(x);return max(ax-(.128-.055*ss(1.045,1.150,y)),y-1.152,.972-y)};
  return{name:'pocket',f:(x,y,z)=>{const s=shape(x,y),b=body(x,y,z);return smax(smax(b-.0068-.0035*gs(x,0,.09)*gs(y,1.05,.07),s,.004),-z,.01)},mn:[-.15,.95,.05],mx:[.15,1.17,.20],h:.0050,cull:(x,y,z)=>body(x,y,z)<.0008,at:(x,y,z,nx,ny,nz,o)=>{upperW(x,y,z,0,o.w,TOP.hoodie);o.uv=[-x,y];o.zone=1;o.p1=-1;o.p0=y;o.fold=.5}}}
 function collar(){const leafs=(x,y,z)=>{const a=atan2(x,z+.010),fr=max(0,cos(a)),cy=1.512-.030*pow(fr,1.6)+.012*max(0,-cos(a)),q=hypot(x*.96,z+.010)-.0730,h=y-cy;
    const fall=rbox(q-.0070-.30*max(0,-h-.0),h+.004,0,.0030,.0220+.013*pow(fr,3),1,.0025);let d=smin(fall,rbox(q,h-.004,0,.0026,.0200,1,.002),.006);const op=.0065+max(0,-h+.012)*.42;if(z>0)d=smax(d,op-abs(x),.004);return d};
- return{name:'collar',f:leafs,mn:[-.13,1.43,-.13],mx:[.13,1.56,.13],h:.0042,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.25);o.ang=atan2(-x,-z);o.per=2*PI*.075;o.uv=[o.ang*.075,y];o.zone=0;o.p1=-1;o.p0=0;o.fold=.25}}}
+ return{name:'collar',f:leafs,mn:[-.13,1.43,-.13],mx:[.13,1.56,.13],h:.0042,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.25);o.ang=atan2(x,z);o.per=2*PI*.075;o.uv=[o.ang*.075,y];o.zone=0;o.p1=-1;o.p0=0;o.fold=.25}}}
 function stand(){const f=(x,y,z)=>{const a=atan2(x,z+.010),fr=max(0,cos(a)),cy=1.500-.018*pow(fr,1.5),q=hypot(x*.96,z+.010)-.0790-.10*(y-1.50)*(1-fr*.4),h=y-cy;let d=rbox(q,h-.018,0,.0060,.0330,1,.0055)-crease(x,y,z,20,4)*.0012;if(z>0)d=smax(d,.0045+max(0,h)*.30-abs(x),.004);return d};
- return{name:'stand',f,mn:[-.13,1.44,-.13],mx:[.13,1.58,.13],h:.0044,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.3);o.ang=atan2(-x,-z);o.per=2*PI*.08;o.uv=[o.ang*.08,y];o.zone=0;o.p1=1;o.p0=0;o.fold=.2}}}
+ return{name:'stand',f,mn:[-.13,1.44,-.13],mx:[.13,1.58,.13],h:.0044,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.3);o.ang=atan2(x,z);o.per=2*PI*.08;o.uv=[o.ang*.08,y];o.zone=0;o.p1=1;o.p0=0;o.fold=.2}}}
 function parkaHood(){const bag=(x,y,z)=>{const ax=abs(x);let d=smax(ell(x,y-1.470-ax*.08,z+.120,.168,.125,.086),-ell(x,y-1.580,z+.070,.100,.100,.066),.03);const a=atan2(x,z+.012),fr=max(0,cos(a)),cy=1.535-.050*pow(fr,1.6),q=hypot(x*.98,z+.012)-.0980;d=smin(d,hypot(q,(y-cy)*.55)-.0245,.03);d-=fold(x*1.2+y*.7,(y-1.47)*4+x*8,2,11)*.0070+crease(x,y,z,12,6)*.005;return smax(d,-(hypot(x,(z+.008)*1.04)-.0760),.01)};
  const rim=(x,y,z)=>{const a=atan2(x,z+.030),bk=max(0,-cos(a)),fr=max(0,cos(a)),cy=1.560-.062*pow(fr,1.5)+.016*bk,q=hypot(x*.95,(z+.030)*(bk>0?.86:1.02))-.1080-.018*bk;let d=hypot(q,(y-cy))-.0250;d-=.0060*noise(x*60,y*60,z*60)+.0045*noise(x*120,y*120,z*120);return smax(d,-(hypot(x,(z+.008)*1.04)-.0800),.01)};
- return[{name:'hood',f:bag,mn:[-.20,1.31,-.23],mx:[.20,1.63,.14],h:.0070,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.3);o.ang=atan2(-x,-z);o.per=2*PI*.1;o.uv=[o.ang*.1,y];o.zone=0;o.p1=-1;o.p0=0;o.fold=.7}},
+ return[{name:'hood',f:bag,mn:[-.20,1.31,-.23],mx:[.20,1.63,.14],h:.0070,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.3);o.ang=atan2(x,z);o.per=2*PI*.1;o.uv=[o.ang*.1,y];o.zone=0;o.p1=-1;o.p0=0;o.fold=.7}},
  {name:'fur',f:rim,mn:[-.17,1.44,-.21],mx:[.17,1.63,.12],h:.0050,at:(x,y,z,nx,ny,nz,o)=>{rigid(o,y,.35);const a=atan2(-x,-z);o.uv=[a*.1,y];o.zone=0;o.p1=-1;o.p0=0;o.fold=0;const q=hypot(x,z+.03)||1;o.dir=[x/q*.8,.6,(z+.03)/q*.8]}}]}
 
 // ---- trousers

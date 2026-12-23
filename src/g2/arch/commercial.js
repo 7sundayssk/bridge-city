@@ -9,7 +9,7 @@ import * as P from './parts.js';
 import {shopRoom,themeOf} from './inside.js';
 const {hex,panel,wbox,wbev,ring,sweep,PROF,holedWall,reveal,glass,windowUnit,sill,head,clamp,mul3,mix3,lum,FR}=P;
 const h32=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const HC=new Map();const C=h=>{if(Array.isArray(h))return h;let c=HC.get(h);if(!c)HC.set(h,c=hex(h));return c};
+const HC=new Map();const C=h=>{if(Array.isArray(h))return h;let c=HC.get(h);if(!c)HC.set(h,c=/^#[0-9a-f]{3,8}$/i.test(h)?hex(h):[.3,.29,.27]);return c};
 const DIR=['N','NE','E','SE','S','SW','W','NW'],ang=d=>DIR.indexOf(d)*45;
 const DEFCOL={brick:'#7c4a38',brick_smooth:'#8a5a44',brick_glazed:'#6d3b30',stone:'#c9bda4',tyndall:'#cfc3a8',stone_rough:'#9a9084',stucco:'#cfc5b2',concrete:'#a9a59c',precast:'#b3aa9b',panel:'#8b8f92',ribbed:'#8d9294',siding:'#c9c4b6',shake:'#7a6552',batten:'#a89a86',tile:'#b8b2a6',granite:'#5b5654',marble:'#d9d6d0',wood:'#7a5a3e',cedar:'#9a6338',glass:'#3a4a52',metal:'#4a4d50',block:'#a8a49b',shingle:'#4a4643'};
 // spec material name + colour -> [layer, linear tint]
@@ -188,7 +188,7 @@ function caps(E){const{g,lod,W,yT,ry,rf,capC,wm}=E,th=.3;const kind=rf.cornice||
     set(g,cm);if(lod>1){g.q(w.p(th*w.mL,yT+.02,-th),w.p(w.l-th*w.mR,yT+.02,-th),w.p(w.l,yT+.02,0),w.p(0,yT+.02,0),[0,1,0],0,0,w.l,th);continue}
     const pr=lod?[[.02,0],[o,0],[o,h],[-th-.02,h],[-th-.02,h-.08]]:stone?[[.0,0],[o*.8,0],[o,.03],[o,h*.75],[o*.8,h],[-th-.04,h+.015],[-th-.05,h-.06]]:[[.0,.012],[o*.5,.012],[o,0],[o,h-.01],[o-.01,h],[-th*.5,h+.018],[-th-.02,h],[-th-.03,h-.07]];sweep(g,w,0,w.l,y,pr,A);set(g,inner);sweep(g,w,0,w.l,0,[[-th,y+h-.03],[-th,ry-.02]],A)}
   if(kind==='balustrade'){}}
-function roof(E){const{g,lod,q,ry,rf,r,spec,b,y0}=E;const metal=rf.mat==='metal'||rf.mat==='seam',gr=rf.mat!=='membrane'&&!metal&&rf.mat!=='tar';const m=metal?[L.seam,C(rf.col||'#6a6e70')]:gr?[L.gravel,C(rf.col||'#8d877c')]:[L.membrane,C(rf.col||(rf.mat==='tar'?'#4a4845':'#b9b6ae'))];const inn=P.offsetRing(q,-.28);set(g,m);P.flatPoly(g,inn,ry);if(lod>1)return;
+function roof(E){const{g,lod,q,ry,rf,r,spec,b,y0}=E;const metal=rf.mat==='metal'||rf.mat==='seam',gr=rf.mat!=='membrane'&&!metal&&rf.mat!=='tar';const m=metal?[L.seam,C(rf.col||'#6a6e70')]:gr?[L.gravel,C(rf.col||'#8d877c')]:[L.membrane,mul3(C(rf.col||(rf.mat==='tar'?'#4a4845':'#aeaba2')),rf.col?.66:.8)];const inn=P.offsetRing(q,-.28);set(g,m);P.flatPoly(g,inn,ry);if(lod>1)return;
   // roof plant, kept clear of the parapet
   let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,A=0;q.forEach((p,i)=>{const n=q[(i+1)%q.length];A+=p[0]*n[1]-n[0]*p[1];x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])});A=Math.abs(A)/2;const main=E.W.reduce((a,w)=>w.l>a.l?w:a),yaw=main.yaw;
   const inside=(x,z)=>{let c=false,md=1e9;for(let i=0,j=q.length-1;i<q.length;j=i++){const a=q[i],d=q[j];if((a[1]>z)!==(d[1]>z)&&x<(d[0]-a[0])*(z-a[1])/(d[1]-a[1])+a[0])c=!c;const dx=d[0]-a[0],dz=d[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1));md=Math.min(md,Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return c?md:-md};
@@ -198,7 +198,14 @@ function roof(E){const{g,lod,q,ry,rf,r,spec,b,y0}=E;const metal=rf.mat==='metal'
     else if(/stair|bulk/.test(n)){const s=spot(3,2.8);if(s)P.bulkhead(g,s[0],ry,s[1],yaw,{m:u.mat?matOf(u.mat,u.col):isBrick(E.wm)?E.wm:[L.stucco,C('#a9a398')],r})}else if(/pent|elev/.test(n)){const s=spot(5,4.4)||spot(3.2,3);if(s){const k=inside(s[0],s[1]);const m2=u.mat?matOf(u.mat,u.col):[L.ribbed,C(rf.pentCol||'#8a8d8e')];set(g,m2);const W=Math.min(k*1.5,9),D=Math.min(k*1.15,6.5);g.box(s[0],ry,s[1],W,3.6,D,yaw);g.m(L.plain,E.capC,0,1);g.bbox(s[0],ry+3.6,s[1],W+.2,.14,D+.2,.02,yaw);P.stack(g,s[0]+W*.2,ry+3.7,s[1],1.1,.12)}}
     else if(/sky/.test(n)){const s=spot(1.2,1.2);if(s)P.skylight(g,s[0],ry,s[1],yaw,1.3,1.3)}else if(/chim/.test(n)){const s=spot(.8,.7);if(s)P.chimneyStack(g,s[0],ry,s[1],yaw,1.1,.7,2.2,isBrick(E.wm)?E.wm:[L.brick_red,C('#7c4a38')])}else if(/mush|fan/.test(n)){const s=spot(.8,.9);if(s&&!lod)P.mushroom(g,s[0],ry,s[1],.28+r()*.14)}
     else if(/tank/.test(n)){const s=spot(1.6,1.8);if(s){g.m(L.plain,[.4,.41,.42],0,1);P.lathe(g,s[0],ry,s[1],[[1,.3],[1,2.1],[.6,2.35],[0,2.4]],16)}}else if(!lod){const s=spot(.4,.5);if(s)P.stack(g,s[0],ry,s[1],.45+r()*.6,.05+r()*.05,r()<.6)}}
-  if(!lod){ // roof seams, drains, a walkway of pavers
+  if(!lod){ // lap seams across the short way, stains where water stands, patches, gas line to the units, drains
+    const ux=main.rx,uz=main.rz,vx=main.nx,vz=main.nz;let a0=1e9,a1=-1e9;for(const p of inn){const a=p[0]*ux+p[1]*uz;a0=Math.min(a0,a);a1=Math.max(a1,a)}
+    const cut=a=>{const t=[];for(let i=0,n=inn.length;i<n;i++){const p=inn[i],e=inn[(i+1)%n],pa=p[0]*ux+p[1]*uz-a,ea=e[0]*ux+e[1]*uz-a;if(pa<0===ea<0)continue;const k=pa/(pa-ea);t.push((p[0]+(e[0]-p[0])*k)*vx+(p[1]+(e[1]-p[1])*k)*vz)}return t.sort((x,y)=>x-y)};
+    const at=(a,v)=>[a*ux+v*vx,ry+.012,a*uz+v*vz],strip=(a,b,v0,v1)=>g.q(at(a,v0),at(b,v0),at(b,v1),at(a,v1),[0,1,0],0,0,b-a,v1-v0);
+    if(!metal){const st=gr?0:3.05;if(st)for(let a=a0+1.5+r();a<a1-.4;a+=st){const t=cut(a);g.m(m[0],mul3(m[1],r()<.5?.62:.78),0,.8);for(let i=0;i+1<t.length;i+=2)strip(a,a+.055,t[i]+.05,t[i+1]-.05)}
+      for(let k=0,n=clamp(Math.round(A/90),1,7);k<n;k++){const s=spot(1.1,1.7);if(!s)break;const a=s[0]*ux+s[1]*uz,v=s[0]*vx+s[1]*vz,w2=.6+r()*.9,h2=.5+r()*1.0;g.m(gr&&r()<.6?L.membrane:m[0],mul3(m[1],r()<.7?.55+r()*.25:1.18),0,1);strip(a-w2,a+w2,v-h2,v+h2)}}
+    const hv=taken.filter(t=>t[2]>1.7).slice(0,3);for(const t of hv){const a=t[0]*ux+t[1]*uz,v=t[0]*vx+t[1]*vz,c=cut(a+.9);let e=null;for(let i=0;i+1<c.length;i+=2)if(v>c[i]&&v<c[i+1])e=c[i];if(e===null)continue;g.m(L.plain,r()<.5?C('#b08a2c'):[.3,.3,.29],0,.4);const p=at(a+.9,e+.05),q=at(a+.9,v),y=ry+.14;g.tube([[p[0],y,p[2]],[q[0],y,q[2]]],[.024],5,false);g.m(L.wood,[.2,.15,.1],0,0);for(let d=.8;d<v-e-.4;d+=2.2){const b=at(a+.9,e+d);g.box(b[0],ry,b[2],.24,.11,.09,yaw)}}
+    for(let i=0;i<Math.min(6,A/110);i++){const s=spot(.4,.6);if(s)r()<.7?P.stack(g,s[0],ry,s[1],.35+r()*.5,.05+r()*.04,r()<.5):P.mushroom(g,s[0],ry,s[1],.22+r()*.12)}
     for(let i=0;i<Math.min(4,A/160);i++){const s=spot(.3,1);if(!s)continue;g.m(L.plain,[.03,.03,.03],0,0);P.lathe(g,s[0],ry+.005,s[1],[[.16,0],[.14,.05],[0,.07]],10)}}}
 
 // ---- the bits that make a wall look used

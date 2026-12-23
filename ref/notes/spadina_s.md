@@ -48,7 +48,7 @@ Photos: May 2026 street views (trees only budding), Aug 2016 trail views (full l
 ## Best views to test against the photos
 39. From (110,395) E along 21st: tower over the canopy, elms both sides, red bus on the right (138,424). From (322,455) W: garden axis, spruces both sides, hotel filling the middle. From (175,585) SE: bandshell with flowers. From (300,215) N: elm tunnel with St John's spire on the left.
 ## Map traps
-40. `r19329200` is in the map twice: ring of 1765 m2 = Avord podium (17.6 m), ring of 838 m2 = tower (47 m). index.js keeps the taller twin, so the whole podium shoots up to 47 m unless that ring is skipped by area. `r19330075` = `w481927211` (court house, draw once).
+40. `r19329200` is in the map twice: ring of 1765 m2 = Avord podium (17.6 m), ring of 838 m2 = tower (42 m, measured). The twin check in src/g2/arch/index.js keeps the taller one, so the whole podium rises to tower height unless the 1765 m2 ring is skipped by area. `r19330075` = `w481927211` (court house, draw once).
 41. Real heights for map errors: Medical Arts 23.4, Palisades 33.2, Spadina Towers 12.8 front and 43 behind, CBC 21, Sheraton 25.2, James 33, Shepherd 48. Spires: St John's 46, St Paul's 31.
 ## Photos (all ref/photos/spadina_s-*.jpg)
 bess-front-elevation-from-21st: whole front ; bess-front-entrance-W: canopy, doors, urns ; bess-SW-corner-from-S, bess-SW-wing-from-spadina-S, bess-NW-wing-from-spadina-N: wings

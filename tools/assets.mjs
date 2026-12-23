@@ -5,8 +5,8 @@ import {gen,L,G,TILE,GTILE,RAW} from '../src/g2/tex-gen.js';import {mkdirSync,ex
 const C=process.env.ASSET_CACHE||path.join(os.tmpdir(),'bc-asset-cache');mkdirSync(C,{recursive:true});const PY=process.env.PY||path.join(os.homedir(),'Desktop/Seven Sundays Cartoons/.venv/bin/python');const UA={headers:{'User-Agent':'texture-packer/1.0'}};
 // src: ph:<id> Poly Haven, acg:<id> ambientCG, hdri:<id>@yaw@fov@pitch, gen = procedural. mask = share of the picture that is mortar. See assets-pack.py for the rest.
 export const SRC={
- L0:{src:'ph:red_brick',mask:.17,chroma:.4,flat:.6,mortar:[126,116,104]},L1:{src:'ph:brick_wall_12',mask:.11,chroma:.5,flat:.5,mortar:[168,158,140],contrast:1.25},L2:{src:'ph:brick_wall_10',mask:.20,chroma:.4,flat:.6,mortar:[128,116,100],contrast:.75},
- L3:{src:'ph:sandstone_blocks_08',chroma:.6,flat:.4},L4:{src:'ph:marble_01',chroma:.5,flat:.3,tyndall:1},L5:{src:'ph:stone_wall',mask:.10,chroma:.8,flat:.5,mortar:[120,112,98]},
+ L0:{src:'ph:brick_wall_09',mask:.24,hp:90,lines:1,chroma:.4,flat:.6,mortar:[126,116,104]},L1:{src:'ph:brick_wall_12',mask:.11,chroma:.5,flat:.5,mortar:[168,158,140],contrast:1.25},L2:{src:'ph:brick_wall_10',mask:.20,chroma:.4,flat:.6,mortar:[128,116,100],contrast:.75},
+ L3:{src:'ph:sandstone_blocks_08',chroma:.6,flat:.4},L4:{src:'ph:marble_01',chroma:.9,flat:.3,tyndall:1},L5:{src:'ph:stone_wall',mask:.10,chroma:.8,flat:.5,mortar:[120,112,98]},
  L6:{src:'ph:white_stucco',chroma:.5,flat:.5,ns:1.2},L7:{src:'ph:concrete_wall_008',chroma:.5,flat:.45},L8:{src:'ph:gravel_concrete_04',qc:74,qd:64,chroma:.8,flat:.7},L10:{src:'ph:box_profile_metal_sheet',chroma:.3,flat:.8},L11:{src:'ph:exterior_wall_cladding_03',chroma:.4,flat:.6},
  L12:{src:'ph:roof_slates_02',chroma:.6,flat:.6},L14:{src:'acg:Tiles107',mask:.05,chroma:.5,flat:.5},L15:{src:'acg:Granite002A',chroma:.6,flat:.4},L16:{src:'acg:Marble012',chroma:.6,flat:.2},L17:{src:'ph:wood_planks',chroma:.6,flat:.5},
  L20:{src:'ph:gravel_floor_02',qc:70,qd:60,chroma:.8,flat:.7},L27:{src:'ph:wood_floor',chroma:.6,flat:.5},L28:{src:'acg:Carpet012',qc:62,qd:52,chroma:.4,flat:.8},L30:{src:'ph:painted_plaster_wall',chroma:.4,flat:.4},

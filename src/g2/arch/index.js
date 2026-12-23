@@ -6,7 +6,7 @@
 import * as THREE from 'three/webgpu';
 import {hash,inRing,ringArea} from '../../core/data.js';
 import {Geo} from '../geo.js';import {materials} from '../mat.js';import {L} from '../tex.js';import {hex,ENV} from '../env.js';import {rng} from '../math.js';
-import {frameOf} from './walls.js';import {decide,autospec} from './autospec.js';import {SignSet} from './signs.js';import {Far,CELL} from './far.js';
+import {frameOf,wallsFor} from './walls.js';import {decide,autospec} from './autospec.js';import {SignSet} from './signs.js';import {Far,CELL} from './far.js';
 import * as Shops from './commercial.js';import * as Homes from './houses.js';import {church,lid} from './civic.js';
 import SPEC from '../../../data/spec.json';
 export {facadeUniforms} from './compat.js';
@@ -33,15 +33,15 @@ export class Buildings{
   place(F){ // which wall each business shows its face on
     const l=this.ads.get(F.i);if(!l)return[];const out=[],w=this.w;F.walls.forEach((W,i)=>W.i=i);for(const p of l){let e=null,ed=1e9;for(const W of F.walls){if(W.L<3.2||W.party>.6)continue;const pub=W===F.front||(W.street&&W.sd<26)||w.surfaceAt(W.x(W.L/2,8),W.z(W.L/2,8))==='parking';let s=(p.x-W.ox)*W.rx+(p.z-W.oz)*W.rz;s=Math.max(0,Math.min(W.L,s));const d=Math.hypot(W.x(s)-p.x,W.z(s)-p.z)+(pub?0:14)+(W.alley?8:0);if(d<ed){ed=d;e=[W,s]}}if(e)out.push({wi:e[0].i,s:e[1],name:p.name,kind:p.kind,L:e[0].L})}
     const by={};for(const a of out)(by[a.wi]??=[]).push(a);for(const k in by){const q=by[k].sort((a,b)=>a.s-b.s),L=q[0].L,m=Math.max(1,Math.floor(L/2.6));q.splice(m);const step=L/q.length;q.forEach((a,i)=>{a.s=Math.max(step*(i+.2),Math.min(step*(i+.8),a.s))});if(q.length===1&&L<14)q[0].s=L/2}return out.filter(a=>by[a.wi].includes(a))}
-  spec(b,F){const s=SPEC[b.id];if(s&&(s.faces?.length||s.wall)){if(!s.kind)s.kind=kindOf(s,b);if(!s.faces?.length){const a=autospec(this.w,F,this.place(F));return{...a,...s,faces:a.faces.map(f=>s.wall?{...f,upper:f.upper.map(u=>({...u,mat:s.wall.mat,col:s.wall.col})),ground:{...f.ground,mat:s.wall.mat,col:s.wall.col}}:f),roof:{...a.roof,...s.roof}}}return s}
+  spec(b,F){const s=SPEC[b.id];if(s&&(s.faces?.length||s.wall)){if(!s.kind)s.kind=kindOf(s,b);if(!s.faces?.length){const a=autospec(this.w,F,this.place(F));return{...a,...s,faces:a.faces.map(f=>s.wall?{...f,upper:f.upper.map(u=>({...u,mat:s.wall.mat,col:s.wall.col})),ground:{...f.ground,mat:s.wall.mat,col:s.wall.col}}:f),roof:{...a.roof,...s.roof}}}if(!s.whole)whole(s,b,F);return s}
     const a=autospec(this.w,F,this.place(F));return s?{...a,...s,faces:a.faces,wall:a.wall,roof:{...a.roof,...s.roof}}:a}
   // ---- building one chunk, a building at a time so a frame never stalls
   begin(c,lod){return{c,lod,n:0,list:c.list,parts:[],lamps:[],clear:new Geo(256),g:new Geo(lod?20000:60000),done:false}}
   step(J){const b=J.list[J.n++];if(b){this.make(J,b);if(J.g.v>58000){this.part(J,J.g,this.M.arch);J.g=new Geo(60000)}return}
     if(J.g.v)this.part(J,J.g,this.M.arch);if(J.clear.v&&this.M.glassClear)this.part(J,J.clear,this.M.glassClear,false);const s=J.c.signs,q=s?.panelGeo(J.lod);if(q){const m=new THREE.Mesh(q,s.mat);m.userData.sign=true;this.add(J,m,false)}J.done=true;J.wait=1}
-  add(J,m,cast){m.castShadow=cast;m.receiveShadow=true;m.matrixAutoUpdate=false;m.geometry.setDrawRange(0,0);J.parts.push(m);this.group.add(m)} // zero-length draw: the graphics card gets the data now, one part a frame, and shows it later
+  add(J,m,cast){m.castShadow=cast;m.receiveShadow=true;m.matrixAutoUpdate=false;m.geometry.setDrawRange(0,0);m.frustumCulled=false;J.parts.push(m);this.group.add(m)} // zero-length draw: the graphics card gets the data now, one part a frame, and shows it later
   part(J,g,mat,cast=true){this.add(J,new THREE.Mesh(g.build(),mat),cast)}
-  finish(J){const c=J.c,G={isSet:true,parts:J.parts,lod:J.lod};for(const m of J.parts){m.geometry.setDrawRange(0,Infinity)}const old=J.lod?c.far:c.near;if(J.lod)c.far=G;else c.near=G;if(old)this.free(old);this.show(c)}
+  finish(J){const c=J.c,G={isSet:true,parts:J.parts,lod:J.lod};for(const m of J.parts){m.geometry.setDrawRange(0,Infinity);m.frustumCulled=true}const old=J.lod?c.far:c.near;if(J.lod)c.far=G;else c.near=G;if(old)this.free(old);this.show(c)}
   show(c){const n=c.near,f=c.far;if(f)for(const m of f.parts)m.visible=!n;this.far.show(c.i,c.j,!n&&!f)}
   free(G){if(!G)return null;for(const m of G.parts||[]){this.group.remove(m);m.geometry.dispose()}return null}
   make(J,b){const w=this.w,lod=J.lod,g=J.g,F=frameOf(w,b),S=this.spec(b,F),clear=J.clear;g.gy=clear.gy=b.y0;g.seed=clear.seed=F.seed;const v=g.v,i=g.i,cv=clear.v,ci=clear.i,t0=performance.now(),signs=[];
@@ -64,6 +64,9 @@ export class Buildings{
   update(night){this.night=night}
   dispose(){for(const c of this.chunks.values()){this.free(c.near);this.free(c.far);c.signs?.dispose()}if(this.job)for(const m of this.job.parts){this.group.remove(m);m.geometry.dispose()}this.far.dispose();this.chunks.clear()}
 }
+// a tall photographed building shows windows on every open side: walls no photo covers repeat the rhythm of the longest side that has one
+function whole(s,b,F){s.whole=true;if(s.kind!=='commercial'||s.side||s.sideWin!==undefined||b.h<13||b.k===5)return;const len={},seen=new Set();for(const w of F.walls)if(w.L>3.5&&(w.party<.6||w.ptop<b.h*.6))len[w.dir]=(len[w.dir]||0)+w.L;let src=null,sl=0;for(const f of s.faces){const d=wallsFor(F,f)[0]?.dir;if(!d)continue;seen.add(d);if((len[d]||0)>sl&&(f.upper||[]).some(u=>u.win&&u.win.type!=='none')){src=f;sl=len[d]}}if(!src)return;
+  for(const d in len){if(seen.has(d))continue;const k=len[d]/sl,G=src.ground||{h:3.6},n=Math.max(1,Math.round(len[d]/6)),bays=[];for(let i=0;i<n;i++)bays.push({type:'blank',w:2.4},{type:i%3===1?'door':'window',w:i%3===1?1.1:1.8,h:1.4,door:'metal'},{type:'blank',w:1.8});s.faces.push({dir:d,street:'',ground:{h:G.h,mat:G.mat,col:G.col,bays},upper:(src.upper||[]).filter(u=>!u.gable).map(u=>({...u,win:u.win&&{...u.win,at:undefined,xs:undefined,skip:undefined,n:Math.max(1,Math.round((u.win.n||1)*k))},piers:u.piers&&typeof u.piers==='object'&&u.piers.n?{...u.piers,n:Math.max(2,Math.round(u.piers.n*k))}:u.piers})),signs:[],awnings:[],extras:[]})}}
 // a planter's worth of leaves and flowers: o = {x,y,z (soil),w,d,yaw}
 const LEAF={summer:['#3c6a2c','#4c7d33','#2f5a2a'],spring:['#5d8f3a','#4c7d33','#6f9a48'],fall:['#8a5a24','#9c7a2c','#6a5a2a']},BLOOM=['#c8323c','#e8b33a','#e6e0ea','#c65a9a','#7a4fb0'];
 function plant(g,o,season,lod){const P=LEAF[season];if(!P||lod)return;const r=rng((o.x*131+o.z*977)|0),c=Math.cos(o.yaw),s=Math.sin(o.yaw),W=o.w/2,D=o.d/2,bl=hex(BLOOM[r()*BLOOM.length|0]),n=Math.round(70*o.w);for(let i=0;i<n;i++){const u=(r()*2-1)*W,v=(r()*2-1)*D,h=.06+r()*.34*(1-.5*Math.abs(u/W)),a=r()*6.283,l=.07+r()*.09,t=.35+r()*.5,bx=o.x+u*c+v*s,bz=o.z-u*s+v*c,ca=Math.cos(a),sa=Math.sin(a),flower=season!=='fall'&&r()<.2&&h>.16;g.m(L.plain,flower?bl:hex(P[r()*3|0]),0,.6);const q=(m,k)=>[bx+ca*l*k-sa*m*l*.3,o.y+h+l*k*t,bz+sa*l*k+ca*m*l*.3];if(flower){for(let k=0;k<2;k++){const p=k*1.57+a,x=Math.cos(p)*.035,z=Math.sin(p)*.035,y=o.y+h+.05;g.q([bx-x,y,bz-z],[bx+z,y,bz-x],[bx+x,y+.02,bz+z],[bx-z,y+.02,bz+x],[0,1,0],0,0,.05,.05)}}else g.q(q(-1,0),q(1,0),q(.7,1),q(-.7,1),[-ca*t,1,-sa*t],0,0,l,l)}}

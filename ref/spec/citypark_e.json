@@ -14954,5 +14954,5523 @@
    }
   ],
   "notes": "1970s Spanish flat-roofed bungalow: sand stucco ARCADE of round arches on squat piers, terracotta-tile strip over the beige garage door, fieldstone retaining walls both sides of the asphalt drive, 5 m cedar hedge; last house before the grassy 33rd St bridge embankment. The small grey 1192 cottage with white porch and railway-tie terraces sits immediately south"
+ },
+ "w1392745445": {
+  "addr": "600 8th Ave N (Queen St corner)",
+  "name": "SGEU office",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#2c2e31"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#34363b"
+  },
+  "trim": "#8a7a66",
+  "door": "#1f2022",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 4.1,
+     "mat": "brick",
+     "col": "#34363b",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3,
+       "sill": 0.1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3,
+       "sill": 0.1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3,
+       "sill": 0.1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "doors2",
+       "w": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3,
+       "sill": 0.1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4,
+      "mat": "brick",
+      "col": "#34363b",
+      "win": {
+       "type": "fixed",
+       "n": 5,
+       "w": 3,
+       "h": 2.9,
+       "sill": 0.2,
+       "frame": "#1f2022"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "bronzePanelsBesideWindows",
+     "bollards"
+    ]
+   },
+   {
+    "dir": "N",
+    "street": "parkade side",
+    "ground": {
+     "h": 4.1,
+     "mat": "brick",
+     "col": "#34363b",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "h": 3,
+       "sill": 0.1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 5
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 3,
+       "sill": 0.1,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 5
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4,
+      "mat": "brick",
+      "col": "#34363b",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 2.2,
+       "h": 2.9,
+       "sill": 0.2,
+       "frame": "#1f2022"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "2020s: glossy CHARCOAL-BLACK brick, each tall window paired with a bronze-taupe metal panel of the same height, chamfered corner; on its north a concrete ramp down to an underground garage door with a black steel portal sign, row of five black bollards"
+ },
+ "w553569074": {
+  "addr": "610 8th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#7a6f60",
+   "dormers": 1,
+   "porch": {
+    "w": 8,
+    "d": 2.6,
+    "cover": true,
+    "posts": 4,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a89c88"
+  },
+  "trim": "#f3f1ea",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#a89c88",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "arcadedPorchBeam"
+    ]
+   }
+  ],
+  "notes": "taupe stucco bungalow with white arched porch beam and square posts, jerkin-head gable with a small half-round attic window; concrete-edged asphalt drive, white pickup"
+ },
+ "w553569077": {
+  "addr": "616 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "roof": {
+   "type": "shed",
+   "ridge": "NS",
+   "pitch": 8,
+   "mat": "metal",
+   "col": "#2b2f33"
+  },
+  "wall": {
+   "mat": "metal",
+   "col": "#e9ebec"
+  },
+  "trim": "#2b2f33",
+  "door": "#1b1b1b",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "cedar",
+     "col": "#a5622e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1,
+       "h": 2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "cedar",
+      "col": "#a5622e",
+      "win": {
+       "type": "fixed",
+       "n": 1,
+       "w": 0.9,
+       "h": 1.8,
+       "sill": 0.8,
+       "frame": "#1b1b1b"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "2010s modern: front mass clad in honey-RED CEDAR boards, body in white standing-seam/board-and-batten metal, mono-pitch dark roof, cedar canopy; feather-reed grass and steel planters"
+ },
+ "w553569078": {
+  "addr": "620 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 6.8,
+  "eave": 3,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#5a5c5e",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b0763f"
+  },
+  "trim": "#3a302a",
+  "door": "#1f1f1f",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#b0763f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 5,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 2
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#b0763f",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.4,
+       "h": 1,
+       "sill": 0.8,
+       "frame": "#2b2622"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "1960s-70s split level in ORANGE-TAN brick, big dark picture window, upper level set back; 1.1 m board-formed concrete retaining wall with a trailing juniper edge and concrete steps at right"
+ },
+ "w553569080": {
+  "addr": "624 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 3.2,
+  "roof": {
+   "type": "gambrel",
+   "ridge": "NS",
+   "pitch": 60,
+   "mat": "shingle",
+   "col": "#55595e"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#f0f0ec"
+  },
+  "trim": "#ffffff",
+  "door": "#1d2a26",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#f0f0ec",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 3.6,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 5
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#f0f0ec",
+      "win": {
+       "type": "sash",
+       "n": 4,
+       "w": 1,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "archedHoodColumns",
+     "shuttersBlack"
+    ]
+   }
+  ],
+  "notes": "white DUTCH COLONIAL: dark shingle roof sweeping between floors, paired upstairs sash with black shutters, arched white portico over black door, two columnar cedars, black boot-brush steps"
+ },
+ "w553569083": {
+  "addr": "628 8th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#6d5648",
+   "dormers": 1,
+   "chimney": "brick",
+   "porch": {
+    "w": 8,
+    "d": 2.4,
+    "cover": true,
+    "posts": 4,
+    "style": "cover",
+    "col": "#5a4a3c"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e3dcc8"
+  },
+  "trim": "#5a4a3c",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#e3dcc8",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream stucco cottage on the King St corner, long brown roof with two skylights, dark timber porch; stone garden piers with white ball caps"
+ },
+ "w553566525": {
+  "addr": "601 8th Ave N (Queen St corner)",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#6d5a4e",
+   "dormers": 1,
+   "chimney": "brick",
+   "porch": {
+    "w": 9,
+    "d": 3,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#6e4a3a"
+   }
+  },
+  "wall": {
+   "mat": "shingle",
+   "col": "#4a3f3a"
+  },
+  "trim": "#e9dfb0",
+  "door": "#e9dfb0",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "shingle",
+     "col": "#4a3f3a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "shingle",
+      "col": "#4a3f3a",
+      "win": {
+       "type": "grid",
+       "n": 1,
+       "w": 3,
+       "h": 1,
+       "sill": 0.8,
+       "frame": "#e9dfb0",
+       "group": 3
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "brickPorchPiers",
+     "diamondPanes",
+     "creamBand"
+    ]
+   }
+  ],
+  "notes": "superb CRAFTSMAN: dark chocolate shingle over a pale-yellow skirt band, heavy brown roof sweeping over a deep porch on tapered brick piers with cream arches, wide shed dormer with diamond-lattice casements; gravel/asphalt car court on its north side"
+ },
+ "w553566526": {
+  "addr": "613 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "eave": 2.9,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#4c5257",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#34383d"
+  },
+  "trim": "#1f2225",
+  "door": "#1f2225",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#34383d",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "CHARCOAL everything: dark grey rendered bungalow with dark painted chimney and dark porch, wood-toned blinds, attached gabled garage/studio with three slot windows at left; round concrete walk, 1 m bare hedge"
+ },
+ "w553566528": {
+  "addr": "617 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6b7075",
+   "porch": {
+    "w": 2.4,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "hood",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e6e4de"
+  },
+  "trim": "#ffffff",
+  "door": "#3a3f45",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#e6e4de",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.4
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "long white bungalow, small gabled glazed entry with dark double door, concrete steps"
+ },
+ "w553566529": {
+  "addr": "619 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 5.6,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#3f444a",
+   "porch": {
+    "w": 4,
+    "d": 2,
+    "cover": false,
+    "posts": 0,
+    "style": "none"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#524c5c"
+  },
+  "trim": "#ffffff",
+  "door": "#e8e2d8",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#524c5c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 0.9,
+       "sill": 1.4,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.9,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#3b3b40",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 2.8,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 3
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "shuttersOlive",
+     "deckStairWood"
+    ]
+   }
+  ],
+  "notes": "narrow foursquare: PLUM-GREY stucco below, near-black siding above, one white triple window with olive shutters, wreath on glazed door, weathered timber stair and landing across the front"
+ },
+ "w553566530": {
+  "addr": "623 8th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 50,
+   "mat": "shingle",
+   "col": "#4a4440",
+   "porch": {
+    "w": 2.2,
+    "d": 1.4,
+    "cover": true,
+    "posts": 2,
+    "style": "hood",
+    "col": "#3a332c"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4b4238"
+  },
+  "trim": "#3a332c",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#4b4238",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#4b4238",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shingle",
+      "col": "#4b4238",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.7,
+       "h": 1,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "returnsAtEaves"
+    ]
+   }
+  ],
+  "notes": "tall DARK OLIVE-BROWN clapboard front gable with returned eaves, white oval-glass door, oxblood wooden stair with thin steel rails; toys on the lawn, giant elm dead centre"
+ },
+ "w553566531": {
+  "addr": "627 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "eave": 5,
+  "roof": {
+   "type": "hip",
+   "ridge": "NS",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#585d62",
+   "porch": {
+    "w": 3,
+    "d": 2,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#8d9096"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8d9096"
+  },
+  "trim": "#5d6268",
+  "door": "#3a3a3a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#8d9096",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 2.4,
+       "depth": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#8d9096",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#efece2",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "mid-grey stucco with a skirt roof and lattice casements, planters and clay pots on steps, small dark red hatchback on concrete drive"
+ },
+ "w553566532": {
+  "addr": "631 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "metal",
+   "col": "#c0503c"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4f5a44"
+  },
+  "trim": "#f1efe4",
+  "door": "#4f5a44",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#4f5a44",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shingle",
+      "col": "#8a4a3a",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.8,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#f1efe4",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark olive-green bungalow with ORANGE-RED ribbed METAL roof and white trim; crab-apple and bench"
+ },
+ "w555210746": {
+  "addr": "701 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 5,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#55595e"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#33485c"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#33485c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shingle",
+      "col": "#a8744a",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.8,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "steel-blue siding with natural cedar shingle gable; brown-stained and natural board fence along 8th"
+ },
+ "w555210744": {
+  "addr": "711 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 9.2,
+  "eave": 5.8,
+  "roof": {
+   "type": "hip",
+   "ridge": "NS",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#4e5358",
+   "units": 2
+  },
+  "wall": {
+   "mat": "ledgestone",
+   "col": "#a08c70"
+  },
+  "trim": "#f0ede4",
+  "door": "#3a2a22",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "ledgestone",
+     "col": "#a08c70",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1.6
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 2,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "ledgestone",
+      "col": "#a08c70",
+      "win": {
+       "type": "fixed",
+       "n": 3,
+       "w": 2,
+       "h": 2,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 1
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "archedWindows",
+     "bayRoofDark",
+     "ironRail"
+    ]
+   }
+  ],
+  "notes": "2010s STONE-FACED semi: buff-tan ledgestone, arched-head white windows, two front gables, olive stucco recess, arched stone entrances up seven concrete steps, grey paver walks edged white, horizontal cedar side fence"
+ },
+ "w555210764": {
+  "addr": "715 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.6,
+  "roof": {
+   "type": "mansard",
+   "ridge": "EW",
+   "pitch": 60,
+   "mat": "shake",
+   "col": "#5e4a42"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8f8f9a"
+  },
+  "trim": "#3a3438",
+  "door": "#1f1f22",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#8f8f9a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.4,
+       "sill": 1.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "low lavender-grey stucco box with a heavy brown shake mansard fringe and black corner window, very 1970s"
+ },
+ "w555210761": {
+  "addr": "717 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "eave": 3,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#8d8f8e",
+   "porch": {
+    "w": 2.4,
+    "d": 1.6,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c3a888"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#c3a888",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 1.4
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 3.6,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "brickBase"
+    ]
+   }
+  ],
+  "notes": "sand stucco with shallow three-sided white bay window, brick skirt, white glazed side entry; low black iron fence, blue-green clipped border; white spruce"
+ },
+ "w554300493": {
+  "addr": "721 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.8,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#55606a",
+   "porch": {
+    "w": 2,
+    "d": 1.6,
+    "cover": false,
+    "posts": 0,
+    "style": "none"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#3e4a5a"
+  },
+  "trim": "#ffffff",
+  "door": "#e8eaec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#3e4a5a",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 1.6
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "brickBase"
+    ]
+   }
+  ],
+  "notes": "NAVY slate siding front gable with white grouped sash over red-brick base, new honey-pine stair at left"
+ },
+ "w554300492": {
+  "addr": "723 8th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.2,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#55606a",
+   "porch": {
+    "w": 3.4,
+    "d": 2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#46525f"
+  },
+  "trim": "#ffffff",
+  "door": "#2b2f35",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#46525f",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 1.6
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 3.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "stackedGables3"
+    ]
+   }
+  ],
+  "notes": "slate-blue with THREE stacked gables stepping back, round louvre, glazed sun room; oxblood timber garden ARBOR gate in the black iron fence, 8 m cedar on each side"
+ },
+ "w554300491": {
+  "addr": "725 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#7d8286"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#ecebe5"
+  },
+  "trim": "#3f6f94",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#ecebe5",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 0.7,
+       "sill": 0.4,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white wide-lap bungalow, blue shutters and blue door trim, dark metal stair"
+ },
+ "w555210757": {
+  "addr": "727 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#55595c",
+   "porch": {
+    "w": 4.4,
+    "d": 2.6,
+    "cover": true,
+    "posts": 2,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#f2f1ec"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#f2f1ec",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "twinGables",
+     "brickBase"
+    ]
+   }
+  ],
+  "notes": "bright white twin-gable bungalow, sun room in the lower gable, white stair rail, brick skirt"
+ },
+ "w555210756": {
+  "addr": "731 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 5.2,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#3f454c",
+   "porch": {
+    "w": 6.8,
+    "d": 2.4,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#2f3f50"
+  },
+  "trim": "#ffffff",
+  "door": "#d8c08a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#2f3f50",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 0.6,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#8f8268",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "brownBargeboards"
+    ]
+   }
+  ],
+  "notes": "foursquare, khaki stucco above and NAVY clapboard sun porch below, dark-brown skirt roof, pale yellow door; whole front yard behind a 1 m DARK GREEN picket fence with gate"
+ },
+ "w555210755": {
+  "addr": "737 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "eave": 3,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4e535a",
+   "porch": {
+    "w": 3,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#ececea"
+  },
+  "trim": "#ffffff",
+  "door": "#1f2225",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#ececea",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 1.6
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "darkLedgestoneBase"
+    ]
+   }
+  ],
+  "notes": "renovated white bungalow, dark ledgestone base, grey gable over recessed entry; burgundy crossover on drive"
+ },
+ "w555210752": {
+  "addr": "741 8th Ave N (Princess St corner)",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "roof": {
+   "type": "flat",
+   "mat": "metal",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#1f2123"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#eeeeec"
+  },
+  "trim": "#1f2123",
+  "door": "#1b1b1b",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#eeeeec",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 2
+      },
+      {
+       "type": "garage",
+       "w": 4.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#eeeeec",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 3,
+       "h": 2,
+       "sill": 0.8,
+       "frame": "#1b1b1b"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "2020s white and black modern box, tall black corner glazing"
+ },
+ "w554993372": {
+  "addr": "702 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "eave": 5.6,
+  "roof": {
+   "type": "hip",
+   "ridge": "NS",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#3c4046",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b9c4b8"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#b9c4b8",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#b9c4b8",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale sage-mint clapboard, charcoal roof, 1.8 m new board fence to 8th"
+ },
+ "w554993374": {
+  "name": "garage at 8th Ave lane mouth",
+  "seen": true,
+  "storeys": 1,
+  "height": 4,
+  "eave": 2.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 22,
+   "mat": "shingle",
+   "col": "#3c4046"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7f8c6a"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#7f8c6a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "garage",
+       "w": 2.8
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "sage-olive vinyl single garage facing 8th, white panel door, one blue and one black city bin beside it"
+ },
+ "w554993376": {
+  "addr": "708 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#8b8c88",
+   "chimney": "brick",
+   "porch": {
+    "w": 1.8,
+    "d": 1,
+    "cover": true,
+    "posts": 0,
+    "style": "hood"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8c7e70"
+  },
+  "trim": "#efe9da",
+  "door": "#a5622e",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#8c7e70",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 0.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 3.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#8c7e70",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.8,
+       "h": 1,
+       "sill": 0.8,
+       "frame": "#efe9da",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "shakeWindowHood",
+     "creamStoneSteps",
+     "kneeBraces"
+    ]
+   }
+  ],
+  "notes": "taupe roughcast with asymmetrical cream-edged gable, shingled hoods over picture window and door, varnished oak door, buff stone cheek walls; front yard is ALL BOULDERS and river stone, no lawn"
+ },
+ "w554993379": {
+  "addr": "714 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#8c908e",
+   "dormers": 1,
+   "porch": {
+    "w": 5,
+    "d": 2.4,
+    "cover": true,
+    "posts": 3,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "shingle",
+   "col": "#7c7a66"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "shingle",
+     "col": "#7c7a66",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "garage",
+       "w": 2.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey-olive shingle storey and a half with wide shed dormer and white-door single garage wing, basketball hoop"
+ },
+ "w554993383": {
+  "addr": "716 8th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 52,
+   "mat": "shingle",
+   "col": "#2f5a48",
+   "dormers": 1
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e6d792"
+  },
+  "trim": "#ffffff",
+  "door": "#2f5a48",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#e6d792",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 0.7,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "shingle",
+      "col": "#2f5a48",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 4.4,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#1f3a30",
+       "group": 5
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shingle",
+      "col": "#2f5a48",
+      "win": {
+       "type": "oval",
+       "n": 1,
+       "w": 0.7,
+       "h": 0.9,
+       "sill": 0.8,
+       "frame": "#1f3a30"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "curvedPeak",
+     "flaredEaves",
+     "kneeBraces"
+    ]
+   }
+  ],
+  "notes": "ICON of the block: butter-YELLOW clapboard ground floor with awning-hooded green-black sash, and above it a whole storey of FOREST-GREEN shingle rising to a steep concave peak with a white oval window; green steps, red-brick walk"
+ },
+ "w554300490": {
+  "addr": "720 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#4c5055",
+   "porch": {
+    "w": 3.4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8a2a2e"
+  },
+  "trim": "#ffffff",
+  "door": "#2b1f1c",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#8a2a2e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#8a2a2e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 2
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "panel",
+      "col": "#b9bcbd",
+      "win": {
+       "type": "fixed",
+       "n": 1,
+       "w": 0.1,
+       "h": 0.1,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "ledgestoneBase",
+     "greyBoardGables"
+    ]
+   }
+  ],
+  "notes": "2010s WINE-RED infill pair (720 and 722 mirror each other): grey board-and-batten gables, white trim, charcoal ledgestone base, white tapered posts, brown wood steps, Canadian flag"
+ },
+ "w554300489": {
+  "addr": "722 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#4c5055",
+   "porch": {
+    "w": 3.4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8a2a2e"
+  },
+  "trim": "#ffffff",
+  "door": "#2b1f1c",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#8a2a2e",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#8a2a2e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 2
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "panel",
+      "col": "#b9bcbd",
+      "win": {
+       "type": "fixed",
+       "n": 1,
+       "w": 0.1,
+       "h": 0.1,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "ledgestoneBase",
+     "greyBoardGables"
+    ]
+   }
+  ],
+  "notes": "mirror twin of 720, concrete steps, black iron rail"
+ },
+ "w554300488": {
+  "addr": "726 8th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.4,
+  "eave": 5.8,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#6c7278",
+   "dormers": 1,
+   "porch": {
+    "w": 6.4,
+    "d": 2.2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a3978a"
+  },
+  "trim": "#ffffff",
+  "door": "#6a3228",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#a3978a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#a3978a",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.1,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 1
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "taupe-beige foursquare with a big gabled attic dormer and glazed sun porch, clipped shrubs"
+ },
+ "w554300487": {
+  "addr": "730 8th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 44,
+   "mat": "shingle",
+   "col": "#8d867a",
+   "porch": {
+    "w": 5,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "cover",
+    "col": "#f0ead8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b3a083"
+  },
+  "trim": "#f0ead8",
+  "door": "#7a2c28",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#b3a083",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#b3a083",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f0ead8",
+       "group": 2
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "siding",
+      "col": "#b3a083",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.8,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#f0ead8",
+       "group": 3
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan front gable with triple attic sash, bright RED porch steps, cedar growing up the corner"
+ },
+ "w554300486": {
+  "addr": "732 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.8,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#7b7f80",
+   "porch": {
+    "w": 6,
+    "d": 2.2,
+    "cover": false,
+    "posts": 4,
+    "style": "open",
+    "col": "#8f7a58"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7e8a7c"
+  },
+  "trim": "#d9d8cc",
+  "door": "#2f3a34",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#7e8a7c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#7e8a7c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.1,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#f0f0ea"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey-GREEN front gable, unpainted pressure-treated porch and stair, white 3-pane window"
+ },
+ "w554993397": {
+  "addr": "736 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.8,
+  "eave": 5.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 44,
+   "mat": "shingle",
+   "col": "#6d6f70",
+   "porch": {
+    "w": 6.4,
+    "d": 2.2,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d3c5a3"
+  },
+  "trim": "#ffffff",
+  "door": "#5a2a24",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#d3c5a3",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#d3c5a3",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shingle",
+      "col": "#4a322a",
+      "win": {
+       "type": "fixed",
+       "n": 1,
+       "w": 0.8,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "kingPostBargeboard"
+    ]
+   }
+  ],
+  "notes": "cream-buff siding with a CHOCOLATE shingle gable and thick white bargeboards with a white keystone post, white stair rail, front yard mulched leaf litter"
+ },
+ "w554993394": {
+  "addr": "740 8th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.8,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 34,
+   "mat": "metal",
+   "col": "#8fb0cc",
+   "dormers": 1,
+   "porch": {
+    "w": 4,
+    "d": 2.4,
+    "cover": true,
+    "posts": 4,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6b737a"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#6b737a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "recess",
+       "w": 3.6,
+       "depth": 2.2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "whiteArchPorch",
+     "timberGable"
+    ]
+   }
+  ],
+  "notes": "grey cottage with a PALE SKY-BLUE ribbed METAL roof, white turned-post porch with arched brackets and baluster rail"
+ },
+ "w554993390": {
+  "addr": "744 8th Ave N (Princess St corner)",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 5.4,
+  "roof": {
+   "type": "hip",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7f8486"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#ecebe6"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#ecebe6",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#ecebe6",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#2f3a40"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "plain white stucco two-storey"
+ },
+ "w556070017": {
+  "addr": "805 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "roof": {
+   "type": "shed",
+   "ridge": "EW",
+   "pitch": 7,
+   "mat": "shingle",
+   "col": "#3a3d40",
+   "porch": {
+    "w": 2.4,
+    "d": 3,
+    "cover": true,
+    "posts": 0,
+    "style": "cover"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c0bdb2"
+  },
+  "trim": "#1f1f1f",
+  "door": "#2b201c",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#c0bdb2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 0.7,
+       "sill": 1.8,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "recess",
+       "w": 2,
+       "depth": 3
+      },
+      {
+       "type": "garage",
+       "w": 5.6
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#c0bdb2",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 1.4,
+       "h": 0.6,
+       "sill": 1.6,
+       "frame": "#1b1b1b"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "charcoalLedgestoneTower",
+     "solarPanelsOnGarageRoof",
+     "balconyBlackSlats"
+    ]
+   }
+  ],
+  "notes": "large 2020s modern: pale grey-taupe lap siding, dark LEDGESTONE stair tower with six slot windows, low mono-pitch roofs, espresso double garage door with four side lites, black slat roof-deck rail; feather-reed grass and boulders; number 805 on a black block"
+ },
+ "w556070012": {
+  "addr": "811 8th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.6,
+  "eave": 3,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#4b5157",
+   "dormers": 1,
+   "porch": {
+    "w": 3.4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6f92b0"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#6f92b0",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 0.7,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 0.7,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dainty CORNFLOWER-BLUE cottage: steep charcoal hip with one tiny white gabled dormer, projecting white gabled glass porch; 0.7 m cast concrete kerb wall with central steps, elm trunk with an old wood pole in front"
+ },
+ "w556070009": {
+  "addr": "815 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#6b7278",
+   "dormers": 1,
+   "chimney": "brick",
+   "porch": {
+    "w": 8,
+    "d": 2.4,
+    "cover": false,
+    "posts": 4,
+    "style": "open",
+    "col": "#a88a62"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8d7468"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#8d7468",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 8,
+       "depth": 2.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#8d7468",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "solarPanelsSouthRoof"
+    ]
+   }
+  ],
+  "notes": "MAUVE-BROWN stucco storey and a half, veranda across the front with white balusters on lattice, SOLAR PANELS over the whole south roof slope; grey board fence on the south"
+ },
+ "w556070002": {
+  "addr": "817 8th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#6d5a50"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#4a403c"
+  },
+  "trim": "#e8e2d2",
+  "door": "#f4f1e8",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#4a403c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#4a403c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.3,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#f4f1e8"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "stucco",
+      "col": "#4a403c",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f4f1e8",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "thickCreamSurrounds"
+    ]
+   }
+  ],
+  "notes": "tall ESPRESSO-BROWN stucco front gable with thick cream window surrounds; entire yard paved in tan interlocking brick between low ledgestone piers"
+ },
+ "w556070001": {
+  "addr": "819 8th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 46,
+   "mat": "shingle",
+   "col": "#6b7278",
+   "chimney": "brick",
+   "porch": {
+    "w": 4.6,
+    "d": 2.4,
+    "cover": true,
+    "posts": 3,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a3b1c0"
+  },
+  "trim": "#ffffff",
+  "door": "#2f3336",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#a3b1c0",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 4,
+       "depth": 2.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#a3b1c0",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "siding",
+      "col": "#a3b1c0",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 2,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 3
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "shuttersWhite",
+     "returnsAtEaves"
+    ]
+   }
+  ],
+  "notes": "pale BLUE-GREY Edwardian front gable, white shutters, triple attic sash, tall red chimney, new pine deck and stair, black iron fence"
+ },
+ "w556070000": {
+  "addr": "821 8th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 46,
+   "mat": "shingle",
+   "col": "#9a9d9a",
+   "chimney": "brick",
+   "porch": {
+    "w": 2,
+    "d": 1.4,
+    "cover": true,
+    "posts": 0,
+    "style": "hood"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a6a49e"
+  },
+  "trim": "#e8e6de",
+  "door": "#5e6a3a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#a6a49e",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#a6a49e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f1efe8",
+       "group": 2
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shingle",
+      "col": "#b0a58e",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 2,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#f1efe8",
+       "group": 3
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "starOrnament"
+    ]
+   }
+  ],
+  "notes": "GREY stucco Edwardian front gable, taupe shingle gable, small hipped hood over an olive-green door, black steps, 5 m cedar"
+ },
+ "w556069998": {
+  "addr": "825 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 5,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#7d8184",
+   "porch": {
+    "w": 5.4,
+    "d": 2.2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#ecebe2"
+  },
+  "trim": "#ffffff",
+  "door": "#8a2c50",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#ecebe2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shingle",
+      "col": "#efe9a8",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.8,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "blackBargeboards"
+    ]
+   }
+  ],
+  "notes": "white with PALE LEMON shingle gables and black bargeboards, magenta-plum door in a white sun porch, rock-edged beds"
+ },
+ "w556069999": {
+  "addr": "829 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.8,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#76706a",
+   "porch": {
+    "w": 2.4,
+    "d": 2,
+    "cover": true,
+    "posts": 1,
+    "style": "cover",
+    "col": "#4f7f8a"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b9ab93"
+  },
+  "trim": "#4f7f8a",
+  "door": "#2b2f33",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#b9ab93",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "beige bungalow with TEAL trim on the angled entry gable, foundation bed of juniper and boulders behind a timber edging"
+ },
+ "w556069995": {
+  "addr": "833 8th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#7a7368",
+   "chimney": "brick",
+   "porch": {
+    "w": 3,
+    "d": 2,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#ddd9c8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#777a6e"
+  },
+  "trim": "#ddd9c8",
+  "door": "#7a2a22",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#777a6e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "kneeBraces",
+     "flowerBoxRed"
+    ]
+   }
+  ],
+  "notes": "warm GREY-GREEN craftsman bungalow, deep eaves on brackets, red window box and red door; RED BRICK paver driveway with a horizontal slat gate, red-stained kerb wall"
+ },
+ "w556069994": {
+  "addr": "837 8th Ave N (Duke St corner)",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 5.2,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#6d7276"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e9e8e2"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#e9e8e2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#e9e8e2",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.1,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white, almost hidden by a big Scots pine"
+ },
+ "w556068935": {
+  "addr": "802 8th Ave N (Princess St corner)",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7,
+  "eave": 3,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#5a5652",
+   "dormers": 1,
+   "porch": {
+    "w": 8,
+    "d": 2.4,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7c4232"
+  },
+  "trim": "#efece2",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#7c4232",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 5
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark red brick bungalow with white glazed sun porch and grey shingled dormer, behind tall white spruces; stacked firewood"
+ },
+ "w556068937": {
+  "addr": "808 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 6.4,
+  "eave": 3,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#6e6a66",
+   "dormers": 1,
+   "porch": {
+    "w": 8,
+    "d": 2.6,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7c4030"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#7c4030",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 4.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 8
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "red-brown BRICK bungalow with a continuous white 8-light glazed veranda over white spindle panels, stone steps; four 18 m white SPRUCES in its front yard make this stretch dark; 1 m black iron fence shared with 814"
+ },
+ "w556068940": {
+  "addr": "814 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7a7066",
+   "chimney": "brick",
+   "porch": {
+    "w": 4,
+    "d": 2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a6a693"
+  },
+  "trim": "#ffffff",
+  "door": "#2f78a8",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#a6a693",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "sage-khaki stucco bungalow with a clear BLUE DOOR between white lattice windows, white stair rail, two black urns, brick chimney on the drive side, black iron fence"
+ },
+ "w556068943": {
+  "addr": "816 8th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#6d7e84",
+   "chimney": "brick",
+   "porch": {
+    "w": 3,
+    "d": 2,
+    "cover": true,
+    "posts": 4,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c5cad8"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#c5cad8",
+     "bays": [
+      {
+       "type": "recess",
+       "w": 2.6,
+       "depth": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 0.9,
+       "h": 1,
+       "sill": 1.4,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "whiteTrellisPorch",
+     "roundLouvre"
+    ]
+   }
+  ],
+  "notes": "pale LAVENDER stucco cottage with grey-green roof, white criss-cross lattice porch, small front gable with half-timber and oval vent"
+ },
+ "w556068947": {
+  "addr": "818 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 2.9,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4a4644",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#cdb9a4"
+  },
+  "trim": "#3a2f2c",
+  "door": "#3a2f2c",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#cdb9a4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "recess",
+       "w": 1.2,
+       "depth": 1.4
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "twinGables",
+     "shuttersBrown"
+    ]
+   }
+  ],
+  "notes": "pinkish-beige twin-gable cottage with chocolate trim, white PVC picket fence; swings and climbing nets strung between the elms on the boulevard"
+ },
+ "w556068951": {
+  "addr": "822 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#4b5056",
+   "porch": {
+    "w": 3,
+    "d": 1.6,
+    "cover": false,
+    "posts": 0,
+    "style": "none"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#dba93e"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#dba93e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3.2,
+       "h": 1.9,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#dba93e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#e8dfc4"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "jerkinheadGable",
+     "flowerBoxBlack",
+     "whiteBase"
+    ]
+   }
+  ],
+  "notes": "MUSTARD-YELLOW stucco with a clipped jerkin-head gable and thick white bargeboards, black window box, white base; brightest wall on the block"
+ },
+ "w556068954": {
+  "addr": "826 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#5c6268",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8b97a3"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#8b97a3",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#8b97a3",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 1
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue-grey siding, massive exposed RED BRICK chimney stack on the south gable end, burnt-orange cedar beside it; clipped hedge at sidewalk"
+ },
+ "w556068958": {
+  "addr": "830 8th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#7a5e48",
+   "chimney": "brick",
+   "porch": {
+    "w": 2.6,
+    "d": 1.6,
+    "cover": true,
+    "posts": 0,
+    "style": "hood"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#9b988c"
+  },
+  "trim": "#f4f2ea",
+  "door": "#5a2f28",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#9b988c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#9b988c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#ffffff"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shingle",
+      "col": "#6a4a38",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.8,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 3
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey stucco with BROWN SHAKE gable, brown roof and white bargeboards, small shingled entry gable; red-and-white railing fence"
+ },
+ "w556068960": {
+  "addr": "832 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 5.4,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#7f8688",
+   "dormers": 1,
+   "chimney": "brick",
+   "porch": {
+    "w": 3,
+    "d": 2,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "shingle",
+   "col": "#b9492e"
+  },
+  "trim": "#ffffff",
+  "door": "#efe9da",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#e9e7de",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "recess",
+       "w": 2.4,
+       "depth": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "shingle",
+      "col": "#b9492e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#6a6058"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white wide siding below, BRICK-ORANGE shingles above with mock timber strips in the gable; leaning grey board fence"
+ },
+ "w556068962": {
+  "addr": "834 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 2.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#8c8e8c",
+   "porch": {
+    "w": 1.4,
+    "d": 1,
+    "cover": true,
+    "posts": 0,
+    "style": "hood"
+   }
+  },
+  "wall": {
+   "mat": "shingle",
+   "col": "#9a9fa8"
+  },
+  "trim": "#ffffff",
+  "door": "#1f1f1f",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "shingle",
+     "col": "#9a9fa8",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.2
+      },
+      {
+       "type": "window",
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "curvedHood",
+     "jerkinheadGable"
+    ]
+   }
+  ],
+  "notes": "tiny pale-grey shingle cottage with a clipped gable, arched white hood over a black door; ragged natural-wood picket fence with string lights; next to the biggest elm on 8th (trunk 1.5 m)"
+ },
+ "w556068974": {
+  "addr": "836 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7,
+  "eave": 5.8,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 14,
+   "mat": "shingle",
+   "col": "#4a4a48",
+   "porch": {
+    "w": 2.6,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "cover",
+    "col": "#6a5a44"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b8993e"
+  },
+  "trim": "#5a5a48",
+  "door": "#b02a24",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#b8993e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#b8993e",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#ffffff",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "trimBandsOlive"
+    ]
+   }
+  ],
+  "notes": "2010s OCHRE-GOLD stucco cube divided by olive trim strips, RED door under a small gabled timber porch, curved concrete walk"
+ },
+ "w556068972": {
+  "addr": "838 8th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#6d7478",
+   "dormers": 1,
+   "porch": {
+    "w": 6,
+    "d": 2.4,
+    "cover": true,
+    "posts": 4,
+    "style": "cover",
+    "col": "#8a7048"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7e4634"
+  },
+  "trim": "#ffffff",
+  "door": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#7e4634",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark red brick with white gable edges, cedar porch, row of white casements"
+ },
+ "w1373775331": {
+  "addr": "902 8th Ave N (Duke St corner)",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.4,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#8a6a54",
+   "dormers": 1,
+   "porch": {
+    "w": 4,
+    "d": 2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#ffffff"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#ded3b8"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#ded3b8",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 3.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream stucco storey and a half, brown roof, screened porch, behind a 2.2 m lilac hedge"
+ },
+ "w1373775332": {
+  "addr": "906 8th Ave N",
+  "seen": false,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "metal",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#26282b"
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#d8d8d4"
+  },
+  "trim": "#26282b",
+  "door": "#1b1b1b",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "panel",
+     "col": "#d8d8d4",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "panel",
+      "col": "#d8d8d4",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#1b1b1b"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "footprint is newer than the 2021 picture (an empty boarded white bungalow stood here): narrow infill pair guessed from the same pattern elsewhere"
+ },
+ "w1373775333": {
+  "addr": "908 8th Ave N",
+  "seen": false,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "metal",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#26282b"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#5d6a74"
+  },
+  "trim": "#ffffff",
+  "door": "#8a4a2a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#5d6a74",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#5d6a74",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#1b1b1b"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "second half of guessed infill pair"
+ },
+ "w1373775334": {
+  "addr": "910 8th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#6f8478"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e8d4a0"
+  },
+  "trim": "#a03a2c",
+  "door": "#a03a2c",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#e8d4a0",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 0.8,
+       "sill": 1.6,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "garage",
+       "w": 2.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "YELLOW-CREAM stucco with BRICK-RED window surrounds and bargeboards, sage-green roof, low garage link; teardrop trailer in drive"
+ },
+ "w1373775337": {
+  "addr": "918 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "eave": 3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#55555a",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#cbb795"
+  },
+  "trim": "#6a5444",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#cbb795",
+     "bays": [
+      {
+       "type": "window",
+       "w": 4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 5
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "redChimney"
+    ]
+   }
+  ],
+  "notes": "tan bungalow with brown glazed porch and a painted RED chimney up the side"
+ },
+ "w1373775330": {
+  "addr": "922 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 2.8,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#3e4045",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#efefec"
+  },
+  "trim": "#ffffff",
+  "door": "#3a2a24",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#efefec",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "neat white 1940s hip bungalow, dark roof, small spruce at the door"
+ },
+ "w1373775329": {
+  "addr": "926 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 2.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#4a4c50",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#f1f1ee"
+  },
+  "trim": "#ffffff",
+  "door": "#1f1f1f",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#f1f1ee",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "flowerBoxesBlack",
+     "twinGables"
+    ]
+   }
+  ],
+  "notes": "white twin-gable cottage, black sash and full flower boxes, white Adirondack chair on the lawn"
+ },
+ "w1373775328": {
+  "addr": "930 8th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 2.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#55585c"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e9e9e6"
+  },
+  "trim": "#ffffff",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#e9e9e6",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white bungalow; pink-flowering crab-apple in June at the lot line"
  }
 }

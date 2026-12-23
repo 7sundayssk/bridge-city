@@ -7,7 +7,7 @@ import {drawAtlas, PLATE_STEP} from './atlas.js';
 
 const tex = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; };
 let _atlas, _noise;
-const atlas = () => _atlas ||= tex(drawAtlas());
+const NODOM = typeof document === 'undefined', atlas = () => _atlas ||= NODOM ? new THREE.Texture() : tex(drawAtlas()); // the smoke tests run without a page
 // tiling noise: r soft cloud, g blotches, b grit, a runs (long in v)
 function noiseTex() {
   if (_noise) return _noise; const N = 256, d = new Uint8Array(N * N * 4); let s = 306; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -83,6 +83,7 @@ export function poolMat() {
 
 // ---- liveries: one canvas per marked vehicle, projected from the side, the top and the two ends. Metres in, front at -Z like the packed geometry.
 export function livery(id, D, draw) {
+  if (NODOM) return null;
   const len = D.len + .24, W = 2048, s = Math.min(420, (W - 4) / len), z0 = -len / 2, y1 = D.hgt + .1, hs = Math.ceil(y1 * s), sf = Math.min(s * .7, W / (4 * 1.35)), hw = 1.35, ht = Math.ceil(2 * hw * sf), hf = Math.ceil(y1 * sf), H = hs * 2 + ht + hf + 4, c = document.createElement('canvas'); c.width = Math.max(Math.ceil(len * s), Math.ceil(4 * hw * sf)); c.height = H; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, H);
   const L = {id, s, sf, z0, len, y1, hs, ht, hf, hw, W: c.width, H}, F = 'Helvetica Neue, Arial, sans-serif';
   const pane = (x, y, w, h, X, Y, k) => { const poly = (col, pts) => { g.fillStyle = col; g.beginPath(); pts.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1]))); g.closePath(); g.fill(); }; return f => { g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); f({poly, rect: (col, a, b, c2, d) => poly(col, [[a, b], [c2, b], [c2, d], [a, d]]), text: (t, a, b, size, col, st = 'italic 900', mw) => { g.font = `${st} ${size * k}px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(t, X(a), Y(b), mw ? mw * k : undefined); }, g, X, Y, k}); g.restore(); }; };

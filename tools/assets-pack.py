@@ -59,7 +59,13 @@ def scan(j):
     k=j.get('flat',.5);l=c@W;low=blur(l,S/7);c=c*((low.mean()/low)**k)[...,None];lc=blur(c,S/7);c=c*((lc.mean((0,1))/lc)**(k*.7));h=h-blur(h,S/5)+.5
     A=np.ones((S,S),np.float32)
     if j.get('mask'):
-        q=h-blur(h,S/26)*.5;q=blur(q,.8);t=np.quantile(q,j['mask']);w=max((np.quantile(q,min(.98,j['mask']+.12))-t),.01);A=sm(t-w*.35,t+w*.8,q)
+        q=h-blur(h,S/j.get('hp',26))*(.92 if j.get('hp') else .5);q=blur(q,.8);t=np.quantile(q,j['mask']);w=max((np.quantile(q,min(.98,j['mask']+.12))-t),.01);A=sm(t-w*.35,t+w*.8,q)
+        if j.get('lines'): # keep only dark runs as long as a joint: pits and chips stay brick
+            def run(d,ax,n,f):
+                o=d
+                for i in range(1,n):o=f(o,np.roll(d,i-n//2,ax))
+                return o
+            D=1-A;op=lambda ax,n:np.roll(run(run(D,ax,n,np.minimum),ax,n,np.maximum),0 if n%2 else 0,ax);A=1-blur(np.maximum(op(1,int(S*.022)|1),op(0,int(S*.018)|1)),.6)
     if j.get('tyndall'):c,m=tyndall(c,n,j);r=np.clip(r*.8+.12+.08*m,0,1)
     w=A[...,None];mean=(c*w).sum((0,1))/w.sum()
     g=(c@W)[...,None];gm=float((mean*W).sum());ch=j.get('chroma',.6);rel=c/mean*gm if not j.get('tyndall') else c/mean*gm;lum=(rel@W)[...,None];rel=lum+(rel-lum)*ch  # hue neutral, some of the scan's own colour play kept
@@ -90,7 +96,9 @@ for j in J['job']:
     for size,dir,qc,qd in((S,'/',j.get('qc',80),j.get('qd',72)),(S//2,'/s/',72,64)):
         R=lambda x,s:np.asarray(Image.fromarray((np.clip(x,0,1)*255+.5).astype(np.uint8)).resize((s,s),Image.LANCZOS))[::-1] if s!=S else (np.clip(x,0,1)*255+.5).astype(np.uint8)[::-1]
         C=R(c,size);h2=size//2
-        if A is not None:
+        if k in('L40','G14','G15'): # masks: every channel its own grey plane, colour compression would smear them into each other
+            C=np.concatenate([R(v,size) for v in(c[...,0],c[...,1],c[...,2],np.ones((S,S),np.float32) if A is None else A)]);o['c']=[[0,i/4,1,.25,ch] for i,ch in enumerate('rgba')]
+        elif A is not None:
             full=j['raw'] or j['src']=='gen';hs=size if full else h2;st=np.zeros((hs,size,3),np.uint8);st[:,:hs]=R(A,hs)[...,None];H=size+hs;C=np.concatenate([C,st]);o['c']=[[0,0,1,size/H,'rgb'],[0,size/H,hs/size,hs/H,'a']]
         else:o['c']=[[0,0,1,1,'rgb']]
         t=save(C,OUT+dir+k+'.webp',qc)
