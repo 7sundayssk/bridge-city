@@ -10,6 +10,7 @@ const mix=(a,b,f)=>a+(b-a)*f
 const turn=(a,b,f)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*f
 // Car seats a friend can take, in order: front passenger, then the back row where there is one.
 export function rideSeats(kind,spec) {
+  if(spec.ride) return [] // bikes, quads and sleds carry one
   const s=spec.seat,out=[{x:-s.x,y:s.y,z:s.z}]
   if(['pickup','sedan','hatch','suv','taxi','police'].includes(kind)) out.push({x:-s.x,y:s.y,z:s.z+.87},{x:s.x,y:s.y,z:s.z+.87})
   return out
@@ -31,7 +32,7 @@ export class Remote {
   push(n,s) {
     this.buf.push({n,s});if(this.buf.length>30) this.buf.shift()
   }
-  get driving() {return this.mode==='drive'&&!!this.car}
+  get driving() {return (this.mode==='drive'||this.mode==='ride')&&!!this.car}
   // Step 1, before the local player moves: put their car where it was a moment ago.
   move(dt,time) {
     const B=this.buf
@@ -68,13 +69,14 @@ export class Remote {
     if(!g.visible) return
     const car=this.mode==='sit'?ridden:this.driving?this.car:null
     if(car) {
-      const seats=rideSeats(car.kind,car.spec),seat=this.mode==='drive'?car.spec.seat:seats[this.ride[1]]??seats[0]
-      if(distance<120) this.anim.update(dt,{mode:this.mode,speed:0,turn:this.mode==='drive'?Math.max(-1,Math.min(1,(car.steer||0)/.52)):0})
+      const seats=rideSeats(car.kind,car.spec),seat=this.driving?car.spec.seat:seats[this.ride[1]]??seats[0]
+      const ride=this.driving&&car.spec.ride
+      if(distance<120) this.anim.update(dt,{mode:ride?'ride':this.driving?'drive':this.mode,ride:ride&&{...ride,seatY:seat.y,seatZ:seat.z},speed:0,turn:this.driving?Math.max(-1,Math.min(1,(car.steer||0)/.52)):0})
       seatOn(g,car.mesh,seat,this.char.scale);return
     }
     g.position.copy(this.pos);g.rotation.set(0,-this.heading,0)
     if(distance>120) return
-    p.mode=this.mode==='drive'?'foot':this.mode;p.world=distance<45?this.ctx.world:null
+    p.mode=this.mode==='drive'||this.mode==='ride'?'foot':this.mode;p.world=distance<45?this.ctx.world:null
     if(p.mode==='ragdoll') this.anim.elapsed=Math.min(this.anim.elapsed,1.9)
     this.anim.update(dt,p)
     if(this.emote&&(p.mode!=='foot'||p.speed>.6||!applyEmote(this.anim,this.emote,dt))) this.emote=null

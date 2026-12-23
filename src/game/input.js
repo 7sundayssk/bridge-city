@@ -4,7 +4,7 @@ const keys = {
   ShiftLeft:'sprint',ShiftRight:'sprint',Space:'jump',KeyE:'enter',KeyF:'enter',
   KeyQ:'radioPrev',KeyR:'radio',KeyH:'horn',KeyC:'camera',KeyM:'map',
   KeyB:'shop',KeyT:'phone',Escape:'pause',KeyG:'interact',KeyV:'outfit',KeyY:'retry',
-  KeyX:'action',Enter:'confirm',KeyP:'pause'
+  KeyX:'action',KeyK:'fight',KeyN:'decline',Enter:'confirm',KeyP:'pause'
 }
 const buttons=['jump','enter','action','interact','radioPrev','radio','brake','gas','map','pause','sprint','horn','forward','back','left','right','phone','camera']
 const pulses=['jump','action','enter','horn','interact']

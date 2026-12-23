@@ -1,6 +1,6 @@
-import {DEFAULT_LOOK} from '../people/character.js'
+import {DEFAULT_LOOK,BECKETT} from '../people/character.js'
 import base from './hud-style.js'
-const key='bridge.city.look.1'
+const key='bridge.city.look.2', carterKey='bridge.city.look.1' // .1 holds the Carter people made before Beckett took the lead
 const style=`
 .bc.menu{pointer-events:auto;display:flex;align-items:center;padding:5vw;background:linear-gradient(83deg,#111328dd,transparent 75%),linear-gradient(0deg,#1a152665,transparent 42%);z-index:50}
 .bc.menu.creating{justify-content:flex-end;padding:2.5vw;background:linear-gradient(270deg,#17172970,transparent 60%)}
@@ -36,7 +36,7 @@ const html=`
 <section class="title">
 <div class="horizon"></div><h1>BRIDGE<span>CITY</span></h1><h2>SASKATOON</h2>
 <div class="actions"><button class="primary online">Play online　↗</button><button class="playgame">Play solo</button><button class="custom">Create character</button></div>
-<p class="keys"><b>WASD</b> move · <b>Mouse</b> look · <b>Shift</b> run · <b>E</b> get in / out · <b>G</b> start a job · <b>M</b> map · <b>Esc</b> pause</p>
+<p class="keys"><b>WASD</b> move · <b>Mouse</b> look · <b>Shift</b> run · <b>E</b> get in / out · <b>G</b> start a job · <b>K</b> fight · <b>M</b> map · <b>Esc</b> pause</p>
 <p class="credit">Map data © OpenStreetMap contributors</p>
 </section>
 <section class="creator glass panel" hidden>
@@ -55,8 +55,9 @@ const html=`
 <div class="actions"><button class="primary use">Use photo</button><button class="discard">Cancel</button></div>
 </section></div>`
 const groups=[
+  ['Play as'],
   ['Profile',['name','Name','text'],['body','Body',['m','f']],['height','Height',[1.5,2.05,.01]],['build','Build',[0,1,.01]],['skin','Skin'],['eyes','Eyes']],
-  ['Hair & accessories',['hairStyle','Hair','short fade messy long bun buzz bald'],['hairColor','Hair colour'],['beard','Beard','none stubble short full'],['beardColor','Beard colour'],['hat','Hat','none cap toque trucker'],['hatColor','Hat colour'],['glasses','Glasses','none clear shades']],
+  ['Hair & accessories',['hairStyle','Hair','cowlick short fade messy long bun buzz bald'],['hairColor','Hair colour'],['beard','Beard','none stubble short full'],['beardColor','Beard colour'],['hat','Hat','none cap toque trucker'],['hatColor','Hat colour'],['glasses','Glasses','none clear shades']],
   ['Outfit',['top','Top','hoodie tee jacket parka plaid jersey'],['topColor','Top colour'],['topText','Chest text','text'],['bottom','Bottoms','jeans joggers shorts cargo'],['bottomColor','Bottom colour'],['shoes','Footwear','sneakers boots'],['shoeColor','Shoe colour']]
 ]
 function loadLook() {
@@ -75,7 +76,7 @@ function square(image) {
   return c
 }
 export function showMenu(ctx,{onStart,onLook,wardrobe=false,look:initial}={}) {
-  const saved=loadLook(), look={...DEFAULT_LOOK,...ctx.settings?.look,...saved,...initial}
+  const saved=loadLook(), look={...BECKETT,...ctx.settings?.look,...saved,...initial}
   const data=typeof look.faceImage==='string'?look.faceImage:null
   if(data) look.faceImage=null
   if(typeof document==='undefined') return {look,start:()=>onStart?.(look)}
@@ -121,7 +122,7 @@ export function showMenu(ctx,{onStart,onLook,wardrobe=false,look:initial}={}) {
   }
   function start(cancel=false) {
     if(closed || (!cancel && $('.accept').disabled)) return
-    const result=cancel&&initial?initial:{...look,name:look.name.trim()||'Carter'}
+    const result=cancel&&initial?initial:{...look,name:look.name.trim()||(look.kid?'Beckett':'Carter')}
     const savedOK=cancel||persist(result)
     if(ctx.settings) ctx.settings.look=result
     close();onStart?.(result)
@@ -152,6 +153,15 @@ export function showMenu(ctx,{onStart,onLook,wardrobe=false,look:initial}={}) {
   $('.playgame').onclick=()=>start()
   $('.accept').onclick=()=>{if(!online||wardrobe) return start();if(look.name.trim()) persist(look);openLobby()}
   if(wardrobe) {$('.accept').textContent='Wear this';$('.cancel').textContent='Cancel'}
+  const inputs=[]
+  function become(who) {
+    let old={}
+    if(who===DEFAULT_LOOK) try {old=JSON.parse(localStorage.getItem(carterKey))??{}} catch {}
+    for(const k of Object.keys(look)) delete look[k]
+    Object.assign(look,who,old,{faceImage:null,kid:who.kid})
+    for(const refresh of inputs) refresh()
+    preview()
+  }
   for(const [title,...rows] of groups) {
     const group=document.createElement('fieldset')
     group.innerHTML='<legend class="tag">'+title+'</legend>'
@@ -169,11 +179,23 @@ export function showMenu(ctx,{onStart,onLook,wardrobe=false,look:initial}={}) {
         el.type=options??'color'
         if(options==='text') el.maxLength=k==='topText'?16:28
       }
-      el.name=k;el.value=look[k]
+      el.name=k
       const captionText=()=>{caption.textContent=label+(k==='height'?' · '+(+el.value).toFixed(2)+' m':k==='build'?' · '+Math.round(el.value*100)+'%':'')}
-      captionText()
+      inputs.push(()=>{
+        if(k==='height') [el.min,el.max]=look.kid?[1.1,1.6]:options
+        el.value=look[k]??'';captionText()
+      })
+      inputs.at(-1)()
       el.oninput=()=>{look[k]=range?+el.value:el.value;captionText();preview()}
       wrap.append(caption,el);group.append(wrap)
+    }
+    if(title==='Play as') {
+      const box=document.createElement('div');box.className='actions'
+      for(const who of [BECKETT,DEFAULT_LOOK]) {
+        const b=document.createElement('button');b.type='button';b.className='as-'+who.name.toLowerCase();b.textContent=who.name
+        b.onclick=()=>become(who);box.append(b)
+      }
+      group.append(box)
     }
     if(title==='Profile') {
       const box=document.createElement('div')

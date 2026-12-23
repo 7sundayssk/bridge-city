@@ -2,7 +2,7 @@
 import {chromium} from 'playwright-core';import http from 'http';import {readFileSync} from 'fs';
 const html=readFileSync('out/index.html');const srv=http.createServer((q,s)=>{s.setHeader('content-type','text/html');s.end(html)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));const U=`http://127.0.0.1:${srv.address().port}/?auto&manual&q=low`;
 const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
-const p=await b.newPage({viewport:{width:320,height:180}});const errs=new Map();const er=t=>errs.set(t.slice(0,400),(errs.get(t.slice(0,400))||0)+1);p.on('console',m=>m.type()==='error'&&er(m.text()));p.on('pageerror',e=>er('PAGEERR '+e.stack));
+const p=await b.newPage({viewport:{width:320,height:180}});await p.addInitScript(()=>{navigator.getGamepads=()=>[]});const errs=new Map();const er=t=>errs.set(t.slice(0,400),(errs.get(t.slice(0,400))||0)+1);p.on('console',m=>m.type()==='error'&&er(m.text()));p.on('pageerror',e=>er('PAGEERR '+e.stack));
 await p.goto(U);await p.waitForFunction('window.__game?.ready',null,{timeout:60000});
 const out=await p.evaluate(async(part)=>{const g=__game,m=g.missions,P=g.player,R=[];g.renderer.render=()=>{};let why2='';g.events.on('toast',t=>why2=t.text);const only=(part.split(':')[1]||'').split(',').filter(Boolean);part=part.split(':')[0];let T=performance.now();const t0=performance.now();
  const tick=n=>{for(let i=0;i<n;i++){T+=50;g.tick(T,.05)}};const key=c=>{dispatchEvent(new KeyboardEvent('keydown',{code:c}));tick(1);dispatchEvent(new KeyboardEvent('keyup',{code:c}));tick(1)};

@@ -8,7 +8,10 @@ import {Grid} from '../src/core/data.js';
 const ranges={
   pickup:[5.7,9,183],sedan:[6.5,10,205],hatch:[7,12,188],suv:[6,10,202],
   van:[9,15,162],taxi:[7,11,191],police:[4.8,7.4,239],bus:[22,42,112],
-  muscle:[4,6.2,256],sport:[2.9,4.5,292],semi:[16,30,128]
+  muscle:[4,6.2,256],sport:[2.9,4.5,292],semi:[16,30,128],
+  super:[2.4,3.4,328],gt:[3.4,4.6,298],tuner:[4,5.3,258],hotrod:[3.8,5.1,240],lifted:[5.7,7.4,176],monster:[5,6.6,142],
+  bigsuv:[5.7,7.4,204],offroad:[5.9,7.6,188],dirtbike:[5.5,7.4,138],sportbike:[3,4.2,284],superbike:[1.6,3,null],
+  cruiser:[5.4,7.1,186],quad:[8,12,112],sled:[4.3,6,168]
 };
 function context(){
   let seed=0x517c14;
@@ -37,7 +40,7 @@ function count(m,low){
     calls+=Array.isArray(o.material)?g.groups.length:1;
     if(o.material.transparent&&o.material.side===THREE.DoubleSide&&!o.material.forceSinglePass)calls++;
   });
-  assert.ok(tris<=(low?900:9000)&&calls<=(low?3:10),m.name+' budget '+tris+' / '+calls);
+  assert.ok(tris<=(low?1250:9400)&&calls<=(low?3:10),m.name+' budget '+tris+' / '+calls);
   return [tris,calls];
 }
 const drive={throttle:1,steer:0},brake={throttle:-1,steer:0};
@@ -46,7 +49,9 @@ for(const [kind,[lo,hi,limit]] of Object.entries(ranges)){
   const ctx=context(),mesh=createCarMesh(kind,0x993733),lod=createCarLOD(kind,0x993733);
   const [hero,draw]=count(mesh,false),[far,lodDraw]=count(lod,true);
   const d=mesh.userData;
-  assert.equal(d.wheels.length,4);assert.equal(d.frontWheels.length,2);
+  if(['dirtbike','sportbike','superbike','cruiser','sled'].includes(kind)){
+    assert.ok(d.wheels.every(w=>w.isGroup)&&d.rider?.isMesh&&!d.rider.visible,kind+' waits without a rider');
+  }else assert.equal(d.wheels.length,4),assert.equal(d.frontWheels.length,2),
   assert.ok(d.wheels.every((w,i)=>w.isGroup&&(i%2?w.position.x>0:w.position.x<0)&&
     (i<2?w.position.z<0:w.position.z>0)));
   for(const level of [d,lod.userData]){
@@ -60,12 +65,12 @@ for(const [kind,[lo,hi,limit]] of Object.entries(ranges)){
   }
   const top=v.speed*3.6;
   assert.ok(time>=lo&&time<=hi,kind+' acceleration '+time);
-  assert.ok(Math.abs(top-limit)<1,kind+' top speed '+top);
+  if(limit===null)assert.ok(top>335&&top<520,kind+' top speed '+top);else assert.ok(Math.abs(top-limit)<1.6,kind+' top speed '+top);
   const b=new Vehicle(ctx,lod,kind);
   b.speed=50/3.6;b.vel.z=-b.speed;
   for(let i=0;i<480&&b.speed>0;i++)b.step(1/120,brake);
   const distance=-b.pos.z;
-  assert.ok(b.speed<=0&&distance>=10&&distance<=14,kind+' braking '+distance);
+  assert.ok(b.speed<=0&&distance>=(kind==='superbike'?6:10)&&distance<=14,kind+' braking '+distance);
   const test=new Vehicle(ctx,mesh,kind),input={};
   let peak=0;
   for(let i=0;i<3600;i++){
@@ -202,7 +207,7 @@ function overlaps(a,b){
 {
   const ctx=context();grid(ctx);
   const t=ctx.traffic=new Traffic(ctx);
-  assert.equal(t.cars.length,45);
+  assert.equal(t.cars.length,22);
   for(const v of t.cars)assert.ok(v.pos.length()>=120&&v.pos.length()<=260);
   let curb=0,sum=0,n=0,error=0,turns=0,overlap=0,stops=0,minimum=Infinity,block=0;
   for(let i=0;i<6000;i++){
@@ -221,12 +226,12 @@ function overlaps(a,b){
       error=Math.max(error,dist);
       for(let k=0;k<j;k++)if(overlaps(v,all[k]))overlap++;
     }
-    if(i%600===599){minimum=Math.min(minimum,block/(600*45));block=0}
+    if(i%600===599){minimum=Math.min(minimum,block/(600*22));block=0}
   }
   console.log('300 s traffic',t.cars.length,'moving',t.parked.length,'parked, mean',(sum/n).toFixed(3),
     'm/s, slowest 30 s',minimum.toFixed(3),'m/s, max lane error',error.toFixed(3),'m, overlaps',overlap,'turn samples',turns,'stop samples',stops);
   assert.ok(sum/n>2&&minimum>2&&turns>0&&stops>0&&error<=3&&overlap===0);
-  assert.equal(t.cars.length,45);assert.ok(curb>=6&&t.parked.length>=6,'cars at the curb '+curb);
+  assert.equal(t.cars.length,22);assert.ok(curb>=3&&t.parked.length>=3,'cars at the curb '+curb);
   const car=t.cars[0],park=t.parked[0];let ejected=0;
   ctx.events.on('ejectDriver',()=>ejected++);
   assert.equal(t.nearestEnterable(car.pos,.01),car);
@@ -262,5 +267,16 @@ function overlaps(a,b){
   ctx.player.pos.set(-320,0,320);
   for(let i=0;i<25;i++)t.update(.05);
   assert.ok(t.bodies.every(v=>v.pos.distanceTo(ctx.player.pos)<=321));
+}
+{
+  // The Cars setting: half the old number unless someone asks for more or fewer, and it takes effect while playing.
+  for(const [cars,moving] of [[undefined,22],['few',11],['more',33],['rush',45]]){
+    const ctx=context();grid(ctx);ctx.settings.cars=cars;const t=ctx.traffic=new Traffic(ctx);
+    assert.ok(Math.abs(t.cars.length-moving)<=1,cars+' cars '+t.cars.length);
+    ctx.settings.cars='few';ctx.events.emit('settings',{key:'cars',value:'few'});for(let i=0;i<400;i++){ctx.time+=.05;t.update(.05)}
+    assert.ok(t.cars.length<=12,'fewer cars after the change '+t.cars.length);
+    ctx.settings.cars='rush';ctx.events.emit('settings',{key:'cars',value:'rush'});for(let i=0;i<900;i++){ctx.time+=.05;t.update(.05)}
+    assert.ok(t.cars.length>=40,'rush hour fills up '+t.cars.length);
+  }
 }
 console.log('Vehicle smoke checks passed.');

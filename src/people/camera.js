@@ -43,10 +43,10 @@ export class FollowCam {
     this.yaw=delta(this.yaw);
     const ratio=clamp(speed/(80/3.6),0,1),spec=v?.spec??v?.mesh?.userData?.spec;
     const length=spec?.length??4.5, height=spec?.height??1.55;
-    const base=car?clamp(length*1.27,5.5,9):3.4;
+    const base=car?clamp(length*1.27,spec?.ride?4.1:5.5,9):p.look?.kid?2.75:3.4;
     const back=hood?(car?-length*.25:-.23):base*(far?1.42:cinema?1.57:1);
-    const focus=car?(hood?height*.85:1.09):p.swimming?1.27:(p.look?.height??1.82)*(hood?.94:.76);
-    const up=hood?0:(car?2.3-focus:.48)+(far?.8:cinema?.29:0);
+    const tall=Math.max(0,height-2),focus=car?(hood?height*.85:1.09+tall*.75):p.swimming?1.27:(p.look?.height??1.82)*(hood?.94:.76);
+    const up=hood?0:(car?2.3+tall*1.3-focus:.48)+(far?.8:cinema?.29:0);
     const lead=car?(3+ratio*4):hood?3:.72;
     this.back+=(back-this.back)*fade;this.up+=(up-this.up)*fade;
     this.lead+=(lead-this.lead)*fade;this.side+=((car||hood?0:.44)-this.side)*fade;

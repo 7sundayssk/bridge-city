@@ -14,7 +14,7 @@ const markup=`
   <div class="touch"><div data-control="look" class="look"></div><div class="stick" data-control="stick"><i></i></div>
   <div class="bank"><button data-control="sprint">Run</button><button data-control="jump">Jump</button><button data-control="enter">Enter</button>
   <button data-control="action">Punch</button><button data-control="interact">Use</button><button data-control="camera">View</button>
-  <button data-control="radio">Radio</button><button data-control="outfit" hidden>Style</button><button data-control="shop" hidden>Shop</button><button data-control="retry" hidden>Retry</button></div>
+  <button data-control="radio">Radio</button><button data-control="outfit" hidden>Style</button><button data-control="shop" hidden>Shop</button><button data-control="fight">Fight</button><button data-control="retry" hidden>Retry</button></div>
   <button class="touchmenu" data-control="pause">Ⅱ</button></div>
   <div class="cinema" hidden><b></b><div class="tag"></div></div>
 </div>
@@ -26,6 +26,7 @@ const markup=`
 <label>Season<select name="season"><option value="summer">Summer</option><option value="winter">Winter</option></select></label>
 <label>Time of day<input name="hour" type="range" min="0" max="23.75" step=".25"></label>
 <label>Quality<select name="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+<label>Cars<select name="cars"><option value="few">Very few</option><option value="normal">Normal</option><option value="more">More</option><option value="rush">Rush hour</option></select></label>
 <label>Volume<input type="range" name="volume" min="0" max="1" step=".01"></label>
 <label>Mute<input type="checkbox" name="muted"></label>
 <label>Look sensitivity<input name="sensitivity" type="range" min=".2" max="3" step=".1"></label>
@@ -34,7 +35,7 @@ const markup=`
 <strong>Drag / mouse</strong> Look　 <strong>Click / X</strong> Punch　 <strong>C</strong> Camera<br>
 <strong>Q / R</strong> Radio　 <strong>H</strong> Horn　 <strong>T</strong> Phone &amp; time<br>
 <strong>G</strong> Interact　 <strong>V</strong> Outfit, <strong>B</strong> Shop, inside Seven Sundays　 <strong>Y</strong> Retry<br>
-<strong>M</strong> City map　 <strong>Esc / P</strong> Pause<br>
+<strong>K</strong> Fight: challenge a player or spar　 <strong>M</strong> City map　 <strong>Esc / P</strong> Pause<br>
 <strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact, shop, outfit · triggers drive · bumpers tune · View map · Start pause</div>
 <div class="actions"><button class="primary resume">Resume</button><button class="openmap">City map</button><button class="retry">Retry job</button></div>
 <p class="credit">Streets, buildings and business names © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles on AWS, incl. data © Government of Canada. Fan-made city; the people and jobs are invented.</p>
@@ -53,7 +54,7 @@ function badge(g,x,y,r,color,diamond) {
   else g.arc(x,y,r,0,Math.PI*2)
   g.fillStyle=color;g.fill();g.lineWidth=1.8;g.strokeStyle=ink;g.stroke()
 }
-const touchText=s=>s.replace('G  /  ','Use  ·  ').replace('V  /  ','Style  ·  ').replace('B  /  ','').replace('Y  /  ','').replace(/E  [\/—]  /,'Enter  ·  ')
+const touchText=s=>s.replace('G  /  ','Use  ·  ').replace('K  /  ','Fight  ·  ').replace('V  /  ','Style  ·  ').replace('B  /  ','').replace('Y  /  ','').replace(/E  [\/—]  /,'Enter  ·  ')
 const padText=s=>s.replace(/\b([GVBE])  ([\/—])/g,(m,k,d)=>(k==='E'?'B':'Y')+'  '+d)
 const police_busy=c=>(c.police?.level??0)>0||!!c.missions?.active
 export class HUD {
@@ -107,7 +108,7 @@ export class HUD {
     this.bindSettings()
     ctx.input?.bindTouch?.(root)
     this.key=e=>{
-      if(ctx.menuOpen || ctx.net?.ui.typing || e.repeat || !['Escape','KeyP','KeyM'].includes(e.code)) return
+      if(ctx.menuOpen || ctx.net?.ui.typing || ctx.duel?.active || ctx.duel?.listing || e.repeat || !['Escape','KeyP','KeyM'].includes(e.code)) return
       if(e.target?.closest?.('input,select') && e.code!=='Escape') return
       e.preventDefault(); e.stopImmediatePropagation()
       this.open(this.mode==='play'?(e.code==='KeyM'?'map':'pause'):e.code==='KeyM'&&this.mode==='pause'?'map':'play')
@@ -122,7 +123,7 @@ export class HUD {
     for(const el of this.root.querySelectorAll('[name]')) {
       const k=el.name
       if(k==='muted') el.checked=!!settings[k]
-      else el.value=settings[k]??({quality:'high',season:'summer',hour:this.hour,volume:.78,sensitivity:1})[k]
+      else el.value=settings[k]??({quality:'high',season:'summer',cars:'normal',hour:this.hour,volume:.78,sensitivity:1})[k]
       el.oninput=()=>{
         const val=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value
         if(k==='season') ctx.world.setSeason?.(val)
@@ -346,7 +347,7 @@ export class HUD {
     if(this.mode!=='play') return
     this.time+=dt
     const car=player.vehicle,p=car?.pos??player.pos
-    if(input?.pressed('phone')) this.toast(clock(this.hour)+'   ·   $'+(missions?.cash??this.money),missions?.active?.name??(player.look?.name??'Carter')+'’s phone')
+    if(input?.pressed('phone')) this.toast(clock(this.hour)+'   ·   $'+(missions?.cash??this.money),missions?.active?.name??(player.look?.name??'Beckett')+'’s phone')
     if(this.waypoint) {
       this.navTick-=dt
       if(this.waypoint.source==='user' && Math.hypot(p.x-this.waypoint.x,p.z-this.waypoint.z)<9) this.clearWaypoint()
@@ -380,7 +381,8 @@ export class HUD {
       set(u.street,street);set(u.area,area);this.lastArea=area;this.lastStreet=street;this.placeUntil=this.time+4.5
     }
     u.place.style.opacity=this.time<this.placeUntil?'1':'0'
-    const prompt=this.ctx.net?.prompt || missions?.prompt || (!car && !player.transition && traffic?.nearestEnterable?.(p,3.6)?'E  —  Get in':'')
+    const job=this.ctx.net?.prompt || missions?.prompt,rival=this.ctx.duel?.prompt||''
+    const prompt=job?(rival?rival+'    ·    '+job:job):rival || (!car && !player.transition && traffic?.nearestEnterable?.(p,3.6)?'E  —  Get in':'')
     u.prompt.hidden=!prompt;set(u.prompt,this.touch?touchText(prompt):this.ctx.input?.padUsed?padText(prompt):prompt)
     this.ui.styleButton.hidden=!prompt.includes('Change outfit');this.ui.shopButton.hidden=!prompt.includes('B  /')
     this.ui.retryButton.hidden=!missions?.failed

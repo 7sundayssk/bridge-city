@@ -1,5 +1,6 @@
 // One lobby: who is here, where they are, chat and co-op quests. No Cloudflare code in here, so it runs in a plain test.
 import { RegExpMatcher, TextCensor, asteriskCensorStrategy, englishDataset, englishRecommendedTransformers } from 'obscenity'
+import { pvp } from './pvp.js'
 import { VERSION, MAX_PLAYERS, CHAT_MAX, NAME_MAX, EMOTES, PLACES, QUESTS, cleanLook, cleanState, cleanText } from '../shared/online.js'
 
 const GRACE = 15e3, SILENT = 60e3, IDLE = 15 * 60e3, FORMING = 30e3
@@ -13,7 +14,8 @@ export const cleanChat = s => {
   return censor.applyTo(s, matcher.getAllMatches(s))
 }
 const spot = k => ({ name: PLACES[k][0], x: PLACES[k][1], z: PLACES[k][2] })
-const near = (p, s, foot = 11, car = 18) => p.s && Math.hypot(p.s[0] - s.x, p.s[2] - s.z) < (p.s[4] === 1 || p.s[4] === 2 ? car : foot)
+// mode numbers: 1 drive, 2 passenger, 8 riding a bike, quad or sled
+const wheels = p => p.s[4] === 1 || p.s[4] === 8, near = (p, s, foot = 11, car = 18) => p.s && Math.hypot(p.s[0] - s.x, p.s[2] - s.z) < (wheels(p) || p.s[4] === 2 ? car : foot)
 
 export class Room {
   constructor({ name = '', now = Date.now, rng = Math.random } = {}) {
@@ -48,6 +50,7 @@ export class Room {
     else if (m.t === 'look') { if (now - p.lookAt < 500) return; p.lookAt = now; p.look = this.look(m.look); this.all({ t: 'look', id: p.id, look: p.look }, p) }
     else if (m.t === 'chat') this.chat(p, m.text, now)
     else if (m.t === 'emote') { if (EMOTES.includes(m.e) && now - p.emoteAt > 400) { p.emoteAt = p.active = now; this.all({ t: 'emote', id: p.id, e: m.e }, p) } }
+    else if (m.t === 'pvp') pvp(this, p, m, now)
     else if (m.t === 'help') {
       const q = this.players.get(m.id)
       if (q && q !== p && q.s && p.s && q.s[4] === 4 && Math.hypot(q.s[0] - p.s[0], q.s[2] - p.s[2]) < 6) this.send(q, { t: 'helped', by: p.id })
@@ -177,10 +180,10 @@ export class Room {
       for (const t of q.spots) { const p = crew.find(p => !used.has(p) && near(p, t)); t.by = p?.id ?? 0; if (p) used.add(p) }
       if (q.spots.every(t => t.by)) { q.held ||= now; done = now - q.held >= s.secs * 1000 } else q.held = 0
     } else if (s.type === 'drive') {
-      const here = crew.filter(p => (p.s[4] === 1 || p.s[4] === 2) && near(p, q.spots[0]))
+      const here = crew.filter(p => (wheels(p) || p.s[4] === 2) && near(p, q.spots[0]))
       if (s.share) {
         q.arrived = new Set(here.map(p => p.id))
-        done = here.length === q.crew.length && here.filter(p => p.s[4] === 1).length <= Math.ceil(q.crew.length / 2)
+        done = here.length === q.crew.length && here.filter(wheels).length <= Math.ceil(q.crew.length / 2)
       } else { for (const p of here) q.arrived.add(p.id); done = q.crew.every(p => q.arrived.has(p.id)) }
     }
     if (done) this.next(q, now)

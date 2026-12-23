@@ -7,10 +7,14 @@ import {CurbCars} from './curb.js';
 const {abs,hypot,sin,cos,atan2,min,max}=Math;
 const {clamp,lerp}=THREE.MathUtils;
 const colors=[0xe0e3de,0xc3cad1,0x5e676c,0x22252a,0x273855,0x7c2028,0xb03727,0x376054,0x356891,0xb6a28c,0xececeb,0x333941];
-const types=['pickup','sedan','pickup','suv','hatch','van','sedan','taxi','suv','muscle','pickup','sport','sedan','hatch','suv','pickup'];
+const types=['pickup','sedan','suv','hatch','van','sedan','taxi','suv','pickup','sedan','pickup','suv','muscle','sport','super','super','gt','gt','tuner','tuner','hotrod',
+  'lifted','lifted','lifted','bigsuv','bigsuv','bigsuv','offroad','offroad','sportbike','sportbike','cruiser','cruiser','dirtbike','quad'];
+const winterTypes=types.map(t=>t==='sportbike'||t==='cruiser'||t==='dirtbike'?'sled':t);
+// Settings > Cars. 'rush' is how busy the first release was; the default is half of it.
+export const CARS={few:.25,normal:.5,more:.75,rush:1};
 const major=e=>typeof e.cls==='number'?e.cls>=4:/^(primary|secondary|tertiary|trunk|arterial|major|motorway)/.test(e.cls);
 const sq=(a,b)=>(a.x-b.x)**2+(a.z-b.z)**2;
-const moving=45;
+const busiest=45;
 const curveSteps=16;
 const lacksStorage=(l,v)=>l.len<Math.max(13.5,v.spec.length+10);
 const blank=()=>({x:0,z:0,heading:0});
@@ -125,9 +129,20 @@ export class Traffic {
     });
     ctx.events?.on('shot',scare);ctx.events?.on('gunshot',scare);
     ctx.events?.on('crash',e=>{if(e.force>4)scare(e)});
+    ctx.events?.on('settings',e=>{if(e?.key==='cars'){this._thin(0);this.curb.dirty=true;this._cool=0}});
     this.curb=new CurbCars(this);
     const p=ctx.player?.vehicle?.pos||ctx.player?.pos;
     if(p){this._populate(p);this.curb.update(p,1)}
+  }
+  get density(){return CARS[this.ctx.settings?.cars]??CARS.normal}
+  get target(){return Math.floor(busiest*this.density)}
+  // Fewer cars asked for: the farthest leave first.
+  _thin(near){
+    const p=this.ctx.player?.vehicle?.pos||this.ctx.player?.pos;if(!p)return;
+    while(this.cars.length>this.target){
+      let k=-1,d=near*near;for(let i=0;i<this.cars.length;i++){const q=sq(this.cars[i].pos,p);if(q>=d&&this.cars[i]!==this.ctx.player.transition){d=q;k=i}}
+      if(k<0)return;this._remove(this.cars[k],this.cars,k);
+    }
   }
   _choose(v){
     const l=v.lane;
@@ -172,7 +187,7 @@ export class Traffic {
     camera?.getWorldDirection?.(this.forward);
     let hasBus=this.cars.some(v=>v.kind==='bus');
     {
-      const list=this.cars,target=moving;
+      const list=this.cars,target=this.target,mix=this.ctx.settings?.season==='winter'?winterTypes:types;
       const tries=min(3200,80+(target-list.length)*32);
       for(let k=0;k<tries&&list.length<target;k++){
         const slot=this.local[Math.floor(this.rng()*this.local.length)],l=slot.lane,e=l.edge;
@@ -188,7 +203,7 @@ export class Traffic {
           if(!b.parked&&sq(a,b.pos)<near*near){valid=false;break}
         }
         if(!valid)continue;
-        const kind=bus?'bus':l.major&&this.rng()<.023?'semi':types[Math.floor(this.rng()*types.length)];
+        const kind=bus?'bus':l.major&&this.rng()<.023?'semi':mix[Math.floor(this.rng()*mix.length)];
         const color=colors[Math.floor(this.rng()*colors.length)],w=this.ctx.world;
         const y=w.heightAt(a.x,a.z,e.bridge?Infinity:undefined);
         if(w.surfaceAt(a.x,a.z,y)==='water')continue;
@@ -231,7 +246,9 @@ export class Traffic {
   _pose(v){
     const m=v.mesh,d=m.userData;
     m.position.copy(v.pos);
+    if(d.rider)d.rider.visible=!!v.driver;
     if(!d.low){
+      if(v.spec.ride&&v.ai)v._roll+=(-clamp(atan2(v.speed*v.speed*Math.tan(v.steer||0)/v.spec.wheelbase,9.81),-.6,.6)*(v.kind==='quad'||v.kind==='sled'?.1:1)-v._roll)*.12;
       v._ground();v._slope=v._roadPitch;v._bank=v._roadRoll;
       v.pos.y=v._floor;v.render(1);
     }else m.rotation.set(0,-v.heading,0);
@@ -413,7 +430,7 @@ export class Traffic {
     this._cool-=dt;
     if(this._cool<=0){
       this._cool=.47;
-      if(this.cars.length<moving)this._populate(p);
+      if(this.cars.length<this.target)this._populate(p);
     }
     this.curb.update(p,dt,abs(this.ctx.player?.vehicle?.speed||0));
   }

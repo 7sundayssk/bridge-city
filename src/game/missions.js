@@ -97,7 +97,9 @@ export class Missions {
     return true
   }
   retry() { return this.failed?this.start(this.failed):false }
-  say(text) {if(text) this.ctx.events.emit('say',{text,mission:true})}
+  // The jobs were written for Carter. Whoever is playing hears their own name.
+  named(text) {const n=this.ctx.player?.look?.name;return n&&text?text.replaceAll('Carter',n):text}
+  say(text) {if(text) this.ctx.events.emit('say',{text:this.named(text),mission:true})}
   objective(text) {
     this.text=text
     this.ctx.events.emit('objective',{text})

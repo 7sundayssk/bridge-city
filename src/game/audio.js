@@ -4,7 +4,10 @@ const engines={
   pickup:[8,630,5400,13,490],muscle:[8,740,6500,17,750],sport:[6,940,8300,20,1200],
   sedan:[4,780,6300,13,680],police:[8,750,6700,16,890],hatch:[4,875,7100,12,980],
   suv:[6,710,5800,14,560],van:[6,690,5600,12,505],taxi:[4,720,6100,13,630],
-  bus:[6,535,2400,8,320],semi:[6,510,2200,7,290]
+  bus:[6,535,2400,8,320],semi:[6,510,2200,7,290],
+  super:[10,980,8800,22,1350],gt:[8,760,7200,19,900],tuner:[4,950,8000,16,1250],hotrod:[8,820,6400,16,980],
+  lifted:[8,600,5000,13,520],monster:[8,780,6200,11,1000],bigsuv:[8,620,5600,15,480],offroad:[6,680,5600,13,600],
+  dirtbike:[1,1500,9800,9,1500],sportbike:[4,1300,12500,22,1500],superbike:[4,1400,14500,26,1750],cruiser:[2,850,5200,14,760],quad:[1,1300,7600,8,1000],sled:[2,1600,8200,13,1400]
 }
 const clamp=x=>Math.max(0,Math.min(1,x))
 const bankTiming=[0,.04,-.03,0]
@@ -29,6 +32,7 @@ export class AudioSys {
     on('checkpoint',()=>this.sting([659,988],.06))
     on('ui',()=>this.click()); on('radio',()=>this.click())
     on('splash',()=>this.noise(this.ac.currentTime,.62,.26,1200))
+    on('thump',e=>{const v=.42/(1+this.distance(e)*.07);this.noise(this.ac.currentTime,.09,v,1500);this.note(this.ac.currentTime,'sine',150,.16,v,this.fx,46)})
     on('punch',()=>this.noise(this.ac.currentTime,.13,.115,530))
     on('jump',()=>this.noise(this.ac.currentTime,.13,.07,880))
   }

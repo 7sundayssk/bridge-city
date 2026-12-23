@@ -54,7 +54,7 @@ export class NetUI {
   get typing() {return !this.form.hidden}
   key(e) {
     const {net}=this,{ctx}=net
-    if(!net.on||ctx.menuOpen) return
+    if(!net.on||ctx.menuOpen||ctx.duel?.active||ctx.duel?.listing) return
     const own=()=>{e.preventDefault();e.stopImmediatePropagation()}
     if(this.typing) {if(e.code==='Escape') {own();this.type(false)} return}
     if(e.target?.closest?.('input,select,textarea')||e.repeat||e.ctrlKey||e.metaKey||e.altKey) return
@@ -125,7 +125,7 @@ export class NetUI {
   }
 
   update(dt) {
-    const {net}=this,{ctx}=net,now=performance.now(),hide=ctx.menuOpen||ctx.paused
+    const {net}=this,{ctx}=net,now=performance.now(),hide=ctx.menuOpen||ctx.paused||!!ctx.duel?.active
     if(this.root.hidden!==hide) {this.root.hidden=hide;if(hide) {this.type(false);if(this.crew) {this.crew.remove();this.crew=null}}}
     if(hide) return
     this.drawTags(now)

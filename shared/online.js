@@ -1,9 +1,9 @@
 // Used by both sides: the game (src/net) and the lobby server (online).
-export const VERSION = 1, MAX_PLAYERS = 16, CHAT_MAX = 140, NAME_MAX = 20
+export const VERSION = 2, MAX_PLAYERS = 16, CHAT_MAX = 140, NAME_MAX = 20
 export const LOBBIES = [['broadway','Broadway'],['riversdale','Riversdale'],['nutana','Nutana'],['sutherland','Sutherland'],['city-park','City Park'],['caswell','Caswell']]
 export const EMOTES = ['wave','dance','cheer','clap','point','shrug']
-export const MODES = ['foot','drive','sit','swim','ragdoll','punch','handsup','phone']
-export const CARS = ['pickup','sedan','hatch','suv','van','taxi','police','bus','muscle','sport','semi']
+export const MODES = ['foot','drive','sit','swim','ragdoll','punch','handsup','phone','ride','hurt']
+export const CARS = ['pickup','sedan','hatch','suv','van','taxi','police','bus','muscle','sport','semi','super','gt','tuner','hotrod','lifted','monster','bigsuv','offroad','dirtbike','sportbike','superbike','cruiser','quad','sled']
 // One colour per seat in the lobby: truck, name tag and map dot.
 export const COLORS = ['#c8442f','#2f7fc8','#3aa66a','#e0a526','#8a5bd0','#e06aa0','#28a7a7','#d9743a','#6f8f2f','#4b5fd1','#b0b7c0','#a3413f','#1f6f8b','#c79a6b','#7a3f86','#5d6b78']
 export const CODE = /^[A-HJ-NP-Z2-9]{6}$/
@@ -18,8 +18,8 @@ export const cleanText = (s, max) => String(s ?? '').normalize('NFC').replace(/[
 export function cleanLook(l = {}) {
   l = l && typeof l === 'object' ? l : {}
   return {
-    skin: hex(l.skin, '#c58a69'), eyes: hex(l.eyes, '#597766'), height: num(l.height, 1.5, 2.05, 1.8), build: num(l.build, 0, 1, .44), body: pick(l.body, ['m', 'f'], 'm'),
-    hairStyle: pick(l.hairStyle, ['short','fade','messy','long','bun','buzz','bald'], 'fade'), hairColor: hex(l.hairColor, '#35251f'),
+    kid: l.kid === true, skin: hex(l.skin, '#c58a69'), eyes: hex(l.eyes, '#597766'), height: num(l.height, 1.1, 2.05, 1.8), build: num(l.build, 0, 1, .44), body: pick(l.body, ['m', 'f'], 'm'),
+    hairStyle: pick(l.hairStyle, ['short','fade','messy','long','bun','buzz','bald','cowlick'], 'fade'), hairColor: hex(l.hairColor, '#35251f'),
     beard: pick(l.beard, ['none','stubble','short','full'], 'none'), beardColor: hex(l.beardColor, '#442e24'),
     hat: pick(l.hat, ['none','cap','toque','trucker'], 'none'), hatColor: hex(l.hatColor, '#263b32'), glasses: pick(l.glasses, ['none','clear','shades'], 'none'),
     top: pick(l.top, ['hoodie','tee','jacket','parka','plaid','jersey'], 'hoodie'), topColor: hex(l.topColor, '#f4eddb'), topText: cleanText(l.topText, 16),

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {NAMES} from './models.js';
 
 const H=1/120, G=9.81, DEG=Math.PI/180, clamp=THREE.MathUtils.clamp;
 const approach=(v,t,d)=>v+clamp(t-v,-d,d);
@@ -16,8 +17,26 @@ const tuning={
   bus:   [11650,1.91,25,112,.04,1.02,.41,.083],
   muscle:[1810,6.54,137,256,.04,.51,.54,.063],
   sport: [1490,8.5,181,292,.34,.431,.48,.046],
-  semi:  [9120,2.41,31,128,.08,1.12,.44,.105]
+  semi:  [9120,2.41,31,128,.08,1.12,.44,.105],
+  super: [1470,10.4,215,328,.36,.41,.45,.04],
+  gt:    [1640,7.6,162,298,.05,.47,.50,.05],
+  tuner: [1390,6.7,128,258,.48,.49,.56,.052],
+  hotrod:[1370,7.3,150,240,.04,.55,.50,.07],
+  lifted:[3080,5.3,90,176,.42,.96,.55,.11],
+  monster:[4700,6.6,104,142,.5,1.15,.51,.13],
+  bigsuv:[2690,5.3,87,204,.42,.77,.54,.095],
+  offroad:[2460,5.1,86,188,.5,.83,.54,.1],
+  // a negative roll gradient leans into the corner
+  dirtbike:[195,6.3,92,138,.04,.62,.48,-.85],
+  sportbike:[275,8.6,176,284,.04,.52,.50,-.95],
+  superbike:[262,12.4,640,420,.04,.40,.50,-1.0], // SUPERBIKE
+  cruiser:[395,5.6,92,186,.04,.50,.47,-.72],
+  quad:  [360,5.7,70,112,.5,.55,.5,.07],
+  sled:  [330,7.2,112,168,.04,.48,.48,-.12]
 };
+const TYRES={sport:1.19,super:1.27,gt:1.17,tuner:1.15,sportbike:1.13,superbike:1.62};
+// Off the pavement and in winter: [grass, snow or winter road]
+const DIRT={superbike:[.72,.7],dirtbike:[.94,.72],quad:[.92,.8],sled:[.84,1],monster:[.9,.8],lifted:[.82,.7],offroad:[.84,.72]};
 const hit={nx:0,nz:0,depth:0};
 const abs=Math.abs;
 
@@ -55,20 +74,21 @@ function spring(obj,key,rate,target,freq){
   obj[rate]+=H*((target-obj[key])*freq*freq-1.52*freq*obj[rate]);
   obj[key]+=obj[rate]*H;
 }
-function gripFor(surface,winter){
+function gripFor(surface,winter,kind){
   if(surface==='water')return 0;
-  if(surface==='grass')return .65;
-  if(surface==='snow'||winter&&(surface==='road'||surface==='lane'||surface==='parking'))return .55;
+  const own=DIRT[kind];
+  if(surface==='grass')return own?own[winter?1:0]:.65;
+  if(surface==='snow'||winter&&(surface==='road'||surface==='lane'||surface==='parking'))return own?own[1]:.55;
   return 1;
 }
 
 export class Vehicle {
   constructor(ctx,mesh,type,x=0,z=0,heading=0){
-    this.ctx=ctx;this.mesh=mesh;this.type=this.kind=type;
+    this.ctx=ctx;this.mesh=mesh;this.type=this.kind=type;this.name=NAMES[type];
     this.spec=mesh.userData.spec;
     this.tune=tuning[type]||tuning.sedan;
     this.mass=this.tune[0];
-    this.inertia=this.mass*(this.spec.length**2+this.spec.width**2)*.086;
+    this.inertia=this.mass*(this.spec.length**2+this.spec.width**2)*(this.spec.ride?.17:.086);
     this.pos=new THREE.Vector3(x,ctx.world.heightAt(x,z),z);
     this.vel=new THREE.Vector3();this.heading=heading;
     this.speed=this.steer=this.wheelSpin=this.yawRate=this._lock=0;
@@ -116,7 +136,7 @@ export class Vehicle {
     this._lock=approach(this._lock,steering,H/(abs(steering)<abs(this._lock)?.14:.18));
     this.steer=maxSteer(u)*this._lock;
     const surface=w.surfaceAt(p.x,p.z,p.y);
-    const grip=gripFor(surface,this.ctx.settings?.season==='winter');
+    const grip=gripFor(surface,this.ctx.settings?.season==='winter',this.kind);
     this.grip=grip;this._cool-=H;
     const braking=gas*u<0&&spd>.095;
     this._braking=braking||hand;
@@ -127,7 +147,7 @@ export class Vehicle {
       throttle*Math.min(4,launch)*clamp(1-spd/11,0,1);
     const brake=braking?-Math.sign(u)*Math.min(spd/H,8.33*abs(gas)):0;
     const weight=clamp(bias-this._ax*cg/(G*wb),.23,.82);
-    const mu=grip*(this.kind==='sport'?1.19:1.078);
+    const mu=grip*(TYRES[this.kind]||1.078);
     const front=mu*G*weight,rear=mu*G*(1-weight);
     const fa=wb*(1-bias),ra=wb*bias;
     // Resolve contact velocity in the steered wheel frame. The absolute
@@ -189,8 +209,8 @@ export class Vehicle {
       this._slope+=(this._roadPitch-this._slope)*.146;
       this._bank+=(this._roadRoll-this._bank)*.146;
     }else this._slope-=H*.086;
-    spring(this,'_roll','_dr',clamp(ay/G*roll,-.154,.154),10.9);
-    spring(this,'_pitch','_dp',clamp(ax/G*roll*.71,-.11,.11),12.4);
+    spring(this,'_roll','_dr',roll<-.5?clamp(ay/G*roll,-.72,.72):clamp(ay/G*roll,-.154,.154),10.9);
+    spring(this,'_pitch','_dp',clamp(ax/G*Math.min(.13,abs(roll))*.71,-.11,.11),12.4);
     spring(this,'compression','_dc',0,15);
     const moving=this.grounded?clamp((spd+abs(l)-1)*.3,0,1):0;
     const slipF=moving*clamp((abs(alphaF)-.093)*4.2+Math.max(0,abs(demandF)-front)*.38,0,1);
@@ -276,10 +296,11 @@ export class Vehicle {
     const wheels=d.wheels;
     for(let i=0;i<wheels?.length;i++){
       const wheel=wheels[i];
-      wheel.rotation.set(this.wheelSpin,i<2?-this.steer:0,0,'YXZ');
+      wheel.rotation.set(d.slide?0:this.wheelSpin,i<2?-this.steer:0,0,'YXZ');
       const ground=this.contact[i]-this.pos.y+wheel.position.z*Math.sin(m.rotation.x)-wheel.position.x*Math.sin(m.rotation.z);
       wheel.position.y=this.spec.wheelRadius+(this.grounded?clamp(ground+this.compression,-.175,.175):-.074);
     }
+    if(d.rider)d.rider.visible=!!this.driver;
     d.setBrake?.(this._braking);d.setHeadlights?.(this.engineOn&&this.ctx.night>.35);
   }
 }

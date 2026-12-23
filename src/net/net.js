@@ -81,6 +81,7 @@ export class Net {
       case 'chat':if(!this.muted.has(m.id)) this.ui.chat(m.id,m.id===this.id?this.me:r?.name??'?',m.text);break
       case 'note':this.ui.system(m.text);break
       case 'emote':if(r&&!this.muted.has(m.id)) r.emote={e:m.e,t:0};break
+      case 'pvp':this.ctx.rivals.heard(m);break
       case 'helped':if(this.ctx.revive()) this.ui.toast((r??this.players.get(m.by))?.name+' helped you up','Back on your feet');break
       case 'board': {
         const known=new Set(this.board.map(b=>b.id));this.board=m.board
@@ -153,7 +154,7 @@ export class Net {
     const {ctx}=this,p=ctx.player,v=p.vehicle,riding=v?.remote,g=v&&!riding?v.pos:p.pos
     if(v&&!riding&&v!==this.car) {this.car=v;this.carNumber++}
     if(this.car&&this.car!==v&&this.car!==ctx.truck&&!ctx.traffic.bodies.includes(this.car)) {this.car=ctx.truck;this.carNumber++}
-    const mode=riding?'sit':v?'drive':p.health<=0?'ragdoll':p.transition?'foot':p.state.mode,c=this.car,r=x=>Math.round(x*100)/100
+    const mode=riding?'sit':v?v.spec?.ride?'ride':'drive':p.health<=0?'ragdoll':p.transition?'foot':p.state.mode,c=this.car,r=x=>Math.round(x*100)/100
     const m=c?.mesh
     return [r(g.x),r(g.y),r(g.z),r(p.heading),Math.max(0,MODES.indexOf(mode)),r(v?0:p.speed),p.grounded?1:0,Math.round(p.health),
       c?[c.kind,colour(c.color),r(m.position.x),r(m.position.y),r(m.position.z),r(c.heading),r(m.rotation.x),r(m.rotation.z),r(c.steer||0),r(c.speed),c._braking?1:0,Math.round((100-Math.max(0,c.health))*.09),this.carNumber]:0,

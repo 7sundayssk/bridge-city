@@ -4,7 +4,11 @@ import {Vehicle} from './physics.js';
 import {Grid,hash,inRing} from '../core/data.js';
 import {CORE} from '../world/world.js';
 // Cars parked at the curb, in lots and on driveways. All of them are instanced; the few within reach become real vehicles you can bump, shoot or take.
-const KINDS=['pickup','suv','sedan','hatch','van'],MIX=[.36,.68,.86,.96,1];
+const KINDS=['pickup','suv','sedan','hatch','van','lifted','bigsuv','offroad','muscle','gt','super','tuner','hotrod','sportbike','cruiser','dirtbike','quad','sport','monster','sled'],
+  MIX=[.22,.40,.53,.60,.63,.70,.77,.82,.855,.885,.91,.935,.95,.965,.98,.99,1,2,2,2];
+// The toys always parked nearest the front door at 249 2nd Ave S.
+export const LINEUP=['super','monster','dirtbike','quad','sportbike','sled','lifted','hotrod','gt','cruiser','offroad','tuner'];
+const PAINT={super:0xf26a12,monster:0x5b2fd0,dirtbike:0x2fbf4b,quad:0xc8191d,sportbike:0x1767e0,sled:0xd7262e,lifted:0x14171b,hotrod:0x8e1420,gt:0xb9c2c9,cruiser:0x1b1d22,offroad:0x4d6b46,tuner:0xf2f2ef};
 const COL=[0xe9eae6,0xe9eae6,0xf2f2ef,0x17191c,0x17191c,0x2b2f34,0x4b5157,0x4b5157,0x7d8489,0xa9aeb1,0xa9aeb1,0x1f3050,0x274a78,0x6d1a1c,0x8b2320,0x3f4a3a,0x6b5a48,0x9a8a72];
 export const curbGap=1.1,step=6.52;
 const lotStep=2.76;
@@ -20,13 +24,13 @@ export class CurbCars{
   meshes(){
     this.g=new THREE.Group();this.g.name='curb';this.m={};const low=this.ctx.settings?.quality==='low';this.near=low?0:44;this.far=low?150:250;
     for(const k of KINDS)for(const lo of[false,true]){if(!lo&&low)continue;const car=(lo?createCarLOD:createCarMesh)(k,0xffffff,{shadows:false});car.updateMatrixWorld(true);const by=new Map();
-      car.traverse(o=>{if(!o.isMesh)return;const paint=o.material.isMeshStandardMaterial&&!o.material.transparent&&o===car.children[0];const key=paint?'paint':o.material.uuid;if(!by.has(key))by.set(key,{mat:o.material,paint,geo:[]});by.get(key).geo.push(o.geometry.clone().applyMatrix4(o.matrixWorld))});
+      car.traverse(o=>{if(!o.isMesh||!o.visible)return;const paint=o.material.isMeshStandardMaterial&&!o.material.transparent&&o===car.children[0];const key=paint?'paint':o.material.uuid;if(!by.has(key))by.set(key,{mat:o.material,paint,geo:[]});by.get(key).geo.push(o.geometry.clone().applyMatrix4(o.matrixWorld))});
       const max=lo?260:70,list=[];for(const q of by.values()){const g=merge(q.geo);const m=new THREE.InstancedMesh(g,q.mat,max);m.count=0;m.frustumCulled=false;m.castShadow=!q.mat.transparent&&(!lo||q.paint);m.receiveShadow=true;if(q.paint){m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(max*3),3)}this.g.add(m);list.push(m)}this.m[k+lo]={list,max,n:0}}
     this.ctx.scene.add(this.g);
   }
   push(x,z,h,id,lane,t,lot){const r=hash(id*7.13+3),k=KINDS[MIX.findIndex(v=>r<=v)]||'suv';const w=this.w;
     const y=w.terrain(x,z),s=Math.sin(h),c=Math.cos(h),e=1.5,g=w.terrain(x+s*e,z-c*e),b=w.terrain(x-s*e,z+c*e),q=w.terrain(x+c*.8,z+s*.8),u=w.terrain(x-c*.8,z-s*.8);
-    this.grid.add(this.slots.length,x,x,z,z);this.slots.push({x,z,y:(g+b+q+u)/4,h,kind:k,color:COL[hash(id*3.7+11)*COL.length|0],pitch:Math.atan2(g-b,2*e),roll:Math.atan2(q-u,1.6),lane,t,lot,q:hash(id*1.9+5),live:null,gone:false})}
+    this.grid.add(this.slots.length,x,x,z,z);this.slots.push({x,z,y:(g+b+q+u)/4,h,kind:k,color:COL[hash(id*3.7+11)*COL.length|0],pitch:Math.atan2(g-b,2*e),roll:Math.atan2(q-u,1.6),lane,t,lot,q:hash(id*1.9+5),d:hash(id*2.3+17),live:null,gone:false})}
   street(s){
     if(s.ys||s.cls>5||s.cls<2)return;const w=this.w,mid=s.pts[s.pts.length>>1],inC=inRing(mid[0],mid[1],CORE),pn=w.placeName(...mid),east=mid[0]>1845||mid[1]<-2004;
     const P=inC?.86:pn==='City Park'?.8:pn==='Nutana'||pn==='Varsity View'?.62:pn==='Caswell Hill'||pn==='North Park'||pn==='Riversdale'||pn==='Mayfair'?.42:pn==='University of Saskatchewan'?.3:east?(s.cls<=3?.17:0):.28;if(!P||!inC&&s.cls===5&&pn!=='City Park')return;
@@ -50,14 +54,16 @@ export class CurbCars{
   gen(x,z,R){for(const i of this.sg.box(x-R,x+R,z-R,z+R)){if(this.done.has(i))continue;this.done.add(i);this.street(this.w.streets[i])}
     for(const i of this.vg.box(x-R,x+R,z-R,z+R)){const k=-1-i;if(this.done.has(k))continue;this.done.add(k);this.lotRow(this.lots[i],i)}
     for(const i of this.dg.box(x-R,x+R,z-R,z+R)){const k=1e7+i;if(this.done.has(k))continue;this.done.add(k);const b=this.drv[i],d=b.drv,L=Math.hypot(d[2]-d[0],d[3]-d[1]);if(L<6.6||hash(b.i*17+2)>.5)continue;const dx=(d[2]-d[0])/L,dz=(d[3]-d[1])/L,w2=d[4]>4.6,o=w2?(hash(b.i)<.5?-1.3:1.3):0;const e=3.3;this.push(d[0]+dx*e-dz*o,d[1]+dz*e+dx*o,Math.atan2(-dx,dz)+(hash(b.i*3)<.15?Math.PI:0),b.i*13+5,null,0,true)}}
-  shown(s){return!s.gone&&(s.lot||!(this.ctx.night>.5)||s.q<.55)}
+  lineup(){const p=this.ctx.spawnPoint;if(this.stars||!p)return;const near=this.slots.filter(s=>!s.lot&&!s.live&&Math.hypot(s.x-p[0],s.z-p[1])<130).sort((a,b)=>Math.hypot(a.x-p[0],a.z-p[1])-Math.hypot(b.x-p[0],b.z-p[1]));if(!near.length)return;
+    this.stars=[];for(const kind of LINEUP){const i=near.findIndex(s=>kind!=='monster'||!s.lane||s.lane.edge.half-curbGap-s.lane.offset>2.5);if(i<0)continue;const s=near.splice(i,1)[0];s.kind=kind;s.color=PAINT[kind];s.star=true;this.stars.push(s)}this.dirty=true}
+  shown(s){return!s.gone&&(s.star||s.d<this.t.density)&&(s.star||s.lot||!(this.ctx.night>.5)||s.q<.55)}
   fill(px,pz){if(!this.g)return;this.at=[px,pz];this.dirty=false;for(const k in this.m)this.m[k].n=0;const F=this.far;const l=this.grid.box(px-F,px+F,pz-F,pz+F).map(i=>this.slots[i]);const c=[];for(const s of l){if(!this.shown(s)||s.live&&s.live.free)continue;const d=Math.hypot(s.x-px,s.z-pz);if(d<F)c.push([d,s])}c.sort((a,b)=>a[0]-b[0]);
     const E=this._e||(this._e=new THREE.Euler(0,0,0,'YXZ')),C=this._cl||(this._cl=new THREE.Color());
     for(const[d,s]of c){let b=this.m[s.kind+(d>=this.near)];if(b.n>=b.max)b=this.m[s.kind+true];if(b.n>=b.max)continue;E.set(s.pitch,-s.h,-s.roll);this._q.setFromEuler(E);this._m.compose(this._v.set(s.x,s.y,s.z),this._q,this._s);C.set(s.color);for(const m of b.list){m.setMatrixAt(b.n,this._m);if(m.instanceColor)m.setColorAt(b.n,C)}b.n++}
     for(const k in this.m)for(const m of this.m[k].list){m.count=this.m[k].n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
   update(p,dt,speed=0){
     this._c-=dt;const R=Math.min(74,27+speed*1.25);if(this._c>0&&!this.dirty)return;this._c=speed>8?.1:.2;const nt=this.ctx.night>.5;if(nt!==this._nt){this._nt=nt;this.dirty=true}
-    this.gen(p.x,p.z,this.g?300:120);const T=this.t;
+    this.gen(p.x,p.z,this.g?300:120);this.lineup();const T=this.t;
     for(const i of this.grid.box(p.x-R,p.x+R,p.z-R,p.z+R)){const s=this.slots[i];if(s.live||!this.shown(s)||(s.x-p.x)**2+(s.z-p.z)**2>R*R)continue;
       const mesh=T._mesh(s.kind,s.color,true),v=new Vehicle(this.ctx,mesh,s.kind,s.x,s.z,s.h);v.color=s.color;v.parked=true;v.ai=v.driver=v.engineOn=false;v.lane=s.lane;v.edge=s.lane?.edge||null;v.t=s.t;v.turn=null;v.serial=++T._serial;v.blocked=v.flee=v.dodge=v.offset=v.hornTime=v.clearance=0;v.factor=1;v.slot=s;v.free=!this.g;
       if(T._overlaps(v,.05)){T._poolMesh(v);continue}s.live=v;mesh.userData.setDamage(0);mesh.userData.setBrake(false);T._pose(v);mesh.visible=!this.g;this.ctx.scene?.add?.(mesh);T.parked.push(v);T.bodies.push(v)}

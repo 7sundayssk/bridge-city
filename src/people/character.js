@@ -7,6 +7,22 @@ export const DEFAULT_LOOK = {
   bottomColor:'#415979', shoes:'sneakers', shoeColor:'#faf8ef', hat:'cap',
   hatColor:'#263b32', glasses:'none', faceImage:null
 };
+export const BECKETT = {
+  ...DEFAULT_LOOK, name:'Beckett', kid:true, skin:'#f3a67c', hairStyle:'cowlick', hairColor:'#6c3a20', beard:'none',
+  eyes:'#817332', height:1.27, build:.45, top:'tee', topColor:'#c3b1ad', topText:'', topBadge:'7',
+  bottom:'shorts', bottomColor:'#c8191d', shoes:'sneakers', shoeColor:'#f8dfcc', socks:'#f4d6c9', hat:'none'
+};
+// How much bigger the child's head is than the adult skeleton's, and the skeleton height that gives.
+const KID_HEAD=2.05, KID_TALL=1.596+.262*KID_HEAD;
+// A look that came from another player: keep known fields, in range, and nothing else.
+export function cleanLook(q){
+  const l={...DEFAULT_LOOK,kid:q?.kid===true},hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+  for(const k of ['skin','hairColor','beardColor','eyes','hatColor','topColor','bottomColor','shoeColor','socks'])if(hex(q?.[k]))l[k]=q[k];
+  for(const [k,v] of Object.entries({hairStyle:'short fade messy long bun buzz bald cowlick',beard:'none stubble short full',hat:'none cap toque trucker',glasses:'none clear shades',top:'hoodie tee jacket parka plaid jersey',bottom:'jeans joggers shorts cargo',shoes:'sneakers boots',body:'m f'}))if(v.split(' ').includes(q?.[k]))l[k]=q[k];
+  for(const k of ['height','build'])if(Number.isFinite(q?.[k]))l[k]=q[k];
+  l.name=String(q?.name??'').slice(0,20);l.topText=String(q?.topText??'').slice(0,16);l.topBadge=String(q?.topBadge??'').slice(0,2);l.faceImage=null;
+  return l;
+}
 export function randomLook(rng=Math.random, season='summer') {
   const pick = s => { const a=s.split(' '); return a[Math.floor(rng()*a.length)]; };
   const winter=season==='winter', body=pick('m f'), hairColor=pick('#241914 #573623 #17171a #b38650 #884129 #d6be92 #544737 #a39a90');
@@ -31,7 +47,7 @@ const gaussian=(x,s)=>exp(-x*x/(s*s));
 // The left half of the atlas is orthographic portrait space. The right half
 // carries two garment panels. All other vertices sample the white gutter.
 function atlas(l) {
-  if (typeof document==='undefined'||(!l.faceImage?.width&&!l.topText&&l.top!=='plaid')) return null;
+  if (typeof document==='undefined'||(!l.faceImage?.width&&!l.topText&&!l.topBadge&&l.top!=='plaid')) return null;
   const a=document.createElement('canvas'); a.width=1024; a.height=1024;
   const g=a.getContext('2d');
   g.fillStyle='#fff'; g.fillRect(0,0,1024,1024);
@@ -60,6 +76,12 @@ function atlas(l) {
         g.fillStyle='#15192365'; g.fillRect(512+i,y,31,512); g.fillRect(512,y+i,512,30);
         g.fillStyle='#110d1266';g.fillRect(558+i,y,4,512);g.fillRect(512,y+i+47,512,4);
       }
+    }
+    if(l.topBadge&&!y){ // stitched chest pocket on his left, with the number on it
+      g.fillStyle='#dcd6d8';g.strokeStyle='#8f8488';g.lineWidth=3;
+      g.beginPath();g.moveTo(822,102);g.lineTo(914,102);g.lineTo(914,180);g.lineTo(868,198);g.lineTo(822,180);g.closePath();g.fill();g.stroke();
+      g.fillRect(822,102,92,13);g.strokeRect(822,102,92,13);
+      g.fillStyle='#232a52';g.textAlign='center';g.textBaseline='middle';g.font='900 62px Arial, sans-serif';g.fillText(l.topBadge,868,153);
     }
     if(l.topText){
       const c=new THREE.Color(l.topColor);
@@ -107,6 +129,7 @@ function build(l,low) {
     return i;
   }
   // Sections run bottom to top, [y, half-width, depth, centre z, centre x].
+  const seams=[]; // vertices that sit on the same point at the back of a loft: they share one normal
   function loft(rows,n,color,bind,shape,panels=false) {
     const start=pos.length/3, tint=new THREE.Color(color);
     // Duplicate boundary columns so the side seams never interpolate through
@@ -120,6 +143,7 @@ function build(l,low) {
           const p={x:x+sin(t)*w,y,z:z-cos(t)*d,c:tint,b:bone};
           if(shape)shape(p,boundary?t+(seam?1:-1)*1e-8:t,j);
           const a=vertex(p.x,p.y,p.z,p.c,p.b,p.u,p.v);
+          if(i===n)seams.push(a-stride+1,a);
           if(i&&j&&!seam) indices.push(a-stride-1,a-1,a,a-stride-1,a,a-stride);
         }
       }
@@ -261,6 +285,7 @@ function build(l,low) {
       for(let j=0;j<3;j++)cord([[ax+s*.024,.785,-.025+j*.022],[ax+s*.022,.743,-.026+j*.02]],.0013,shade(skinTone,.65),'fingers'+k,4);
     }
   }
+  if(l.kid)kidHead();else{
   const head='head', jaw=f?.92:1, faceWidth=1+mass*.091-(f?.035:0);
   const skull=[
     [1.577,.026,.031,-.056],[1.582,.043,.052,-.038],[1.597,.059*jaw,.069,-.023],
@@ -382,16 +407,89 @@ function build(l,low) {
     }
     cord([[-.009,1.695,-.121],[0,1.699,-.122],[.009,1.695,-.121]],.0027,0x302a2a,head);
   }
+  }
+  // A child's head, drawn at adult size; the head bone is enlarged after binding.
+  function kidHead(){
+    const head='head',eyeX=.043,eyeY=1.690,face=(x,y)=>{ // front surface depth
+      const w=.1015,d=.104*Math.sqrt(Math.max(.05,1-((y-1.705)/.123)**2)/1);return .003-d*Math.sqrt(Math.max(.02,1-(x/w)**2))};
+    const rows=[[1.584,.020,.024,-.030],[1.590,.042,.048,-.024],[1.602,.064,.068,-.013],[1.622,.084,.085,-.005],[1.645,.096,.096,0],[1.670,.1005,.101,.002],
+      [1.700,.1015,.104,.003],[1.730,.1010,.104,.004],[1.760,.095,.099,.006],[1.788,.081,.085,.008],[1.808,.060,.063,.008],[1.821,.032,.034,.008],[1.826,.008,.009,.008]];
+    const blush=new THREE.Color('#f0683f');
+    loft(low?[rows[1],rows[4],rows[6],rows[8],rows[12]]:rows,low?8:36,skinTone,head,(p,t)=>{
+      if(low||cos(t)<=0)return;const x=Math.abs(p.x);
+      p.z-=.006*gaussian(x-.055,.026)*gaussian(p.y-1.645,.024)+.004*gaussian(x,.02)*gaussian(p.y-1.600,.012);
+      p.c=new THREE.Color(skinTone).lerp(blush,.42*gaussian(x-.060,.026)*gaussian(p.y-1.650,.020));
+    });
+    for(const s of [-1,1]){
+      oval(s*.103,1.684,.006,.015,.031,.021,mix(skinTone,0xf0683f,.12),head,low?5:10,low?3:6);
+      if(!low)oval(s*.112,1.685,-.004,.007,.019,.011,mix(skinTone,0xb5532f,.42),head,7,4);
+    }
+    const hairDark=shade(hair,.62),hairLit=mix(hair,0xa85a24,.55);
+    if(!low){
+      oval(0,1.662,-.107,.0135,.0115,.0125,mix(skinTone,0xf0683f,.22),head,12,8);
+      for(const s of [-1,1]){
+        const ex=s*eyeX,tilt=p=>{p.z+=(p.x-ex)*s*.42};
+        oval(ex,eyeY,-.0885,.0245,.0265,.0085,0xfbf6ee,head,16,10,tilt);
+        const ix=ex-s*.003;
+        for(const [r,z,c,m,dx,dy] of [[.0182,-.0935,0x49381c,16,0,0],[.0160,-.0948,l.eyes,16,0,0],[.0088,-.0962,0x15110d,14,0,0],[.0048,-.0982,0xffffff,10,.006,.0075],[.0024,-.0980,0xffffff,8,-.006,-.006]])
+          oval(ix+dx,eyeY-.001+dy,z,r,r*1.05,.0036,c,head,m,8,tilt);
+        const lid=[];for(let j=-6;j<=6;j++){const u=j/6;lid.push([ex+s*u*.0262,eyeY+.0272*Math.sqrt(1-u*u*.94)-.001,-.0935+.0105*u+.002*u*u,.0016+.0024*(1-Math.abs(u))])}cord(lid,.003,0x3a1c0e,head,6);
+        const low2=[];for(let j=-5;j<=5;j++){const u=j/5;low2.push([ex+s*u*.024,eyeY-.0268*Math.sqrt(1-u*u*.94),-.0925+.0095*u,.0011])}cord(low2,.0011,mix(skinTone,0x7a3a20,.45),head,5);
+        const brow=[];for(let j=0;j<=6;j++){const u=j/6,x=.014+u*.056,y=1.7265+.0105*sin(PI*(u*.8+.12));brow.push([s*x,y,face(x,y)-.0035,.0022+.0050*sin(PI*Math.min(1,u*.8+.2))])}cord(brow,.006,0x692c10,head,7);
+        for(const [x,y,r] of [[.019,1.660,.0017],[.027,1.652,.0020],[.036,1.657,.0018],[.045,1.650,.0021],[.053,1.656,.0017],[.034,1.645,.0016],[.060,1.648,.0015]])oval(s*x,y,face(x,y)-.0066*gaussian(x-.055,.03)-.0016,r*1.15,r*1.15,.0016,0xc0714a,head,6,4);
+        cord([[s*.0415,1.6335,face(.0415,1.6335)-.003,.0009],[s*.0445,1.6285,face(.0445,1.6285)-.003,.0014],[s*.0425,1.6235,face(.0425,1.6235)-.002,.0007]],.001,mix(skinTone,0x9b4426,.55),head,5);
+      }
+      const smile=(p)=>{p.y+=p.x*p.x*6.5;p.z+=p.x*p.x*4.6};
+      oval(0,1.6215,-.0925,.0360,.0135,.0070,0x6b1f1c,head,18,8,p=>{if(p.y>1.6235)p.y=1.6235+(p.y-1.6235)*.12;smile(p)});
+      oval(0,1.6195,-.0955,.0300,.0052,.0058,0xfffaf0,head,16,6,p=>{p.y+=.0024;if(p.y>1.6235)p.y=1.6235;smile(p)});
+      oval(0,1.6105,-.0935,.0170,.0036,.0060,0xd9605a,head,12,5,smile);
+      for(const x of [-.0095,0,.0095])cord([[x,1.6232+x*x*6.5,-.1018+x*x*4.6],[x,1.6178+x*x*6.5,-.1016+x*x*4.6]],.0005,0xd8cbbd,head,4);
+    }
+    if(l.hat!=='none'&&l.hat){kidHat(head);return}
+    if(l.hairStyle==='bald')return;
+    const cap=[[1.668,.1040,.1060,.013],[1.700,.1065,.1085,.012],[1.735,.1080,.1100,.011],[1.778,.1035,.1060,.011],[1.815,.0830,.0860,.011],[1.843,.0470,.0500,.011],[1.853,.0120,.0130,.011]];
+    loft(low?[cap[0],cap[2],cap[4],cap[6]]:cap,low?8:28,hair,head,(p,t,j)=>{
+      const front=Math.max(0,cos(t));
+      if(low){p.y+=(j===0?.10:j===1?.045:0)*front**.45;return}
+      if(j===0)p.y+=.098*front**.4;if(j===1)p.y+=.070*front**.45;if(j===2)p.y+=.038*front**.6;
+      p.c=j<2?mix(shade(hair,.8),hair,.5*j):mix(hair,hairLit,.30+.30*cos(9*t));
+    });
+    if(low){oval(0,1.835,-.045,.072,.034,.062,hair,head,7,4);return}
+    // Tousled top: tapered locks swept forward and across, one point between the brows.
+    const lock=(a,b,c,d,r,col)=>{const q=[];for(let i=0;i<=8;i++){const u=i/8,v=1-u,w=[v*v*v,3*v*v*u,3*v*u*u,u*u*u];q.push([0,1,2].map(k=>a[k]*w[0]+b[k]*w[1]+c[k]*w[2]+d[k]*w[3]).concat(r*(.55+.45*sin(PI*Math.min(1,u*1.1+.12)))*(1-u**5)+.0006))}cord(q,r,col,head,8)};
+    for(let i=0;i<11;i++){const x=-.082+i*.0164,e=x*.98,edge=1-Math.abs(i-5)/5.5,len=[.020,.012,.026,.014,.030,.050,.034,.016,.028,.013,.018][i];
+      const y=1.768-len*.62-(1-edge)*.012,z=face(Math.min(.09,Math.abs(e)),1.75)-.010;
+      lock([x*.55,1.846,.020],[x*.85,1.885,-.030],[x*1.03+(i%2?.010:-.006),1.853,-.112],[e+(i===5?0:(i%3-1)*.011+(i<5?.006:-.006)),y,z],[.0195,.0150,.0180,.0165][i%4],i%3===0?hairLit:i%3===1?hair:shade(hair,.86))}
+    for(let i=0;i<9;i++){const a=-2.0+i*.5,r=.050;lock([sin(a)*.012,1.850,.012],[sin(a)*r,1.888,.012+cos(a)*r*.8],[sin(a)*.094,1.858,.016+cos(a)*.088],[sin(a)*.108,1.802,.014+cos(a)*.108],.0175,i%2?hair:hairLit)}
+    for(let i=0;i<13;i++){const a=-1.5+i*.25,d=.017*((i*7)%4),S=sin(a),C=cos(a);lock([S*.086,1.800,.012+C*.090],[S*.113,1.775,.012+C*.116],[S*.114,1.715,.012+C*.117],[S*.101,1.652-d*.8+Math.abs(a)*.012,.006+C*.103],[.0170,.0140,.0185][i%3],i%3===0?hairLit:i%3===1?hair:shade(hair,.84))}
+    lock([.026,1.846,.010],[.030,1.905,.000],[.066,1.938,.012],[.082,1.905,.024],.0120,hairLit); // the cowlick
+    lock([.014,1.846,.016],[.012,1.898,.014],[.040,1.922,.030],[.056,1.900,.040],.0090,hair);
+    for(const s of [-1,1])for(let i=0;i<3;i++)lock([s*.060,1.835,-.030+i*.03],[s*.108,1.835,-.040+i*.032],[s*.116,1.785,-.050+i*.034],[s*.108,1.742-i*.006,-.046+i*.034],.0130,i%2?hairLit:hair);
+  }
+  function kidHat(head){
+    const c=l.hatColor,toque=l.hat==='toque';
+    loft([[1.668,.1030,.1050,.013],[1.735,.1060,.1080,.012]],low?8:20,hair,head,(p,t,j)=>{if(j===0)p.y+=.085*Math.max(0,cos(t))**.4});
+    loft([[toque?1.728:1.742,.112,.116,.008],[1.790,.110,.113,.008],[1.840,.082,.085,.010],[1.868,.030,.032,.010]],low?8:20,c,head);
+    if(toque)oval(0,1.888,.010,.034,.032,.034,0xf4ead6,head,8,5);else oval(0,1.752,-.128,.088,.006,.066,c,head,low?6:16,low?2:4,p=>{p.y-=1.8*p.x*p.x-.09*(p.z+.128)});
+  }
+  if(l.socks&&l.bottom==='shorts')for(const s of [-1,1]){
+    const k=s<0?'L':'R',x=s*leg,bind=y=>y<.22?blend('foot'+k,'shin'+k,(y-.085)/.09):'shin'+k,tube=(rows,c)=>loft(rows.map(([y,a,b,z=0])=>[y,a,b,z,x]),low?5:12,c,bind);
+    tube([[.095,.058,.064],[.16,.057,.063],[.235,.063,.070,.004],[.330,.0725,.0815,.013]],l.socks);
+    if(!low){for(const y of [.272,.300])tube([[y,.0685+(y-.272)*.1,.0765+(y-.272)*.1,.009],[y+.015,.0705+(y-.272)*.1,.0785+(y-.272)*.1,.011]],0x2f3342);oval(x,.105,.064,.026,.030,.010,0x40465d,'foot'+k,8,5)}
+  }
   const geo=new THREE.BufferGeometry();
   for(const [name,data,size] of [['position',pos,3],['color',col,3],['uv',uv,2],['skinWeight',weights,4]])
     geo.setAttribute(name,new THREE.Float32BufferAttribute(data,size));
   geo.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(skin,4));geo.setIndex(indices);
   geo.computeVertexNormals();
+  const N=geo.attributes.normal,va=new THREE.Vector3(),vb=new THREE.Vector3();
+  for(let i=0;i<seams.length;i+=2){va.fromBufferAttribute(N,seams[i]).add(vb.fromBufferAttribute(N,seams[i+1])).normalize();N.setXYZ(seams[i],va.x,va.y,va.z);N.setXYZ(seams[i+1],va.x,va.y,va.z)}
   const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.81,map:texture});
   const mesh=new THREE.SkinnedMesh(geo,material);
   mesh.name=l.name; mesh.castShadow=!low;mesh.receiveShadow=true;
   mesh.add(bones.root); mesh.updateMatrixWorld(true);
   const skeleton=new THREE.Skeleton(list);mesh.bind(skeleton);
+  if(l.kid)bones.head.scale.setScalar(KID_HEAD);
   mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.9,0),1.65);
   return {mesh,bones,skeleton,leg,shoulder};
 }
@@ -414,11 +512,11 @@ export function createCharacter(look={}, {lod=0}={}) {
     return char;
   }
   function setLook(patch){
-    const l={...char.look,...patch};l.topText=String(l.topText??'').slice(0,16);
-    l.height=clamp(Number(l.height)||1.82,1.5,2.05); l.build=clamp(Number(l.build)||0,0,1);
+    const l={...char.look,...patch};l.topText=String(l.topText??'').slice(0,16);l.topBadge=String(l.topBadge??'').slice(0,2);
+    l.height=clamp(Number(l.height)||(l.kid?1.27:1.82),l.kid?1.1:1.5,l.kid?1.6:2.05); l.build=clamp(Number(l.build)||0,0,1);
     const parts=build(l,lod===1);
     dispose();Object.assign(char,parts);
-    char.look=l;char.scale=l.height/1.82;group.name=l.name;group.scale.setScalar(char.scale);group.add(char.mesh);
+    char.look=l;char.scale=l.height/(l.kid?KID_TALL:1.82);group.name=l.name;group.scale.setScalar(char.scale);group.add(char.mesh);
     char.bones.upperArmL.rotation.z=-.13;char.bones.upperArmR.rotation.z=.13;
     return char;
   }

@@ -103,6 +103,22 @@ export class Animator {
       }
       return;
     }
+    if(mode==='ride'){
+      // Astride a bike, quad or sled: hands on the bars, feet on the pegs. Short riders slide up and lean in.
+      const {grip:g,peg,lean,seatY,seatZ}=state.ride,k=char.scale,gy=(g[1])/k-.124,gz=g[2]/k;let slide=0,a=lean;
+      const far=()=>hypot(g[0]/k-char.shoulder,gy-cos(a)*.359,gz+slide+sin(a)*.359);
+      while(far()>.545&&(a<.78||slide<.62)){if(a<.78)a+=.03;if(slide<.62)slide+=.025}
+      b.hips.position.set(0,.565,-slide);b.spine.rotation.x=-a;b.neck.rotation.x=a*.55;b.head.rotation.x+=a*.35;b.head.rotation.y-=turn*.3;b.chest.rotation.x=0;
+      for(let i=0;i<2;i++){
+        const L=feet[i],s=L.s;
+        this.leg(b,L,s*Math.max(.02,peg[0]/k-char.leg),(seatY-peg[1])/k-.09,(peg[2]-seatZ)/k+slide,.06,0);
+        const t=this.grip.set(s*g[0]/k,gy+.03,gz+slide-s*turn*.07/k);
+        t.applyQuaternion(this.q.copy(b.spine.quaternion).invert()).sub(this.w.set(s*char.shoulder,.359,0));
+        const r=Math.max(.08,t.length());t.normalize();this.reach(b,L,t.x*(r-.05),t.y*(r-.05),t.z*(r-.05));
+        b[L.fingers].rotation.z=-s*1.4;
+      }
+      return;
+    }
     if(mode==='swim'){
       const a=time*(speed>0?4.2:2.1);
       b.hips.rotation.x=-1.17; b.hips.rotation.y=.17*sin(a);
@@ -175,8 +191,13 @@ export class Animator {
       if(!ground){upper.rotation.z+=s*.68;upper.rotation.x+=s*.48;}
       if(mode==='handsup'){upper.rotation.z=s*2.32;fore.rotation.z=s*.78;fore.rotation.x=.25;b[L.fingers].rotation.z=0;}
       if(mode==='phone'&&s===1){
-        this.reach(b,L,.012,.044,-.073); b[L.hand].rotation.x=.24; b.head.rotation.z=-.14;
+        char.look.kid?this.reach(b,L,.13,.17,-.17):this.reach(b,L,.012,.044,-.073); b[L.hand].rotation.x=.24; b.head.rotation.z=-.14;
       }
+    }
+    if(mode==='hurt'){
+      const k=sin(PI*clamp(this.elapsed/.34,0,1));
+      b.spine.rotation.x+=.34*k;b.chest.rotation.y+=.3*k;b.head.rotation.x+=.42*k;hip-=.05*k;
+      for(const L of feet){b[L.upper].rotation.x-=.5*k;b[L.upper].rotation.z+=L.s*.3*k;}
     }
     b.hips.position.y=hip;
     for(let i=0;i<2;i++){

@@ -8,17 +8,19 @@ import {buildBridges} from './world/bridges.js';
 import {Scatter} from './world/scatter.js';
 import {LANDMARKS,landmarkMaterials} from './world/landmarks.js';
 import {createCarMesh} from './vehicles/models.js';
-import {Vehicle,SkidFX} from './vehicles/physics.js';
-import {Traffic} from './vehicles/traffic.js';
+import {Vehicle,SkidFX} from './vehicles/physics.js';import {parkRocket} from './vehicles/rocket.js';
+import {Traffic,CARS} from './vehicles/traffic.js';
 import {Player} from './people/player.js';
 import {FollowCam} from './people/camera.js';
 import {Peds} from './people/peds.js';
-import {DEFAULT_LOOK} from './people/character.js';
+import {BECKETT} from './people/character.js';
 import {AudioSys} from './game/audio.js';
 import {HUD} from './game/hud.js';
 import {Police} from './game/police.js';
 import {Missions} from './game/missions.js';
 import {Input} from './game/input.js';
+import {Rivals,localLink} from './game/rivals.js';
+import {Duel} from './game/duel.js';
 import {showMenu} from './game/menu.js';
 import {Shop} from './game/shop.js';
 import {PadNav} from './game/pad-nav.js';
@@ -33,7 +35,7 @@ const step=async(t,p)=>{const b=$('bar'),m=$('msg');if(b)b.style.width=p+'%';if(
 class Events{constructor(){this.m={}}on(n,f){(this.m[n]??=[]).push(f);return()=>{this.m[n]=this.m[n].filter(q=>q!==f)}}emit(n,d){for(const f of this.m[n]||[])try{f(d)}catch(e){console.error('event',n,e)}}}
 async function boot(){
   const saved=store.get('bridge.city.settings')||{};const mobile=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&innerWidth<1100;
-  const qm={low:'low',medium:'medium',high:'high'};const settings={season:Q.get('season')||saved.season||'summer',quality:qm[Q.get('q')||saved.quality]||(mobile?'low':'medium'),hour:+(Q.get('hour')??saved.hour??18.6),volume:saved.volume??.7,sensitivity:saved.sensitivity??1,look:null};
+  const qm={low:'low',medium:'medium',high:'high'};const settings={season:Q.get('season')||saved.season||'summer',quality:qm[Q.get('q')||saved.quality]||(mobile?'low':'medium'),hour:+(Q.get('hour')??saved.hour??18.6),volume:saved.volume??.7,cars:[Q.get('cars'),saved.cars].find(c=>c&&Object.hasOwn(CARS,c))||'normal',sensitivity:saved.sensitivity??1,look:null};
   await step('Unfolding the map of Saskatoon',6);
   const renderer=new THREE.WebGLRenderer({antialias:settings.quality!=='low',powerPreference:'high-performance',preserveDrawingBuffer:Q.has('shot')});renderer.setPixelRatio(Math.min(devicePixelRatio,settings.quality==='low'?1:settings.quality==='high'?2:1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=settings.quality!=='low';renderer.shadowMap.type=THREE.PCFShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;$('app').appendChild(renderer.domElement);
   const post=new Post(renderer,settings.quality);renderer.info.autoReset=true;
@@ -65,7 +67,7 @@ async function boot(){
     ctx.followCam.started=false;ctx.hud?.toast(world.streetName(...c)||world.placeName(...c),'The cab dropped you off. Your ride came along.')};
   setHour(settings.hour);
   await step('Waking up the locals',80);
-  const lk=store.get('bridge.city.look.1');settings.look={...DEFAULT_LOOK};
+  const lk=store.get('bridge.city.look.2');settings.look={...BECKETT};
   ctx.input=new Input(ctx,renderer.domElement);ctx.player=new Player(ctx);
   const home=world.nearestEdge(HOME.x,HOME.z);const pickP=(()=>{const e=home.edge,p=e.pts;let acc=0;for(let i=1;i<p.length;i++){const L=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(acc+L>=home.t){const dx=(p[i][0]-p[i-1][0])/L,dz=(p[i][1]-p[i-1][1])/L,f=home.t-acc;return{x:p[i-1][0]+dx*f,z:p[i-1][1]+dz*f,dx,dz,half:e.half}}acc+=L}return{x:HOME.x,z:HOME.z,dx:0,dz:1,half:6}})();
   const side=(HOME.x-pickP.x)*-pickP.dz+(HOME.z-pickP.z)*pickP.dx>0?1:-1;const at=(o,a=0)=>[pickP.x-pickP.dz*o*side+pickP.dx*a,pickP.z+pickP.dx*o*side+pickP.dz*a];ctx.curb=(o,a)=>at(pickP.half+o,a);ctx.curbHeading=Math.atan2(pickP.dx,-pickP.dz);
@@ -73,8 +75,9 @@ async function boot(){
   ctx.followCam=ctx.cam=new FollowCam(ctx);ctx.vehicles=[];
   await step('Starting the block heaters',86);
   ctx.traffic=new Traffic(ctx);const truck=ctx.truck=new Vehicle(ctx,createCarMesh('pickup','#7d1f1c'),'pickup',...at(pickP.half-1.25,-6.5),Math.atan2(pickP.dx,-pickP.dz));scene.add(truck.mesh);ctx.traffic.bodies?.push?.(truck);ctx.truckOwned=true;
+  const rocket=ctx.rocket=parkRocket(ctx,spawn,ctx.player.heading,Math.atan2(pickP.dx,-pickP.dz)); // SUPERBIKE
   ctx.peds=new Peds(ctx);await step('Tuning the radio',92);
-  ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.shop=new Shop(ctx);ctx.padNav=new PadNav(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);
+  ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.shop=new Shop(ctx);ctx.padNav=new PadNav(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);ctx.rivals=new Rivals(ctx);ctx.duel=new Duel(ctx);if(Q.get('lobby')==='local')localLink(ctx.rivals);else ctx.rivals.borrow(ctx.net);
   const head=new THREE.SpotLight(0xfff0d2,0,70,.52,.55,1.1);head.target.position.set(0,0,-20);scene.add(head,head.target);
   await step('Painting your block',96);settle(ctx.player.pos.x,ctx.player.pos.z);
   // --- events
@@ -88,15 +91,16 @@ async function boot(){
   let last=performance.now(),fps=60,slow=0,acc=0;const cine={t:0};const lookAt=new THREE.Vector3();ctx.free=Q.get('cam')?.split(',').map(Number);
   const loop=ctx.tick=(now,forced)=>{
     const free=ctx.free;let dt=forced||Math.min(.05,(now-last)/1000);const raw=(now-last)/1000;last=now;if(ctx.busy)return;ctx.realTime=(ctx.realTime||0)+dt;
+    ctx.rivals.update(dt);if(ctx.duel.active){ctx.net.before(dt);ctx.duel.frame(dt);ctx.net.after(dt);ctx.audio.update(dt);return}
     if(ko){ko.t-=dt;if(!ctx.net.on)dt*=.35;if(ko.t<=0){const k=ko;ko=null;const e=world.nearestEdge(...k.place);const c=k.place;ctx.player.respawn(c[0],c[1]);ctx.police.clear?.();settle(c[0],c[1])}}
     const live=!ctx.paused&&!ctx.menuOpen;
     ctx.input.update(dt);ctx.padNav.update(dt);ctx.net.before(dt);
     if(live){
       ctx.time+=dt;world.time=ctx.time;acc+=dt;if(acc>1){setHour(ctx.net.hour??ctx.hour+acc/75);acc=0}
       const v=ctx.player.vehicle;if(v)world.breakVel=v.vel;
-      ctx.player.update(dt);ctx.traffic.update(dt);
+      ctx.player.update(dt);rocket.tick(dt);ctx.traffic.update(dt);
       if(ctx.truck!==ctx.player.vehicle&&!ctx.traffic.cars?.includes?.(ctx.truck)&&!ctx.traffic.parked?.includes?.(ctx.truck)&&Math.abs(ctx.truck.speed)>.02)ctx.truck.step(dt,{throttle:0,steer:0,handbrake:true});
-      ctx.peds.update(dt);ctx.police.update(dt);if(!ctx.net.quest.q)ctx.missions.update(dt);ctx.skid.update(dt);ctx.followCam.update(dt);
+      ctx.peds.update(dt);ctx.police.update(dt);if(!ctx.net.quest.q)ctx.missions.update(dt);ctx.skid.update(dt);ctx.followCam.update(dt);ctx.duel.update(dt);
     }else if(ctx.menuOpen){ctx.time+=dt*.6;world.time=ctx.time;cine.t+=dt;ctx.traffic.update(dt);ctx.peds.update(dt);
       for(const q of ctx.peds.list){const o=q.char?.group||q.low?.group;if(o&&ctx.creating&&Math.hypot(q.pos.x-ctx.player.pos.x,q.pos.z-ctx.player.pos.z)<6)o.visible=false}
       if(ctx.creating){const p=ctx.player,h=p.heading;const a=h-.2+Math.sin(cine.t*.25)*.2;const w=innerWidth>innerHeight*1.1;const D=2.55;camera.fov=42;camera.updateProjectionMatrix();const cx=p.pos.x+Math.sin(a)*D,cz=p.pos.z-Math.cos(a)*D;camera.position.lerp(lookAt.set(cx,p.pos.y+1.35,cz),1-Math.exp(-dt*5));const rx=Math.cos(a),rz=Math.sin(a);const o=w?-.55:0;lookAt.set(p.pos.x+rx*o,p.pos.y+(w?.98:.72),p.pos.z+rz*o);camera.lookAt(lookAt);p.anim.update(dt,{mode:'foot',speed:0,vy:0,grounded:true,turn:0})}
@@ -111,7 +115,7 @@ async function boot(){
     fps+=(1/Math.max(raw,.001)-fps)*.05;ctx.fps=fps;if(!forced&&fps<34&&ctx.time>8){slow+=raw;if(slow>4){slow=0;const pr=renderer.getPixelRatio();if(pr>.75)renderer.setPixelRatio(pr*.85)}}else slow=0;
   };
   await step('Saskatoon is ready',100);
-  if(Q.has('auto')||ctx.free){ctx.player.setLook({...DEFAULT_LOOK,...(lk||{}),faceImage:null})}else ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onStart:l=>{ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}});
+  if(Q.has('auto')||ctx.free){ctx.player.setLook({...BECKETT,...(lk||{}),faceImage:null})}else ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onStart:l=>{ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}});
   $('load').hidden=true;if(Q.has('manual'))ctx.ready=true;else renderer.setAnimationLoop(t=>loop(t));ctx.ready=true;
 }
 boot().catch(e=>{console.error(e);const m=$('msg');if(m)m.textContent='Could not start: '+e.message});

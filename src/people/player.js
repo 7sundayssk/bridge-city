@@ -17,7 +17,7 @@ export class Player {
     this.dir=new THREE.Vector3();this.target=new THREE.Vector3();this.from=new THREE.Vector3();
     this.controls={throttle:0,steer:0,handbrake:false};
     this.state={mode:'foot',speed:0,vy:0,grounded:true,turn:0,world:ctx.world};
-    this.transition=null;this.attack=0; this.combo=0;this.comboWindow=0;this.exhausted=false;
+    this.transition=null;this.attack=0;this.stun=0; this.combo=0;this.comboWindow=0;this.exhausted=false;
     this.keys={};
     this.respawn(0,0);
   }
@@ -41,10 +41,17 @@ export class Player {
     this.health=Math.max(0,this.health-n);
     if(!this.health)this.emit('knockout');
   }
+  // A blow from another player: a stagger, or a knockdown for the hook that ends a combination.
+  struck(dx,dz,hard){
+    if(this.stun>0||this.health<=0)return false;
+    this.stun=hard?3.7:.34;this.floored=hard;this.attack=0;
+    this.vel.x+=dx*(hard?4.6:2.6);this.vel.z+=dz*(hard?4.6:2.6);
+    this.damage(hard?11:6);return true;
+  }
   respawn(x,z){
     if(this.vehicle)this.release(this.vehicle);
     this.vehicle=this.transition=null;this.onFoot=true;this.grounded=true;this.swimming=false;
-    this.health=this.stamina=100;this.exhausted=false;this.speed=this.attack=this.comboWindow=0;
+    this.health=this.stamina=100;this.exhausted=false;this.speed=this.attack=this.stun=this.comboWindow=0;
     this.vel.set(0,0,0);this.pos.set(x,this.ctx.world.heightAt(x,z),z);
     this.anim.air=this.anim.land=this.anim.speed=0;
     this.char.group.position.copy(this.pos);this.char.group.rotation.y=-this.heading;
@@ -140,7 +147,7 @@ export class Player {
     const {ctx,pos:p,vel,controls}=this,{input,world}=ctx;
     const enter=this.press('enter'),jump=this.press('jump'),action=this.press('action');
     if(this.health<=0){if(ctx.net?.on)this.anim.elapsed=Math.min(this.anim.elapsed,1.9);this.pose(dt,'ragdoll',0,0);return;}
-    if(enter&&!this.transition){
+    if(enter&&!this.transition&&!(this.stun>0)){
       if(this.onFoot)ctx.net?.use()||this.enter(ctx.traffic?.nearestEnterable?.(p,3.6));
       else this.exit();
     }
@@ -150,8 +157,10 @@ export class Player {
       controls.throttle=input.moveY||0;controls.steer=input.moveX||0;controls.handbrake=!!input.handbrake;
       v.step(dt,controls);p.copy(v.pos);this.heading=v.heading;vel.copy(v.vel);this.speed=Math.abs(v.speed);
       if(this.press('horn'))this.emit('horn',{vehicle:v});
-      this.pose(dt,this.seatAt?'sit':'drive',0,clamp((v.steer||0)/.52,-1,1));
-      const g=this.char.group,seat=this.seatAt??v.spec?.seat;
+      const ride=this.seatAt?null:v.spec?.ride,seat=this.seatAt??v.spec?.seat;
+      if(ride){const r=this.state.ride??={};r.grip=ride.grip;r.peg=ride.peg;r.lean=ride.lean;r.seatY=seat.y;r.seatZ=seat.z}
+      this.pose(dt,this.seatAt?'sit':ride?'ride':'drive',0,clamp((v.steer||0)/.52,-1,1));
+      const g=this.char.group;
       if(seat&&v.mesh?.isObject3D){
         // Use the interpolated chassis transform, including suspension and bank.
         g.quaternion.copy(v.mesh.quaternion);
@@ -160,7 +169,8 @@ export class Player {
       if(v.health<=0)this.damage(100);
       return;
     }
-    let x=input.moveX||0,y=input.moveY||0;
+    const dazed=this.stun>0;if(dazed)this.stun-=dt;
+    let x=dazed?0:input.moveX||0,y=dazed?0:input.moveY||0;
     const mag=hypot(x,y),amount=Math.min(1,mag);
     if(mag>0){x/=mag;y/=mag;}
     let yaw=ctx.followCam?.yaw??ctx.cam?.yaw;
@@ -198,7 +208,7 @@ export class Player {
       p.y=water-1.058*this.char.scale+.036*sin(this.anim.time*3.4);
     }else{
       if(this.swimming){this.swimming=false;this.grounded=true;p.y=h;}
-      if(jump&&this.grounded&&this.stamina>=7){
+      if(jump&&!dazed&&this.grounded&&this.stamina>=7){
         this.stamina-=7;vel.y=5.45;this.grounded=false;this.emit('jump',p);
       }
       if(this.grounded&&p.y-h<.37){p.y=h;vel.y=0;}
@@ -211,18 +221,18 @@ export class Player {
       }
     }
     this.comboWindow-=dt;
-    if(action&&this.attack<=0&&this.grounded){
+    if(action&&!dazed&&this.attack<=0&&this.grounded){
       this.combo=this.comboWindow>0?(this.combo+1)%3:0;this.comboWindow=.86;
       this.attack=.43;this.anim.punch(this.combo);this.emit('punch',p);
     }
     if(this.attack>0){
       if(this.attack>.23&&this.attack-dt<=.23){
         this.dir.set(sin(this.heading),0,-cos(this.heading));
-        ctx.peds?.hit(p,this.dir,1.45);
+        ctx.rivals?.hit(p,this.dir,1.45)||ctx.peds?.hit(p,this.dir,1.45);
       }
       this.attack-=dt;
     }
-    this.pose(dt,this.swimming?'swim':this.attack>0?'punch':'foot',this.speed,turn);
+    this.pose(dt,this.swimming?'swim':dazed&&this.floored?'ragdoll':dazed?'hurt':this.attack>0?'punch':'foot',this.speed,turn);
 
   }
   dispose(){this.char.group.removeFromParent();this.char.dispose();}
