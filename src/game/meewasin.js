@@ -30,7 +30,7 @@ export class Meewasin{
   }
   page(){const {ctx}=this,h=ctx.hour,tod=ctx.night>.5?'night':h<8.5||h>17?'golden':'day';return`meewasin-x.html?from=bridge&season=${ctx.settings.season}&tod=${tod}`}
   async enter(){
-    const {ctx}=this;if(this.inside||this.moving||ctx.player.vehicle||ctx.player.transition)return false;
+    const {ctx}=this;if(this.inside||this.moving||ctx.player.vehicle||ctx.player.mount||ctx.player.transition)return false;
     this.moving=true;ctx.input.setBlocked(true);await ctx.home.black(true);
     const box=this.box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:70;background:#0b111a';
     const f=this.frame=document.createElement('iframe');f.title='Meewasin X';f.allow='gamepad; autoplay; fullscreen';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';f.onload=()=>f.contentWindow?.focus();f.src=this.page();
@@ -48,6 +48,6 @@ export class Meewasin{
   update(){ // called every frame out in the city
     const {ctx}=this,p=ctx.player.pos,d=Math.hypot(p.x-DOOR.x,p.z-DOOR.z);this.group.visible=d<900;
     if(Math.abs(this.night-ctx.night)>.02){this.night=ctx.night;for(const[m,a,b]of this.lit)m.emissiveIntensity=a+(b-a)*ctx.night}
-    if(d<3.2&&ctx.player.onFoot&&!ctx.player.transition&&!ctx.missions.prompt){ctx.missions.prompt='G  /  Enter Meewasin X';if(ctx.input.pressed('interact'))this.enter()}
+    if(d<3.2&&ctx.player.onFoot&&!ctx.player.mount&&!ctx.player.transition&&!ctx.missions.prompt){ctx.missions.prompt='G  /  Enter Meewasin X';if(ctx.input.pressed('interact'))this.enter()}
   }
 }
