@@ -12,7 +12,7 @@ const bytes=o=>new TextEncoder().encode(JSON.stringify(o)).length;
 export const clean=(s,n)=>typeof s==='string'?Array.from(s.replace(/[\p{Cc}\p{Zl}\p{Zp}\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\ufeff]/gu,' ').replace(/\s+/g,' ').trim()).slice(0,n).join(''):'';
 const num=(v,a,b)=>typeof v==='number'&&Number.isFinite(v)?Math.min(b,Math.max(a,v)):null;
 const hex=/^#[0-9a-f]{6}$/i,word=/^[a-z]{1,12}$/;
-const LOOK=['kid','topText','topBadge','socks','skin','hairStyle','hairColor','beard','beardColor','eyes','height','build','body','top','topColor','bottom','bottomColor','shoes','shoeColor','hat','hatColor','glasses'];
+const LOOK=['kid','rags','topText','topBadge','socks','skin','hairStyle','hairColor','beard','beardColor','eyes','height','build','body','top','topColor','bottom','bottomColor','shoes','shoeColor','hat','hatColor','glasses'];
 const ago=t=>{const m=(Date.now()-t)/6e4;return m<1?'now':m<60?Math.floor(m)+' min ago':m<1440?Math.floor(m/60)+' h ago':new Date(t).toLocaleDateString('en-CA',{month:'short',day:'numeric'})};
 const css=`
 .hang{z-index:40;--pad:14px}.hang button{pointer-events:auto}.hang .bar{position:absolute;top:var(--pad);right:var(--pad);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw}

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createCharacter } from './character.js';
+import { createCharacter, RAGS } from './character.js';
 import { Animator } from './anim.js';
 import { applyEmote } from '../net/emotes.js';
 import { Solid } from '../vehicles/solid.js';
@@ -8,8 +8,12 @@ const {sin,cos,hypot,atan2}=Math, clamp=THREE.MathUtils.clamp;
 const wrap=a=>atan2(sin(a),cos(a));
 const ease=t=>t*t*(3-2*t);
 
+// Mauled by the cats (critters-swarm.js): rags and scratches over any look, for good on this device.
+const MAULED='bridge.city.mauled';
+
 export class Player {
   constructor(ctx){
+    try{this.mauled=localStorage.getItem(MAULED)==='1'}catch{}
     this.ctx=ctx; this.pos=new THREE.Vector3();this.vel=new THREE.Vector3();this.heading=0;
     this.onFoot=true; this.vehicle=null; this.health=this.stamina=100;
     this.char=createCharacter(ctx.settings?.look); this.look=this.char.look;
@@ -28,8 +32,12 @@ export class Player {
     if(this.char)this.char.group.rotation.set(0,-angle,0);
   }
   setLook(look){
-    this.char.setLook(look);this.look=this.char.look;
+    this.char.setLook(this.mauled?{...look,...RAGS}:look);this.look=this.char.look;
     if(this.ctx.settings)this.ctx.settings.look=this.look;
+  }
+  maul(){
+    this.mauled=true;try{localStorage.setItem(MAULED,'1')}catch{}
+    this.setLook(this.look);
   }
   press(name){
     const input=this.ctx.input,down=!!input[name],was=this.keys[name];

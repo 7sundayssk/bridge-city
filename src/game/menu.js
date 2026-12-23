@@ -149,6 +149,7 @@ export function showMenu(ctx,{onStart,onLook,wardrobe=false,look:initial}={}) {
   $('.online').onclick=()=>{if(loadLook().name) {online=true;openLobby()} else {look.name='';$('[name=name]').value='';edit(true)}}
   if(new URLSearchParams(location.search).has('crew')) $('.online').textContent='Join your crew　↗'
   $('.custom').onclick=()=>edit(false)
+  if(ctx.player?.mauled) {$('.custom').disabled=true;$('.custom').textContent='Look locked by the cats'}
   $('.cancel').onclick=()=>wardrobe?start(true):online&&loadLook().name?openLobby():(online=false,toggle(false))
   $('.playgame').onclick=()=>start()
   $('.accept').onclick=()=>{if(!online||wardrobe) return start();if(look.name.trim()) persist(look);openLobby()}

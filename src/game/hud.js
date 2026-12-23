@@ -148,6 +148,7 @@ export class HUD {
   outfit() {
     const ctx=this.ctx
     if(ctx.menuOpen || !this.root) return
+    if(ctx.player.mauled) return this.toast('No new clothes for you','The cats picked this look. It stays')
     ctx.paused=true;this.root.hidden=true
     const original=ctx.player.look
     ctx.menu=showMenu(ctx,{wardrobe:true,look:original,onLook:look=>ctx.player.setLook(look),

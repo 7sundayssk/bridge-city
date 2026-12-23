@@ -12,11 +12,14 @@ export const BECKETT = {
   eyes:'#817332', height:1.27, build:.45, top:'tee', topColor:'#c3b1ad', topText:'', topBadge:'7',
   bottom:'shorts', bottomColor:'#c8191d', shoes:'sneakers', shoeColor:'#f8dfcc', socks:'#f4d6c9', hat:'none'
 };
+// What is left of your clothes after the cats. The shader in build() adds the scratches, holes and torn hems.
+export const RAGS = {rags:true,top:'tee',topColor:'#6b6459',topText:'',topBadge:'',bottom:'shorts',bottomColor:'#3d4047',
+  shoes:'sneakers',shoeColor:'#4a4540',socks:'#8a8378',hat:'none',glasses:'none'};
 // How much bigger the child's head is than the adult skeleton's, and the skeleton height that gives.
 const KID_HEAD=2.05, KID_TALL=1.596+.262*KID_HEAD;
 // A look that came from another player: keep known fields, in range, and nothing else.
 export function cleanLook(q){
-  const l={...DEFAULT_LOOK,kid:q?.kid===true},hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+  const l={...DEFAULT_LOOK,kid:q?.kid===true,rags:q?.rags===true},hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
   for(const k of ['skin','hairColor','beardColor','eyes','hatColor','topColor','bottomColor','shoeColor','socks'])if(hex(q?.[k]))l[k]=q[k];
   for(const [k,v] of Object.entries({hairStyle:'short fade messy long bun buzz bald cowlick',beard:'none stubble short full',hat:'none cap toque trucker',glasses:'none clear shades',top:'hoodie tee jacket parka plaid jersey',bottom:'jeans joggers shorts cargo',shoes:'sneakers boots',body:'m f'}))if(v.split(' ').includes(q?.[k]))l[k]=q[k];
   for(const k of ['height','build'])if(Number.isFinite(q?.[k]))l[k]=q[k];
@@ -490,7 +493,18 @@ function build(l,low) {
 {float px=fwidth(vBp.y);float k=1.-smoothstep(.0012,.0045,px);float w=sin(vBp.y*1500.)*sin((vBp.x+vBp.z)*1500.);float sk=smoothstep(.10,.26,diffuseColor.r-diffuseColor.b)*step(diffuseColor.b,diffuseColor.g)*step(diffuseColor.g,diffuseColor.r);diffuseColor.rgb*=1.+w*.10*k*(1.-sk);}`)
      .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
 {float f=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.2);reflectedLight.indirectDiffuse+=diffuseColor.rgb*f*(.35+irradiance*.35);}`)};
-  material.customProgramCacheKey=()=>'person2';
+  if(l.rags){const base=material.onBeforeCompile;material.onBeforeCompile=s=>{base(s);s.uniforms.uSkin={value:new THREE.Color(l.skin)};
+    s.fragmentShader=s.fragmentShader.replace('varying vec3 vBp;',`varying vec3 vBp;uniform vec3 uSkin;
+float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float rn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rh(i),rh(i+vec2(1,0)),f.x),mix(rh(i+vec2(0,1)),rh(i+1.),f.x),f.y);}
+float claw(vec2 p){vec2 c=floor(p),f=fract(p)-.5;float h=rh(c);if(h<.3)return 0.;float a=h*40.;f=mat2(cos(a),-sin(a),sin(a),cos(a))*f;
+ float l=1.-smoothstep(.2,.36,abs(f.x)),d=min(abs(f.y),min(abs(f.y-.14),abs(f.y+.14)));return l*(1.-smoothstep(.015,.045,d));}`)
+     .replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
+{vec3 c=diffuseColor.rgb;vec2 q=vec2(vBp.x+vBp.z*.7,vBp.y);bool body=vBp.y<1.5&&vBp.y>.25,cloth=body&&c.g>c.r*.78,top=cloth&&c.b<c.r;
+float jag=abs(fract(q.x*17.)-.5)*2.;if(cloth&&!top&&vBp.y<.592+.04*jag)discard;if(top&&vBp.y>.9&&vBp.y<.976+.05*jag)discard;
+if(cloth){float n=rn(q*19.);diffuseColor.rgb=mix(c*(.6+.6*rn(q*9.)),uSkin,smoothstep(.70,.74,n));diffuseColor.rgb*=1.-.6*smoothstep(.64,.70,n)*(1.-smoothstep(.70,.74,n));}
+float k=vBp.y>1.5?claw(q*13.):claw(q*7.5);if(vBp.y<1.72&&vBp.y>.13)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.34,.02,.02),k*.85);}`)}}
+  material.customProgramCacheKey=()=>l.rags?'person2rags':'person2';
   const mesh=new THREE.SkinnedMesh(geo,material);
   mesh.name=l.name; mesh.castShadow=!low;mesh.receiveShadow=true;
   mesh.add(bones.root); mesh.updateMatrixWorld(true);

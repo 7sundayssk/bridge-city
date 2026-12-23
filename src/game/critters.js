@@ -2,13 +2,14 @@ import * as THREE from 'three';
 import {Cats} from './critters-cats.js';
 import {Flocks} from './critters-flocks.js';
 import {Mob} from './critters-mob.js';
+import {Swarm} from './critters-swarm.js';
 import {Fx} from './critters-fx.js';
 import {Job,SHOP,ARENA} from './critters-job.js';
 const {sin,cos,atan2,hypot,min,max,abs}=Math;
 // Cats, birds, the crowd that defends the cats, and the butcher's job. Everything here is invented and made in code.
 export class Critters{
   constructor(ctx){this.ctx=ctx;this.stats={cats:0,birds:0,mob:0,catches:0,misses:0,pounces:0};this.frustum=new THREE.Frustum();this.pm=new THREE.Matrix4();this.sphere=new THREE.Sphere();this.fresh=1;this.voicesOn=[];this.time=0;this.last={x:1e9,z:1e9};
-    this.fx=new Fx(ctx);this.mob=new Mob(this);this.birds=new Flocks(this);this.cats=new Cats(this);this.job=new Job(this);
+    this.fx=new Fx(ctx);this.mob=new Mob(this);this.birds=new Flocks(this);this.cats=new Cats(this);this.job=new Job(this);this.swarm=new Swarm(this);
     ctx.events.on('punch',()=>{const c=this.ahead(1.95);if(c&&!ctx.school?.inside?.(ctx.player.pos))this.kickT=.0001});
     this.debug=this.tools()}
   // Is a spot on the ground in the camera's view, with nothing standing in the way?
@@ -16,7 +17,7 @@ export class Critters{
   look(){const c=this.ctx.camera;c.updateMatrixWorld();this.pm.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);this.frustum.setFromProjectionMatrix(this.pm)}
   ahead(range){const p=this.ctx.player,s=sin(p.heading),k=-cos(p.heading);let best=null,bd=range;for(const c of this.cats.list){if(!c.on||c.hidden||c.state==='kicked')continue;const x=c.pos.x-p.pos.x,z=c.pos.z-p.pos.z,d=hypot(x,z);if(d<bd&&abs(c.pos.y-p.pos.y)<1&&(d<.5||x*s+z*k>d*.45)){bd=d;best=c}}return best}
   // peds.hit() asks here first: did that kick land on a cat?
-  hit(pos,dir,range){const c=this.ahead(range+.35);if(!c)return null;this.cats.kick(c,dir);this.mob.start(c);this.fx.banner('YOU KICKED A CAT','the cat is fine. you will not be');this.ctx.events.emit('catKicked',{cat:c});return c}
+  hit(pos,dir,range){const c=this.ahead(range+.35);if(!c)return null;this.cats.kick(c,dir);const n=this.swarm.kicks+1;if(this.swarm.on);else if(this.swarm.kick()){this.mob.end('cats');this.fx.banner('YOU KICKED 3 CATS','now the cats are coming for you')}else{this.mob.start(c);this.fx.banner('YOU KICKED A CAT',n===2?'that is two. do not kick a third':'the cat is fine. you will not be')}this.ctx.events.emit('catKicked',{cat:c});return c}
   voice(kind,pos,o={}){const p=this.ctx.player?.pos;if(!p)return;const d=hypot(pos.x-p.x,pos.z-p.z);if(d>(kind==='purr'?7:kind==='yowl'?80:42))return;
     if(o.cat){const now=this.time;this.voicesOn=this.voicesOn.filter(v=>v>now);if(this.voicesOn.length>=2&&kind!=='yowl')return;this.voicesOn.push(now+(kind==='purr'?2.2:kind==='yowl'?1.1:.75));this.said=(this.said||0)+1}
     this.ctx.audio?.critter?.(kind,pos,{pitch:o.cat?.88+o.cat.seed*.34+(o.cat.pal?.08:0):1,...o})}
@@ -28,8 +29,8 @@ export class Critters{
     input.walk=p.onFoot&&!!input.radioPrev;this.sneaking=p.onFoot&&p.speed>.1&&p.speed<1.95;
     if(p.onFoot&&input.pressed('radio')&&(this.job.on||this.job.saved))this.job.send();
     if(this.mob.on&&input.sprint&&p.onFoot&&p.stamina>0)p.stamina=min(100,p.stamina+6*dt); // adrenaline
-    this.mob.update(dt);this.birds.update(dt);this.cats.update(dt);this.job.update(dt);if(this.kickT)this.kickPose(dt);this.fx.update(dt);
-    this.cats.draw(dt);this.birds.draw(dt);this.job.draw(dt);
+    this.mob.update(dt);this.swarm.update(dt);this.birds.update(dt);this.cats.update(dt);this.job.update(dt);if(this.kickT)this.kickPose(dt);this.fx.update(dt);
+    this.cats.draw(dt);this.swarm.draw(dt);this.birds.draw(dt);this.job.draw(dt);
     const s=this.stats;s.cats=this.cats.near(o.x,o.z,60);s.birds=this.birds.near(o.x,o.z,60);s.mob=this.mob.count}
   tools(){const g=this,ctx=this.ctx,pt=(d,side=0)=>{const p=ctx.player,s=sin(p.heading),c=cos(p.heading);return[p.pos.x+s*d+c*side,p.pos.z-c*d+s*side]};const xyz=c=>({x:c.pos.x,y:c.pos.y,z:c.pos.z,h:c.h});
     return{

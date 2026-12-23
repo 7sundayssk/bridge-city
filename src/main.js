@@ -91,7 +91,7 @@ async function boot(){
   // --- events
   const ev=ctx.events;let ko=null;
   ev.on('settings',s=>{store.set('bridge.city.settings',{...settings,look:undefined})});
-  ev.on('outfit',()=>{if(!ctx.menuOpen)ctx.menu=showMenu(ctx,{wardrobe:true,onLook:l=>ctx.player.setLook(l),onStart:l=>ctx.player.setLook(l)})});
+  ev.on('outfit',()=>{if(!ctx.menuOpen&&!ctx.player.mauled)ctx.menu=showMenu(ctx,{wardrobe:true,onLook:l=>ctx.player.setLook(l),onStart:l=>ctx.player.setLook(l)})});
   const down=(kind,wait,place)=>{if(ko)return;ko={kind,t:wait,place}};
   ev.on('knockout',()=>down('knockout',ctx.net.on?14:4.2,[470,-560]));ctx.revive=()=>{if(ko?.kind!=='knockout')return false;ko=null;ctx.player.health=50;return true};ev.on('booked',()=>down('booked',4.2,ctx.spawnPoint));
   ev.on('creator',e=>{ctx.creating=e.open});
@@ -100,7 +100,7 @@ async function boot(){
   const loop=ctx.tick=(now,forced)=>{
     const free=ctx.free;let dt=forced||Math.min(.05,(now-last)/1000);const raw=(now-last)/1000;last=now;if(ctx.busy)return;ctx.realTime=(ctx.realTime||0)+dt;
     ctx.rivals.update(dt);if(ctx.duel.active){ctx.net.before(dt);ctx.duel.frame(dt);ctx.net.after(dt);ctx.audio.update(dt);return}
-    if(ko){ko.t-=dt;if(!ctx.net.on)dt*=.35;if(ko.t<=0){const k=ko;ko=null;const e=world.nearestEdge(...k.place);const c=k.place;ctx.player.respawn(c[0],c[1]);ctx.police.clear?.();settle(c[0],c[1])}}
+    if(ko){ko.t-=dt;if(!ctx.net.on)dt*=.35;if(ko.t<=0){const k=ko;ko=null;const e=world.nearestEdge(...k.place);const c=k.place;ctx.player.respawn(c[0],c[1]);ctx.critters.swarm.respawned();ctx.police.clear?.();settle(c[0],c[1])}}
     const live=!ctx.paused&&!ctx.menuOpen;
     ctx.input.update(dt);ctx.padNav.update(dt);ctx.net.before(dt);
     if(ctx.home.inside){ctx.home.tick(now,forced);ctx.net.after(dt);ctx.audio.update(dt);return} // HOUSE
