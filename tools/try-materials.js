@@ -14,11 +14,14 @@ export default async ctx=>{const o=ctx.opt;ENV.quality=o.q??2;const t0=performan
   for(let f=0;f<6;f++)for(let i=0;i<6;i++){w.seed=Geo.room("work",r());w.m(L.glass,hex('#9fb4bc'),0,.2);const x=15+i*1.6,y=f*3.4;w.q([x+.02,y,wz],[x+1.58,y,wz],[x+1.58,y+3.36,wz],[x+.02,y+3.36,wz],[0,0,1]);w.m(L.panel,hex('#3a4044'));w.bbox(x,y,wz,.06,3.4,.1,.01)}
   w.m(L.membrane,hex('#8c8a86'));w.q([-13.5,10.2,wz],[13.5,10.2,wz],[13.5,10.2,wz-8],[-13.5,10.2,wz-8],[0,1,0],0,0,27,8);w.m(L.precast,hex('#b7ab98'));w.bbox(0,10.2,wz-.1,27.4,.35,.5,.03);
   sc.add(mesh(w.build(),M.arch));
+  {const k=new Geo();k.m(L.panel,hex('#3a3d40'));k.box(-19,0,wz-6,8,4,.2);k.box(-19,3.9,wz-3,8,.2,6);k.box(-23,0,wz-3,.2,4,6);k.box(-15,0,wz-3,.2,4,6);k.m(L.woodfloor,hex('#a87848'));k.box(-19,-.05,wz-3,8,.1,6);k.m(L.plain,hex('#e8e4da'));for(let i=0;i<5;i++)k.bbox(-21.5+i*1.3,.05,wz-4-(i%2),.6,1.1,.6,.03);k.m(L.brick_dark,hex('#7a3a30'));for(let i=0;i<4;i++)k.bbox(-22+i*2,.9,wz-5.7,1.2,1.4,.3,.02);sc.add(mesh(k.build(),M.arch));const q=new Geo();q.m(L.glass,[1,1,1]);for(let i=0;i<3;i++)q.pane([-23+i*2.67,.3,wz],[-23+(i+1)*2.67-.06,.3,wz],[-23+(i+1)*2.67-.06,3.6,wz],[-23+i*2.67,3.6,wz],[0,0,1]);const m=new THREE.Mesh(q.build(),M.glassClear);m.renderOrder=2;sc.add(m)}
   // ground swatches
   Object.keys(G).forEach((n,i)=>{if(n==='noise')return;const m=new THREE.MeshStandardNodeMaterial(),q=positionWorld.xz.div(GTILE[G[n]]);const t=galb(q,G[n]),k=gnrm(q,G[n]);m.colorNode=t.rgb;m.roughnessNode=k.b;m.aoNode=k.a;m.normalNode=normalMap(nEnc(k),vec2(1));const p=new THREE.PlaneGeometry(4,4);const e=p.attributes.uv;p.rotateX(-Math.PI/2);const h=new THREE.Mesh(p,m);h.position.set((i%6)*4.1-10,.02,60+((i/6)|0)*4.1);h.receiveShadow=true;h.frustumCulled=false;sc.add(h)});
   const V=[];const which=o.views||'all';const add=(k,v)=>{if(which==='all'||which.split(',').includes(k))V.push(v)};
   for(let k=0;k<4;k++)add('r'+k,{pos:[-1,2.2,-k*9+7.6],look:[-1,1.3,-k*9],fov:78});
+  for(let i=0;i<14;i++){const c=(i*2)%8,r=(i*2/8)|0,x=c*3.4-13.6+3.2;add('n'+i,{pos:[x,1.25,-r*9+1.75],look:[x,1.25,-r*9],fov:62})}
   add('w1',{pos:[-7,1.7,wz+5.5],look:[-5.5,3.4,wz],fov:62});add('w2',{pos:[-2,5.6,wz+3],look:[-4.5,5.0,wz],fov:50});add('w3',{pos:[-14,1.7,wz+16],look:[4,6,wz],fov:55});add('w4',{pos:[6,1.7,wz+3.2],look:[2,1.8,wz],fov:55});add('w5',{pos:[-20,8,wz+42],look:[4,5,wz],fov:40});add('w6',{pos:[-10.4,1.6,wz+1.1],look:[-10.7,1.0,wz],fov:50});add('w7',{pos:[12,2,wz+12],look:[18,9,wz],fov:55});
+  add('c1',{pos:[-20,1.7,wz+6],look:[-19,1.6,wz],fov:60});add('c2',{pos:[-26,1.7,wz+5],look:[-18,1.8,wz],fov:55});
   add('g1',{pos:[0,3.2,78],look:[0,0,66],fov:55});add('g2',{pos:[-9,1.5,63.6],look:[-7,0,60],fov:60});return V;
   function mesh(ge,ma){const m=new THREE.Mesh(ge,ma);m.castShadow=m.receiveShadow=true;return m}};
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
