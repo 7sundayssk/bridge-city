@@ -14,7 +14,7 @@ function bulb(q,d,v){const n=d-q.d,t=min(q.A?v-q.A:99,q.B?q.L-q.B-v:99),r=1.5;le
 export class RoadField{
   constructor(w){this.w=w;this.g=new Grid(32);this.seg=[];
     w.streets.forEach((s,k)=>{if(s.ys)return;let L=0;const par=s.oneway?(s.lanes%2?1.7:0):0;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;const n=this.seg.length;
-      this.seg.push({b:s.bulb?{...s.bulb,L:s.len}:null,ax:a[0],az:a[1],dx:(b[0]-a[0])/l,dz:(b[1]-a[1])/l,l,h:s.half,k,v:L,par});L+=l;const p=s.half+FAR;this.g.add(n,min(a[0],b[0])-p,max(a[0],b[0])+p,min(a[1],b[1])-p,max(a[1],b[1])+p)}});
+      this.seg.push({age:s.age??.5,park:Math.min(1,(max(1.6,s.half-(s.park??2.2))+par)/16),b:s.bulb?{...s.bulb,L:s.len}:null,ax:a[0],az:a[1],dx:(b[0]-a[0])/l,dz:(b[1]-a[1])/l,l,h:s.half,k,v:L,par});L+=l;const p=s.half+FAR;this.g.add(n,min(a[0],b[0])-p,max(a[0],b[0])+p,min(a[1],b[1])-p,max(a[1],b[1])+p)}});
     this.D=new Float64Array(64);this.S=new Array(64);this.V=new Float64Array(64);this.U=new Float64Array(64);this.X=new Float64Array(64);this.Z=new Float64Array(64);
     this.o={e:0,u:0,v:0,x:0,s:null};this.cg=new Map();this.cuts=[];this._cb=[]}
   list(x0,x1,z0,z1){return this.g.box(x0,x1,z0,z1).sort((a,b)=>a-b).map(i=>this.seg[i])}
@@ -55,16 +55,16 @@ const WO=[-1.45,-1.12,-.78,-.42,-.08,.22,.5],WY=[-.03,.42,.86,1,.82,.42,-.06];
 export function buildTile(F,size,ox,oz,winter){
   const w=F.w,d=w.d,B=w.bounds,c=size/N,cut=c<=4.01,M=N+3,A=M*M;const T=w.terrain.bind(w);
   const cx=i=>min(ox+i*c,B.maxX),cz=j=>min(oz+j*c,B.maxZ);
-  const E=new Float32Array(A),U=new Float32Array(A),V=new Float32Array(A),I=new Float32Array(A),Y=new Float32Array(A),D=new Float32Array(A);
+  const W=new Float32Array(A),PK=new Float32Array(A),E=new Float32Array(A),U=new Float32Array(A),V=new Float32Array(A),I=new Float32Array(A),Y=new Float32Array(A),D=new Float32Array(A);
   let any=false,cuts=[];
   if(cut){const all=F.list(ox-c-1,ox+size+c+1,oz-c-1,oz+size+c+1);
     if(all.length){const q=8;for(let bj=0;bj<M;bj+=q)for(let bi=0;bi<M;bi+=q){const i1=min(M,bi+q),j1=min(M,bj+q);const l=all.length>4?F.near(all,cx(bi-1),cx(i1-2),cz(bj-1),cz(j1-2)):all;
-        for(let j=bj;j<j1;j++)for(let i=bi;i<i1;i++){const k=j*M+i,o=F.at(l,cx(i-1),cz(j-1));let e=o.e;if(abs(e)<2e-3)e=e<0?-2e-3:2e-3;E[k]=e;U[k]=o.u;V[k]=o.v;I[k]=o.x;if(e>0)any=true}}}
+        for(let j=bj;j<j1;j++)for(let i=bi;i<i1;i++){const k=j*M+i,o=F.at(l,cx(i-1),cz(j-1));let e=o.e;if(abs(e)<2e-3)e=e<0?-2e-3:2e-3;E[k]=e;U[k]=o.u;V[k]=o.v;I[k]=o.x;if(o.s){W[k]=o.s.age;PK[k]=o.s.park}if(e>0)any=true}}}
     else E.fill(-FAR);
     if(any&&c<=2.01)cuts=F.cutsIn(ox-4,ox+size+4,oz-4,oz+size+4)}
   for(let j=0;j<M;j++)for(let i=0;i<M;i++){const k=j*M+i;Y[k]=T(cx(i-1),cz(j-1));if(cut){if(E[k]>0)D[k]=prof(E[k]);else if(cuts.length&&E[k]>-2.8)D[k]=F.drop(cuts,cx(i-1),cz(j-1))}}
   const P=[],Nn=[],R=[],X=[],Ix=[];const crest=d.crest,cs=d.cs,cb=ox<CB[1]&&ox+size>CB[0]&&oz<CB[3]&&oz+size>CB[2];
-  const push=(x,y,z,nx,ny,nz,e,u,v,it,kind,ct,co,cr)=>{P.push(x-ox,y,z-oz);const l=1/sqrt(nx*nx+ny*ny+nz*nz);Nn.push(nx*l,ny*l,nz*l);R.push(e,u,v,it);X.push(kind*28,128+cr*127,ct*255,co*255);return P.length/3-1};
+  const push=(x,y,z,nx,ny,nz,e,u,v,it,kind,ct,co,cr)=>{P.push(x-ox,y,z-oz);const l=1/sqrt(nx*nx+ny*ny+nz*nz);Nn.push(nx*l,ny*l,nz*l);R.push(e,u,v,it);X.push(kind*28,128+cr*127,ct*255,co*128);return P.length/3-1};
   // slope of the land, taken over 16 m so the survey grid never shows
   const gT=(x,z)=>{const h=max(4,c);return[(T(x+h,z)-T(x-h,z)+T(x+2*h,z)-T(x-2*h,z))/(6*h),(T(x,z+h)-T(x,z-h)+T(x,z+2*h)-T(x,z-2*h))/(6*h)]};
   const crestAt=(x,z)=>{if(!crest)return 0;const i=min(d.nx-1,max(0,Math.round((x-B.minX)/cs))),j=min(d.nz-1,max(0,Math.round((z-B.minZ)/cs)));return crest[j*d.nx+i]/127};
@@ -72,16 +72,16 @@ export function buildTile(F,size,ox,oz,winter){
   const vid=new Int32Array(A).fill(-1),SL=new Float32Array(A*2);
   for(let j=1;j<=N+1;j++)for(let i=1;i<=N+1;i++){const k=j*M+i,x=cx(i-1),z=cz(j-1),g=gT(x,z);SL[k*2]=g[0];SL[k*2+1]=g[1];let gx=g[0],gz=g[1];
     if(cut){if(E[k]>0){const t=E[k]>2.6?0:1-E[k]/2.6,q=G(k,E);gx+=.0915*t*q[0];gz+=.0915*t*q[1]}else if(D[k]>0){const q=G(k,D);gx-=max(-.12,min(.12,q[0]));gz-=max(-.12,min(.12,q[1]))}}
-    vid[k]=push(x,Y[k]-D[k],z,-gx,1,-gz,cut?E[k]:99,U[k],V[k],I[k],0,D[k]>0&&E[k]<0?D[k]/EDGE:0,cb&&inCore(x,z)?1:0,crestAt(x,z))}
+    vid[k]=push(x,Y[k]-D[k],z,-gx,1,-gz,cut?E[k]:99,U[k],V[k],I[k],0,D[k]>0&&E[k]<0?D[k]/EDGE:0,(cb&&inCore(x,z)?1:0)+W[k]*.98,cut&&E[k]>0?PK[k]:crestAt(x,z))}
   const iso=new Map(),near=c<=1.01,KS=near?5:c<=2.01?3:2,sel=KS===5?[0,1,2,3,4]:KS===3?[0,2,4]:[0,4];
   const isoAt=(a,b)=>{const key=a<b?a*A+b:b*A+a;let q=iso.get(key);if(q)return q;const f=E[a]/(E[a]-E[b]),L=(S,s=1,o=0)=>S[a*s+o]+(S[b*s+o]-S[a*s+o])*f;const ia=a%M-1,ja=floor(a/M)-1,ib=b%M-1,jb=floor(b/M)-1;
     const x=cx(ia)+(cx(ib)-cx(ia))*f,z=cz(ja)+(cz(jb)-cz(ja))*f,y=L(Y);const ga=G(a,E),gb=G(b,E);let gx=ga[0]+(gb[0]-ga[0])*f,gz=ga[1]+(gb[1]-ga[1])*f;const gl=hypot(gx,gz)||1;gx/=gl;gz/=gl;
-    const sx=L(SL,2,0),sz=L(SL,2,1),dr=cuts.length?F.drop(cuts,x,z):0,v=abs(V[a]-V[b])<c*3?L(V):V[a],it=L(I),cr=crestAt(x,z),co=cb&&inCore(x,z)?1:0;
-    const o=push(x,y-dr,z,-sx,1,-sz,0,0,v,it,0,dr/EDGE,co,cr),n=push(x,y-EDGE,z,-sx-.0915*gx,1,-sz-.0915*gz,0,abs(U[a]-U[b])<c*3?L(U):U[a],v,it,0,0,co,cr);
+    const sx=L(SL,2,0),sz=L(SL,2,1),dr=cuts.length?F.drop(cuts,x,z):0,v=abs(V[a]-V[b])<c*3?L(V):V[a],it=L(I),cr=crestAt(x,z),co=(cb&&inCore(x,z)?1:0)+W[a]*.98;
+    const o=push(x,y-dr,z,-sx,1,-sz,0,0,v,it,0,dr/EDGE,co,cr),n=push(x,y-EDGE,z,-sx-.0915*gx,1,-sz-.0915*gz,0,abs(U[a]-U[b])<c*3?L(U):U[a],v,it,0,0,co,PK[E[a]>0?a:b]);
     const s=P.length/3,kk=(EDGE-dr)/EDGE;for(const m of sel){const[na,nb]=PN[m];push(x+gx*PO[m],y-dr+PY[m]*kk,z+gz*PO[m],gx*na-sx*nb,nb,gz*na-sz*nb,-PO[m],PY[m]*kk+dr,v,it,1,dr/EDGE,co,cr)}
     q={o,n,s,x,z,gx,gz,y,dr,v,it,sx,sz,co,w:-1};iso.set(key,q);return q};
   const tri=(a,b,e)=>Ix.push(a,b,e);
-  const windrow=(q)=>{if(q.w>=0)return q.w;const n=noise2(q.x*.31+7,q.z*.31),n2=noise2(q.x*1.3,q.z*1.3+9),base=q.co?.10:.21;let h=base*(.35+1.25*n)*(.75+.5*n2)*(1-sm(.02,.09,q.dr))*(1-.75*q.it);q.h=h;q.w=P.length/3;
+  const windrow=(q)=>{if(q.w>=0)return q.w;const n=noise2(q.x*.31+7,q.z*.31),n2=noise2(q.x*1.3,q.z*1.3+9),base=q.co>=1?.10:.21;let h=base*(.35+1.25*n)*(.75+.5*n2)*(1-sm(.02,.09,q.dr))*(1-.75*q.it);q.h=h;q.w=P.length/3;
     for(let m=0;m<WO.length;m++){const wob=1+.5*(noise2(q.x*2.1+m*7.7,q.z*2.1)-.5),o=WO[m]*(.55+h*1.9)*(m&&m<6?wob:1),y=q.y-(o>0?prof(o):0)+WY[m]*h*(m&&m<6?.7+.6*noise2(q.x*3.3+m*3.1,q.z*3.3+m*5):1),sl=(WY[min(6,m+1)]-WY[max(0,m-1)])*h/((WO[min(6,m+1)]-WO[max(0,m-1)])*(.55+h*1.9));push(q.x+q.gx*o,y,q.z+q.gz*o,-sl*q.gx-q.sx,1,-sl*q.gz-q.sz,o,h,q.v,q.it,5,0,q.co,0)}return q.w};
   const strip=(a,b)=>{const fl=(b.z-a.z)*a.gx-(b.x-a.x)*a.gz>0;for(let k=0;k<KS-1;k++){const p=a.s+k,q=b.s+k;fl?(tri(p,q,q+1),tri(p,q+1,p+1)):(tri(p,q+1,q),tri(p,p+1,q+1))}
     if(winter&&c<=2.01){const p0=windrow(a),q0=windrow(b);if(a.h+b.h>.05)for(let k=0;k<WO.length-1;k++){const p=p0+k,q=q0+k;fl?(tri(p,q,q+1),tri(p,q+1,p+1)):(tri(p,q+1,q),tri(p,p+1,q+1))}}};
@@ -93,14 +93,17 @@ export function buildTile(F,size,ox,oz,winter){
   const deep=cut?.3+c*.1:c*.35,low=new Map(),dn=i=>{let q=low.get(i);if(q===undefined){q=P.length/3;for(let k=0;k<3;k++){P.push(P[i*3+k]-(k===1?deep:0));Nn.push(Nn[i*3+k])}for(let k=0;k<4;k++){R.push(R[i*4+k]);X.push(X[i*4+k])}low.set(i,q)}return q};
   const sk=(a,b)=>{const p=dn(a),q=dn(b);tri(a,b,q);tri(a,q,p)};const edge=(a,b)=>{if(cut&&any&&E[a]>0!==E[b]>0){const q=isoAt(a,b),ia=E[a]>0;sk(vid[a],ia?q.n:q.o);sk(ia?q.o:q.n,vid[b])}else sk(vid[a],vid[b])};
   for(let i=1;i<=N;i++){edge(M+i+1,M+i);edge((N+1)*M+i,(N+1)*M+i+1);edge(i*M+1,(i+1)*M+1);edge((i+1)*M+N+1,i*M+N+1)}
-  if(near&&any)details(F,{ox,oz,size,cuts,push,tri,T,winter});
+  if(near&&any)details(F,{ox,oz,size,cuts,push,tri,T,winter,P,Ix,X});
   return{P:new Float32Array(P),N:new Float32Array(Nn),R:new Float32Array(R),X:new Uint8Array(X),I:P.length/3>65535?new Uint32Array(Ix):new Uint16Array(Ix)}}
 // ---------------------------------------------------------------- iron and tactile plates, laid on the finished surface
-function details(F,t){const{ox,oz,size,cuts,push,tri,T,winter}=t,w=F.w,own=(x,z)=>x>=ox&&x<ox+size&&z>=oz&&z<oz+size;
-  const surf=(x,z)=>{const e=F.e(x,z);return T(x,z)-(e>=0?prof(e):F.drop(cuts,x,z))};
+function details(F,t){const{ox,oz,size,cuts,push,tri,T,winter,P,Ix,X}=t,w=F.w,own=(x,z)=>x>=ox&&x<ox+size&&z>=oz&&z<oz+size;
+  // height of the finished mesh at a point (triangles sorted into 2 m boxes once)
+  let bins=null;const q=ceil(size/2);const surf=(x,z)=>{x-=ox;z-=oz;if(!bins){bins=Array.from({length:q*q},()=>[]);for(let i=0;i<Ix.length;i+=3){const a=Ix[i],b=Ix[i+1],c=Ix[i+2];if(X[a*4]||X[b*4]||X[c*4])continue;const f=v=>max(0,min(q-1,floor(v/2)));const x0=f(min(P[a*3],P[b*3],P[c*3])),x1=f(max(P[a*3],P[b*3],P[c*3])),z0=f(min(P[a*3+2],P[b*3+2],P[c*3+2])),z1=f(max(P[a*3+2],P[b*3+2],P[c*3+2]));for(let j=z0;j<=z1;j++)for(let k=x0;k<=x1;k++)bins[j*q+k].push(a,b,c)}}
+    let y=-1e9;const l=bins[max(0,min(q-1,floor(z/2)))*q+max(0,min(q-1,floor(x/2)))];for(let i=0;i<l.length;i+=3){const a=l[i]*3,b=l[i+1]*3,c=l[i+2]*3,ax=P[a],az=P[a+2],bx=P[b]-ax,bz=P[b+2]-az,cx=P[c]-ax,cz=P[c+2]-az,D=bx*cz-bz*cx;if(abs(D)<1e-7)continue;const u=((x-ax)*cz-(z-az)*cx)/D,v=(bx*(z-az)-bz*(x-ax))/D;if(u<-.002||v<-.002||u+v>1.002)continue;y=max(y,P[a+1]+(P[b+1]-P[a+1])*u+(P[c+1]-P[a+1])*v)}
+    if(y>-1e8)return y;const e=F.e(x+ox,z+oz);return T(x+ox,z+oz)-(e>=0?prof(e):F.drop(cuts,x+ox,z+oz))};
   const plate=(x,z,ux,uz,hu,hv,nu,nv,kind,up,round)=>{const b=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=(i/nu*2-1)*hu,v=(j/nv*2-1)*hv,X=x+ux*u-uz*v,Z=z+uz*u+ux*v;const g=.05,sx=(surf(X+g,Z)-surf(X-g,Z))/(2*g),sz=(surf(X,Z+g)-surf(X,Z-g))/(2*g);b.push(push(X,surf(X,Z)+up,Z,-max(-.2,min(.2,sx)),1,-max(-.2,min(.2,sz)),u,v,0,0,kind,0,1,0))}
     for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=b[j*(nu+1)+i],c=b[j*(nu+1)+i+1],d=b[(j+1)*(nu+1)+i],e=b[(j+1)*(nu+1)+i+1];tri(a,e,c);tri(a,d,e)}};
-  if(!winter)for(const c of cuts)if(!c.kind&&own(c.x,c.z)&&inCore(c.x,c.z))plate(c.x+c.nx*.52,c.z+c.nz*.52,-c.nz,c.nx,.61,.305,4,3,2,.007);
+  if(!winter)for(const c of cuts)if(!c.kind&&own(c.x,c.z)&&inCore(c.x,c.z))plate(c.x+c.nx*.52,c.z+c.nz*.52,-c.nz,c.nx,.61,.305,8,5,2,.006);
   const S=new Set();for(const i of w.gS.box(ox,ox+size,oz,oz+size))S.add(w.streets[i]);
   for(const s of S){if(s.ys||s.cls>=8)continue;const h=hash(s.id),A=(s.tA||0)+2.5,B=(s.tB||0)+2.5;
     const at=(t,o,f)=>{let acc=0;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],k=hypot(b[0]-a[0],b[1]-a[1]);if(acc+k>=t){const q=(t-acc)/k,dx=(b[0]-a[0])/k,dz=(b[1]-a[1])/k;const x=a[0]+(b[0]-a[0])*q-dz*o,z=a[1]+(b[1]-a[1])*q+dx*o;if(own(x,z))f(x,z,dx,dz);return}acc+=k}};

@@ -1,10 +1,10 @@
 // What lies where: the GPU draws the map (walks, lanes, lots, grass, paint, tar seals) into a few distance-field textures around the player.
 // A texel holds "metres inside the edge", so an edge stays razor sharp at any distance. Bytes: 0.5 = on the edge, range +-R metres.
-//   F  atlas 2x2 of S1: sets A,B,C at 0.3 m a texel; last quarter: A,B,C at 0.125 m.   W  whole city at 5 m: sets A,B,D stacked.   P  paint: 5 cm and 15 cm side by side.
+//   F  atlas 2x2 of S1: sets A,B,C at 0.3 m a texel; last quarter: A,B,C,D at 0.125 m.   W  whole city at 5 m: sets A,B,D stacked.   P  paint: 5 cm and 15 cm side by side.
 //   A: road, lot asphalt, gravel lane, open concrete   B: park path, bare dirt, walks and driveways, building   C: unit pavers, rink/pool, mulch bed, rail ballast   D: park, woods, field, pitch
 //   P: white, yellow, slab joint sawtooth, tar seal
 import * as THREE from 'three/webgpu';
-import {attribute,vec2,vec4,float,uniform,varying,texture,clamp,min,max,abs,dot,length,step,mix,fract,select,sqrt} from 'three/tsl';
+import {attribute,vec2,vec4,float,uniform,varying,texture,clamp,min,max,abs,dot,length,step,mix,fract,floor,select,sqrt} from 'three/tsl';
 import {hash,mulberry,inRing} from '../core/data.js';
 import {CORE} from '../world/world.js';
 import {inCore} from './ground-geo.js';
@@ -36,7 +36,8 @@ export class Fields{
       const m=blend(new THREE.NodeMaterial());m.vertexNode=vec4(p.x.div(this.uH.x),p.y.div(this.uH.y).negate(),0,1);const vp=varying(p.sub(A.xy)),vu=varying(u),vl=varying(l),vb=varying(B);
       const t=dot(vp,vu),n=abs(vp.y.mul(vu.x).sub(vp.x.mul(vu.y))),c=clamp(t,0,vl),rnd=vb.x.sub(length(vec2(t.sub(c),n))),box=min(vb.x.sub(n),min(t,vl.sub(t)));
       const sd=select(vb.z.greaterThan(.5),box,rnd),v=clamp(sd.div(this.uR.mul(2)).add(.5),0,1);
-      const saw=fract(t.add(vb.w).div(1.5)).mul(.96).add(.02).mul(step(n,vb.x.add(.12)));m.fragmentNode=mask(vb.y).mul(select(vb.z.greaterThan(1.5),saw,v));return m};
+      const at=t.add(vb.w).div(1.5),inS=step(n,vb.x.add(.12)).mul(step(-.02,t)).mul(step(t,vl.add(.02))),saw=fract(at).mul(.96).add(.02).mul(inS),slab=fract(floor(at).mul(.6180339)).mul(.40).add(.03).mul(inS); // walks: place along the slab, and a tone for each slab in the white channel
+      m.fragmentNode=select(vb.z.greaterThan(1.5),vec4(slab,0,saw,0),mask(vb.y).mul(v));return m};
     const quad=(attr)=>{const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([0,-1,0,1,-1,0,1,1,0,0,1,0],3));g.setIndex([0,1,2,0,2,3]);return g};
     const sm=stroke();this.mk=()=>{const g=quad(),m=new THREE.Mesh(g,sm);m.frustumCulled=false;m.userData.cap=0;return m};
     this.ms=this.mk();this.me=this.mk();
@@ -80,16 +81,16 @@ export class Fields{
   city(){const b=this.w.bounds,W=this.cw,H=this.ch,hx=(b.maxX-b.minX)/2,hz=(b.maxZ-b.minZ)/2,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;if(W>this.E.width){this.E.setSize(W,this.E.height);this.I.setSize(W,this.I.height)}['A','B','D'].forEach((k,i)=>this.set(k,this.W,0,H*i,W,H,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/W))}
   update(x,z,force){const S1=this.S1,S0=this.S0,snap=(v,t)=>Math.round(v/(t*8))*t*8;let n=0;const go=(c,tex,S,slack,f)=>{const h=tex*S/2;if(!force&&Math.max(Math.abs(x-c.value.x),Math.abs(z-c.value.y))<slack||n&&!force)return;n++;const cx=snap(x,tex),cz=snap(z,tex);c.value.set(cx,cz);f(cx,cz,h)};
     go(this.p0,this.sp0,this.SP,9,(a,b,h)=>this.paint(0,a,b,h,this.sp0));
-    go(this.c0,this.t0,S0,14,(a,b,h)=>['A','B','C'].forEach((k,i)=>this.set(k,this.F,S1+(i&1)*S0,S1+(i>>1)*S0,S0,S0,a,b,h,h,RNG.near,this.t0)));
+    go(this.c0,this.t0,S0,14,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.F,S1+(i&1)*S0,S1+(i>>1)*S0,S0,S0,a,b,h,h,RNG.near,this.t0)));
     go(this.p1,this.sp1,this.SP,34,(a,b,h)=>this.paint(1,a,b,h,this.sp1));
     go(this.c1,this.t1,S1,60,(a,b,h)=>['A','B','C'].forEach((k,i)=>this.set(k,this.F,(i&1)*S1,(i>>1)*S1,S1,S1,a,b,h,h,RNG.mid,this.t1)));return n}
   paint(lv,cx,cz,h,res){const L=this.L;L.reset();const R=RNG.paint;this.uH.value.set(h,h);this.uR.value=R;const wd=v=>Math.max(v/2,res*.62),P=(ax,az,bx,bz,hw,ch,t=1,k=0)=>L.add(ax-cx,az-cz,bx-cx,bz-cz,hw,ch,t,k);const w=this.w,d=w.d,nd=w.graph.nodes;const B=[cx-h-1,cx+h+1,cz-h-1,cz+h+1];const hit=(a,b,c,e)=>!(Math.max(a,c)<B[0]||Math.min(a,c)>B[1]||Math.max(b,e)<B[2]||Math.min(b,e)>B[3]);
     const ln=(s,o,a,b,wdt,ch,dash)=>along(s.pts,o,a,b,dash,(x0,z0,x1,z1)=>{if(hit(x0,z0,x1,z1))P(x0,z0,x1,z1,wd(wdt),ch)});
     for(const i of w.gS.box(...B)){const s=w.streets[i];if(s.ys)continue;const T=s.tA?s.tA+3.4:0,U=s.tB?s.tB+3.4:0,ang=s.angle;
       if(s.cls>=4||ang){
-        if(!s.oneway){if(ang||s.cls<5)ln(s,0,T,U,.11,1,s.core?null:[3,4.5]);else{ln(s,-.12,T,U,.1,1);ln(s,.12,T,U,.1,1)}
+        if(!s.oneway){if(ang);else if(s.cls<5)ln(s,0,T,U,.11,1,s.core?null:[3,4.5]);else{ln(s,-.12,T,U,.1,1);ln(s,.12,T,U,.1,1)}
           if(!ang){const lf=Math.max(1,s.lanes>>1);for(let k=1;k<lf;k++){ln(s,k*3.4,T,U,.11,0,[3,6]);ln(s,-k*3.4,T,U,.11,0,[3,6])}}}
-        else{for(let k=1;k<s.lanes;k++)ln(s,(k-s.lanes/2)*3.5,T,U,.11,0,[3,6]);if(s.cls>=8){ln(s,s.half-.7,0,0,.12,0);ln(s,-s.half+.7,0,0,.12,1)}else if(s.tw){const m=s.tw/2;ln(s,m<s.half-.7?-m+.15:-s.half+.45,T,U,.11,1)}}}
+        else{for(let k=1;k<s.lanes;k++)ln(s,(k-s.lanes/2)*3.5,T,U,.11,0,[3,6]);if(s.cls>=8){ln(s,s.half-.7,0,0,.12,0);ln(s,-s.half+.7,0,0,.12,1)}else if(s.tw){const m=s.tw/2;ln(s,m<s.half-.7?-m+(ang?.62:.15):-s.half+.45,T,U,.12,1)}}}
       // stalls: nose-in at 60 degrees on the shopping streets, ticks for the parallel ones
       if(s.core&&s.half>5.2&&s.cls<8)for(const sg of[-1,1]){if(sg<0&&s.oneway&&s.tw)continue;const a=Math.max(T+3.4,s.bulb?.A?s.bulb.A+.6:0),b=Math.max(U+3.4,s.bulb?.B?s.bulb.B+.6:0);
         if(ang){const c=Math.cos(ANGLE.deg*Math.PI/180),q=Math.sin(ANGLE.deg*Math.PI/180),D=ANGLE.depth;for(let t=a;t<s.len-b;t+=ANGLE.pitch/q){const g=at(s.pts,t);if(!g)break;const[x,z,dx,dz]=g,nx=-dz*sg,nz=dx*sg,f=sg>0?-1:1;const x0=x+nx*(s.half-.5),z0=z+nz*(s.half-.5),x1=x0-nx*D+dx*f*D*c/q,z1=z0-nz*D+dz*f*D*c/q;if(hit(x0,z0,x1,z1))P(x0,z0,x1,z1,wd(.1),0)}}
@@ -100,9 +101,9 @@ export class Fields{
       const lim=s.half-.12;let t=(s.tA||0)*.4+2+hash(s.id*3.3)*8;const wob=(k,q)=>hash(s.id*7+k*13+q*1.7)-.5;
       for(let k=0;t<s.len-1&&k<200;k++){const h0=hash(s.id*17+k*31),g=at(s.pts,t);if(g&&Math.max(Math.abs(g[0]-cx),Math.abs(g[1]-cz))<h+s.half+2){const l0=h0<.6?-lim:-lim*h0*.5,l1=h0>.25?lim:lim*(.2+h0),n=Math.ceil((l1-l0)/.7);let e=0,px,pz;for(let q=0;q<=n;q++){const u=l0+(l1-l0)*q/n;e+=wob(k,q)*.42;const x=g[0]+g[2]*e-g[3]*u,z=g[1]+g[3]*e+g[2]*u;if(q)P(px,pz,x,z,Math.max(.018+h0*.03,res*.45),3,0);px=x;pz=z}}t+=5+hash(s.id*5+k)*15}
       if(hash(s.id*11)>.35){const o0=(hash(s.id*13)<.5?-1:1)*(s.half*.5+(hash(s.id*19)-.5));let e=0,px,pz,q=0;for(let v=(s.tA||0)*.5;v<s.len-(s.tB||0)*.5;v+=1.1,q++){e=e*.94+wob(977,q)*.2;const g=at(s.pts,v);if(!g)break;const x=g[0]-g[3]*(o0+e),z=g[1]+g[2]*(o0+e);if(q&&hash(s.id+(v/14|0)*7)>.3&&hit(px,pz,x,z))P(px,pz,x,z,Math.max(.022,res*.45),3,0);px=x;pz=z}}}
-    for(const i of w.gC.box(...B)){const c=d.cross[i],p=c.pts;if(p.length<2)continue;if(c.zebra){along(p,0,.2,.2,[.5,1.12],(a,b,e,f)=>{const mx=(a+e)/2,mz=(b+f)/2,l=hyp(e-a,f-b)||1,nx=-(f-b)/l*1.35,nz=(e-a)/l*1.35;P(mx-nx,mz-nz,mx+nx,mz+nz,l/2,0)})}else if(inCore(p[0][0],p[0][1]))for(const o of[-1.4,1.4])along(p,o,.25,.25,null,(a,b,e,f)=>P(a,b,e,f,wd(.16),0))}
+    for(const i of w.gC.box(...B)){const c=d.cross[i],p=c.pts;if(p.length<2)continue;const core=inCore(p[0][0],p[0][1]);if(c.zebra&&!core){along(p,0,.2,.2,[.5,1.12],(a,b,e,f)=>{const mx=(a+e)/2,mz=(b+f)/2,l=hyp(e-a,f-b)||1,nx=-(f-b)/l*1.35,nz=(e-a)/l*1.35;P(mx-nx,mz-nz,mx+nx,mz+nz,l/2,0)})}else if(core)for(const o of[-1.55,1.55])along(p,o,.25,.25,null,(a,b,e,f)=>P(a,b,e,f,wd(.3),0))}
     for(const i of w.gV.box(...B)){const s=d.svc[i];if(s.alley||s.half!==2.9)continue;for(const o of[-1,1])for(let t=4,L=slen(s);t<L-4;t+=2.76){const g=at(s.pts,t);if(!g)break;const nx=-g[3]*o,nz=g[2]*o;P(g[0]+nx*3,g[1]+nz*3,g[0]+nx*8,g[1]+nz*8,wd(.1),0)}}
-    if(!lv)for(const i of w.gP.box(...B)){const s=d.paths[i];if(s.k)continue;let v=0;for(let j=1;j<s.pts.length;j++){const a=s.pts[j-1],b=s.pts[j],l=hyp(b[0]-a[0],b[1]-a[1]);if(l>.02&&hit(a[0],a[1],b[0],b[1])&&!inCore((a[0]+b[0])/2,(a[1]+b[1])/2))P(a[0],a[1],b[0],b[1],s.half,2,2,v%1.5);v+=l}}
+    if(!lv)for(const i of w.gP.box(...B)){const s=d.paths[i];if(s.k)continue;let v=0;for(let j=1;j<s.pts.length;j++){const a=s.pts[j-1],b=s.pts[j],l=hyp(b[0]-a[0],b[1]-a[1]);if(l>.02&&hit(a[0],a[1],b[0],b[1])&&!inCore((a[0]+b[0])/2,(a[1]+b[1])/2))P(a[0],a[1],b[0],b[1],s.half,2,2,v+1.5*(i*37%701));v+=l}}
     this.load(this.mp,L);this.draw(this.sP,this.P,lv*this.SP,0,this.SP,this.SP,false)}
   dispose(){for(const t of[this.F,this.W,this.P,this.E,this.I])t.dispose();for(const m of[this.ms,this.me,this.mf,this.mp,this.mr,this.mb]){m.geometry.dispose();m.material.dispose()}}
 }

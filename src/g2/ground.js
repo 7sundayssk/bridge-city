@@ -1,7 +1,7 @@
 // The ground of Bridge City. new Ground(world,{season,quality,q,renderer}) -> .group .update(x,z,burst) .wet(hour,night) .offsetAt(x,z) .dispose()
 // Squares of terrain in a quadtree (half-metre cells underfoot, 32 m on the horizon), cut along the curbs by ground-geo.js, painted by ground-mat.js from the maps ground-bake.js draws.
 import * as THREE from 'three/webgpu';
-import {inRing,ringBox,Grid} from '../core/data.js';
+import {inRing,ringBox,Grid,hash} from '../core/data.js';
 import {CORE} from '../world/world.js';
 import {U} from './env.js';
 import {RoadField,buildTile} from './ground-geo.js';
@@ -19,8 +19,9 @@ export class Ground{
   // which streets are where, how wide the crossing is at each end, which ones have corner bulbs and nose-in stalls (scatter and signals read these too)
   index(){const w=this.w,d=w.d,deg=w.graph.nodes.map(()=>[]);w.streets.forEach(s=>{deg[s.a].push(s);deg[s.b].push(s)});this.deg=deg;const tr=(n,s)=>deg[n].length<3?0:Math.max(...deg[n].filter(o=>o!==s).map(o=>o.half))+1.2;
     w.streets.forEach(s=>{s.tA=tr(s.a,s);s.tB=tr(s.b,s);s.box=ringBox(s.pts);const p=s.pts,q=p[p.length-1];s.core=inRing(p[0][0],p[0][1],CORE)&&inRing(q[0],q[1],CORE);
-      s.angle=!!(s.core&&!s.ys&&!(s.oneway&&s.tw)&&s.half>=8.2&&/^(2nd Avenue|21st Street)/.test(s.name||''));s.bulb=null;
-      if(s.core&&!s.ys&&!s.oneway&&/^(2nd Avenue|3rd Avenue|21st Street)/.test(s.name||'')){const k=s.angle?2.5:Math.min(2,s.half-s.lanes*1.7-.35),A=s.tA?s.tA+7:0,B=s.tB?s.tB+7:0;if(k>.9&&s.len>A+B+14&&(A||B))s.bulb={A,B,d:k}}});
+      const twin=s.oneway&&s.tw,nm=s.name||'';s.angle=!!(s.core&&!s.ys&&/^(2nd Avenue|21st Street)/.test(nm)&&(twin?s.lanes<2&&s.half>=7:!s.oneway&&s.half>=8.2));s.bulb=null;
+      s.age=hash(s.id*1.7+3);s.park=s.angle?5.3:s.cls>=8||s.ys?0:s.half-s.lanes*(twin?1.7:1.6)>1.6?Math.min(2.4,s.half-s.lanes*1.7):s.half>4.4&&s.cls<5?2.1:.5;
+      if(s.angle){const A=s.tA?s.tA+8.5:0,B=s.tB?s.tB+8.5:0;if(s.len>A+B+14&&(A||B))s.bulb={A,B,d:4.1}}});
     const mk=(l,p)=>{const g=new Grid(64);l.forEach((s,i)=>{const b=s.box||(s.box=ringBox(s.pts||s.ring));g.add(i,b[0]-p,b[1]+p,b[2]-p,b[3]+p)});return g};
     w.gS=mk(w.streets,14);w.gV=mk(d.svc,8);w.gP=mk(d.paths,4);w.gC=mk(d.cross,4);w.gL=mk(d.land,2);w.gB=mk(d.bld,2);w.gRl=d.rails.map(p=>({pts:p}));w.gR=mk(w.gRl,5)}
   node(x,z,s){return{x,z,s,mesh:null,kids:null,split:false,used:0}}
