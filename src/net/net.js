@@ -156,7 +156,7 @@ export class Net {
     const {ctx}=this,p=ctx.player,v=p.vehicle,riding=v?.remote,g=v&&!riding?v.pos:p.pos
     if(v&&!riding&&v!==this.car) {this.car=v;this.carNumber++}
     if(this.car&&this.car!==v&&this.car!==ctx.truck&&!ctx.traffic.bodies.includes(this.car)) {this.car=ctx.truck;this.carNumber++}
-    const mode=riding?'sit':v?v.spec?.ride?'ride':'drive':p.health<=0?'ragdoll':p.transition?'foot':p.state.mode,c=this.car,r=x=>Math.round(x*100)/100
+    const mode=riding?'sit':v?v.spec?.ride?'ride':'drive':p.health<=0?'ragdoll':p.transition||p.state.mode==='ride'?'foot':p.state.mode,c=this.car,r=x=>Math.round(x*100)/100
     const m=c?.mesh
     return [r(g.x),r(g.y),r(g.z),r(p.heading),Math.max(0,MODES.indexOf(mode)),r(v?0:p.speed),p.grounded?1:0,Math.round(p.health),
       c?[c.kind,colour(c.color),r(m.position.x),r(m.position.y),r(m.position.z),r(c.heading),r(m.rotation.x),r(m.rotation.z),r(c.steer||0),r(c.speed),c._braking?1:0,Math.round((100-Math.max(0,c.health))*.09),this.carNumber]:0,
