@@ -4,7 +4,7 @@
 "second-s":{"cam":"-213,436,-187,346,1.7,4,60","ref":"secondave_s-royal-bank-243-closeup","what":"2nd Ave S looking north from mid block"},
 "second-20th":{"cam":"-219,474,-196,398,1.7,5,58","ref":"secondave_s-cibc-corner","what":"2nd Ave S from 20th St looking north"},
 "second-21st":{"cam":"-160,300,-188,342,1.7,5,62","ref":"secondave_s-congress-petvalu","what":"2nd Ave and 21st St corner"},
-"clubhouse":{"cam":"-44,333,-78,357,1.8,7,72","ref":"third_21st-avenue-building-corner-clubhouse","what":"Clubhouse corner, Avenue Building, 3rd Ave and 21st St"},
+"clubhouse":{"cam":"-72,336,-42,364,1.8,7,72","ref":"third_21st-avenue-building-corner-clubhouse","what":"Clubhouse corner, Avenue Building, 3rd Ave and 21st St"},
 "third-21st":{"cam":"-84,333,-40,362,1.8,6,66","ref":"third_21st-intersection-from-nw","what":"3rd and 21st intersection from the north-west"},
 "twentyfirst":{"cam":"-30,356,171,414,1.8,16,45","ref":"spadina_s-bess-front-elevation-from-21st","what":"21st St looking east to the Bessborough"},
 "bess":{"cam":"150,452,190,405,1.8,20,70","ref":"spadina_s-bess-SW-corner-from-S","what":"Bessborough from Spadina"},
@@ -15,6 +15,6 @@
 "citypark-7th":{"cam":"674,-1130,690,-1170,1.7,4,66","ref":"citypark_e-6th-714-716-E-summer-porches","what":"City Park character houses"},
 "second-n":{"cam":"-68,-20,-35,-160,1.7,5,60","ref":"","what":"2nd Ave N from 23rd"},
 "midtown":{"cam":"-205,295,-300,270,1.8,9,62","ref":"","what":"21st St looking west to Midtown"},
-"river":{"cam":"420,700,250,480,2,14,50","ref":"spadina_s-bess-river-elevation-garden","what":"Bessborough and downtown from the river side"},
+"river":{"cam":"300,470,190,405,1.8,14,62","ref":"spadina_s-bess-river-elevation-garden","what":"Bessborough and downtown from the river side"},
 "skyline":{"cam":"640,900,100,380,60,20,45","ref":"spadina_s-sat-overview-20th-22nd","what":"Downtown from above the river"}
 }
