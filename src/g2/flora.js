@@ -140,7 +140,7 @@ export function buildFlora({trees=[],shrubs=[],beds=[],world=null,season=ENV.sea
   const mid=instanced('trees street',Math.max(...lib.set.map(t=>t.mq)),q?900:320,lib.mid,q>0);let far=null;group.add(...nears,mid);
   // which maps the street trees go into: [near maps' trees, + trees in the picture, all]
   const shades=[mid,...nears].map(m=>new Batch([m],1));let c0n=0,c1n=0,seeN=0;const farB=[],cells=[];F.far.value=[2200,3600,4200][q];shades[0].main=()=>seeN;shades[0].shade=c=>!MAPS.C?shades[0].n:c.R<30?c0n:c.R<100?c1n:shades[0].n;for(const b of shades.slice(1)){b.main=()=>b.n;b.shade=()=>0}
-  const budget=[110e3,380e3,620e3][q],midBudget=[60e3,170e3,250e3][q];
+  const budget=[90e3,290e3,620e3][q],midBudget=[50e3,130e3,250e3][q];
   let n=0,slot,where,A,B,C,Ty,Dead,LK,items=[],bedGroup=null;
   const api={group,kinds:KINDS,stats:{},lib,F};
   // one record per plant; shared by all distances

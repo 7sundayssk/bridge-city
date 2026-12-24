@@ -17,7 +17,7 @@ export {facadeUniforms} from './compat.js';
 const PITCHED=new Set(['gable','hip','chateau','gambrel','shed','mansard']);
 const NOSIGN=new Set(['school','university','college','hospital','place_of_worship','library','office','hotel','apartment','viewpoint','information','social_facility','social_centre','community_centre','police','fire_station','courthouse','townhall','monument','camp_site','kindergarten','childcare','parking_space','shelter','grave_yard','recycling','prison','fountain','zoo','yes','building']);
 const HOME={house:1,garage:1,apartment:1};
-export const RANGE=[[45,230,2000],[100,500,5200],[125,650,7600]]; // lod0, lod1, far city, by quality
+export const RANGE=[[45,230,2000],[80,460,5200],[125,650,7600]]; // lod0, lod1, far city, by quality
 export class Buildings{
   constructor(world,opt,heroIds){
     this.w=world;const q=this.q=typeof opt.quality==='number'?opt.quality:opt.quality==='low'?0:opt.quality==='high'?2:1;[this.R0,this.R1,this.R2]=RANGE[q];this.M=materials();this.group=new THREE.Group();this.group.name='buildings';this.chunks=new Map();this.todo=true;this.at=[1e9,1e9];this.night=0;this.job=null;this.errs=new Map();this.ms=[0,0];this.count=[0,0];heroIds=heroIds||new Set();
