@@ -77,3 +77,47 @@ def _dt(d):
         v['wall']={'mat':'brick','col':G};v['roof']['corniceCol']='#8a4030'
         v['faces']=[{'dir':'E','street':'4th Avenue North','parts':[red,grey],'signs':[],'awnings':[],'extras':[]}]
 spec('dt_gaps',_dt)
+# landmarks the map draws as one low box: real heights as parts ("steps", see arch/commercial.js)
+import math as _ma
+_flat={'type':'flat','mat':'gravel','parapet':.3,'cornice':'metalcap','units':[]}
+def _face(dr,mat,col,rows,ground=.4,signs=()):return{'dir':dr,'ground':{'h':ground,'low':True,'mat':mat,'col':col,'bays':[{'type':'blank','w':10}]},'upper':rows,'signs':list(signs),'awnings':[],'extras':[]}
+def _row(n,h,mat,col,win=None):return{'storeys':n,'h':h,'mat':mat,'col':col,'win':win or{'type':'none','n':0}}
+def _mill(d):
+    v=d.get('w1489299121')
+    if v:
+        O,R,N=(18.8,-1466.7),(-.519,.854),(-.854,-.519)
+        at=lambda s,q:[round(O[0]+R[0]*s-N[0]*q,2),round(O[1]+R[1]*s-N[1]*q,2)]
+        box=lambda a,b,c,e:[at(a,c),at(b,c),at(b,e),at(a,e)]
+        W='#d6d8d6';G='#1f6b4f';F='#3a4448';sq=lambda n:{'type':'fixed','n':n,'w':1.1,'h':1.1,'sill':1.2,'frame':F,'lintel':'none','sillMat':'none'}
+        blk=[_face(k,'concrete',W,[_row(6,4.2,'concrete',W,sq(5) if k in('SE','NE') else None),_row(1,4.2,'panel',G,sq(8)),_row(1,4.6,'concrete',W)]) for k in('NE','SE','SW','NW')]
+        T='#a99c86';tw=lambda k,sg=():_face(k,'concrete',T,[_row(18,3.2,'concrete',T,{'type':'fixed','n':2,'w':.6,'h':.7,'sill':1.3,'frame':F,'lintel':'none','sillMat':'none'} if k in('SW','NE') else None)],.8,sg)
+        L=lambda t,y,w:{'text':t,'x':.5,'w':w,'y':y,'h':3,'style':'channel','font':'bold','col':'#a5302a','lit':False}
+        # joined round silos: a scalloped outline, 6 m a silo
+        n=23;up=[];dn=[];mid=lambda q:32-8*(q-115)/138
+        for i in range(n):
+            for j in range(4):
+                a=_ma.pi*j/4;q=115+6*i+3-3*_ma.cos(a);h=8+1.7*_ma.sin(a);up.append(at(q,mid(q)-h));q2=253-6*i-3+3*_ma.cos(a);dn.append(at(q2,mid(q2)+h))
+        silo=up+[at(253,mid(253)-8)]+dn+[at(115,mid(115)+8)]
+        C='#d8d3c4'
+        v['steps']=[{'h':9},
+          {'ring':box(20,50,15.6,46.4),'h':34.6,'wall':{'mat':'concrete','col':W},'faces':blk,'roof':{**_flat,'units':['penthouse','hvac','hvac','vent']}},
+          {'ring':box(56.4,84,20,47.4),'h':14.5,'wall':{'mat':'ribbed','col':'#c3c7c8'},'faces':[],'roof':{**_flat,'units':['hvac','vent']}},
+          {'ring':box(84,106.4,16,50),'h':21,'wall':{'mat':'ribbed','col':'#c9cccb'},'faces':[],'roof':{**_flat,'units':['hvac','hvac','vent']}},
+          {'ring':box(102.5,114,34,45.5),'h':59.5,'wall':{'mat':'concrete','col':T},'faces':[tw('SW',[L('ROBIN',64.6,9.6),L('HOOD',61.2,8.6)]),tw('NE'),tw('NW'),tw('SE')],'roof':dict(_flat)},
+          {'ring':silo,'h':35,'wall':{'mat':'concrete','col':C},'faces':[],'roof':dict(_flat)},
+          {'ring':[at(115,30),at(253,22),at(253,26),at(115,34)],'y':34.9,'h':37.6,'wall':{'mat':'ribbed','col':'#b9a88a'},'faces':[],'roof':dict(_flat)}]
+        v.pop('parts',None)
+    v=d.get('w1489299122')
+    if v:
+        c=(-104,-1412);u=(-.519,.854);q=(.854,.519);P=lambda a,b:[round(c[0]+u[0]*a+q[0]*b,2),round(c[1]+u[1]*a+q[1]*b,2)];W='#d9dadb'
+        v['steps']=[{'h':8.6},{'ring':[P(-12,-12),P(12,-12),P(12,12),P(-12,12)],'h':43,'wall':{'mat':'concrete','col':W},'faces':[_face(k,'concrete',W,[_row(9,4.4,'concrete',W,{'type':'fixed','n':4,'w':1.1,'h':1.2,'sill':1.3,'frame':'#3a4448','lintel':'none','sillMat':'none'})],2.8) for k in('NE','SE','SW','NW')],'roof':{**_flat,'units':['penthouse','hvac','vent']}}]
+        v.pop('parts',None)
+spec('citypark_w2',_mill)
+def _terrace(d):
+    v=d.get('r6359965')
+    if not v:return
+    B='#c9baa0';K='#3a2e27';sm={'type':'fixed','n':1,'w':1.2,'h':1.3,'sill':1,'frame':'#2b2724','lintel':'none','sillMat':'none'}
+    side={'w':6.5,'ground':{'h':.4,'low':True,'mat':'concrete','col':B,'bays':[{'type':'blank','w':6}]},'upper':[_row(16,2.92,'concrete',B,sm)],'signs':[],'awnings':[],'extras':[]}
+    mid={'w':12,'ground':{'h':.4,'low':True,'mat':'glass','col':K,'bays':[{'type':'blank','w':12}]},'upper':[_row(16,2.92,'glass',K,{'type':'curtain','n':8,'w':1.5,'h':2.7,'sill':0,'frame':'#2e2520','tint':'#4a3b32'})],'signs':[],'awnings':[],'extras':[]}
+    v['steps']=[{'h':13.6},{'wi':0,'s':[4,29],'d':[7,32],'y':13.5,'h':61,'wall':{'mat':'concrete','col':B},'faces':[{'dir':k,'parts':[side,mid,side],'signs':[],'awnings':[],'extras':[]} for k in 'NESW'],'roof':{**_flat,'parapet':.9,'corniceCol':'#a99a80','units':['penthouse','hvac','vent']}}]
+spec('dt_gaps',_terrace)
