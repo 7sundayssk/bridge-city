@@ -50,3 +50,5 @@ rep('src/g2/fx.js',"  // ---------- what floats in summer:","""  // snow off a w
     for(let i=0;i<5;i++){const a=R()*6.283,q=r(.2,1.1),b=R();this._chunk(x,y+.03,z,vx*r(.4,1.2)+mc(a)*q,r(.4,1.7),vz*r(.4,1.2)+ms(a)*q,r(.5,1.2),c,1,.005+.014*b*b*b,.4,9.8,0,.8)}}
   // ---------- what floats in summer:""",'thin snow spray off the wheels')
 rep('src/g2/mx/gfx/fx.js',"let al=smoothstep(er,er.add(.42),dn).mul(smoothstep(1,.45,length(q)));","const thk=smoothstep(.31,.42,vC.w);let al=smoothstep(er,er.add(mix(1.5,.42,thk)),dn).mul(smoothstep(1,mix(0,.45,thk),length(q)));",'thin puffs have no hard edge')
+_p=os.path.join(T,'src/g2/arch/commercial.js');_s=open(_p).read()
+if 'spec,b,y0}=E;' in _s and 'const E={g,F,spec,' in _s:open(_p,'w').write(_s.replace('const E={g,F,spec,','const E={g,F,b,spec,',1));print('ok roof knows its building')
