@@ -7,7 +7,9 @@ const FR=4,FAR=7.5,{min,max,abs,sqrt,hypot,floor,ceil}=Math;
 const sm=(a,b,v)=>{v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)};
 export const prof=e=>{const t=e<0?1:e>2.6?0:1-e/2.6;return .014+.119*t*t}; // how far the road lies under the terrain, e = metres in from the curb
 const EDGE=prof(0),CB=ringBox(CORE);
-export const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]&&inRing(x,z,CORE);
+// 24th and Spadina: Knox, St John's, McNaughton Place and the Riverfront stand on lawn behind a grass boulevard, not on downtown paving
+const LEAFY=[[446,-225],[760,-200],[660,50],[575,125],[505,115],[440,60],[446,-20]];
+export const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]&&inRing(x,z,CORE)&&!(x>440&&z<125&&inRing(x,z,LEAFY));
 export const MID=6.2; // half length of a mid-block bulb
 // corners that step out into the parking strip: the road is narrow near the crossing, wide between. d = metres inside the full width, v = metres along
 function bulb(q,d,v){const n=d-q.d,r=1.5;let t=min(q.A?v-q.A:99,q.B?q.L-q.B-v:99);if(q.M)for(const m of q.M)t=min(t,abs(v-m)-MID);let w=min(d,t);if(d<r&&t<r)w=max(r,w)-hypot(r-d,r-t);const R=2.4,A=R+n,B=R+w;let e=max(n,w);if(A>0&&B>0){const f=sqrt(A*A+B*B)-max(R,min(-n,-w));if(f>e)e=f}return e}
