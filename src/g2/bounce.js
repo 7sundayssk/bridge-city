@@ -9,7 +9,7 @@ const N=48,S=5,NL=8,H=4,M=96,G=N*S/M,SPAN=N*S,{PI}=Math,quad=new THREE.QuadMesh(
 class BounceNode extends THREE.AnalyticLightNode{
   static get type(){return'BounceNode'}
   setup(b){const V=this.light.vol,I=b.context.irradiance;if(!I)return;const n=normalWorld,up=n.y.mul(.5).add(.5),ground=up.oneMinus().mul(V.flat); // open country: half of what a wall sees is lit ground
-    if(!V.on){I.addAssign(this.colorNode.mul(ground));return}
+    if(!V.on||'trans'in b.material){I.addAssign(this.colorNode.mul(ground));return} // leaves and grass cover each other many times over: they take the plain number
     const p=positionWorld.add(n.mul(1.6)).toVar(),q=abs(p.xz.sub(V.org)).toVar(),far=smoothstep(SPAN*.40,SPAN*.48,max(q.x,q.y)).max(V.ok.oneMinus()).toVar(),E=ground.toVar(),sky=float(.86).toVar();
     If(far.lessThan(.999),()=>{const w=p.y.sub(V.base).div(H).clamp(.5,NL-.5).div(NL*2),uv=p.xz.div(SPAN),A=texture3D(V.rt.texture,vec3(uv,w)).level(0).toVar(),B=texture3D(V.rt.texture,vec3(uv,w.add(.5))).level(0).toVar();
       E.assign(mix(max(A.x.mul(.25).add(dot(A.yzw,n).mul(.5)),0),E,far));sky.assign(mix(clamp01(max(B.x.mul(.25).add(dot(B.yzw,n).mul(.5)),0).add(.16).div(up.mul(PI).add(.16))),sky,far))});
@@ -28,7 +28,7 @@ export class Bounce{
   relief(cx,cz){const w=this.world,b=w.d.bld,x0=Math.floor(cx/G)-M/2,z0=Math.floor(cz/G)-M/2,{d,tag}=this;let n=0;
     for(let j=z0;j<z0+M;j++)for(let i=x0;i<x0+M;i++){const k=((j%M+M)%M)*M+(i%M+M)%M,id=(j+4e4)*8e4+i>>0;if(tag[k]===id)continue;tag[k]=id;n++;const x=(i+.5)*G,z=(j+.5)*G,y=w.terrain(x,z);let top=y;for(const q of w.bgrid.at(x,z)||[]){const a=b[q];if(a.skip||x<a.box[0]||x>a.box[1]||z<a.box[2]||z>a.box[3])continue;let inn=false;const r=a.ring;for(let e=0,f=r.length-1;e<r.length;f=e++)if((r[e][1]>z)!==(r[f][1]>z)&&x<(r[f][0]-r[e][0])*(z-r[e][1])/(r[f][1]-r[e][1])+r[e][0])inn=!inn;if(inn)top=Math.max(top,(a.y0??y)+a.h)}d[k*4]=y;d[k*4+1]=top}
     if(n)this.h.needsUpdate=true}
-  make(c){const D=c.lamp.shadow.map.depthTexture,tx=2*c.R/c.size,win=ENV.season==='winter',K=this.e.quality>1?36:20,lay=this.lay=uniform(0),az=this.e.csm.az,hT=this.h;
+  make(c){const D=c.lamp.shadow.map.depthTexture,tx=2*c.R/c.size,win=ENV.season==='winter',K=this.e.quality>1?26:16,lay=this.lay=uniform(0),az=this.e.csm.az,hT=this.h;
     const cell=()=>{const q=floor(screenCoordinate.xy),xz=this.c0.add(mod(q.sub(this.c0),N)).add(.5).mul(S).toVar(),g=textureLoad(hT,ivec2(mod(floor(xz.div(G)),M))).r;return vec3(xz.x,max(this.base.add(lay.add(.5).mul(H)),g.add(1.2)),xz.y).toVar()};
     const mk=f=>{const m=new THREE.NodeMaterial();m.fragmentNode=Fn(f)();m.blending=THREE.CustomBlending;m.blendSrc=THREE.ConstantColorFactor;m.blendDst=THREE.OneMinusConstantColorFactor;m.depthTest=m.depthWrite=false;return m};
     // from every point a handful of rays, turned a little each time, walk over the roofs until they meet the street or a wall; the shadow map says whether the sun is on that spot

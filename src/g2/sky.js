@@ -25,7 +25,7 @@ const LOOK={summer:{
   hi:[[1.05,1,.94],[1.04,1,.96],[1.03,.99,1],[1.03,.99,.99],[1.05,1,.93],[1.08,1,.88],[1.08,1,.86],[1.07,1,.88],[1.04,1,.95],[1.03,1,.96]],
   bloom:[.15,.15,.13,.11,.10,.085,.075,.065,.06,.06],bloomT:[1.5,1.5,1.6,1.9,2.2,2.5,2.6,2.8,3,3],
   shaft:[0,0,0,.05,.22,.42,.42,.38,.34,.30],flare:[0,0,0,0,.5,1,1,.85,.65,.55],key:[.035,.05,.085,.15,.20,.24,.26,.28,.30,.30],
-  fog:[2.8,3,4,4.6,4.8,5,4.8,4.2,3.2,2.8],H:[140,140,150,160,170,170,170,180,195,200],local:[.10,.12,.20,.30,.36,.42,.44,.40,.32,.30],mist:[2.2,2.2,2.2,2.0,1.8,1.6,1.2,.6,.1,0]},
+  fog:[2.8,3,4,4.6,4.8,5,4.8,4.2,3.2,2.8],H:[140,140,150,160,170,170,170,180,195,200],local:[.12,.14,.24,.36,.42,.50,.54,.50,.36,.30],mist:[2.2,2.2,2.2,2.0,1.8,1.6,1.2,.6,.1,0]},
  winter:{
   lum:[.0006,.009,.036,.085,.130,.175,.225,.275,.30,.30],
   I:[0,0,0,0,.35,6.6,10.4,9.4,8.4,8.2],
@@ -55,7 +55,7 @@ const domeDir=()=>{const q=uv(),az=q.x.sub(.5).mul(Math.PI*2),el=pow(q.y,1.5).mu
 function clouds(steps,ls,u,fine,n){const {S,cover,alto,cirrus,W,base,top}=u;
   const alt=p=>p.y.add(dot(p.xz,p.xz).div(2*RG));
   const mass=p=>{const x=p.xz.add(W);return n(vec3(x.mul(.11),3.1)).mul(.80).add(n(vec3(x.mul(.33),7.7)).mul(.36)).add(cover.sub(.42))};
-  const dens=(p,m0,fine,dt)=>{const h=alt(p).sub(base).div(top.sub(base)).toVar(),x=vec3(p.x.add(W.x),p.y,p.z.add(W.y)).toVar(),core=m0.add(n(x.mul(1.05)).mul(.30)).toVar(),d=core.toVar();if(fine)d.addAssign(abs(n(x.mul(vec3(2.4,2.8,2.4)))).sub(.18).mul(.58).add(abs(n(x.mul(5.6))).sub(.18).mul(.34).mul(smoothstep(.30,.09,dt))).add(abs(n(x.mul(12.5))).sub(.18).mul(.18).mul(smoothstep(.13,.04,dt))));
+  const dens=(p,m0,fine,dt)=>{const h=alt(p).sub(base).div(top.sub(base)).toVar(),x=vec3(p.x.add(W.x),p.y,p.z.add(W.y)).toVar(),core=m0.add(n(x.mul(1.05)).mul(.30)).toVar(),d=core.toVar();if(fine)d.addAssign(abs(n(x.mul(vec3(2.4,2.8,2.4)))).sub(.18).mul(.58).add(abs(n(x.mul(5.6))).sub(.18).mul(.26).mul(smoothstep(.30,.09,dt))).add(abs(n(x.mul(12.5))).sub(.18).mul(.13).mul(smoothstep(.13,.04,dt))));
     d.subAssign(pow(max(h,0),1.4).mul(.60));return clamp(d.mul(6),0,1).mul(smoothstep(-.10,.14,core)).mul(smoothstep(0,.09,h)).mul(smoothstep(1,.8,h))};
   const m=new THREE.NodeMaterial();m.fragmentNode=Fn(()=>{const d=domeDir().toVar(),mu=dot(d,S).toVar();
     const t0=shell(d,base).toVar(),t1=min(shell(d,top),t0.add(14)).toVar(),dt=float(.05).toVar(),t=t0.add(max(float(.05),t0.mul(.0056)).mul(fine).mul(fract(sin(dot(screenCoordinate.xy,vec2(12.9898,78.233))).mul(43758.5453)))).toVar(),Tr=float(1).toVar(),lo=float(0).toVar(),hi=float(0).toVar(),am=float(0).toVar();
@@ -165,7 +165,7 @@ export class Sky{
     const i=Math.min(this.mean.length-2,z|0),f=z-i,mA=this.mean[i],mB=this.mean[i+1],avg=this.avg||(this.avg=[0,0,0]),nm=[.0075,.0118,.0255];for(let k=0;k<3;k++)avg[k]=mA[k]*(1-f)+mB[k]*f+nm[k]*ns;
     const lo=g.low.value.setRGB(...K.lowT).multiplyScalar(K.low),hi=g.high.value.setRGB(...K.highT).multiplyScalar(K.high);if(byMoon){const m=mI*.42;lo.r+=.52*m;lo.g+=.69*m;lo.b+=m;hi.r+=.52*m*1.2;hi.g+=.69*m*1.2;hi.b+=m*1.2}
     // cloud undersides catch the street lights
-    g.amb.value.setRGB(avg[0]+.010*ns,avg[1]+.006*ns,avg[2]+.002*ns);
+    const gy=lum(avg)*1.04,dy=.5*ss(0,10,e);g.amb.value.setRGB(avg[0]+(gy-avg[0])*dy+.010*ns,avg[1]+(gy-avg[1])*dy+.006*ns,avg[2]+(gy-avg[2])*dy+.002*ns);
     // embers: the lowest air at sunset and sunrise is redder than plain physics says, as every prairie photo shows
     const em=ss(7,.5,e)*ss(-8,-3,e),E3=g.ember.value.setRGB(1+.10*em,1-.24*em,1-.46*em);
     // haze colours, read off the sky just above the horizon
@@ -175,7 +175,7 @@ export class Sky{
     // light on the ground for the sky-light picture
     const B=this.engine.bounce,sy=Math.max(0,L.y),al=W?[.78,.81,.87]:[.16,.16,.11],G=g.gnd.value,gs=I*sy/Math.PI*(B.on?.25:.7);G.setRGB(al[0]*(gs*this.key.r+avg[0]*.7),al[1]*(gs*this.key.g+avg[1]*.7),al[2]*(gs*this.key.b+avg[2]*.7));B.look(this.key,I*(2.3-.9*ss(12,40,e)),sy,W);
     const wl=I/Math.PI*(B.on?.16:.42);g.wall.value.setRGB(wl*this.key.r,wl*this.key.g*.86,wl*this.key.b*.72);g.shade.value.setRGB(avg[0]*.42+.012*ns,avg[1]*.38+.007*ns,avg[2]*.34+.003*ns);
-    g.envS.value=1-.40*ss(5,22,e);const pk=Math.exp(-(((e+1.2)/3.4)**2));g.envT.value.setRGB(1-.20*pk,1+.02*pk,1+.10*pk);this.lumN=Math.max(lum(avg),.004);this.scene.environmentIntensity=K.env*this.lumN;
+    g.envS.value=1-.40*ss(5,22,e);const pk=Math.exp(-(((e+1.2)/3.4)**2));g.envT.value.setRGB(1-.27*pk,1+.02*pk,1+.12*pk);this.lumN=Math.max(lum(avg),.004);this.scene.environmentIntensity=K.env*this.lumN;
     g.aur.value=ns*(W?1:.42)*(.55+.45*Math.sin(h*2.1+1))*ss(-7,-12,e);
     // weather through the day: high feathers in the morning, fair-weather cumulus after noon, clearing at dusk
     const cu=this.cu,pm=ss(9.5,14.5,h)*(1-ss(18.5,22,h));this.cov=W?.18+.06*pm-.10*ns:.17+.10*pm-.09*ns;this.cir=W?.62+.2*this.gold:.50+.4*this.gold;this.alt=W?.2+.3*this.gold:.14+.38*this.gold;
