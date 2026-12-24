@@ -87,8 +87,5 @@ at(10.8, B, -17.65, 0, () => { box('paint', 0, 0, .24, 1.9, .5, .48, 0xf6f4ef); 
 at(9.62, B, -17.4, 0, () => { for (let i = 0; i < 5; i++) { box('paint', 0, .02 + i * .2, 0, .36, .185, .36, 0xf4f4f6); box('gloss', 0, .04 + i * .2, .183, .3, .13, .006, pick([0xcfe0ea, 0xe3d8e8, 0xd8e8d8])); } box('matte', 0, 1.02, 0, .34, .07, .26, 0xb3202a); foot(0, 0, .36, .36, 1); });
 zone = 'main';
 // the porch and garage roofs run through the attic: hide any roof surface below the vaulted ceiling
-for (const k of ['shingle', 'snow']) M[k].onBeforeCompile = s => {
-  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRoof;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRoof = position;');
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRoof;').replace('void main() {', `void main() {
-    if (vRoof.y > 3. && vRoof.x > ${VX0} && vRoof.x < ${VX1} && vRoof.z > ${VZ0} && vRoof.z < ${VZ1} && vRoof.y < ${C.toFixed(3)} + .03 + min(${VS} * min(vRoof.x - ${VX0}, min(vRoof.z + ${-VZ0}, ${VZ1} - vRoof.z)), 1.)) discard;`);
-};
+{ const o = M.snow, w = new THREE.MeshStandardNodeMaterial({ map: o.map, normalMap: o.normalMap, roughness: .72, vertexColors: true }); w.userData = o.userData; M.snow = w; }
+for (const k of ['shingle', 'snow']) { const p = positionGeometry; M[k].maskNode = p.y.greaterThan(3).and(p.x.greaterThan(VX0)).and(p.x.lessThan(VX1)).and(p.z.greaterThan(VZ0)).and(p.z.lessThan(VZ1)).and(p.y.lessThan(nmin(nmin(p.x.sub(VX0), nmin(p.z.sub(VZ0), nfloat(VZ1).sub(p.z))).mul(VS), 1).add(C + .03))).not(); }

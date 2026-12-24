@@ -31,22 +31,14 @@ const POOL = phone ? 4 : 7, pool = [];
 for (let i = 0; i < POOL; i++) { const l = new THREE.PointLight(0xffffff, 0, 8, 2); l.castShadow = !phone || i < 2; l.shadow.mapSize.set(512, 512); l.shadow.bias = -.002; l.shadow.normalBias = .03; l.shadow.radius = 4; l.shadow.camera.near = .12; l.shadow.autoUpdate = false; scene.add(l); pool.push({ l, s: null, k: 0 }); }
 
 // sky
-const skyU = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, stars: { value: 0 }, clouds: { value: 0 }, aur: { value: 0 }, t: { value: 0 } };
-const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: skyU, vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: `varying vec3 d;uniform vec3 top,mid,hor;uniform float stars,clouds,aur,t;
-  float h(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(vec3(i,0)),h(vec3(i+vec2(1,0),0)),f.x),mix(h(vec3(i+vec2(0,1),0)),h(vec3(i+vec2(1,1),0)),f.x),f.y);} float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
-  void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(hor,mid,smoothstep(0.,.22,y));c=mix(c,top,smoothstep(.15,.75,y));
-  if(stars>0.){vec3 q=floor(v*150.);float s=h(q);vec3 f=fract(v*150.)-.5;c+=stars*step(.9965,s)*smoothstep(.36,.0,length(f))*(.6+.6*h(q+3.))*smoothstep(.02,.2,y);}
-  vec2 p=v.xz/(y+.12);if(clouds>0.){float k=smoothstep(.42,.78,fb(p*.9+t*.004));c=mix(c,mix(hor*1.12,vec3(1.),.35)*clamp(length(hor),.25,1.05),k*clouds*smoothstep(.0,.16,y));}
-  if(aur>0.){float w=fb(vec2(v.x*3.+t*.02,t*.03));float b=exp(-pow((y-.26-.16*w)*7.,2.));float r=.5+.5*fb(vec2(atan(v.x,v.z)*22.,t*.09));c+=aur*b*r*mix(vec3(.05,.7,.38),vec3(.35,.2,.7),smoothstep(.25,.48,y))*smoothstep(.1,.6,-v.z+.35);}
-  gl_FragColor=vec4(c,1.);}` })); sky.renderOrder = -1; scene.add(sky); noAO.push(sky);
+const skyU = { top: uniform(new THREE.Color()), mid: uniform(new THREE.Color()), hor: uniform(new THREE.Color()), stars: uniform(0), clouds: uniform(0), aur: uniform(0), t: uniform(0) };
+const skyM = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false }); skyM.colorNode = houseSky(positionGeometry, vec3(skyU.top), vec3(skyU.mid), vec3(skyU.hor), skyU.stars, skyU.clouds, skyU.aur, skyU.t);
+const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 40, 24), skyM); sky.renderOrder = -1; scene.add(sky); noAO.push(sky);
 scene.fog = new THREE.Fog(0x223, 40, 130);
 
 // snowfall
 const SN = phone ? 1200 : 3200, sp = new Float32Array(SN * 3), sv = new Float32Array(SN); for (let i = 0; i < SN; i++) { sp[i * 3] = rr(-14, 14); sp[i * 3 + 1] = rr(0, 11); sp[i * 3 + 2] = rr(-14, 14); sv[i] = rr(.5, 1.15); }
-const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3).setUsage(THREE.DynamicDrawUsage));
-const snowMat = new THREE.PointsMaterial({ size: .045, map: toTex(cv(32, 32, g => { const k = g.createRadialGradient(16, 16, 0, 16, 16, 16); k.addColorStop(0, '#fff'); k.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = k; g.fillRect(0, 0, 32, 32); })), transparent: true, depthWrite: false, opacity: .85 });
-const snowP = new THREE.Points(sg, snowMat); snowP.frustumCulled = false; scene.add(snowP);
+const sa = new THREE.InstancedBufferAttribute(sp, 3).setUsage(THREE.DynamicDrawUsage), snowP = dots(sa, { size: .035, color: [.9, .94, 1], opacity: .8 }); scene.add(snowP);
 
 // post
 const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: phone ? 2 : 4 }); const comp = new EffectComposer(R, rt); comp.addPass(new RenderPass(scene, cam));
@@ -134,7 +126,7 @@ function tick(now, fixed) {
   M.shade.emissiveIntensity = .9 * li; const bk = o.bulb; bulbMats.forEach((m, i) => m.color.set(BULB[i]).multiplyScalar(bk * (i < 5 ? .92 + .28 * Math.sin(T * 1.3 + i * 1.7) : .95 + .08 * Math.sin(T * 2 + i))));
   // what can be seen from here
   const below = me.y < -.6; groups.base.visible = me.y < F - .05 || (here && ['stairs', 'entry', 'great'].includes(here.id)) || false; groups.far.visible = !below; groups.main.visible = !below || (me.x > 4 && me.z > -14.5); snowP.visible = snowOn();
-  if (snowP.visible) { for (let i = 0; i < SN; i++) { const j = i * 3; sp[j + 1] -= sv[i] * dt; sp[j] += Math.sin(T * .7 + i) * dt * .16; if (sp[j + 1] < 0) sp[j + 1] += 11; let x = sp[j] + 0, z = sp[j + 2]; const wx = x - me.x, wz = z - me.z; if (wx > 14) sp[j] -= 28; else if (wx < -14) sp[j] += 28; if (wz > 14) sp[j + 2] -= 28; else if (wz < -14) sp[j + 2] += 28; if (sp[j + 1] < 5.8 && ((x > -.5 && x < 12.7 && z < -6.9 && z > -18.3) || (x > 2.3 && x < 12.7 && z < .5 && z > -8))) sp[j + 1] = 11 * rnd(); } sg.attributes.position.needsUpdate = true; }
+  if (snowP.visible) { for (let i = 0; i < SN; i++) { const j = i * 3; sp[j + 1] -= sv[i] * dt; sp[j] += Math.sin(T * .7 + i) * dt * .16; if (sp[j + 1] < 0) sp[j + 1] += 11; let x = sp[j] + 0, z = sp[j + 2]; const wx = x - me.x, wz = z - me.z; if (wx > 14) sp[j] -= 28; else if (wx < -14) sp[j] += 28; if (wz > 14) sp[j + 2] -= 28; else if (wz < -14) sp[j + 2] += 28; if (sp[j + 1] < 5.8 && ((x > -.5 && x < 12.7 && z < -6.9 && z > -18.3) || (x > 2.3 && x < 12.7 && z < .5 && z > -8))) sp[j + 1] = 11 * rnd(); } sa.needsUpdate = true; }
   skyU.t.value = T; sky.position.copy(cam.position); if (!window.__z?.dry) comp.render(dt);
   // drop effects before dropping frames
   if (!fixed) { frames++; if (now - t0 > 2500) { const fps = frames / (now - t0) * 1000; frames = 0; t0 = now; window.__fps = fps; if (fps < 27 && !document.hidden) { slow++; if (slow === 2 && ao) ao.enabled = false; else if (slow === 3) { dpr = Math.max(1, dpr * .75); size(); } else if (slow === 5) { dpr = .75; size(); } } } }
