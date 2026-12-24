@@ -25,16 +25,17 @@ const look = (S, d, P, lod) => {
 };
 class StreetEnv extends THREE.Node {
   static get type() { return 'StreetEnv'; }
-  constructor() { super('vec3'); this.pm = null; this.updateBeforeType = THREE.NodeUpdateType.RENDER; }
+  constructor(gain = 1) { super('vec3'); this.pm = null; this.gain = gain; this.updateBeforeType = THREE.NodeUpdateType.RENDER; }
   updateBefore({scene}) { if (this.pm && scene?.environment) this.pm.value = scene.environment; }
   setup(b) {
     const d0 = b.context.getUV(this, b), rough = b.context.getTextureLevel(this), env = b.scene?.environment || null, d1 = vec3(d0).toVar(); if (env) this.pm ??= pmremTexture(env);
     // blur: by roughness, and never finer than the pixels can show, or far cars would sparkle
     const wide = max(length(dFdx(d1)), length(dFdy(d1))).mul(RES.mul(.5)), lod = clamp(log2(max(max(rough.mul(rough).mul(RES.mul(.62)), wide), 1)), 0, 6.5).toVar(), pm = env && pmremTexture(env, d1, rough), self = this; this.pm = pm;
-    return Fn(() => { const o = vec3(0).toVar(), d = normalize(d1).toVar(), P = positionWorld; If(on.greaterThan(.5), () => { o.assign(look(A, d, P, lod)); If(fade.greaterThan(.002), () => { o.assign(mix(o, look(B, d, P, lod), fade)); }); }).Else(() => { if (self.pm) o.assign(self.pm); }); return o; })();
+    return Fn(() => { const o = vec3(0).toVar(), d = normalize(d1).toVar(), P = positionWorld; If(on.greaterThan(.5), () => { o.assign(look(A, d, P, lod)); If(fade.greaterThan(.002), () => { o.assign(mix(o, look(B, d, P, lod), fade)); }); }).Else(() => { if (self.pm) o.assign(self.pm); }); return o.mul(mix(float(self.gain), float(1), smoothstep(.06, .25, rough))); })();
   }
 }
-export const streetEnv = () => ENV.quality ? new StreetEnv() : null;
+// gain: how much stronger than real the sharp reflections are
+export const streetEnv = gain => ENV.quality ? new StreetEnv(gain) : null;
 
 // ---------- the simple town
 const LIT = {sun: C3(), sky: C3(), dir: V3(), k: uniform(1), lamp: C3()};
@@ -48,7 +49,7 @@ function wallMat() {
     const kind = f.x.mul(255).add(.5).floor().toVar(), every = f.y.mul(10).max(.3), fh = f.z.mul(8).max(.5), p = vec2(s.x.div(every), s.y.div(fh)).toVar(), fw = fwidth(p).max(1e-3).toVar(), is = k => step(abs(kind.sub(k)), .5);
     const bar = (x, w, f) => mix(clamp(float(w * .5).sub(abs(fract(x).sub(.5))).div(f).add(.5), 0, 1), float(w), smoothstep(.45, 1.1, f)), win = mix(bar(p.x, .5, fw.x), mix(float(1), bar(p.x, .92, fw.x), is(3)), is(2).add(is(3)).min(1)).mul(bar(p.y.add(.02), .52, fw.y)).mul(step(.5, kind)).mul(step(kind, 3.5)).mul(step(.6, s.y)).toVar();
     const a = c.rgb.mul(c.rgb).toVar(), e = lightOn(n, smoothstep(-.4, .4, positionWorld.y.sub(s.z))).toVar(), h = fract(sin(dot(floor(p), vec2(12.9898, 78.233)).add(f.w.mul(91.7))).mul(43758.5453)).toVar();
-    const day = mix(a.mul(e), LIT.sky.mul(.55).add(a.mul(e).mul(.12)), win), glow = mix(vec3(1, .62, .30), vec3(1, .86, .66), fract(h.mul(7.3))).mul(step(.7, h)).mul(win).mul(U.night).mul(1.05);
+    const day = mix(a.mul(e), LIT.sky.mul(.34).add(a.mul(e).mul(.12)), win), glow = mix(vec3(1, .62, .30), vec3(1, .86, .66), fract(h.mul(7.3))).mul(step(.7, h)).mul(win).mul(U.night).mul(1.05);
     return out(day.add(a.mul(LIT.lamp).mul(exp(s.y.mul(-.16)))).add(glow));
   })());
 }
@@ -154,7 +155,7 @@ class Probe {
   update(p, dt) {
     const T = performance.now(); this.age += dt; this.old = (this.old || 0) + dt;
     // at the start and after a jump: all at once
-    if (this.first > 0 || hypot(p.x - this.at.x, p.z - this.at.z) > 90 || ab(this.sat - U.night.value) > .25) { this.first--; this.sat = U.night.value; this.old = 99; this.begin(p); for (const _ of this.job); this.job = null; this.aim(); while (this.face < 6) this.draw(); this.swap(); this.phase = 'idle'; return; }
+    if (this.first > 0 || hypot(p.x - this.at.x, p.z - this.at.z) > 90 || ab(this.sat - U.night.value) > .25) { this.first--; this.sat = U.night.value; this.old = 99; this.begin(p); for (const _ of this.job); this.job = null; this.aim(); while (this.face < 6) this.draw(); this.swap(); this.phase = 'idle'; this.age = 2; return; } // the sun and the sky follow a jump a little later: look again in a second
     if (this.phase === 'idle') { if (hypot(p.x - this.at.x, p.z - this.at.z) > 5 && this.age > .1 || this.age > 3) { this.sat = U.night.value; this.begin(p); } } else if (this.phase === 'build') { while (performance.now() - T < .5) if (this.job.next().done) { this.job = null; this.aim(); this.phase = 'draw'; break; } } else if (this.phase === 'draw') { this.draw(); if (this.face > 5) this.phase = 'fade'; } else { fade.value = mn(1, fade.value + dt / .3); if (fade.value >= 1) { this.swap(); this.phase = 'idle'; } }
     this.info.n++; this.info.ms += performance.now() - T;
   }
