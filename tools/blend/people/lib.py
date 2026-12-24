@@ -100,7 +100,7 @@ class Near:
         d00 = (v0*v0).sum(1); d01 = (v0*v1).sum(1); d11 = (v1*v1).sum(1); d20 = (v2*v0).sum(1); d21 = (v2*v1).sum(1); den = d00*d11-d01*d01; den[abs(den) < 1e-20] = 1e-20
         w[:,1] = (d11*d20-d01*d21)/den; w[:,2] = (d00*d21-d01*d20)/den; w[:,0] = 1-w[:,1]-w[:,2]; w = np.clip(np.nan_to_num(w), 0, 1); w /= np.maximum(w.sum(1, keepdims=True), 1e-9)
         return H, d, [np.einsum('nk,nk...->n...', w, v[idx]) for v in vals]
-def clip(P, T, f):
+def clip(P, T, f, biggest=True):
     # cut a triangle mesh along f = 0 and keep f > 0; points close to the line slide onto it, so there are no slivers
     P = P.copy(); f = f.copy(); E = adj(T, len(P)); a, b = E[:,0], E[:,1]; x = (f[a] > 0) != (f[b] > 0)
     for a, b in E[x]:
@@ -125,7 +125,7 @@ def clip(P, T, f):
             if f[a] >= 0: q.append(a)
             if f[a]*f[b] < 0: q.append(mid(a, b))
         for i in range(1, len(q)-1): out.append((q[0], q[i], q[i+1]))
-    return tidy(np.array(V), np.array(out))
+    return tidy(np.array(V), np.array(out), biggest)
 def tidy(P, T, biggest=True):
     # drop unused points and, if asked, everything but the largest piece
     if biggest:

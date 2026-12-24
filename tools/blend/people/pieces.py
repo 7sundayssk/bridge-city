@@ -65,7 +65,7 @@ def garment(name, t0, t1):
     rbf = np.maximum(np.where(g['arm'] < .5, rb[0]-(G[:,1]-hem), -1) if rb[0] else -1, np.where(g['arm'] > .5, tl-(wr-rb[1]), -1) if top and rb[1] else (rb[1]-(G[:,1]-hem) if rb[1] else -1))*np.ones(len(Q)); rbf = np.maximum(rbf, -.5)
     for lod, n in ((0,t0),(1,t1)):
         V, F = dec(Q, TQ, n, None); H, d, (p, w, nn, a, l, r, s, sn, gy) = nr.find(V, (Q, WQ, NQ, g['arm'], g['leg'], rbf, g['S'], NS, G)); nn /= np.linalg.norm(nn, axis=1, keepdims=True); sn /= np.linalg.norm(sn, axis=1, keepdims=True); p = V if lod else p
-        ao = occl(s, sn, tree) if not lod else np.interp(occl(s, sn, tree, n=28), [0,1], [.15,1])
+        ao = occl(s, sn, tree) if not lod else occl(s, sn, tree, n=28); ao = .28+.72*ao
         # charts: 0 front, 1 back, 2/3 sleeves
         c = p[F].mean(1); A_, Bz, zc = (.200,.135,-.012) if top else (.172,.120,-.012); fa = a[F].mean(1) > .5; th = np.arctan2(c[:,0]/A_, -(c[:,2]-zc)/Bz)
         if not top: tt, dr, og, sg = limb(c, 'leg'); ax = og+tt[:,None]*dr; k = ss(.88, .80, c[:,1]); th = np.where(k > .5, np.arctan2(c[:,0]-ax[:,0], -(c[:,2]-ax[:,2])), th)
@@ -82,8 +82,6 @@ def garment(name, t0, t1):
         PV, NV, UV_, P0, P1, FO, AOv, ZN, WV = pv, nn[v], U, p0, r[v], fold, ao[v], zone, w[v]
         if not lod:                                                      # every edge turns in, so cloth has thickness
             er, E2 = rim(F0 := np.stack([v[F[:,0]],v[F[:,1]],v[F[:,2]]], 1), len(p)); out = np.zeros_like(p); 
-            for (i, j) in E2:
-                pass
             op = {}
             for t in F0:
                 for i in range(3): k2 = (min(t[i],t[(i+1)%3]), max(t[i],t[(i+1)%3])); op[k2] = t[(i+2)%3]
@@ -91,10 +89,6 @@ def garment(name, t0, t1):
             out /= np.linalg.norm(out, axis=1, keepdims=True)+1e-9; thick = .0055 if name in ('jacket','parka','hoodie','crew') else .0028; nv = len(pv); fm = {}
             for q, (i, vv) in enumerate(zip(v, z)): fm.setdefault(i, q)
             ei = np.where(er)[0]; pos = {i: k for k, i in enumerate(ei)}; m = len(ei); b0 = np.array([fm[i] for i in ei]); r1 = p[ei]-nn[ei]*thick+out[ei]*.0012; r2 = p[ei]-nn[ei]*(thick+.001)-out[ei]*.028; FF = []
-            for t in F0:
-                for i in range(3):
-                    x0, x1 = t[i], t[(i+1)%3]
-                    if (min(x0,x1), max(x0,x1)) in op and er[x0] and er[x1] and any((min(x0,x1),max(x0,x1)) == tuple(e_) for e_ in ()) : pass
             es = {tuple(e_) for e_ in E2.tolist()}
             for t in F0:
                 for i in range(3):
@@ -109,10 +103,10 @@ def collar(o, name, g, tree):
     for lod, K in ((0,40),(1,12)):
         t = np.linspace(-math.pi, math.pi, K, endpoint=False); C = np.stack([np.interp(t, a, L[:,k], period=2*math.pi) for k in range(3)], 1); C = (np.roll(C, 1, 0)+C*2+np.roll(C, -1, 0))/4; O = np.stack([np.sin(t), 0*t, -np.cos(t)], 1); at = abs(t); bk = ss(.45, 2.5, at); U = np.array([0,1.,0]); wob = .5*np.sin(5*t+1)+.35*np.sin(9*t+2.2)+.3*np.sin(3*t+.4)
         if name in ('hoodie','parka'):
-            fur = name == 'parka'; big = 1.15 if fur else 1; row = [(-.012*np.ones(K),-.030+0*bk),(-.013-.004*bk,.004+.030*bk),(-.004+.004*bk,.020+.048*bk),(.018+.018*bk,.024+.046*bk),(.040+.040*bk,.010+.022*bk),(.050+.056*bk,-.016-.026*bk),(.042+.056*bk,-.042-.090*bk),(.020+.034*bk,-.050-.128*bk),(.000+.010*bk,-.040-.120*bk)]
+            fur = name == 'parka'; big = 1.25 if fur else 1; row = [(-.016*np.ones(K),-.020+0*bk),(-.018-.002*bk,-.002+.014*bk),(-.014+.002*bk,.007+.027*bk),(-.003+.010*bk,.010+.030*bk),(.009+.022*bk,.004+.018*bk),(.016+.036*bk,-.010-.012*bk),(.015+.040*bk,-.026-.060*bk),(.006+.028*bk,-.034-.098*bk),(-.004+.006*bk,-.030-.092*bk)]
             rings = [C+O*((ou+wob*.0045*(0 < i < 8)*(1+bk))*big)[:,None]+U*((up+wob[::-1]*.003*(0 < i < 8))*big)[:,None] for i, (ou, up) in enumerate(row)]; 
-            for r in rings[4:]:                                         # lie on the shoulders, not in them
-                h, d, (nn,) = Near(Q, g['T']).find(r, (vnorm(Q, g['T']),)); k = ((r-h)*nn).sum(1); r += nn*np.maximum(0, .007-k)[:,None]
+            for r in rings[3:]:                                         # lie on the shoulders, not in them
+                h, d, (nn,) = Near(Q, g['T']).find(r, (vnorm(Q, g['T']),)); k = ((r-h)*nn).sum(1); r += nn*np.maximum(0, .006-k)[:,None]
             V, F = grid(rings); sub, rib = 'hood', -1; per = .30
         elif name == 'jacket': V, F = grid([C+O*ou+U*up for ou, up in ((.000,-.006),(.003,.018),(-.001,.040),(-.005,.050),(-.010,.047),(-.011,.020),(-.009,-.012))]); sub, rib = 'stand', .01; per = .1
         elif name == 'plaid':
@@ -120,14 +114,14 @@ def collar(o, name, g, tree):
         else: V, F = grid([C+O*ou+U*up for ou, up in ((.0015,-.006),(.0025,.004),(-.001,.014),(-.005,.0185),(-.009,.016),(-.010,-.006))]); sub, rib = 'collar', .01; per = .1
         # which way do the triangles look?
         N = vnorm(V, F); mid = V.reshape(-1, K, 3)[1]; sgn = np.sign((N.reshape(-1, K, 3)[1 if name not in ('hoodie','parka') else 5]*O).sum()); F = F if sgn > 0 else F[:,[0,2,1]]; N = vnorm(V, F)
-        _, _, (w,) = near.find(V, (W,)); w[:,[B[n+k] for n in ('upperArm','forearm','shH','elH') for k in 'LR']] *= .35; w /= w.sum(1, keepdims=True); R = len(V)//K; tt = np.tile(t, R); v = np.repeat(np.arange(R), K)*.02; ex = np.where(at.repeat(1) > 9, 0, 0)
+        _, _, (w,) = near.find(V, (W,)); w[:,[B[n+k] for n in ('upperArm','forearm','shH','elH') for k in 'LR']] *= .35; w /= w.sum(1, keepdims=True); R = len(V)//K; tt = np.tile(t, R); v = np.repeat(np.arange(R), K)*.02;
         key = np.zeros_like(F); key[(abs(tt[F]).max(1) > 2.5)&(tt[F].max(1) > 0)&(tt[F].min(1) < 0)] = 1; key = key*(tt[F] < 0); vi, kk, F2 = split(F, key); ao = occl(V, N, bvh((Q, g['T']), (P, T), (V, F)), .10)
         o.add(sub, lod, V[vi], N[vi], F2, np.stack([(tt[vi]+kk*2*math.pi)*.085, v[vi]], 1), V[vi,1], rib, .25 if sub == 'hood' else .05, ao[vi], 0, w[vi])
 # ---- skin
 def skinpart(name, field, n0, n1, bump=None):
-    o = Out(name); Q, F = clip(P, T, field); _, _, (w, n) = near.find(Q, (W, NB_)); nr = Near(Q, F); tree = bvh((P, T))
+    o = Out(name); Q, F = clip(P, T, field, False); _, _, (w,) = near.find(Q, (W,)); nr = Near(Q, F); tree = bvh((P, T))
     for lod, n in ((0,n0),(1,n1)):
-        V, F2 = dec(Q, F, n); _, _, (p, w2, nn) = nr.find(V, (Q, w, n_ := n*np.ones(1) if 0 else NBof(Q), )); nn /= np.linalg.norm(nn, axis=1, keepdims=True); kind = 'arm' if p[:,1].min() > .5 else 'leg'; t, dr, og, sg = limb(p, kind); q = p-(og+t[:,None]*dr); o.add('', lod, V, nn, F2, np.stack([np.arctan2(q[:,0], -q[:,2])*.045, t], 1), p[:,1] if kind == 'leg' else t, -1, 0, occl(V, nn, tree, .08), 0, w2)
+        V, F2 = dec(Q, F, n); _, _, (p, w2, nn) = nr.find(V, (Q, w, NBof(Q))); nn /= np.linalg.norm(nn, axis=1, keepdims=True); kind = 'arm' if p[:,1].min() > .5 else 'leg'; t, dr, og, sg = limb(p, kind); q = p-(og+t[:,None]*dr); o.add('', lod, V, nn, F2, np.stack([np.arctan2(q[:,0], -q[:,2])*.045, t], 1), p[:,1] if kind == 'leg' else t, -1, 0, occl(V, nn, tree, .08), 0, w2)
     o.save()
 def NBof(Q): _, _, (n,) = near.find(Q, (NB_,)); return n/np.linalg.norm(n, axis=1, keepdims=True)
 def head():
@@ -142,7 +136,7 @@ def head():
         for i in range(4): o.add(f'{i}', lod, r[3+i]+(V-p), r[7+i])
     o.save()
 # ---- hair: a shell close to the skull and ribbons of strands over it
-HAIR = dict(buzz=dict(n=0, vol=(.003,.002)), short=dict(n=230, len=.040, w=.013, vol=(.012,.005), lift=.55, off=(.010,.004), fwd=.7), fade=dict(n=170, len=.030, w=.012, vol=(.011,.0012), lift=.7, off=(.009,.002), fwd=.6, topo=1), messy=dict(n=250, len=.068, w=.015, vol=(.016,.009), lift=.75, off=(.014,.007), fwd=.35, jit=.55), cowlick=dict(n=230, len=.050, w=.014, vol=(.014,.006), lift=.9, off=(.012,.005), fwd=.2, jit=.3), curls=dict(n=330, len=.040, w=.014, vol=(.030,.020), lift=1.6, off=(.024,.016), fwd=0, jit=1.3, curl=1), long=dict(n=170, len=.36, w=.028, vol=(.012,.010), lift=.25, off=(.010,.012), down=1, seg=9), bun=dict(n=130, len=.12, w=.022, vol=(.008,.005), lift=.1, off=(.007,.005), to=(0,1.772,.052)), ponytail=dict(n=130, len=.12, w=.022, vol=(.008,.005), lift=.1, off=(.007,.005), to=(0,1.752,.056)))
+HAIR = dict(buzz=dict(n=0, vol=(.003,.002)), short=dict(n=340, len=.044, w=.019, vol=(.012,.005), lift=.22, fwd=.75, jit=.13, seg=3), fade=dict(n=230, len=.034, w=.018, vol=(.012,.0012), lift=.35, fwd=.65, topo=1, seg=3), messy=dict(n=300, len=.070, w=.022, vol=(.017,.010), lift=.42, fwd=.45, jit=.34), cowlick=dict(n=300, len=.050, w=.019, vol=(.014,.006), lift=.5, fwd=.1, jit=.2, seg=3), curls=dict(n=420, len=.036, w=.022, vol=(.032,.022), lift=1.5, fwd=0, jit=1.2, curl=1, seg=3), long=dict(n=150, len=.36, w=.046, vol=(.010,.008), lift=.05, down=1, seg=8, jit=.07), bun=dict(n=150, len=.12, w=.030, vol=(.007,.004), lift=.05, to=(0,1.772,.052), jit=.07), ponytail=dict(n=150, len=.12, w=.030, vol=(.007,.004), lift=.05, to=(0,1.752,.056), jit=.07))
 def hairline(p):
     zc = -.05; ear = np.array([1.68, 2.10]); a = abs(np.arctan2(p[:,0], -(p[:,2]-zc))); m = 0 if f else 1
     hl = np.interp(a, [0,.50,.80,1.02,1.25,1.40,1.60,1.66,2.12,2.24,2.55,3.15], [1.7830,1.7850+.004*m,1.772+.004*m,1.748,1.728,1.700-.006*m,1.700-.006*m,1.7260,1.7260,1.680,1.640,1.634]); return p[:,1]-hl
@@ -158,17 +152,16 @@ def groom(style, name=None, field=None):
         else: k = topk(p)[:,None]; d = d*(1-H['fwd']*k)+fw*H['fwd']*k+np.array([.35,0,0])*k+np.array([0,-.8,.35])*(1-k)
         d = d-n*(d*n).sum(1, keepdims=True); return d/(np.linalg.norm(d, axis=1, keepdims=True)+1e-9)
     base = H.get('vol', (.002,.002)); off = lambda p: base[1]+(base[0]-base[1])*topk(p)
-    wl = lambda p: headw(p)
     def headw(p):
         w = np.zeros((len(p),NB)); k = ss(1.47, 1.60, p[:,1]) if H.get('down') or style == 'ponytail' else 1.; w[:,B['head']] = k; w[:,B['chest']] = 1-k; return w
     # shell
-    fld = hf-np.where(np.zeros(len(Q), bool), 0, 0); SV, SF = clip(Q, F, fld); _, _, (sn,) = nr.find(SV, (N,)); sh = hairline(SV) if not beard else field(SV); d = off(SV)*ss(0, .014, sh)+.0006; big = SV+sn*d[:,None]
+    SV, SF = clip(Q, F, hf); _, _, (sn,) = nr.find(SV, (N,)); sh = hairline(SV) if not beard else field(SV); d = off(SV)*ss(0, .014, sh)+.0006; big = SV+sn*d[:,None]
     if style == 'curls': big += sn*(.004*np.sin(SV[:,0]*230)*np.sin(SV[:,1]*210)*np.sin(SV[:,2]*190))[:,None]
     ribs = []
     if H.get('n'):
         tri = SF[(sh[SF] > (.002 if not beard else .0015)).all(1)]
         if H.get('topo'): tri = tri[SV[tri].mean(1)[:,1] > 1.752]
-        ar = np.linalg.norm(np.cross(SV[tri[:,1]]-SV[tri[:,0]], SV[tri[:,2]]-SV[tri[:,0]]), axis=1); ar *= 1+1.2*topk(SV[tri].mean(1))+(1.5*gs(sh[tri].mean(1), .004, .006)); cum = np.cumsum(ar)/ar.sum(); n = H['n']; pick = tri[np.searchsorted(cum, (np.arange(n)+rng.random(n))/n)]; w = rng.dirichlet((1,1,1), n); p = np.einsum('nk,nkj->nj', w, SV[pick]); nn = np.einsum('nk,nkj->nj', w, sn[pick]); nn /= np.linalg.norm(nn, axis=1, keepdims=True); S = H.get('seg', 4); jit = H.get('jit', .16); d = flow(p, nn); d += rng.normal(0, jit, (n,3)); L = H['len']*(.7+.6*rng.random(n)); lay = rng.random(n); mn = off(p)*(.35+.9*lay)+.001
+        ar = np.linalg.norm(np.cross(SV[tri[:,1]]-SV[tri[:,0]], SV[tri[:,2]]-SV[tri[:,0]]), axis=1); ar *= 1+1.2*topk(SV[tri].mean(1))+(1.5*gs(sh[tri].mean(1), .004, .006)); cum = np.cumsum(ar)/ar.sum(); n = H['n']; pick = tri[np.searchsorted(cum, (np.arange(n)+rng.random(n))/n)]; w = rng.dirichlet((1,1,1), n); p = np.einsum('nk,nkj->nj', w, SV[pick]); nn = np.einsum('nk,nkj->nj', w, sn[pick]); nn /= np.linalg.norm(nn, axis=1, keepdims=True); S = H.get('seg', 4); jit = H.get('jit', .16); d = flow(p, nn); d += rng.normal(0, jit, (n,3)); L = H['len']*(.7+.6*rng.random(n)); lay = rng.random(n); mn = off(p)*(.80+.55*lay)+.0015
         if to is not None: L = np.linalg.norm(np.array(to)-p, axis=1)*1.02+.01
         body_near = near if H.get('down') else None; cur = p+nn*(mn*.5)[:,None]; rows = [cur]; ns = [nn]; dirs = []
         d = d+nn*(H['lift'])*(.5+.8*topk(p))[:,None]*(.6+.8*lay)[:,None]; d /= np.linalg.norm(d, axis=1, keepdims=True); ph = rng.random(n)*6.28
@@ -196,7 +189,7 @@ def groom(style, name=None, field=None):
             pick = np.arange(len(wd)) if not lod else np.arange(0, len(wd), 5 if S < 6 else 4); rr = range(S+1) if not lod else ([0, S//2, S]); wm = wd*(1 if not lod else 1.9); K = len(pick); vs, nv, dv, tp, sd, la, ao = [], [], [], [], [], [], []
             for r in rr:
                 u = r/S; c, n_, d_ = rows[r][pick], ns[r][pick], dirs[r][pick]; s_ = np.cross(n_, d_); s_ /= np.linalg.norm(s_, axis=1, keepdims=True)+1e-9; wk = (wm[pick]*np.interp(u, [0,.25,.7,1], [.75,1,.95,.62]))[:,None]
-                for q in (-1,1): vs.append(c+s_*wk*.5*q-n_*wk*.10); nv.append(n_+s_*q*.45); dv.append(d_); tp.append(np.full(K, u)); sd.append(seed[pick]); la.append(np.full(K, 0. if q < 0 else 254.)); ao.append(np.interp(u, [0,.4,1], [.45,.8,1])*(.62+.38*lay[pick]))
+                for q in (-1,1): vs.append(c+s_*wk*.5*q-n_*wk*.10); nv.append(n_+s_*q*.45); dv.append(d_); tp.append(np.full(K, u)); sd.append(seed[pick]); la.append(np.full(K, 0. if q < 0 else 254.)); ao.append(np.interp(u, [0,.35,1], [.60,.90,1])*(.72+.28*lay[pick]))
             t = [(a_+K*2*r+0, a_+K*2*r+K, a_+K*2*r+2*K) for r in range(len(rr)-1) for a_ in range(K)]+[(a_+K*2*r+K, a_+K*2*r+3*K, a_+K*2*r+2*K) for r in range(len(rr)-1) for a_ in range(K)]
             cols.append((np.concatenate(vs), np.concatenate(nv), np.array(t), np.concatenate(dv), np.concatenate(tp), np.concatenate(sd), np.concatenate(ao), np.concatenate(la)))
         k = 0; TT = []

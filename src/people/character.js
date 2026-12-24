@@ -1,5 +1,5 @@
-// People. createCharacter(look,{lod}) -> {group,look,setLook,resetPose,setPose,dispose,mesh,bones,skeleton,leg,shoulder,scale}. lod 0 near (about 15k triangles), lod 1 crowd (about 2k), one draw each.
-// Shapes are baked by tools/bake-people.mjs into src/g2/people/pack.js; build.js dresses them, mat.js shades them, skel.js adds soft joints, eyes and blinking.
+// People. createCharacter(look,{lod}) -> {group,look,setLook,resetPose,setPose,dispose,mesh,bones,skeleton,leg,shoulder,scale}. lod 0 near (at most 15k triangles), lod 1 crowd (about 2k), one draw each.
+// Shapes are baked by tools/blend/people and tools/bake-people.mjs into assets/people/people.json; dress.js dresses grown-ups, build.js the child, mat.js shades them, skel.js adds soft joints, eyes and blinking.
 import * as THREE from 'three/webgpu';
 import {take,drop,leanOf,KID_TALL} from '../g2/people/build.js';
 import {peopleMaterial} from '../g2/people/mat.js';
