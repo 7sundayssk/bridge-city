@@ -15,7 +15,7 @@ P = np.zeros((2048, 2048, 9), np.float32); P[..., 4:6] = .5; P[..., 7] = 1
 for i, n in enumerate(GRID):
     y, x = i // 4 * 512, i % 4 * 512
     for j, m in enumerate(n if isinstance(n, list) else [n]):
-        a = np.load(D + m + '.npy'); s = a.shape[0]; yy, xx = y + (j // 2) * 256, x + (j % 2) * 256; P[yy:yy + s, xx:xx + s] = bleed(a)
+        a = np.load(D + m + '.npy').astype(np.float32); s = a.shape[0]; yy, xx = y + (j // 2) * 256, x + (j % 2) * 256; P[yy:yy + s, xx:xx + s] = bleed(a)
 srgb = lambda v: np.where(v <= .0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - .055); b8 = lambda v: (np.clip(v, 0, 1) * 255 + .5).astype(np.uint8)
 Image.fromarray(b8(srgb(P[..., :3]))).save(f'assets/flora/{S}.webp', quality=QC, method=6)
 H = half(P[..., 4:]); al = b8(P[..., 3]); d = np.concatenate([al, np.concatenate([b8(H[..., 0]), b8(H[..., 1])], 1), np.concatenate([b8(H[..., 4] * 2), b8(H[..., 3])], 1)], 0); Image.fromarray(d).save(f'assets/flora/{S}d.webp', quality=QD, method=6)

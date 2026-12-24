@@ -226,7 +226,7 @@ def develop():
             if ('.' + n).endswith('.%s.%s' % (k, c)): return a[..., i]
         raise KeyError((k, c, ch))
     al = np.clip(pick('Combined', 'A'), 0, 1); q = np.maximum(al, 1e-4); S = np.stack([pick('Combined', c) / q for c in 'RGB'] + [al] + [pick('nor', c) / q for c in 'RGB'] + [pick('ao', 'R') / q, pick('tr', 'R') / q], -1).astype(np.float32); os.remove(f)
-    for n, x, y, p in PUT: t = S[H - y - p:H - y, x:x + p]; np.save(os.path.join(OUT, n + '.npy'), t); print('TILE', n, t.shape, 'cover %.2f' % t[..., 3].mean(), flush=True)
+    for n, x, y, p in PUT: t = S[H - y - p:H - y, x:x + p]; np.save(os.path.join(OUT, n + '.npy'), t.astype(np.float16)); print('TILE', n, t.shape, 'cover %.2f' % t[..., 3].mean(), flush=True)
 def obj(me, mat=None):
     o = bpy.data.objects.new(me.name, me); sc.collection.objects.link(o)
     if mat is not None: o.matrix_world = mat
