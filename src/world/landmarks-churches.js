@@ -126,6 +126,10 @@ export function knox(b,{p}){
     }
     slab(b,e,c,u,3.04,6.34,6.08,.83,.48);
     archWindow(b,e,u,.2,4.12,4.72,trim,0x483024,false,1,.98);
+    // oak doors, four leaves under a transom, ribs up into the arch
+    for(let k=0;k<4;k++){const x=(k-1.5)*.98;slab(b,e,0x4f3320,u+x,1.55,.95,2.7,.10,1.02);for(const y of [.95,2.1])slab(b,e,0x3d2717,u+x,y,.62,.84,.04,1.09);}
+    slab(b,e,0x5d3d27,u,3.0,3.96,.2,.16,1.04);
+    for(let k=-3;k<=3;k++){const x=k*.56,h=Math.sqrt(4.0-x*x)-.12;slab(b,e,0x5d3d27,u+x,3.1+h/2-.05,k?.09:.16,h,.12,1.02);}
     slab(b,e,trim,u,5.95,6.17,.16,.81,.79);
     for(const side of [-1,1]){
       slab(b,e,trim,u+side*2.69,1.21,1.04,2.42,.54,1.02);
