@@ -66,7 +66,7 @@ export class FX{
   const F=Fn(()=>{const q=vUv.xy,t=vL.w,seed=vX.w;const uv=q.mul(.5).add(.5).clamp(.01,.99).add(vUv.zw).div(vec2(4,2)).toVar();
    const n=texture(this.noise,q.mul(.21).add(vec2(seed.mul(7.3),seed.mul(3.1).sub(t.mul(.09))))),n2=texture(this.noise,q.mul(.62).add(vec2(seed.mul(1.7).add(t.mul(.05)),seed.mul(9.1))));
    const duv=n.xy.sub(.45).mul(.022);const A=texture(this.atA,uv.add(duv)),B=texture(this.atB,uv.add(duv)).toVar();
-   const er=pow(t,1.3).mul(.62).add(.05),dn=B.z.mul(n.x.mul(.75).add(n2.x.mul(.55)).add(.18));let al=smoothstep(er,er.add(.42),dn).mul(smoothstep(1,.45,length(q)));
+   const er=pow(t,1.3).mul(.62).add(.05),dn=B.z.mul(n.x.mul(.75).add(n2.x.mul(.55)).add(.18));const thk=smoothstep(.31,.42,vC.w);let al=smoothstep(er,er.add(mix(1.5,.42,thk)),dn).mul(smoothstep(1,mix(0,.45,thk),length(q)));
    al=al.mul(clamp(t.mul(14),0,1)).mul(pow(float(1).sub(t),.9)).mul(vC.w).toVar();
    const dist=positionView.z.negate();
    if(this.q>0){const sz=this._sceneZ();al.mulAssign(smoothstep(0,1,sz.sub(dist).div(vS.x.mul(.75).add(.12)).add(n2.x.sub(.5).mul(.35))))}

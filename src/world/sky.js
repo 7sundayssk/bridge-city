@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import {riverMaterial} from './river.js';
 const NOISE=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}`;
 const lerpC=(a,b,t)=>a.clone().lerp(b,t),c=h=>new THREE.Color(h);
 export class Sky{
@@ -41,8 +40,27 @@ export class Water{
   constructor(world,sky,opt){
     const b=world.bounds;const g=new THREE.PlaneGeometry(b.maxX-b.minX+1600,b.maxZ-b.minZ+1600,1,1);g.rotateX(-Math.PI/2);const wn=opt.season==='winter'?1:0;
     this.u={uT:{value:0},uSun:sky.u.uSun,uZen:sky.u.uZen,uHor:sky.u.uHor,uGlow:sky.u.uGlow,uSunC:sky.u.uSunC,uNight:sky.u.uNight,uWin:{value:wn},fogColor:{value:new THREE.Color()},fogDensity:{value:.0004}};
-    const m=this.mat=riverMaterial(sky,wn);this.mesh=new THREE.Mesh(g,m);this.mesh.position.set((b.minX+b.maxX)/2,0,(b.minZ+b.maxZ)/2);this.mesh.name='water'}
-  update(t){this.mat.tick(t)}
+    const m=new THREE.ShaderMaterial({uniforms:this.u,fog:true,vertexShader:`varying vec3 vW;
+#include <fog_pars_vertex>
+void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 mvPosition=viewMatrix*w;gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`,fragmentShader:NOISE+`varying vec3 vW;uniform vec3 uSun,uZen,uHor,uGlow,uSunC;uniform float uT,uNight,uWin;
+#include <fog_pars_fragment>
+void main(){vec2 fl=normalize(vec2(.62,-.78));vec2 p=vW.xz;vec3 V=normalize(cameraPosition-vW);float d=length(cameraPosition-vW);float k=1./(1.+d*.012);
+ vec2 q=p-fl*uT*1.1;float e=.35;float a=ns(q*.55)+.6*ns(q*1.7+uT*.5)+.3*ns(q*4.1-uT*.9)*k;float ax=ns((q+vec2(e,0))*.55)+.6*ns((q+vec2(e,0))*1.7+uT*.5)+.3*ns((q+vec2(e,0))*4.1-uT*.9)*k;float az=ns((q+vec2(0,e))*.55)+.6*ns((q+vec2(0,e))*1.7+uT*.5)+.3*ns((q+vec2(0,e))*4.1-uT*.9)*k;
+ vec2 rp=q*9.+uT*vec2(.9,-1.3);vec2 rr=(vec2(ns(rp),ns(rp+31.))-.5+.6*(vec2(ns(rp*2.7-uT),ns(rp*2.7+9.))-.5))*smoothstep(45.,2.,d)*.16;vec3 N=normalize(vec3((a-ax)*(.13+.35*k)+rr.x,1.,(a-az)*(.13+.35*k)+rr.y));vec3 R=reflect(-V,N);R.y=abs(R.y);float F=.03+.97*pow(1.-max(dot(N,V),0.),5.);
+ vec3 sky=mix(uHor,uZen,pow(smoothstep(0.,.75,R.y),.62));sky=mix(sky,uGlow,exp(-R.y*7.)*(.25+.75*pow(max(dot(normalize(R.xz+1e-5),normalize(uSun.xz+1e-5)),0.),3.))*.7);
+ float day=1.-uNight*.93;vec3 deep=mix(vec3(.10,.155,.13),vec3(.20,.21,.145),fbm(p*.011+fl*uT*.01))*day;vec3 col=mix(deep,sky,clamp(F+.08,0.,1.));col+=uSunC*pow(max(dot(R,uSun),0.),220.)*2.6;
+ float stk=smoothstep(.62,.8,fbm(vec2(dot(p,fl)*.02-uT*.03,dot(p,vec2(-fl.y,fl.x))*.16)));col+=stk*.035*day;
+ // the weir: white water just downstream
+ vec2 w0=vec2(1231.,-1258.),w1=vec2(1529.,-1190.);vec2 wd=w1-w0;float L=length(wd);wd/=L;vec2 r=p-w0;float al=dot(r,wd),ac=dot(r,vec2(wd.y,-wd.x));if(al>-4.&&al<L+4.){float fo=exp(-abs(ac-6.)*.06)*step(-1.5,ac);float n=fbm(q*vec2(1.2,1.2)-fl*uT*2.);col=mix(col,vec3(.93,.95,.94)*day,clamp(fo*(n*1.9-.25),0.,1.));}
+ if(uWin>.5){float ice=fbm(p*.02+3.)*.6+fbm(p*.09)*.4;float open=smoothstep(520.,60.,length(p-vec2(1420.,-1330.)));float m=smoothstep(.36,.42,ice)*(1.-open);vec3 ic=mix(vec3(.80,.86,.90),vec3(.93,.95,.97),fbm(p*.3))*day;col=mix(col,ic*(.75+.25*max(uSun.y*2.,0.)),m);}
+ gl_FragColor=vec4(col,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+#include <fog_fragment>
+}`});this.mesh=new THREE.Mesh(g,m);this.mesh.position.set((b.minX+b.maxX)/2,0,(b.minZ+b.maxZ)/2);this.mesh.name='water'}
+  update(t){this.u.uT.value=t}
 }
 export function buildPonds(world,season){ // storm ponds and park lakes above river level
   const G=new THREE.Group(),win=season==='winter',mat=new THREE.MeshStandardMaterial({color:win?0xdfe8ee:0x24414a,roughness:win?.6:.09,metalness:win?0:.25,envMapIntensity:1.6});

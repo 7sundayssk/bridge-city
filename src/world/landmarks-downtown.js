@@ -1,5 +1,6 @@
 import { rect, edges } from './landmarks-geometry.js';
 import { stone, pale, slate, bronze, ink, glass, band, slab, panel, windows, curtain, roof, archWindow, letters, plant } from './landmarks-facades.js';
+import { tcuGroup } from '../g2/landmarks/midtown.js';
 
 function masonry(b,p,h,rows,c,pitch,bay){
   b.use(3).prism(c,p,4.68,h-.59);b.use(0);b.prism(0xad9175,p,0,4.68);
@@ -33,8 +34,7 @@ export function canada(b,{p}){
   });
 }
 export function senator(b,{p}){
-  // Street View, May 2026: tan-orange brick below, two floors painted dark taupe, near-black bracket cornice.
-  const cream=0xe2d6bd, buff=0xb0885a, trim=0xa48d6f, claret=0x2c231d, taupe=0x7d6c5f;
+  const cream=0xe6dac3, buff=0xbc936e, trim=0xf3e1bd, claret=0x713e38;
   // Round the corners of the projecting bay between the surveyed window faces.
   const q=p.map(([x,z],i)=>[x,i===7||i===8?-15.41:z]);
   const rounded=q.flatMap(([x,z],j)=>{
@@ -45,9 +45,9 @@ export function senator(b,{p}){
       z+.22*((d-z)*(1-t)**2+(v-z)*t*t)
     ]);
   });
-  b.use(3).prism(buff,rounded,0,4.16);b.use(0).prism(taupe,rounded,4.16,12.47);
+  b.use(3).prism(buff,rounded,0,4.16);b.use(0).prism(cream,rounded,4.16,12.47);
   for(const [y,h,d,c] of [[.36,.71,.22,0x867057],[4.16,.21,.47,trim],[11.72,.23,.45,bronze],
-    [11.94,.23,.84,claret],[12.44,.18,.42,claret]])band(b,rounded,c,y,h,d);
+    [11.94,.23,.84,trim],[12.44,.18,.42,cream]])band(b,rounded,c,y,h,d);
   edges(q,e=>{
     if(e.l<1.97||[1,2,6,7,8].includes(e.i))return;
     const corner=e.i>=3&&e.i<=5,n=Math.max(1,Math.round(e.l/3.63)),step=e.l/n;
@@ -67,7 +67,7 @@ export function senator(b,{p}){
         slab(b,e,trim,u,y-.31,w,.068,.095,.165);
       }
       if(!corner&&e.i!==7){
-        slab(b,e,0x857466,i*step,8.06,.48,7.62,.36,.07);
+        slab(b,e,0xd8c9b3,i*step,8.06,.48,7.62,.36,.07);
         slab(b,e,claret,i*step,11.03,.36,1.54,.51,.11);
         slab(b,e,bronze,i*step,10.24,.54,.19,.61,.14);
       }
@@ -78,7 +78,7 @@ export function senator(b,{p}){
   for(let i=0;i<22;i++){
     const top=j=>12.51+.64*Math.min(1,j/4,(22-j)/4);
     const a=arc(i,3.78,top(i)),d=arc(i+1,3.78,top(i+1));
-    b.face(claret,arc(i,3.78,11.92),arc(i+1,3.78,11.92),d,a);
+    b.face(cream,arc(i,3.78,11.92),arc(i+1,3.78,11.92),d,a);
     b.rod(trim,a,d,.107,.107,5,false);
     b.rod(bronze,arc(i,3.84,11.91),arc(i+1,3.84,11.91),.115,.115,5,false);
   }
@@ -184,23 +184,7 @@ export function theatre(b,{p}){
     }
   });
 }
-export function tcu(b,{p}){
-  b.prism(0xac947f,p,0,12.38);
-  band(b,p,stone,12.17,.51,.69);
-  b.box(0x937e69,-9.51,17.89,6,45.68,11.02,55.21);
-  b.box(0x736960,-10.63,26.52,-8.31,39,6.28,22.36);
-  plant(b,-10.63,29.66,-8.31,26,12,1.11);
-  edges(p,e=>{
-    if(e.i<2||e.i>18)return;
-    const n=Math.max(1,Math.round(e.l/2.32));
-    for(let i=0;i<n;i++){
-      panel(b,e,glass,(i+.5)*e.l/n,5.78,.9*e.l/n,10.94,.08);
-      slab(b,e,stone,i*e.l/n,5.92,.21,11.84,.42,.09);
-    }
-    for(const h of [4.1,8])slab(b,e,stone,e.l/2,h,e.l,.42,.61,.21);
-  });
-  b.box(0x474d52,27.42,4.87,39.12,2.37,.73,32.6);
-}
+export function tcu(b){b.group=tcuGroup}
 export function mendel(b,{p}){
   b.use(3).prism(0x875c4d,p,0,5.73);b.use(0);
   edges(p,e=>{if(e.i!==8)slab(b,e,stone,e.l/2,5.58,e.l,.42,.5,0);});

@@ -19,6 +19,10 @@ export class FX extends Particles{
     for(const o of this.amb[ENV.season]||[])o.material.opacityNode=o.material.opacityNode.mul(step(0,out));
     for(const o of[this.puffs.m,this.chunks.m])o.material.colorNode=o.material.colorNode.add(lamp.mul(.16));
     if(!w)this.leaves(world);this.moths(w)}
+  // snow off a wheel: many thin puffs that grow and fade, plus a few grains. Big bursts (a crash, a jump) keep the thick Meewasin X powder
+  _powder(x,y,z,vx,vy,vz,sp,n,cnt,S,Z,L,col,G){if(cnt>3)return super._powder(x,y,z,vx,vy,vz,sp,n,cnt,S,Z,L,col,G);const c=this._col(col,[.90,.93,.975]),r=(a,b)=>a+(b-a)*R();
+    for(let i=0;i<Math.max(1,n)*3;i++){const a=R()*6.283,q=r(.1,.55);this._puff(x+mc(a)*.12,y+r(0,.10),z+ms(a)*.12,vx*r(.3,1)+mc(a)*q,r(.25,.95),vz*r(.3,1)+ms(a)*q,r(.55,1.25)*(L||1),c,r(.17,.30),r(.14,.26),r(.9,2.0),r(1.2,2.2),.35,0,0,0,.35,.6)}
+    for(let i=0;i<5;i++){const a=R()*6.283,q=r(.2,1.1),b=R();this._chunk(x,y+.03,z,vx*r(.4,1.2)+mc(a)*q,r(.4,1.7),vz*r(.4,1.2)+ms(a)*q,r(.5,1.2),c,1,.005+.014*b*b*b,.4,9.8,0,.8)}}
   // ---------- what floats in summer: cottonwood fluff in thin wisps, a few insects, dust in the low sun. Small, soft, never near the lens, never high above the ground
   _summer(){const u=this.u,m=this._base(new THREE.MeshBasicNodeMaterial(),'summer'),s=attribute('s','vec4'),V=varyingProperty('vec4','fU'),A=varyingProperty('float','fA');this.gyA=uniform(0); // <.2 fluff, <.26 insects, rest motes
     m.positionNode=Fn(()=>{const q=positionGeometry.xy,l=s.w,seed=fract(s.x.mul(91.7).add(s.y.mul(37.1))).toVar(),fl=step(l,.2).toVar(),mo=step(.26,l).toVar(),T=u.t.add(seed.mul(80)),box=mix(mix(float(20),float(12),mo),float(26),fl).toVar();
