@@ -22,7 +22,7 @@ export class Engine{
     this.resize();addEventListener('resize',()=>this.resize());
     this.main=new View(this,this.scene,this.camera,L);this.views.set(this.scene,this.main);return this}
   // The canvas always has the full size of the screen (up to 3.7, 2.1 or, on a phone, 1 million pixels). Only the 3D passes are smaller: scale, 0.6 to 1 of it, and Upscale rebuilds the rest over time.
-  resize(){const w=innerWidth,h=innerHeight,q=this.quality,r=this.renderer,pr=Math.min(devicePixelRatio||1,Math.sqrt([1.0e6,2.1e6,3.7e6][q]/(w*h))),d=r.domElement,W=d.width,H=d.height;r.setPixelRatio(pr);r.setSize(w,h,false);d.style.width=w+'px';d.style.height=h+'px';
+  resize(){const w=innerWidth,h=innerHeight,q=this.quality,r=this.renderer,pr=Math.min(devicePixelRatio||1,Math.sqrt([1.05e6,2.1e6,3.7e6][q]/(w*h))),d=r.domElement,W=d.width,H=d.height;r.setPixelRatio(pr);r.setSize(w,h,false);d.style.width=w+'px';d.style.height=h+'px';
     if(d.width!==W||d.height!==H){const out=d.width*d.height,o=this.top;this.top=Math.max(.6,Math.min(1,Math.sqrt([.62e6,1.5e6,2.6e6][q]/out)));if(!this.opt.fixed||!o)this.scale=o?Math.min(this.scale,this.top):Math.min(this.top,q?1:Math.max(.6,Math.sqrt(.48e6/out)))}
     for(const v of[{camera:this.camera},...this.views.values()]){v.camera.aspect=w/h;v.camera.updateProjectionMatrix();if(v.u){v.u.aspect.value=w/h}}this.inner()}
   // the size of the 3D passes and how much the shading helpers may cost (ease 0, 1, 2)
