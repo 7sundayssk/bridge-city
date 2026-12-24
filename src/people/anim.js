@@ -194,11 +194,11 @@ export class Animator {
       L.hz=-s*char.leg*cd*st;L.hy=s*char.leg*sd;L.hx=s*char.leg*(cd*ct-1);
       hip=Math.min(hip,L.y-L.hy+sqrt(Math.max(.03,.88**2-(L.z-L.hz)**2-(L.x-L.hx)**2)));
       const upper=b[L.upper], fore=b[L.fore];
-      upper.rotation.z=s*(.120+.02*move+.012*breath+.09*char.look.build+.05*rest*own);
+      upper.rotation.z=s*((char.look.kid?.120:.085)+.02*move+.012*breath+.09*char.look.build+.05*rest*own);
       upper.rotation.x=-.05-.06*move-s*sin(a)*move*(.36+.10*own+.43*run+.18*sprint)-.39*run+rest*.09*(own-.5)*s;
       fore.rotation.x=.24+run*.98+.13*move*(1+s*cos(a))+rest*.12*(.5+(own*7%1-.5)*s);
       b[L.clav].rotation.z=s*.012*breath;
-      b[L.fingers].rotation.z=-s*(.23+.48*run);
+      b[L.fingers].rotation.z=-s*((char.look.kid?.23:.52)+(char.look.kid?.48:.40)*run);
       if(!ground){upper.rotation.z+=s*.68;upper.rotation.x+=s*.48;}
       if(mode==='handsup'){upper.rotation.z=s*2.32;fore.rotation.z=s*.78;fore.rotation.x=.25;b[L.fingers].rotation.z=0;}
       if(mode==='phone'&&s===1){

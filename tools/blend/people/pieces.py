@@ -37,8 +37,8 @@ def occl(P, N, tree, dist=.22, n=28):
     for i in range(len(P)):
         z = Vector(N[i]); x = z.orthogonal().normalized(); y = z.cross(x); o = Vector(P[i])+z*.003; h = 0
         for d in DIRS:
-            t = tree.ray_cast(o, x*d[0]+y*d[1]+z*d[2], dist)[3]
-            if t is not None: h += 1-(t/dist)**.7
+            q = x*d[0]+y*d[1]+z*d[2]; _, fn, _, t = tree.ray_cast(o, q, dist)
+            if t is not None and fn.dot(q) < 0: h += 1-(t/dist)**.7
         out[i] = 1-h/n
     return out
 def bvh(*ms):
@@ -56,8 +56,8 @@ def grid(rows, closed=True):
     return V, np.array(t)
 # ---- clothes
 def tops():
-    H = {'hoodie':(2650,400),'crew':(2850,420),'tee':(2300,340),'jersey':(2800,420),'plaid':(2800,420),'jacket':(2800,420),'parka':(2700,420)}; return H
-def legs(): return {'jeans':(1900,320),'cargo':(1900,320),'joggers':(1850,310),'shorts':(1200,210)}
+    H = {'hoodie':(2250,350),'crew':(2400,370),'tee':(1950,300),'jersey':(2350,370),'plaid':(2350,360),'jacket':(2350,360),'parka':(2350,370)}; return H
+def legs(): return {'jeans':(1550,280),'cargo':(1550,280),'joggers':(1500,270),'shorts':(950,190)}
 RIB = dict(hoodie=(.065,.060),crew=(.065,.060),jacket=(.055,.045),plaid=(0,.055),parka=(0,.05),joggers=(0,.055))
 # how far the neckline drops below the simulated one: front, side, nape
 DROP = {'crew':(.044,.012,.006),'tee':(.050,.017,.008),'jersey':(.054,.017,.008),'hoodie':(.040,.016,.006),'plaid':(.030,.012,.004),'jacket':(.012,.006,0),'parka':(.016,.008,0)}
@@ -73,7 +73,9 @@ def garment(name, t0, t1):
     rbf = np.maximum(np.where(g['arm'] < .5, rb[0]-(G[:,1]-hem), -1) if rb[0] else -1, np.where(g['arm'] > .5, tl-(wr-rb[1]), -1) if top and rb[1] else (rb[1]-(G[:,1]-hem) if rb[1] else -1))*np.ones(len(Q)); rbf = np.maximum(rbf, -.5)
     QC, TC, _ = neckline(name, g)
     for lod, n in ((0,t0),(1,t1)):
-        V, F = dec(QC, TC, n, None); H, d, (p, w, nn, a, l, r, s, sn, gy) = nr.find(V, (Q, WQ, NQ, g['arm'], g['leg'], rbf, g['S'], NS, G)); nn /= np.linalg.norm(nn, axis=1, keepdims=True); sn /= np.linalg.norm(sn, axis=1, keepdims=True); p = V if lod else p
+        V, F = dec(QC, TC, n, None); H, d, (p, w, nn, a, l, r, s, sn, gy) = nr.find(V, (Q, WQ, NQ, g['arm'], g['leg'], rbf, g['S'], NS, G)); nn /= np.linalg.norm(nn, axis=1, keepdims=True); sn /= np.linalg.norm(sn, axis=1, keepdims=True); p = V if lod else p.copy()
+        rr, E1 = rim(F, len(p)); dg = np.bincount(E1.ravel(), minlength=len(p)).clip(1)[:,None]              # sewn edges run smooth, they are not torn
+        for _ in range(6): m = np.zeros_like(p); np.add.at(m, E1[:,0], p[E1[:,1]]); np.add.at(m, E1[:,1], p[E1[:,0]]); p[rr] = (p*.45+m/dg*.55)[rr]
         ao = occl(s, sn, tree) if not lod else occl(s, sn, tree, n=28); ao = .28+.72*ao
         # charts: 0 front, 1 back, 2/3 sleeves
         c = p[F].mean(1); A_, Bz, zc = (.200,.135,-.012) if top else (.172,.120,-.012); fa = a[F].mean(1) > .5; th = np.arctan2(c[:,0]/A_, -(c[:,2]-zc)/Bz)
@@ -140,7 +142,7 @@ def head():
     for K, s in (('L',-1),('R',1)): k = lw*(x*s > 0); w *= (1-k)[:,None]; w[:,B['lid'+K]] += k
     keep = np.zeros(len(Q)); keep += .9*(np.hypot((ax-ex)/.024, (y-ey)/.016) < 1)*(z < -.10); keep += .8*(np.hypot(ax/.036, (y-L['lip'])/.017) < 1)*(z < -.11); keep += .7*(np.hypot(ax/.022, (y-L['tip'][0]+.006)/.016) < 1)*(z < -.12); keep += .35*(ax > .078)*(abs(y-L['ear']) < .035)*(z > -.05); keep = np.clip(keep, 0, .95)
     o = Out('head'); nr = Near(Q, F); hs = [h[f'{sex}{i}'] for i in range(4)]; ns = [vnorm(q, F) for q in hs]; n0 = vnorm(Q, F); tree = bvh((Q, F))
-    for lod, n in ((0,3600),(1,370)):
+    for lod, n in ((0,3200),(1,330)):
         V, F2 = dec(Q, F, n, keep if not lod else keep*.5); _, _, r = nr.find(V, (Q, w, n0, *hs, *ns)); p, w2, nn = r[:3]; a = np.arctan2(p[:,0], -(p[:,2]+.050)); o.add('', lod, V, nn, F2, np.stack([a*.085, p[:,1]], 1), 0, 0, 0, occl(V, nn, tree, .05), 0, w2)
         for i in range(4): o.add(f'{i}', lod, r[3+i]+(V-p), r[7+i])
     o.save()
@@ -164,7 +166,7 @@ def groom(style, name=None, field=None):
     def headw(p):
         w = np.zeros((len(p),NB)); k = ss(1.47, 1.60, p[:,1]) if H.get('down') or style == 'ponytail' else 1.; w[:,B['head']] = k; w[:,B['chest']] = 1-k; return w
     # shell
-    SV, SF = clip(Q, F, hf); _, _, (sn,) = nr.find(SV, (N,)); sh = hairline(SV) if not beard else field(SV); d = off(SV)*ss(0, .014, sh)+.0006; big = SV+sn*d[:,None]
+    SV, SF = clip(Q, F, hf); _, _, (sn,) = nr.find(SV, (N,)); sh = hairline(SV) if not beard else field(SV); d = off(SV)*ss(0, .014 if beard else .030, sh)+.0006; big = SV+sn*d[:,None]
     if style == 'curls': big += sn*(.004*np.sin(SV[:,0]*230)*np.sin(SV[:,1]*210)*np.sin(SV[:,2]*190))[:,None]
     ribs = []
     if H.get('n'):
@@ -213,9 +215,9 @@ def beardf(style):
     L = LM[sex]
     def fn(p):
         x, y, z = p.T; ax = abs(x); a = abs(np.arctan2(x, -(z+.05))); line = np.interp(a, [0,.35,.60,.9,1.25,1.45,1.6], [L['sub']-.001,L['sub']-.001,L['lip']+.004,1.648,1.668,1.690,1.700]); lo = np.interp(a, [0,.6,1.2,1.6], [1.566,1.568,1.590,1.625]); mouth = np.hypot(ax/(L['mw']+.002), (y-(L['lip']-.001))/.0120)-1; nose = np.hypot(ax/.016, (y-L['sub']-.003)/.0055)-1
-        mus = np.minimum(np.minimum((L['mw']+.007-ax), y-(L['lip']+.003)-.0*ax), (L['sub']+.001)-y-.10*ax); v = np.minimum.reduce([line-y, y-lo, mouth*.010, (1.56-a)*.08, nose*.006]); return np.minimum(mus, nose*.006) if style == 'moustache' else np.where(z < -.02, v, -1)
+        mus = np.minimum(np.minimum((L['mw']+.007-ax), y-(L['lip']+.003)-.0*ax), (L['sub']+.001)-y-.10*ax); v = np.minimum.reduce([line-y, y-lo, mouth*.010, (1.56-a)*.08, nose*.006]); return np.minimum.reduce([mus, nose*.006, -.1625+13*x*x-z]) if style == 'moustache' else np.where(z < -.02, v, -1)
     return fn
-JOBS = {'head': head, 'hand': lambda: skinpart('hand', np.where(arm > .5, limb(P, 'arm')[0]-(UA+FA-.05), -1), 1040, 130), 'arm': lambda: skinpart('arm', np.where(arm > .3, limb(P, 'arm')[0]-.07, -1), 1500, 210), 'shin': lambda: skinpart('shin', np.where(leg > .5, np.minimum(limb(P, 'leg')[0]-.24, P[:,1]-.055), -1), 800, 110)}
+JOBS = {'head': head, 'hand': lambda: skinpart('hand', np.where(arm > .5, limb(P, 'arm')[0]-(UA+FA-.05), -1), 1040, 130), 'arm': lambda: skinpart('arm', np.where(arm > .3, limb(P, 'arm')[0]-.07, -1), 1300, 190), 'shin': lambda: skinpart('shin', np.where(leg > .5, np.minimum(limb(P, 'leg')[0]-.24, P[:,1]-.055), -1), 800, 110)}
 for k, (a, c) in {**tops(), **legs()}.items(): JOBS[k] = (lambda k=k, a=a, c=c: garment(k, a, c))
 for k in HAIR: JOBS['hair_'+k] = (lambda k=k: groom(k))
 if not f:

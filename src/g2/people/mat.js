@@ -38,7 +38,7 @@ export function peopleMaterial(lod){if(M[lod])return M[lod];const hq=!lod,m=new 
     col.mulAssign(mix(vec3(1),vec3(.74,.52,.40),S.b.mul(fold).mul(smoothstep(.25,.45,fr)).mul(face)));
     if(hq){const g=texture3D(gr,positionGeometry.mul(46)).r;col.assign(mix(col,Cc.mul(.8),be.mul(face).mul(g.mul(.55).add(.40))));col.assign(mix(col,Cc.mul(.7),scalp.mul(face).mul(g.mul(.4).add(.6))));const d=texture(dt,f0.xy.div(.040)).depth(int(4));bump.addAssign(d.rg.sub(.5).mul(.55).mul(near).mul(float(1).sub(lip)));rough.addAssign(d.b.sub(.5).mul(.25).mul(near))}
     else{col.assign(mix(col,Cc.mul(.8),be.mul(face).mul(.62)));col.assign(mix(col,Cc.mul(.7),scalp.mul(face).mul(.8)))}
-    col.mulAssign(fq.sub(.5).mul(.07).add(1));col.mulAssign(mix(vec3(1),vec3(1.05,.95,.93),fr.sub(.35).mul(2).clamp(0,1).mul(c1.a)));rough.assign(mix(rough,float(.34),lip.mul(face)));const grown=c1.a.toVar();col.assign(mix(vec3(dot(col,vec3(.3,.6,.1))),col,mix(float(1.28),float(1.16),grown)).mul(.93).max(.002));skin.assign(1);sc.assign(col.mul(vec3(1.9,.60,.36)).add(vec3(.07,.010,.004)));
+    col.mulAssign(fq.sub(.5).mul(.07).add(1));col.mulAssign(mix(vec3(1),vec3(1.05,.95,.93),fr.sub(.35).mul(2).clamp(0,1).mul(c1.a)));rough.assign(mix(rough,float(.34),lip.mul(face)));const grown=c1.a.toVar();col.assign(mix(vec3(dot(col,vec3(.3,.6,.1))),col,mix(float(1.28),float(1.04),grown)).mul(.93).max(.002));skin.assign(1);sc.assign(col.mul(vec3(1.9,.60,.36)).add(vec3(.07,.010,.004)));
     // cavities glow warm, never grey
     col.mulAssign(mix(vec3(.80,.52,.44),vec3(1),ao));shade.assign(ao.mul(.35).add(.65));
     const ph=step(c3.w,.9);If(ph.greaterThan(.5),()=>{const q=print(pr,f1.zw,c3.w,2);col.assign(col.mul(float(1).sub(q.a)).add(q.rgb));rough.assign(mix(rough,float(.55),q.a))})})
