@@ -1,6 +1,3 @@
-import { edges, rect, shade } from './landmarks-geometry.js';
-import { stone, pale, slate, bronze, ink, glass, letters, slab, panel, band, windows, curtain, roof, plant, archWindow } from './landmarks-facades.js';
-
 import { midtownGroup, towerGroup } from '../g2/landmarks/midtown.js';
 
 export { bess } from './landmarks-bess.js';
