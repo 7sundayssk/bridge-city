@@ -125,10 +125,10 @@ SP = {  # measured in metres; l = leaf (or leaflet) length, w = half its width a
     'elm':    dict(D=1.00, seed=11, shape='ovate', l=(.072, .114), w=.235, teeth=12, serr=.16, skew=.05, veins=13, vs=1.5, gap=.031, lat=.066, len=.52, ang=.88, tip=.085, rim=1.12, hang=.16, zig=.16, ld=.20, pet=.07, pal=G('#34461d', '#435624', '#52682d', '#647b38', '#75893f'), rib=lin('#8a9a58'), wood='#4b4035', budc='#3c2d25', bud=.0024, bgap=.030, fine=.85, brown=.04),
     'elm2':   dict(D=1.00, seed=29, shape='ovate', l=(.070, .112), w=.235, teeth=12, serr=.16, skew=.05, veins=13, vs=1.5, gap=.034, lat=.080, len=.52, ang=.76, tip=.085, rim=1.12, hang=.24, zig=.18, ld=.30, pet=.07, pal=G('#34461d', '#435624', '#52682d', '#647b38', '#75893f'), rib=lin('#8a9a58'), wood='#4b4035', budc='#3c2d25', bud=.0024, bgap=.030, fine=.85, brown=.04),
     'ash':    dict(D=1.05, seed=5, shape='lance', l=(.076, .108), w=.18, teeth=9, serr=.05, veins=9, vs=1.1, comp=7, rach=1.75, opp=True, gap=.135, lat=.210, len=.40, ang=.72, tip=.17, rim=1.24, hang=.04, zig=.02, la=.85, ld=.34, rad=.0062, pet=.35, pal=G('#3a4c22', '#4a5e2b', '#5a7034', '#6d833f', '#80944a'), rib=lin('#93a163'), wood='#6e675a', budc='#4b3626', bud=.0042, bgap=.052, fine=.42, fl=.9, frost=.26),
-    'poplar': dict(D=.95, seed=8, shape='delta', l=(.050, .074), w=.46, teeth=10, serr=.05, veins=6, vs=1.0, gap=.044, lat=.105, len=.40, ang=.80, tip=.09, hang=.06, zig=.06, la=1.05, ld=.5, pet=.62, rad=.0054, pal=G('#3e5228', '#4e6531', '#60793c', '#758d4c', '#8a9f5e'), rib=lin('#9fac70'), wood='#7b7562', budc='#5a4028', bud=.0032, bgap=.042, fine=.55),
+    'poplar': dict(D=.95, seed=8, shape='delta', l=(.050, .074), w=.46, teeth=10, serr=.05, veins=6, vs=1.0, gap=.034, lat=.082, len=.44, ang=.80, tip=.09, hang=.06, zig=.06, la=1.05, ld=.5, pet=.62, rad=.0054, pal=G('#3e5228', '#4e6531', '#60793c', '#758d4c', '#8a9f5e'), rib=lin('#9fac70'), wood='#7b7562', budc='#5a4028', bud=.0032, bgap=.042, fine=.55),
     'willow': dict(D=1.10, seed=14, shape='lance', l=(.070, .112), w=.085, teeth=0, veins=6, gap=.030, lat=.062, len=.56, ang=.48, tip=.06, hang=.30, zig=.02, la=.62, ld=.3, pet=.06, rad=.0040, bow=.1, pal=G('#4c5e33', '#5d7040', '#708350', '#869766', '#98a67a'), rib=lin('#a9b27e'), wood='#8a7746', budc='#7b5a30', bud=.0018, bgap=.030, fine=.55, fl=1.5),
     'crab':   dict(D=.70, seed=21, shape='ovate', l=(.044, .068), w=.27, teeth=9, serr=.06, veins=8, gap=.030, lat=.090, len=.46, ang=.92, tip=.055, hang=.02, zig=.10, la=.9, ld=.10, pet=.30, rad=.0044, fruit=2, pal=G('#304120', '#3e5128', '#4d6231', '#5f753c', '#6f8547'), rib=lin('#87965a'), wood='#574a40', budc='#4c2c26', bud=.0026, bgap=.028, fine=.72, fl=.7),
-    'lilac':  dict(D=.62, seed=33, shape='heart', l=(.058, .086), w=.35, veins=6, vs=1.0, gap=.050, lat=.135, len=.46, ang=.70, tip=.08, hang=-.02, zig=.02, opp=True, la=.95, ld=.24, pet=.24, rad=.0048, fold=(.10, .60), pal=G('#2f4526', '#3c5430', '#4c663b', '#5d7847', '#6d8752'), rib=lin('#879a62'), wood='#625a4e', budc='#5a4a34', bud=.0036, bgap=.040, fine=.50, fl=.6),
+    'lilac':  dict(D=.62, seed=33, shape='heart', l=(.058, .086), w=.35, veins=6, vs=1.0, gap=.050, lat=.135, len=.46, ang=.70, tip=.08, hang=-.02, zig=.02, opp=True, rim=1.22, la=.95, ld=.24, pet=.24, rad=.0048, fold=(.10, .60), pal=G('#2f4526', '#3c5430', '#4c663b', '#5d7847', '#6d8752'), rib=lin('#879a62'), wood='#625a4e', budc='#5a4a34', bud=.0036, bgap=.040, fine=.50, fl=.6),
     'hedge':  dict(D=.44, seed=41, shape='round', l=(.018, .032), w=.33, veins=5, gap=.0135, lat=.060, len=.46, ang=.86, tip=.028, hang=-.02, zig=.12, la=.9, ld=.12, pet=.10, rad=.0024, pal=G('#304422', '#3f552b', '#4f6735', '#607a41', '#718a4c'), rib=lin('#80935a'), wood='#5b4e42', budc='#4a3428', bud=.0014, bgap=.014, fine=.8, fl=.42)}
 SNOW = lin('#e6edf5')
 def needles(M, r, B, D, l, w, pal, off, dense, tr=.10, flat=.55, pair=1):  # four-sided spikes round each shoot
@@ -143,9 +143,9 @@ def snowline(M, r, a, b, w, share):
     if len(p): blobs(M, p, w * (.5 + .7 * r.random(len(p))), SNOW, r, .55, .12, 5, 8)
 def conifer(M, r, D, k):
     if k == 'spruce':  # flat frond: shoots in pairs, each a bottle brush, air between them
-        pal = G('#1b2b1a', '#273a23', '#36492d', '#47593a', '#5a6a48'); A_, B_, S_ = [], [], []; m = path(r, [0, 0, 0], [0, 1], D * .95, 16, 0, -.10); m[:, 0] -= np.linspace(0, 1, 17) * m[-1, 0]; tube(M, m, np.linspace(.0065, .002, 17), lin('#5a4633'))
+        pal = G('#1d2f1d', '#2a3f27', '#395032', '#4b6140', '#5f7350'); A_, B_, S_ = [], [], []; m = path(r, [0, 0, 0], [0, 1], D * .95, 16, 0, -.10); m[:, 0] -= np.linspace(0, 1, 17) * m[-1, 0]; tube(M, m, np.linspace(.0065, .002, 17), lin('#5a4633'))
         def shoot(p, a, L, dz, s, lev):
-            d = np.array([math.sin(a), math.cos(a), dz]) * L; tube(M, [p, p + d * .5, p + d], [.0026, .002, .0012], lin('#5f4b34'), 5); A_.append(p + d * .08); B_.append(d * .92); S_.append(s)
+            d = np.array([math.sin(a), math.cos(a), dz]) * L; tube(M, [p, p + d * .5, p + d], [.0021, .0017, .0010], lin('#474428'), 5); A_.append(p + d * .08); B_.append(d * .92); S_.append(s)
             if lev < 2 and L > .075:
                 n = int(L / .048)
                 for j in range(n):
@@ -156,26 +156,26 @@ def conifer(M, r, D, k):
         for i in range(n):
             f = (i + .6 + .3 * r.random()) / n; q, _ = along(m, np.array([f])); y = q[0][1]
             for sd in (1, -1): a = sd * (.98 - .30 * f + .16 * r.random()); shoot(q[0], a, max(.05, min((D - y) / (abs(math.sin(a)) + math.cos(a)) - .02, .42 * D * (.35 + 1.5 * f if f < .3 else 1)) * (.74 + .28 * r.random())), -.16 + .2 * r.random() - .1, .25 + .45 * r.random(), 1 if f > .8 else 0)
-        A_.append(m[-4]); B_.append(m[-1] - m[-4]); S_.append(.7); needles(M, r, A_, B_, (.011, .017), .00085, pal, S_, 620, .08, .75)
+        A_.append(m[-4]); B_.append(m[-1] - m[-4]); S_.append(.7); needles(M, r, A_, B_, (.014, .021), .00125, pal, S_, 760, .08, .75)
         if WIN:
             for a, b in zip(A_, B_): snowline(M, r, a, b, .0105, .50)
     elif k == 'pine':  # Scots pine: long needles in brushes at the shoot ends
-        pal = G('#2c3d26', '#3c4f31', '#4f633f', '#64774e', '#788a60'); A_, B_, S_ = [], [], []; m = path(r, [0, 0, 0], [0, 1], D * .80, 12, .2, .06); m[:, 0] -= np.linspace(0, 1, 13) * m[-1, 0]; tube(M, m, np.linspace(.011, .004, 13), lin('#8a5c38'), 8)
+        pal = G('#2c3d26', '#3c4f31', '#4f633f', '#64774e', '#788a60'); A_, B_, S_ = [], [], []; m = path(r, [0, 0, 0], [0, 1], D * .80, 12, .2, .06); m[:, 0] -= np.linspace(0, 1, 13) * m[-1, 0]; tube(M, m, np.linspace(.011, .004, 13), lin('#6f5138'), 8)
         for i in range(15):
-            f = .22 + .78 * i / 14; q, _ = along(m, np.array([f])); sd = 1 if i % 2 else -1; a = sd * (.92 - .5 * f + .25 * r.random()) if i < 14 else 0; y = q[0][1]; L = max(.07, min((D - y) / (abs(math.sin(a)) + math.cos(a)) - .06, .36 * D, y * 1.0) * (.55 + .45 * r.random())); d = np.array([math.sin(a), math.cos(a), .25 * (r.random() - .3)]) * L; tube(M, [q[0], q[0] + d * .5 + [0, 0, .01], q[0] + d], [.0055, .0045, .003], lin('#94653c'), 6); b = d / L * min(.13, L * .8); A_.append(q[0] + d - b); B_.append(b * 1.05); S_.append(.35 + .5 * r.random())
-            if L > .16: e = q[0] + d * .5; g = a + sd * -.8; b2 = np.array([math.sin(g), math.cos(g), .2]) * .09; tube(M, [e, e + b2 * .5, e + b2], [.0035, .003, .002], lin('#94653c'), 5); A_.append(e + b2 * .2); B_.append(b2); S_.append(.25 + .4 * r.random())
+            f = .22 + .78 * i / 14; q, _ = along(m, np.array([f])); sd = 1 if i % 2 else -1; a = sd * (.92 - .5 * f + .25 * r.random()) if i < 14 else 0; y = q[0][1]; L = max(.07, min((D - y) / (abs(math.sin(a)) + math.cos(a)) - .06, .36 * D, y * 1.0) * (.55 + .45 * r.random())); d = np.array([math.sin(a), math.cos(a), .25 * (r.random() - .3)]) * L; tube(M, [q[0], q[0] + d * .5 + [0, 0, .01], q[0] + d], [.0055, .0045, .003], lin('#6b4d34'), 6); b = d / L * min(.13, L * .8); A_.append(q[0] + d - b); B_.append(b * 1.05); S_.append(.35 + .5 * r.random())
+            if L > .16: e = q[0] + d * .5; g = a + sd * -.8; b2 = np.array([math.sin(g), math.cos(g), .2]) * .09; tube(M, [e, e + b2 * .5, e + b2], [.0035, .003, .002], lin('#6b4d34'), 5); A_.append(e + b2 * .2); B_.append(b2); S_.append(.25 + .4 * r.random())
         needles(M, r, A_, B_, (.045, .066), .00095, pal, S_, 1500, .10, .9)
         if WIN:
             for a, b in zip(A_, B_): p = a + b * r.random((9, 1)) + (r.random((9, 3)) - .5) * [.07, .07, .01] + [0, 0, .028]; blobs(M, p, .010 + .013 * r.random(9), SNOW, r, .5, .12, 5, 8)
     else:  # cedar: flat fans of scale leaves
-        pal = G('#23331c', '#324524', '#435a2f', '#566d3d', '#687e4b'); P0, P1, S_, W_ = [], [], [], []
+        pal = G('#1f3019', '#2c4120', '#3b532a', '#4c6536', '#5e7643'); P0, P1, S_, W_ = [], [], [], []
         def fan(p, a, L, z, s, lev):
-            d = np.array([math.sin(a), math.cos(a), z]) * L; P0.append(p); P1.append(p + d); S_.append(s); W_.append(.0042 - .0007 * lev)
-            if lev > 3 or L < .012: return
-            n = max(2, int(L / (.030 if lev < 2 else .013)))
+            d = np.array([math.sin(a), math.cos(a), z]) * L; P0.append(p); P1.append(p + d); S_.append(s); W_.append(.0031 - .00055 * lev)
+            if lev > 3 or L < .009: return
+            n = max(2, int(L / (.024 if lev < 2 else .009)))
             for j in range(n):
                 f = (j + .6) / n; q = 1 if j % 2 else -1; fan(p + d * f, a + q * (.62 + .25 * r.random()), L * (.50 - .20 * f) * (.8 + .4 * r.random()), z + (r.random() - .5) * .3, s + .06, lev + 1)
-        for i in range(9): a = ((i * .618) % 1 - .5) * 1.7; y = .02 + .30 * D * r.random(); fan(np.array([0, y, (r.random() - .5) * .08]), a, min(.62 * D, (D - y) / (abs(math.sin(a)) + math.cos(a)) - .03) * (.8 + .2 * r.random()), (r.random() - .5) * .2, .15 + .55 * r.random(), 0)
+        for i in range(9): a = ((i * .618) % 1 - .5) * 1.5; y = (.0 if i < 3 else .30 * D * r.random()); fan(np.array([0, y, (r.random() - .5) * .08]), a, min(.62 * D, (D - y) / (abs(math.sin(a)) + math.cos(a)) - .03) * (.8 + .2 * r.random()), (r.random() - .5) * .2, .15 + .55 * r.random(), 0)
         P0, P1, S_, W_ = map(np.array, (P0, P1, S_, W_)); k = len(P0); d = P1 - P0; x = unit(np.cross(d, [0, 0, 1.])); u = unit(np.cross(x, d)); t = np.linspace(0, 1, 7); wd = np.array([.6, 1, .72, 1, .72, .9, .15]); a = np.arange(5) * pi / 2; v = P0[:, None, None] + d[:, None, None] * t[None, :, None, None] + (cos(a)[None, None, :, None] * x[:, None, None] + .45 * sin(a)[None, None, :, None] * u[:, None, None]) * (wd[None, :] * W_[:, None])[..., None, None]; g = np.clip(S_ + (r.random(k) - .5) * .3, 0, .999) * 4; i = g.astype(int); c = pal[i] + (pal[i + 1] - pal[i]) * (g - i)[:, None]; M.add(v, grid(k, 7, 5), np.broadcast_to(c[:, None, None], v.shape), .16)
         if WIN: j = r.random(k) < .10; p = P0[j] + d[j] * .6; p[:, 2] += .006; blobs(M, p, .006 + .012 * r.random(j.sum()), SNOW, r, .5, .12, 5, 8)
 def grass(M, r, seed):  # a clump for the wild edges; stands on the lower edge of its tile, not on the corner

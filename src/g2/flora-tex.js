@@ -8,7 +8,7 @@ export const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t
 export const Y={elm:0,elm2:1,ash:2,poplar:3,willow:4,crab:5,lilac:6,hedge:7,spruce:8,pine:9,cedar:10,tuft:11,seed:12,boughs:13,barkElm:15,barkAsh:16,barkPale:17,barkSpruce:18,barkPine:19,barkYoung:20};
 export const NL=21,BARK0=15,PAGE=15;
 // name -> [layer, left, top, share of the layer, metres from the foot of the twig to its tip]. xC = a whole branch of x, for trees across the street
-export const TILE={elm:[0,0,0,1,1.12],elm2:[1,0,0,1,1.12],ash:[2,0,0,1,1.30],poplar:[3,0,0,1,1.02],willow:[4,0,0,1,1.18],crab:[5,0,0,1,.75],lilac:[6,0,0,1,.66],hedge:[7,0,0,1,.47],spruce:[8,0,0,1,1.18],pine:[9,0,0,1,1.02],cedar:[10,0,0,1,.64],
+export const TILE={elm:[0,0,0,1,1.12],elm2:[1,0,0,1,1.12],ash:[2,0,0,1,1.30],poplar:[3,0,0,1,1.02],willow:[4,0,0,1,1.18],crab:[5,0,0,1,.75],lilac:[6,0,0,1,.76],hedge:[7,0,0,1,.47],spruce:[8,0,0,1,1.18],pine:[9,0,0,1,1.02],cedar:[10,0,0,1,.64],
   elmC:[13,0,0,.5,2.78],ashC:[13,.5,0,.5,2.46],poplarC:[13,0,.5,.5,2.57],willowC:[13,.5,.5,.5,2.57],crabC:[14,0,0,.5,1.82],lilacC:[14,.5,0,.5,1.60],spruceC:[14,0,.5,.5,2.46],pineC:[14,.5,.5,.5,2.46]};
 // Everything in here runs on another core (pool.js) while the game goes on loading: no outside names, only what comes in through the brackets.
 async function makePlants({page,data,n,NL,BARK0,PAGE}){

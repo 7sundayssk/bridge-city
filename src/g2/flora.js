@@ -73,14 +73,14 @@ function treeMaterial(T,sheet,W,lod){
   const hue=V.k.z,ao=V.k.y;const red=step(.9,hue).mul(leaf.oneMinus());
   // the side of the twig we look at: snow lies on top only
   const g0=normalize(cross(dFdx(positionView),dFdy(positionView))),gf=g0.mul(sign(dot(g0,positionViewDirection))),under=T.win?smoothstep(.15,-.25,dot(gf,viewN(vec3(0,1,0)))).mul(smoothstep(.30,.55,N.smp.b)).mul(leaf):float(0);
-  const leafC=mix(N.smp.rgb,vec3(.035,.05,.032),under).mul(mix(vec3(.80,.90,.92),vec3(1.24,1.10,.92),hue)).mul(V.tint).mul(ao.mul(.55).add(.45)).mul(nm.a.mul(.5).add(.5)).mul(N.tone);
+  const leafC=mix(N.smp.rgb,vec3(.035,.05,.032),under).mul(mix(vec3(.80,.90,.92),vec3(1.24,1.10,.92),hue)).mul(V.tint).mul(ao.mul(.45).add(.55)).mul(nm.a.mul(.42).add(.58)).mul(N.tone);
   const tip=mix(vec3(1),vec3(1.34,1.26,1.06),smoothstep(.45,.95,ao).mul(up.mul(.5).add(.5)).mul(T.win?.2:1)); // the outer, upper leaves are the young, light ones
   const barkC=N.smp.rgb.mul(mix(vec3(1),vec3(1.25,.34,.26),red)).mul(ao.mul(.6).add(.4)).mul(nm.a.mul(.75).add(.25)).mul(U.wet.mul(-.35).add(1));
-  m.colorNode=vec4(mix(mix(barkC,T.win?mix(leafC.mul(tip),vec3(.30,.31,.35),N.air.mul(.6)):leafC.mul(tip),leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.58),leaf);m.aoNode=ao.mul(.75).add(.25).mul(nm.a);
+  m.colorNode=vec4(mix(mix(barkC,T.win?mix(leafC.mul(tip),vec3(.30,.31,.35),N.air.mul(.6)):leafC.mul(tip),leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.58),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.a,nm.a.mul(.5).add(.5),leaf));
   m.normalNode=facing(bend(viewN(nw),nxy.mul(snow.oneMinus()).add(N.tilt),V.uv,mix(float(1.05),float(.9),leaf)),leaf);m.leaf=leaf;const thin=nm.b.mul(1.5).mul(leaf),sh=max(V.k.w,0);m.trans=thin.mul(sh.mul(.7).add(.3)).mul(T.win?.25:1);
   // a little of the sunlight that bounced down through the leaves above, most of it toward the sun: the inside of a crown is dim, never black
   const sd=normalize(cameraViewMatrix.mul(vec4(U.sunDir,0)).xyz),into=positionViewDirection.dot(sd).negate().clamp().pow(3);
-  m.emissiveNode=leafC.mul(vec3(1.05,1.15,.45)).mul(U.sunCol).mul(HIGH).mul(ao.mul(.12).add(thin.mul(sh).mul(into.mul(.9).add(.42))).add(.03)).mul(leaf).mul(T.win?.12:1);if(T.win)m.emissiveNode=m.emissiveNode.add(vec3(.20,.25,.33).mul(U.sunCol).mul(N.air).mul(.55));
+  m.emissiveNode=leafC.mul(vec3(1.05,1.15,.45)).mul(U.sunCol).mul(HIGH).mul(ao.mul(.16).add(thin.mul(sh.mul(.75).add(.25)).mul(into.mul(1.1).add(.62))).add(.05)).mul(leaf).mul(T.win?.12:1);if(T.win)m.emissiveNode=m.emissiveNode.add(vec3(.20,.25,.33).mul(U.sunCol).mul(N.air).mul(.55));
   return m}
 // ---------- far portraits, rasterised here from the street-distance models
 function portraits(set,T,TW,TH,VW){
@@ -144,7 +144,7 @@ import {Batch,MAPS,hits} from './cull.js';
 const TINT={elm:[.97,1,.92],youngelm:[1,1.04,.92],ash:[1.17,1.12,.86],maple:[1.10,1.05,.85],young:[.98,1.12,1.02],poplar:[1.05,1.08,1],aspen:[1.12,1.12,.95],blue:[.98,1.16,1.42],spruce:[1,1,.94],pine:[1.04,1,.92]};
 export function buildFlora({trees=[],shrubs=[],beds=[],world=null,season=ENV.season,quality=ENV.quality}={}){
   const lib=library(season,quality),group=new THREE.Group();group.name='flora';const q=quality;F.R0.value=[20,38,58][q];F.R1.value=[74,125,176][q];
-  const max3=(f)=>Math.max(1,...lib.set.filter(f).map(t=>t.nq)),c0=max3(t=>t.nq<=1130),c1=max3(t=>t.nq<=2120),c2=max3(()=>true),lim=[1130,2120,1e9];
+  const max3=(f)=>Math.max(1,...lib.set.filter(f).map(t=>t.nq)),c0=max3(t=>t.nq<=900),c1=max3(t=>t.nq<=1900),c2=max3(()=>true),lim=[900,1900,1e9];
   const nears=[instanced('plants small near',c0,q?150:50,lib.near,false),instanced('trees slim near',c1,q?70:20,lib.near,false),instanced('trees large near',c2,q?56:14,lib.near,false)];
   const mid=instanced('trees street',Math.max(...lib.set.map(t=>t.mq)),q?900:320,lib.mid,q>0);let far=null;group.add(...nears,mid);
   // which maps the street trees go into: [near maps' trees, + trees in the picture, all]
