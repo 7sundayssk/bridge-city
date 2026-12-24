@@ -1,6 +1,5 @@
 import { sites } from './landmarks-data.js';
 import { Batch } from './landmarks-geometry.js';
-import { bridge } from './landmarks-bridges.js';
 import * as heroes from './landmarks-heroes.js';
 import * as towers from './landmarks-towers.js';
 import * as churches from './landmarks-churches.js';
@@ -23,7 +22,3 @@ export const LANDMARKS=Object.entries(sites).filter(([key])=>!RETIRED.has(key)).
     return g;
   }};
 });
-export function buildBridgeStructure(kind,line,width,opts={}){
-  return bridge(kind,line,width,opts,landmarkMaterials);
-}
-

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
-import { LANDMARKS, landmarkMaterials, buildBridgeStructure } from '../src/world/landmarks.js';
+import { LANDMARKS, landmarkMaterials } from '../src/world/landmarks.js';
 import { sites } from '../src/world/landmarks-data.js';
 import * as props from '../src/world/props.js';
 
@@ -86,24 +86,6 @@ for(const l of LANDMARKS){
   const levels=Number.parseInt(tags['building:levels']);
   if(levels&&!height)check(h/levels>=2.5&&h/levels<=6.3,key+' floor height');
   rows.push({...info,height:+h.toFixed(2),osmHeight:height||'-',levels:levels||'-',overhang:+max.toFixed(2)});
-}
-for(const [kind,width,len] of [['univ',17,393],['broadway',18,354],['traffic',12,251],['girder',19,330],['rail',6,380]]){
-  const line=[{x:0,y:16,z:0},{x:len*.41,y:22,z:0},{x:len,y:19,z:0}],waterY=2.5;
-  const g=buildBridgeStructure(kind,line,width,{waterY});
-  const stats=groupInfo(g,kind,3);
-  const bounds=new THREE.Box3().setFromObject(g);
-  check(Math.abs(bounds.min.y-(waterY-3))<.01,kind+' pier depth');
-  let hits=0;
-  for(const m of g.children){
-    const p=m.geometry.attributes.position;
-    for(let i=0;i<p.count;i++){
-      const x=p.getX(i),y=p.getY(i),z=p.getZ(i),s=x/len;
-      const deck=s<.41?16+6*s/.41:22-3*(s-.41)/.59;
-      if(x>=0&&x<=len&&Math.abs(z)<width/2-.001&&y>deck+.001&&y<deck+5.5)hits++;
-    }
-  }
-  check(!hits,kind+' clearance hits '+hits);
-  rows.push(stats);
 }
 for(const [name,f] of Object.entries(props)){
   if(typeof f!=='function'||!name.endsWith('Geometry'))continue;
