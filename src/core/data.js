@@ -22,7 +22,7 @@ export function decode(d,H){
   d.cross=d.cross.map(s=>({pts:undelta(s[0]),zebra:s[1]}));
   d.rails=d.rails.map(undelta);
   d.raildeck=d.raildeck.map(r=>({pts:undelta(r[0]),ys:r[1]}));
-  d.bld=d.bld.map((b,i)=>({i,ring:undelta(b[0]),h:b[1],k:b[2],id:b[3],name:b[4],er:b[5]||0}));
+  d.bld=d.bld.map((b,i)=>({i,ring:undelta(b[0]),h:b[1],k:b[2],id:b[3],name:b[4],er:b[5]||0}));for(const b of d.bld)if(b.id==='w1375911378'||b.id==='w1456298818'||b.id==='w544575637'){b.skip=true;b.nosolid=true;b.k=9;b.er=0}
   d.land=d.land.map(l=>({k:l[0],ring:undelta(l[1]),sport:l[2]}));
   const pr=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i]/10,a[i+1]/10]);return o};
   d.trees=pr(d.trees);d.lamps=pr(d.lamps);d.bus=pr(d.bus);
