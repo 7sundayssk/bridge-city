@@ -1,5 +1,6 @@
 import { rect, edges } from './landmarks-geometry.js';
 import { stone, pale, slate, bronze, ink, glass, band, slab, panel, windows, curtain, roof, archWindow, letters, plant } from './landmarks-facades.js';
+import { tcuGroup } from '../g2/landmarks/midtown.js';
 
 function masonry(b,p,h,rows,c,pitch,bay){
   b.use(3).prism(c,p,4.68,h-.59);b.use(0);b.prism(0xad9175,p,0,4.68);
@@ -183,23 +184,7 @@ export function theatre(b,{p}){
     }
   });
 }
-export function tcu(b,{p}){
-  b.prism(0xac947f,p,0,12.38);
-  band(b,p,stone,12.17,.51,.69);
-  b.box(0x937e69,-9.51,17.89,6,45.68,11.02,55.21);
-  b.box(0x736960,-10.63,26.52,-8.31,39,6.28,22.36);
-  plant(b,-10.63,29.66,-8.31,26,12,1.11);
-  edges(p,e=>{
-    if(e.i<2||e.i>18)return;
-    const n=Math.max(1,Math.round(e.l/2.32));
-    for(let i=0;i<n;i++){
-      panel(b,e,glass,(i+.5)*e.l/n,5.78,.9*e.l/n,10.94,.08);
-      slab(b,e,stone,i*e.l/n,5.92,.21,11.84,.42,.09);
-    }
-    for(const h of [4.1,8])slab(b,e,stone,e.l/2,h,e.l,.42,.61,.21);
-  });
-  b.box(0x474d52,27.42,4.87,39.12,2.37,.73,32.6);
-}
+export function tcu(b){b.group=tcuGroup}
 export function mendel(b,{p}){
   b.use(3).prism(0x875c4d,p,0,5.73);b.use(0);
   edges(p,e=>{if(e.i!==8)slab(b,e,stone,e.l/2,5.58,e.l,.42,.5,0);});
