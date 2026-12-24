@@ -22,6 +22,7 @@ export class Buildings{
     this.w=world;const q=this.q=typeof opt.quality==='number'?opt.quality:opt.quality==='low'?0:opt.quality==='high'?2:1;[this.R0,this.R1,this.R2]=RANGE[q];this.M=materials();this.group=new THREE.Group();this.group.name='buildings';this.chunks=new Map();this.todo=true;this.at=[1e9,1e9];this.night=0;this.job=null;this.errs=new Map();this.ms=[0,0];this.count=[0,0];heroIds=heroIds||new Set();
     const D=world.d.bld;
     // the map draws some towers twice (outline and part): keep the taller one or the two walls flicker through each other
+    for(const b of D)if(b.id==='r19329200'&&ringArea(b.ring)>1200)b.skip=true; // Avord Tower: this ring is its podium, drawn as w467812334
     const twin=new Map();for(const b of D){if(heroIds.has(b.id)||b.skip)continue;const a=ringArea(b.ring),k=Math.round((b.box[0]+b.box[1])/3)+','+Math.round((b.box[2]+b.box[3])/3)+','+Math.round(a/8),o=twin.get(k);if(!o){twin.set(k,b);continue}const[hi,lo]=b.h>o.h?[b,o]:[o,b];lo.skip=true;if(SPEC[lo.id]&&!SPEC[hi.id])SPEC[hi.id]=SPEC[lo.id];twin.set(k,hi)}
     for(const b of D){if(b.k===0&&b.er>=2&&!b.bung&&!SPEC[b.id]){const a=ringArea(b.ring);b.bung=1;if(a>165&&a<420&&hash(b.i*53+7)<.42)b.h=3.25+hash(b.i*61)*.35} // bungalows are common out east
       const s=SPEC[b.id];if(s&&!b.hero){const h=wallHeight(s,b);if(h){b.h=h;b.top=b.y0+h}}}
