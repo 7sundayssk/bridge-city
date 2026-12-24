@@ -20,7 +20,7 @@ export function course(d){
   const A=even(walk(sw,n,1),20),B=even(walk((sw-1+r.length)%r.length,(n+1)%r.length,-1),10);
   let C=A.map(p=>{let bd=1e9,q=p;for(const b of B){const e=hypot(b[0]-p[0],b[1]-p[1]);if(e<bd){bd=e;q=b}}return[(p[0]+q[0])/2,(p[1]+q[1])/2]});
   for(let k=0;k<10;k++)C=C.map((p,i)=>{const a=C[mx(0,i-2)],b=C[mn(C.length-1,i+2)];return[(a[0]+p[0]+b[0])/3,(a[1]+p[1]+b[1])/3]});
-  C=even(C,20).filter(p=>p[1]<1420&&p[1]>-6620);
+  C=even(C,20).filter(p=>p[1]<d.b[3]+12&&p[1]>d.b[2]-12);
   // beyond the map: upstream to the south-west, downstream to the north-east, wandering a little
   const grow=(p,q,to,sg)=>{const o=[];let x=p[0],z=p[1],a=Math.atan2(p[0]-q[0],-(p[1]-q[1]));for(let i=0;i<330;i++){const w=to+.45*Math.sin(i*.034*sg+.6);a+=((w-a+3*PI)%(2*PI)-PI)*.035;x+=Math.sin(a)*24;z-=Math.cos(a)*24;o.push([x,z])}return o};
   const up=grow(C[0],C[3],-2.62,1),dn=grow(C[C.length-1],C[C.length-4],.42,-1);const e0=up.length,e1=e0+C.length;C=[...up.reverse(),...C,...dn];
@@ -43,7 +43,7 @@ function piers(w){const o=[];for(const k of w.decks){const n0=SPAN[k.kind];if(!n
 // colour, and height above the river of everything that can show in it: top, underside, lamps and lit windows
 function valley(w,P,q){const c=q?6:9,nx=fl(BOX[2]/c),nz=fl(BOX[3]/c),d=w.d,win=ENV.season==='winter',cv=()=>{const e=document.createElement('canvas');e.width=nx;e.height=nz;const g=e.getContext('2d',{willReadFrequently:true});g.setTransform(1/c,0,0,1/c,-BOX[0]/c,-BOX[1]/c);return g},A=cv(),B=cv(),Lp=cv(),lamp=(x,z,k=1)=>{const r=8.5,g=Lp.createRadialGradient(x,z,0,x,z,r),v=round(150*k);g.addColorStop(0,`rgb(${v},0,0)`);g.addColorStop(.35,`rgb(${round(v*.45)},0,0)`);g.addColorStop(1,'rgb(0,0,0)');Lp.fillStyle=g;Lp.fillRect(x-r,z-r,2*r,2*r)},e8=h=>mx(0,mn(255,round(Math.sqrt(mx(0,h)/150)*255)));
   Lp.globalCompositeOperation='lighter';const ia=A.createImageData(nx,nz),ib=B.createImageData(nx,nz),near=(x,z)=>x>BOX[0]&&z>BOX[1]&&x<BOX[0]+BOX[2]&&z<BOX[1]+BOX[3];
-  for(let j=0,o=0;j<nz;j++)for(let i=0;i<nx;i++,o+=4){const h=w.terrain(BOX[0]+(i+.5)*c,BOX[1]+(j+.5)*c),k=h1(i,j)*14,lo=h<1.6;ia.data[o]=(win?205:lo?128:96)+k;ia.data[o+1]=(win?212:lo?116:100)+k;ia.data[o+2]=(win?222:lo?92:56)+k*.7;ia.data[o+3]=ib.data[o+3]=255;ib.data[o]=h<.1?0:e8(h)}A.putImageData(ia,0,0);B.putImageData(ib,0,0);
+  for(let j=0,o=0;j<nz;j++)for(let i=0;i<nx;i++,o+=4){const h=w.terrain(BOX[0]+(i+.5)*c,BOX[1]+(j+.5)*c),k=h1(i,j)*14,lo=h<1.6;ia.data[o]=(win?205:lo?128:96)+k;ia.data[o+1]=(win?212:lo?116:100)+k;ia.data[o+2]=(win?222:lo?92:56)+k*.7;ia.data[o+3]=ib.data[o+3]=255;const z=BOX[1]+(j+.5)*c;ib.data[o]=h<.1||z>w.bounds.maxZ||z<w.bounds.minZ?0:e8(h)}A.putImageData(ia,0,0);B.putImageData(ib,0,0);
   const poly=(r,ca,cb)=>{for(const[g,f]of[[A,ca],[B,cb]]){g.fillStyle=f;g.beginPath();r.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()}},dot=(x,z,r,ca,cb)=>{for(const[g,f]of[[A,ca],[B,cb]]){g.fillStyle=f;g.beginPath();g.arc(x,z,r,0,6.3);g.fill()}};
   const gr=win?['#6d6660','#77706a','#5f5a55']:['#46552b','#3c4a24','#52602f','#3f5030'],pl=globalThis.__game?.vis?.scatter?.plants||d.trees.map(t=>({x:t[0],z:t[1],s:1}));for(const t of pl){if(!near(t.x,t.z))continue;const y=w.terrain(t.x,t.z);if(y>34)continue;const s=t.s||1;dot(t.x,t.z,mx(2.6,3.6*s),gr[fl(h1(t.x,t.z)*gr.length)],`rgb(${e8(y+mn(16,9.5*s))},0,0)`)}
   const bc=['#9a8d7c','#84503f','#b3aa96','#8b8f92','#a89a80','#77695c'];for(const b of[...d.bld].sort((a,b)=>a.top-b.top)){const p=b.ring[0];if(near(p[0],p[1]))poly(b.ring,bc[b.i%bc.length],`rgb(${e8(b.top)},0,${b.h>9?128:70})`)}
@@ -63,13 +63,13 @@ export class Water{
     this.river();this.mud();this.wakes();this.weir();
     g.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false})}
   // what the water mirrors: march the ray through the valley picture, else the sky
-  mirror(){const u=this.u,aT=this.aT=texture(this.a),bT=this.bT=texture(this.b),env=this.sky.env?.texture||this.sky.env,N=[6,12,19][this.q],lo=vec2(BOX[0],BOX[1]),sz=vec2(BOX[2],BOX[3]);
+  mirror(){const u=this.u,aT=this.aT=texture(this.a),bT=this.bT=texture(this.b),env=this.sky.env?.texture||this.sky.env,N=[6,11,16][this.q],lo=vec2(BOX[0],BOX[1]),sz=vec2(BOX[2],BOX[3]);
     const irr=this.irr=pmremTexture(env,vec3(0,1,0),float(1));
     const sky=(r,ro)=>{const e=pmremTexture(env,normalize(vec3(r.x,max(r.y,.36),r.z)),ro).rgb.mul(u.env),az=max(dot(normalize(r.xz.add(1e-5)),normalize(U.sunDir.xz.add(1e-5))),0),h=mix(u.hor,u.glow,az.mul(az).mul(.6));return mix(h,min(e,vec3(6)),smoothstep(.02,.40,r.y))};
     return Fn(([p,r,j,ro])=>{const c=sky(r,ro).toVar(),t=j.mul(6).add(3).toVar(),acc=float(0).toVar(),hs=float(0).toVar(),em=float(0).toVar(),gl=float(0).toVar();
       // soft hits, gathered front to back, so a shore line in the water is a gradient and not a sprinkle of dots
       Loop({start:0,end:N,type:'int',condition:'<'},()=>{const b=bT.sample(p.add(r.xz.mul(t)).sub(lo).div(sz)).level(0).toVar(),y=r.y.mul(t),top=b.r.mul(b.r).mul(150),bot=b.g.mul(b.g).mul(150),w=t.mul(.03).add(.3);
-        const k=smoothstep(top.add(w),top.sub(w),y).mul(smoothstep(.1,.7,top)).mul(max(smoothstep(bot.sub(w),bot.add(w),y),step(bot,.5))).mul(acc.oneMinus()).toVar();acc.addAssign(k);hs.addAssign(k.mul(t));em.addAssign(k.mul(b.b));const st=max(t.mul(this.q>1?.19:.3),this.q>1?6:9);gl.addAssign(b.a.mul(st.min(26)).mul(smoothstep(34,5,y)).mul(acc.mul(.7).oneMinus()));If(acc.greaterThan(.96),()=>{Break()});t.addAssign(st)});
+        const k=smoothstep(top.add(w),top.sub(w),y).mul(smoothstep(.1,.7,top)).mul(max(smoothstep(bot.sub(w),bot.add(w),y),step(bot,.5))).mul(acc.oneMinus()).toVar();acc.addAssign(k);hs.addAssign(k.mul(t));em.addAssign(k.mul(b.b));const st=max(t.mul(this.q>1?.22:.3),this.q>1?6:9);gl.addAssign(b.a.mul(st.min(26)).mul(smoothstep(34,5,y)).mul(acc.mul(.7).oneMinus()));If(acc.greaterThan(.96),()=>{Break()});t.addAssign(st)});
       const hit=hs.div(max(acc,.001)).toVar();em.divAssign(max(acc,.001));
       If(acc.greaterThan(.02),()=>{const g=p.add(r.xz.mul(hit)),al=aT.sample(g.sub(lo).div(sz)).level(0).rgb,y=r.y.mul(hit);const f=max(dot(normalize(r.xz.add(1e-5)).negate(),U.sunDir.xz),0).mul(.75).add(U.sunDir.y.mul(.25));
         const lit=al.mul(u.sun.mul(f).mul(.27).add(irr.rgb.mul(u.env).mul(.62)));
@@ -91,7 +91,7 @@ export class Water{
     const ed=texture(N,vec2(lat.div(24),sa.div(33).add(sin(t.mul(.13).add(lat.div(19))).mul(.03)))).g.sub(.5);sl=sl.add(vec2(ed,ed.negate()).mul(smoothstep(34,6,sd)).mul(.05));
     // bed: the bank goes on under water, sandbars rise toward the surface downstream of every bend
     const bn=texture(N,p.div(61)).g,bar=smoothstep(.58,.80,texture(N,vec2(lat.div(120).add(.17),s.div(520))).g.add(bn.mul(.16)).sub(.05)).mul(smoothstep(3,12,sd)).mul(smoothstep(85,30,sd.min(45).add(abs(lat).div(hw).oneMinus().mul(40)))),dp=max(sd.mul(.13).sub(bar.mul(3.4)).add(bn.sub(.5).mul(.35)),float(.0)).toVar();
-    const gr=texture(N,p.div(9)).b,sand=galb(p.div(GTILE[G.sand]),G.sand).rgb.mul(vec3(.62,.60,.56)).mul(sin(s.mul(1.9).add(lat.mul(.23)).add(gr.mul(5)).add(bn.mul(17))).mul(smoothstep(160,30,dist)).mul(.05).add(.64)),see=exp(vec3(1.5,1.35,2.1).mul(min(dp.add(.06),sd.mul(.13).add(1.2)).div(max(nov,.42))).negate());
+    const gr=texture(N,p.div(9)).b,sand=galb(p.div(GTILE[G.sand]),G.sand).rgb.mul(vec3(.62,.60,.56)).mul(sin(s.mul(1.9).add(lat.mul(.23)).add(gr.mul(5)).add(bn.mul(17))).mul(smoothstep(160,30,dist)).mul(.05).add(.64)),see=exp(vec3(1.5,1.35,2.1).mul(max(min(dp.add(.06),sd.mul(.13).add(1.2)),0).div(max(nov,.42))).negate());
     const silt=mix(vec3(.034,.047,.041),vec3(.058,.069,.053),smoothstep(.3,.72,pat.add(bn.sub(.5).mul(.5)))).mul(boil.mul(.16).add(1));let col=mix(silt,sand,see);
     const vh=V.xz.div(max(length(V.xz),1e-4));
     // foam: a lace line at the waterline, streaks along the shear, flecks riding the seams
@@ -168,7 +168,7 @@ export function outskirts(world,season){const W=season==='winter',b=world.bounds
   // where the built city goes on past the edge
   const town=(x,z)=>{const n=26*Math.sin(x*.013)+34*Math.sin(z*.011);const w=x<b.minX?ss(3000,2300,b.minX-x+n)*ss(-5200,-3800,z)*ss(4200,3000,z):0,s=z>b.maxZ?ss(3300,2500,z-b.maxZ+n)*ss(5200,4200,x)*ss(-4600,-3900,x):0,q=z<b.minZ?ss(1300,900,b.minZ-z+n)*ss(5600,4800,x)*ss(-1800,-1000,x):0,e=x>b.maxX?ss(900,600,x-b.maxX+n)*ss(-2600,-1900,z):0;return mx(w,s,q,e)};
   const N=300,O=[-14,0,24,60,110,170,240,320,420,520,620,720,840,960,1080,1200,1320,1440,1560,1700,1850,2000,2200,2400,2700,3100,3700,4600,6000,8800],per=[];for(let i=0;i<N;i++)per.push([-1+2*i/N,-1]);for(let i=0;i<N;i++)per.push([1,-1+2*i/N]);for(let i=0;i<N;i++)per.push([1-2*i/N,1]);for(let i=0;i<N;i++)per.push([-1,1-2*i/N]);
-  const P=[],T=[],I=[],M=per.length;O.forEach((o,k)=>per.forEach((p,i)=>{const x=cx+p[0]*(hx+o),z=cz+p[1]*(hz+o);P.push(x,k===0?world.terrain(x,z)-.9:k===1?world.terrain(x,z)-.12:land(x,z),z);T.push(town(x,z));if(k){const a=(k-1)*M+i,c=(k-1)*M+(i+1)%M;I.push(a,c,a+M,c,c+M,a+M)}}));
+  const P=[],T=[],I=[],M=per.length;O.forEach((o,k)=>per.forEach((p,i)=>{const x=cx+p[0]*(hx+o),z=cz+p[1]*(hz+o);P.push(x,k===0?world.terrain(x,z)-.9:k===1?world.terrain(x,z)-.12:land(x,z),z);T.push(k<2?town(cx+p[0]*(hx+24),cz+p[1]*(hz+24)):town(x,z));if(k){const a=(k-1)*M+i,c=(k-1)*M+(i+1)%M;I.push(a,c,a+M,c,c+M,a+M)}}));
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('town',new THREE.Float32BufferAttribute(T,1));g.setIndex(I);g.computeVertexNormals();if(g.attributes.normal.getY(M*4)<0){for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}g.setIndex(I);g.computeVertexNormals()}
   const m=new THREE.MeshStandardNodeMaterial({metalness:0,roughness:.96});m.name='outskirts';const p=positionWorld.xz,ds=length(positionWorld.sub(cameraPosition)),n1=texture(noise,p.div(310)),n2=texture(noise,p.div(57)),n3=texture(noise,p.div(9.3)),px=ds.mul(.0011);
   // a line of half width w every s metres, faded to its true average once thinner than a pixel
