@@ -1,5 +1,5 @@
 # Models the twigs of every plant in the city, leaf by leaf, and photographs them straight on into texture tiles.
-#   DOT_LOCAL=1 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P tools/blend/flora/sprays.py -- <out folder> <summer|winter> [name,name] [preview]
+#   DOT_LOCAL=1 ~/renders/bc-night/blender -P tools/blend/flora/sprays.py -- <out folder> <summer|winter> name,name   (all of them: tools/blend/flora/all.sh)
 # One tile = one twig lying across the picture from the lower left corner (where it leaves the branch) to the upper right (its tip), so a
 # square card folds across its middle and hangs like a real spray. Four pictures of each: colour, normal, hollows (ao), light coming through.
 # tools/blend/flora/pack.py joins the tiles. Everything here is made in code: no photo, no download.
@@ -7,9 +7,8 @@ import bpy, sys, os, math, time
 import numpy as np
 A = sys.argv[sys.argv.index('--') + 1:]
 OUT, WIN = A[0], A[1] == 'winter'
-ONLY = set(A[2].split(',')) if len(A) > 2 and A[2] else None
+ONLY = A[2].split(',')
 os.makedirs(OUT, exist_ok=True)
-SS = 2  # drawn at twice the size
 pi, sin, cos = math.pi, np.sin, np.cos
 
 def lin(h):
@@ -123,9 +122,9 @@ def bare(M, r, p, rad, ln, sp, wood):
 
 G = lambda *h: np.array([lin(x) for x in h])
 SP = {  # measured in metres; l = leaf (or leaflet) length, w = half its width as a share of the length, gap = leaf to leaf, lat = side shoot to side shoot (share of the twig)
-    'elm':    dict(D=1.00, seed=11, shape='ovate', l=(.066, .108), w=.235, teeth=12, serr=.16, skew=.05, veins=13, vs=1.5, gap=.040, lat=.080, len=.52, ang=.88, tip=.075, hang=.16, zig=.16, ld=.20, pet=.07, pal=G('#34461d', '#435624', '#52682d', '#647b38', '#75893f'), rib=lin('#8a9a58'), wood='#4b4035', budc='#3c2d25', bud=.0024, bgap=.030, fine=.85, brown=.04),
-    'elm2':   dict(D=1.00, seed=29, shape='ovate', l=(.062, .104), w=.235, teeth=12, serr=.16, skew=.05, veins=13, vs=1.5, gap=.044, lat=.095, len=.50, ang=.76, tip=.075, hang=.24, zig=.18, ld=.30, pet=.07, pal=G('#34461d', '#435624', '#52682d', '#647b38', '#75893f'), rib=lin('#8a9a58'), wood='#4b4035', budc='#3c2d25', bud=.0024, bgap=.030, fine=.85, brown=.04),
-    'ash':    dict(D=1.05, seed=5, shape='lance', l=(.076, .108), w=.18, teeth=9, serr=.05, veins=9, vs=1.1, comp=7, rach=1.75, opp=True, gap=.135, lat=.210, len=.40, ang=.72, tip=.17, hang=.04, zig=.02, la=.85, ld=.34, rad=.0062, pet=.35, pal=G('#3a4c22', '#4a5e2b', '#5a7034', '#6d833f', '#80944a'), rib=lin('#93a163'), wood='#6e675a', budc='#4b3626', bud=.0042, bgap=.052, fine=.42, fl=.9, frost=.26),
+    'elm':    dict(D=1.00, seed=11, shape='ovate', l=(.072, .114), w=.235, teeth=12, serr=.16, skew=.05, veins=13, vs=1.5, gap=.031, lat=.066, len=.52, ang=.88, tip=.085, rim=1.12, hang=.16, zig=.16, ld=.20, pet=.07, pal=G('#34461d', '#435624', '#52682d', '#647b38', '#75893f'), rib=lin('#8a9a58'), wood='#4b4035', budc='#3c2d25', bud=.0024, bgap=.030, fine=.85, brown=.04),
+    'elm2':   dict(D=1.00, seed=29, shape='ovate', l=(.070, .112), w=.235, teeth=12, serr=.16, skew=.05, veins=13, vs=1.5, gap=.034, lat=.080, len=.52, ang=.76, tip=.085, rim=1.12, hang=.24, zig=.18, ld=.30, pet=.07, pal=G('#34461d', '#435624', '#52682d', '#647b38', '#75893f'), rib=lin('#8a9a58'), wood='#4b4035', budc='#3c2d25', bud=.0024, bgap=.030, fine=.85, brown=.04),
+    'ash':    dict(D=1.05, seed=5, shape='lance', l=(.076, .108), w=.18, teeth=9, serr=.05, veins=9, vs=1.1, comp=7, rach=1.75, opp=True, gap=.135, lat=.210, len=.40, ang=.72, tip=.17, rim=1.24, hang=.04, zig=.02, la=.85, ld=.34, rad=.0062, pet=.35, pal=G('#3a4c22', '#4a5e2b', '#5a7034', '#6d833f', '#80944a'), rib=lin('#93a163'), wood='#6e675a', budc='#4b3626', bud=.0042, bgap=.052, fine=.42, fl=.9, frost=.26),
     'poplar': dict(D=.95, seed=8, shape='delta', l=(.050, .074), w=.46, teeth=10, serr=.05, veins=6, vs=1.0, gap=.044, lat=.105, len=.40, ang=.80, tip=.09, hang=.06, zig=.06, la=1.05, ld=.5, pet=.62, rad=.0054, pal=G('#3e5228', '#4e6531', '#60793c', '#758d4c', '#8a9f5e'), rib=lin('#9fac70'), wood='#7b7562', budc='#5a4028', bud=.0032, bgap=.042, fine=.55),
     'willow': dict(D=1.10, seed=14, shape='lance', l=(.070, .112), w=.085, teeth=0, veins=6, gap=.030, lat=.062, len=.56, ang=.48, tip=.06, hang=.30, zig=.02, la=.62, ld=.3, pet=.06, rad=.0040, bow=.1, pal=G('#4c5e33', '#5d7040', '#708350', '#869766', '#98a67a'), rib=lin('#a9b27e'), wood='#8a7746', budc='#7b5a30', bud=.0018, bgap=.030, fine=.55, fl=1.5),
     'crab':   dict(D=.70, seed=21, shape='ovate', l=(.044, .068), w=.27, teeth=9, serr=.06, veins=8, gap=.030, lat=.090, len=.46, ang=.92, tip=.055, hang=.02, zig=.10, la=.9, ld=.10, pet=.30, rad=.0044, fruit=2, pal=G('#304120', '#3e5128', '#4d6231', '#5f753c', '#6f8547'), rib=lin('#87965a'), wood='#574a40', budc='#4c2c26', bud=.0026, bgap=.028, fine=.72, fl=.7),
@@ -188,7 +187,7 @@ def grass(M, r, seed):  # a clump for the wild edges; stands on the lower edge o
             for m in range(16): f = 1 - m * .012; p = np.array([x[j] + dx[j] * f * f, h[j] * f * (1 - .1 * f), z[j]]); A_.append(p); X_.append([(1 if m % 2 else -1) * .5 + dx[j], .8, (r.random() - .5) * .8])
         n = len(A_); leaves(M, r, A_, X_, np.tile([0, 0, 1.], (n, 1)) + (r.random((n, 3)) - .5) * .8, .016 + .008 * r.random(n), dict(shape='lance', w=.22, veins=2, pal=G('#8f7a4c', '#a8925f', '#bca873', '#cbb988'), rib=lin('#b8a470'), tr=.35), r.random(n))
 
-# ---------- the camera
+# ---------- the camera: one render takes every tile of the call, side by side, all pictures at once
 sc = bpy.context.scene
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 sc.render.engine = 'CYCLES'; pr = bpy.context.preferences.addons['cycles'].preferences
@@ -197,26 +196,37 @@ try:
     for d in pr.devices: d.use = d.type != 'CPU'
     sc.cycles.device = 'GPU'
 except Exception as e: print('cpu', e)
-sc.cycles.use_denoising = False; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = 1; sc.cycles.transparent_max_bounces = 64; sc.cycles.max_bounces = 0; sc.view_settings.view_transform = 'Raw'; sc.render.image_settings.file_format = 'OPEN_EXR'; sc.render.image_settings.color_depth = '16'; sc.render.image_settings.color_mode = 'RGBA'
-cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); cam.data.type = 'ORTHO'; cam.location = (0, 0, 5); cam.data.clip_end = 20; sc.camera = cam
-w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']
-def material(kind):
-    m = bpy.data.materials.new(kind); m.use_nodes = True; T = m.node_tree; T.nodes.clear(); o = T.nodes.new('ShaderNodeOutputMaterial'); N, K = T.nodes.new, T.links.new; at = N('ShaderNodeAttribute')
-    if kind == 'tr': at.attribute_name = 'tr'; b = N('ShaderNodeBsdfTransparent'); K(at.outputs['Fac'], b.inputs[0]); K(b.outputs[0], o.inputs[0]); return m
-    e = N('ShaderNodeEmission'); K(e.outputs[0], o.inputs[0]); g = N('ShaderNodeNewGeometry')
-    if kind == 'col':  # the underside is paler and duller
-        at.attribute_name = 'col'; h = N('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = .72; h.inputs['Value'].default_value = 1.12; K(at.outputs['Color'], h.inputs['Color']); x = N('ShaderNodeMix'); x.data_type = 'RGBA'; K(g.outputs['Backfacing'], x.inputs['Factor']); K(at.outputs['Color'], x.inputs[6]); K(h.outputs[0], x.inputs[7]); K(x.outputs[2], e.inputs[0])
-    elif kind == 'nor': a = N('ShaderNodeVectorMath'); a.operation = 'MULTIPLY_ADD'; a.inputs[1].default_value = (.5,) * 3; a.inputs[2].default_value = (.5,) * 3; K(g.outputs['Normal'], a.inputs[0]); K(a.outputs[0], e.inputs[0])
-    else: a = N('ShaderNodeAmbientOcclusion'); a.samples = 8; a.inputs['Distance'].default_value = .16; K(a.outputs['AO'], e.inputs[0])
-    return m
-MAT = {k: material(k) for k in ('col', 'nor', 'ao', 'tr')}
-def shoot(objs, side, px, cx, cy, spp=24):
-    cam.data.ortho_scale = side; cam.location = (cx, cy, 5); sc.render.resolution_x = sc.render.resolution_y = px * SS; O = {}; ms = {o.data for o in objs}
-    for k, m in MAT.items():
-        for d in ms: d.materials.clear(); d.materials.append(m)
-        sc.render.film_transparent = k != 'tr'; bg.inputs[0].default_value = (1, 1, 1, 1); bg.inputs[1].default_value = 1. if k == 'tr' else 0.; sc.cycles.samples = spp if k != 'ao' else spp * 2; f = os.path.join(OUT, '_%s.exr' % k); sc.render.filepath = f; bpy.ops.render.render(write_still=True)
-        im = bpy.data.images.load(f, check_existing=False); im.colorspace_settings.name = 'Non-Color'; n = px * SS; a = np.empty(n * n * 4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im); os.remove(f); a = a.reshape(n, n, 4)[::-1]; O[k] = a.reshape(px, SS, px, SS, 4).mean((1, 3))
-    al = O['col'][..., 3]; q = np.maximum(al, 1e-4)[..., None]; return np.concatenate([O['col'][..., :3] / q, al[..., None], O['nor'][..., :3] / q, O['ao'][..., :1] / q, np.clip((O['tr'][..., :1] - (1 - al[..., None])) / q, 0, 1)], -1).astype(np.float32)
+sc.cycles.use_denoising = False; sc.cycles.use_adaptive_sampling = False; sc.cycles.samples = 48; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = 1; sc.cycles.max_bounces = 0; sc.view_settings.view_transform = 'Raw'; sc.render.film_transparent = True
+im = sc.render.image_settings; im.media_type = 'MULTI_LAYER_IMAGE'; im.file_format = 'OPEN_EXR_MULTILAYER'; im.color_depth = '16'
+cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); cam.data.type = 'ORTHO'; cam.data.clip_end = 20; sc.camera = cam
+AOVS = ('nor', 'ao', 'tr'); VL = sc.view_layers[0]
+for k in AOVS: v = VL.aovs.add(); v.name = k; v.type = 'COLOR'
+def material():
+    m = bpy.data.materials.new('plant'); T = m.node_tree; T.nodes.clear(); N, K = T.nodes.new, T.links.new; g = N('ShaderNodeNewGeometry'); info = N('ShaderNodeObjectInfo')
+    def aov(k, s): a = N('ShaderNodeOutputAOV'); a.aov_name = k; K(s, a.inputs['Color'])
+    def occ(inside): a = N('ShaderNodeAmbientOcclusion'); a.samples = 6; a.inside = inside; K(info.outputs['Alpha'], a.inputs['Distance']); return a.outputs['AO']
+    def math_(op, x, y): a = N('ShaderNodeMath'); a.operation = op; K(x, a.inputs[0]); K(y, a.inputs[1]) if hasattr(y, 'links') else setattr(a.inputs[1], 'default_value', y); return a.outputs[0]
+    at = N('ShaderNodeAttribute'); at.attribute_name = 'col'; h = N('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = .72; h.inputs['Value'].default_value = 1.12; K(at.outputs['Color'], h.inputs['Color'])  # the underside is paler and duller
+    x = N('ShaderNodeMix'); x.data_type = 'RGBA'; K(g.outputs['Backfacing'], x.inputs['Factor']); K(at.outputs['Color'], x.inputs[6]); K(h.outputs[0], x.inputs[7]); e = N('ShaderNodeEmission'); K(x.outputs[2], e.inputs[0]); o = N('ShaderNodeOutputMaterial'); K(e.outputs[0], o.inputs[0])
+    a = N('ShaderNodeVectorMath'); a.operation = 'MULTIPLY_ADD'; a.inputs[1].default_value = (.5,) * 3; a.inputs[2].default_value = (.5,) * 3; K(g.outputs['Normal'], a.inputs[0]); aov('nor', a.outputs[0]); aov('ao', occ(False)); t = N('ShaderNodeAttribute'); t.attribute_name = 'tr'; aov('tr', math_('MULTIPLY', t.outputs['Fac'], math_('POWER', occ(True), 1.2))); return m
+MAT = material(); PUT = []  # what stands in the picture: name, corner in pixels, size in pixels
+def shoot(name, objs, side, px, col, row=0, dx=0.):  # objs in metres, their tile = side metres wide with its lower left corner at (dx, 0)
+    k = px / side / 512; x, y = col * (px + 40), row * (px + 40); PUT.append((name, x, y, px)); M_ = Matrix.Translation((x / 512, y / 512, 0)) @ Matrix.Scale(k, 4) @ Matrix.Translation((-dx, 0, 0))
+    for o in objs:
+        o.matrix_world = M_ @ o.matrix_world; o.color = (1, 1, 1, .16 * k)
+        if not o.data.materials: o.data.materials.append(MAT)
+def develop():
+    import OpenImageIO as oiio
+    W = max(x + p for _, x, _, p in PUT); H = max(y + p for _, _, y, p in PUT); sc.render.resolution_x, sc.render.resolution_y = W, H; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.ortho_scale = W / 512; cam.location = (W / 1024, H / 1024, 8); f = os.path.join(OUT, '_%s.exr' % PUT[0][0]); sc.render.filepath = f; bpy.ops.render.render(write_still=True)
+    im = oiio.ImageBuf(f); ch = list(im.spec().channelnames); a = im.get_pixels(oiio.FLOAT)
+    if im.nsubimages > 1:
+        for i in range(1, im.nsubimages): b = oiio.ImageBuf(f, i, 0); ch += list(b.spec().channelnames); a = np.concatenate([a, b.get_pixels(oiio.FLOAT)], 2)
+    def pick(k, c): 
+        for i, n in enumerate(ch):
+            if ('.' + n).endswith('.%s.%s' % (k, c)): return a[..., i]
+        raise KeyError((k, c, ch))
+    al = np.clip(pick('Combined', 'A'), 0, 1); q = np.maximum(al, 1e-4); S = np.stack([pick('Combined', c) / q for c in 'RGB'] + [al] + [pick('nor', c) / q for c in 'RGB'] + [pick('ao', 'R') / q, pick('tr', 'R') / q], -1).astype(np.float32); os.remove(f)
+    for n, x, y, p in PUT: t = S[H - y - p:H - y, x:x + p]; np.save(os.path.join(OUT, n + '.npy'), t); print('TILE', n, t.shape, 'cover %.2f' % t[..., 3].mean(), flush=True)
 def obj(me, mat=None):
     o = bpy.data.objects.new(me.name, me); sc.collection.objects.link(o)
     if mat is not None: o.matrix_world = mat
@@ -226,27 +236,24 @@ RIM = 1.07  # a little room at the far corner, so no leaf is cut by the edge of 
 TURN = Matrix.Rotation(-pi / 4, 4, 'Z')  # +y becomes the picture's diagonal
 def spray(name):
     r = np.random.default_rng((SP.get(name) or {}).get('seed', sum(map(ord, name)))); M = Mesh(); D = {'spruce': 1.10, 'pine': .95, 'cedar': .60}.get(name) or SP[name]['D']
-    (twig(M, r, D, SP[name]) if name in SP else conifer(M, r, D, name)); return M.make(name), D
+    (twig(M, r, D, SP[name]) if name in SP else conifer(M, r, D, name)); return M.make(name), D * SP.get(name, {}).get('rim', 1.07)
 CACHE = {}
 def one(name):
     if name not in CACHE: CACHE[name] = spray(name)
     return CACHE[name]
-def clear():
-    for o in list(sc.collection.objects):
-        if o is not cam: bpy.data.objects.remove(o)
-def tile(name, px=512):
-    me, D = one(name); o = obj(me, TURN); s = D * RIM / math.sqrt(2); a = shoot([o], s, px, s / 2, s / 2); clear(); return a, D
-def bough(name, D, parts, n, px=256, hang=.12, th=.80, up=.0):  # a whole branch of the same twigs, for trees across the street
+def tile(name, col, px=512):
+    me, D = one(name); o = obj(me, TURN); s = D / math.sqrt(2); shoot(name, [o], s, px, col)
+def bough(col, name, D, parts, n, px=256, hang=.12, th=.80, up=.0):  # a whole branch of the same twigs, for trees across the street
     r = np.random.default_rng(700 + len(name) * 7 + n); M = Mesh(); m = path(r, [0, 0, 0], [0, 1], D * .80, 12, 0, -hang); m[:, 0] -= np.linspace(0, 1, 13) * m[-1, 0]; wood = lin(SP[parts[0]]['wood'] if parts[0] in SP else '#5a4633'); tube(M, m, np.linspace(.018, .006, 13) * D / 2, wood, 8); L = []; d0 = one(parts[0])[1]
     for i in range(n):
         f = .10 + .90 * (i + .4 * r.random()) / (n - 1) if i < n - 1 else 1.; f = min(f, 1); q, _ = along(m, np.array([f])); q = q[0]; y = q[1]; sd = 1 if i % 2 else -1; a = sd * (th + .3 * (r.random() - .5)) * (1 - .35 * f) if i < n - 1 else 0; room = (D - y) / (abs(math.sin(a)) + math.cos(a)); s = d0 * (.86 + .3 * r.random()); g = max(0., min(room - s * .88, .34 * D, y * .9)) * (.55 + .45 * r.random()); d = np.array([math.sin(a), math.cos(a), -hang * r.random()]); e = q + d * g
         if g > .03: tube(M, [q, (q + e) / 2 + [0, 0, .02], e], [.0065, .005, .004], wood, 5)
         roll = (r.random() - .5) * 1.5; L.append((parts[i % len(parts)], Matrix.Translation(Vector(e)) @ Matrix.Rotation(-a + (r.random() - .5) * .4, 4, 'Z') @ Matrix.Rotation(roll, 4, 'Y') @ Matrix.Rotation(-hang * 1.5 * r.random() + up, 4, 'X') @ Matrix.Scale(min(1.12, max(.45, room * 1.06 / d0)) if g < .03 else s / d0, 4)))
-    O = [obj(M.make('w'), TURN)] + [obj(one(k)[0], TURN @ t) for k, t in L]; s = D * RIM / math.sqrt(2); a = shoot(O, s, px, s / 2, s / 2); clear(); return a, D
-def stand(name): M = Mesh(); grass(M, np.random.default_rng(91 + (name == 'seed')), name == 'seed'); a = shoot([obj(M.make(name))], 1., 512, 0, .5); clear(); return a, 1.
-JOBS = {**{k: (lambda k=k: tile(k)) for k in ('elm', 'elm2', 'ash', 'poplar', 'willow', 'crab', 'lilac', 'hedge', 'spruce', 'pine', 'cedar')}, 'tuft': lambda: stand('tuft'), 'seed': lambda: stand('seed'),
-    'elmC': lambda: bough('elmC', 2.6, ['elm', 'elm2'], 17), 'ashC': lambda: bough('ashC', 2.3, ['ash'], 12, up=.2, hang=.02), 'poplarC': lambda: bough('poplarC', 2.4, ['poplar'], 16, hang=.05), 'willowC': lambda: bough('willowC', 2.4, ['willow'], 15, hang=.3, th=.6),
-    'crabC': lambda: bough('crabC', 1.7, ['crab'], 15), 'lilacC': lambda: bough('lilacC', 1.5, ['lilac'], 15, hang=-.05), 'spruceC': lambda: bough('spruceC', 2.3, ['spruce'], 13, hang=.10), 'pineC': lambda: bough('pineC', 2.3, ['pine'], 13, hang=-.1)}
-for k, f in JOBS.items():
-    if ONLY and k not in ONLY: continue
-    t = time.time(); a, D = f(); np.save(os.path.join(OUT, k + '.npy'), a); print('TILE', k, a.shape, 'cover %.2f' % a[..., 3].mean(), '%.1fs' % (time.time() - t), flush=True)
+    O = [obj(M.make('w'), TURN)] + [obj(one(k)[0], TURN @ t) for k, t in L]; s = D * RIM / math.sqrt(2); shoot(name, O, s, px, col % 4, col // 4)
+def stand(name, col): M = Mesh(); grass(M, np.random.default_rng(91 + (name == 'seed')), name == 'seed'); shoot(name, [obj(M.make(name))], 1., 512, col, 0, -.5)
+BOUGHS = {'elmC': (2.6, ['elm', 'elm2'], 17), 'ashC': (2.3, ['ash'], 12, dict(up=.2, hang=.02)), 'poplarC': (2.4, ['poplar'], 16, dict(hang=.05)), 'willowC': (2.4, ['willow'], 15, dict(hang=.3, th=.6)), 'crabC': (1.7, ['crab'], 15), 'lilacC': (1.5, ['lilac'], 15, dict(hang=-.05)), 'spruceC': (2.3, ['spruce'], 13, dict(hang=.10)), 'pineC': (2.3, ['pine'], 13, dict(hang=-.1))}
+for i, k in enumerate(ONLY):  # at most two twigs, or four boughs of two kinds, in one call
+    if k in BOUGHS: D, parts, n, *kw = BOUGHS[k]; bough(i, k, D, parts, n, **(kw[0] if kw else {}))
+    elif k in ('tuft', 'seed'): stand(k, i)
+    else: tile(k, i)
+develop()
