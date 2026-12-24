@@ -54,6 +54,7 @@ export class Buildings{
   make(J,b){const w=this.w,lod=J.lod,g=J.g,F=frameOf(w,b),S=this.spec(b,F),clear=J.clear;g.gy=clear.gy=b.y0;g.seed=clear.seed=F.seed;const v=g.v,i=g.i,cv=clear.v,ci=clear.i,t0=performance.now(),signs=[];
     const ctx={F,world:w,season:ENV.season,rand:rng(b.i*7919+13),clear:lod?null:clear,sign:o=>signs.push(o),plant:o=>plant(g,o,ENV.season,lod)};
     const top=S.roof?.type,cap=!(S.kind in HOME)&&b.k!==5&&(top==='gable'||top==='hip'),fn=S.kind in HOME?Homes[S.kind]:b.k===5?church:Shops.commercial;try{if(cap)S.roof.units??=[];const o=fn(g,b,S,lod,ctx);if(lod===1&&o?.walls)slabs(g,o,F);if(cap)lid(g,F,S,lod);if(o?.lamps)J.lamps.push(...o.lamps);if(b.hollow&&!lod){hollow(g,i,b.hollow);hollow(clear,ci,b.hollow)}}catch(e){g.v=v;g.i=i;clear.v=cv;clear.i=ci;signs.length=0;const k=(e.stack||''+e).split('\n').slice(0,3).join(' ');if(!this.errs.has(k)){this.errs.set(k,b.id||b.i);console.error('building',b.id||b.i,S.kind,k)}standin(g,F,S,lod)}
+    for(const f of S.faces||[])if(f.extras?.some(e=>(e.type||e)==='mural'))for(const W of wallsFor(F,f))signs.push({mural:f,id:b.id,x:W.x(W.L/2),y:b.y0,z:W.z(W.L/2),nx:W.nx,nz:W.nz,w:W.L,h:F.H}); // both detail levels, or the atlas is baked without it
     if(signs.length){const q=J.c.signs||(J.c.signs=new SignSet([80,110,128][this.q]));for(const o of signs)q.place(g,o,lod)}
     this.ms[lod]+=performance.now()-t0;this.count[lod]++}
   stream(x,z,burst=1){

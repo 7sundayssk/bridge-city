@@ -198,8 +198,8 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
       hard.mulAssign(kk.mul(.9).oneMinus())}
     // ==================================================== rain: dark stone, water in the low spots and gutters
     const wet=U.wet.mul(hard.mul(.75).add(.25)).toVar(),low=n2.x.mul(.52).add(n1.x.mul(.30)).add(n3.x.mul(.18)).sub(h.sub(.5).mul(.08)).add(smoothstep(.9,.05,e).mul(inR).mul(.12)).sub(inR.oneMinus().mul(.045)).toVar();
-    const pud=smoothstep(.60,.635,low.add(U.wet.sub(1).mul(.07))).mul(hard).mul(smoothstep(.985,.997,ng.y)).mul(step(kind,.5)).mul(smoothstep(.05,.5,U.wet)).toVar();
-    c.mulAssign(mix(float(1),mix(float(.78),float(.50),hard),wet));c.mulAssign(pud.mul(.35).oneMinus());ro.assign(mix(ro,mix(ro.mul(.52),float(.035),pud),wet));g.mulAssign(pud.mul(wet).mul(.985).oneMinus());ao.assign(mix(ao,float(1),pud));
+    const pud=smoothstep(.60,.70,low.add(U.wet.sub(1).mul(.30))).mul(hard).mul(smoothstep(.985,.997,ng.y)).mul(step(kind,.5)).mul(smoothstep(.05,.5,U.wet)).toVar();
+    c.mulAssign(mix(float(1),mix(float(.78),float(.50),hard),wet));c.mulAssign(pud.mul(.5).oneMinus());ro.assign(mix(ro,mix(ro.mul(.52),float(.09),pud),wet));g.mulAssign(pud.mul(wet).mul(.985).oneMinus());ao.assign(mix(ao,float(.42),pud)); // the street mirrors dark fronts more than open sky: let less of the sky in
     if(hq){const rp=sin(xz.x.mul(23).add(U.time.mul(2.1)).add(n3.x.mul(9))).add(sin(xz.y.mul(19).sub(U.time.mul(1.7)).add(n3.y.mul(9)))).mul(.006);g.addAssign(vec2(rp,rp.negate()).mul(pud))}
     g.mulAssign(smoothstep(140,25,dist).mul(.75).add(.25));
     // a little of the scan's own shade goes into sunlight too

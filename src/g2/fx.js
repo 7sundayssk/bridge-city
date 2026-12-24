@@ -2,9 +2,9 @@
 // tyre smoke, sparks, exhaust, dust, powder, splashes. The particle engine is Meewasin X's (mx/gfx/fx.js); this file fits it to Bridge City and its nights.
 // emit(kind,pos,vel,count,{size,spread,life,color}) with kind = smoke spark exhaust dust dirt powder splash confetti ice. Looks only: nothing here touches the game.
 import * as THREE from 'three/webgpu';
-import {Fn,If,attribute,cameraPosition,cameraViewMatrix,cameraWorldMatrix,cos,cross,float,fract,length,max,mix,normalize,positionGeometry,positionPrevious,positionWorld,sin,smoothstep,step,uniform,uniformArray,varying,vec2,vec3,vec4,abs,faceDirection} from 'three/tsl';
+import {Fn,If,attribute,cameraPosition,cameraViewMatrix,cameraWorldMatrix,cos,cross,float,fract,length,max,mix,normalize,positionGeometry,positionPrevious,positionWorld,sin,smoothstep,step,uniform,Discard,varyingProperty,uniformArray,varying,vec2,vec3,vec4,abs,faceDirection} from 'three/tsl';
 import {FX as Particles} from './mx/gfx/fx.js';
-import {U,ENV} from './env.js';import {airLight,NEAR} from './citylights.js';
+import {U,ENV} from './env.js';import {airLight,NEAR} from './citylights.js';import {obbOf} from './arch/walls.js';
 const R=Math.random,{hypot,sin:ms,cos:mc,max:mx,min}=Math,P=new THREE.Vector3(),W=new THREE.Vector3(),O={};
 export class FX extends Particles{
   constructor(world,scene,opt){
@@ -14,8 +14,20 @@ export class FX extends Particles{
     // at night the lamps light what is in the air
     const lamp=varying(airLight(positionWorld,4)),w=ENV.season==='winter';
     for(const o of this.amb[ENV.season]||[])if(o.material.name!=='fx-glitter')o.material.colorNode=o.material.colorNode.add(lamp.mul(w?.34:.2));
+    // nothing falls or drifts inside the shop you can walk into: its building's own box is cut out of the air, so snow still falls beyond the glass
+    this.rA=uniform(new THREE.Vector4(1e6,1e6,1,0));this.rB=uniform(new THREE.Vector4(1,1,0,0));this.rm=null;const q=positionWorld.xz.sub(this.rA.xy),out=max(max(abs(q.x.mul(this.rA.z).add(q.y.mul(this.rA.w))).sub(this.rB.x),abs(q.y.mul(this.rA.z).sub(q.x.mul(this.rA.w))).sub(this.rB.y)),max(positionWorld.y.sub(this.rB.w),this.rB.z.sub(positionWorld.y)));
+    for(const o of this.amb[ENV.season]||[])o.material.opacityNode=o.material.opacityNode.mul(step(0,out));
     for(const o of[this.puffs.m,this.chunks.m])o.material.colorNode=o.material.colorNode.add(lamp.mul(.16));
     if(!w)this.leaves(world);this.moths(w)}
+  // ---------- what floats in summer: cottonwood fluff in thin wisps, a few insects, dust in the low sun. Small, soft, never near the lens, never high above the ground
+  _summer(){const u=this.u,m=this._base(new THREE.MeshBasicNodeMaterial(),'summer'),s=attribute('s','vec4'),V=varyingProperty('vec4','fU'),A=varyingProperty('float','fA');this.gyA=uniform(0); // <.2 fluff, <.26 insects, rest motes
+    m.positionNode=Fn(()=>{const q=positionGeometry.xy,l=s.w,seed=fract(s.x.mul(91.7).add(s.y.mul(37.1))).toVar(),fl=step(l,.2).toVar(),mo=step(.26,l).toVar(),T=u.t.add(seed.mul(80)),box=mix(mix(float(20),float(12),mo),float(26),fl).toVar();
+      const flo=u.drift.mul(seed.mul(.6).add(.5)).add(vec3(sin(T.mul(.7)),sin(T.mul(.53)).mul(.8).add(u.t.mul(-.07)),cos(T.mul(.61))).mul(.5)),bug=vec3(sin(T.mul(2.3)).add(sin(T.mul(5.9)).mul(.4)),sin(T.mul(3.7)).mul(.45).add(sin(T.mul(9.1)).mul(.12)),cos(T.mul(2.9)).add(cos(T.mul(7.3)).mul(.35))).mul(.8),dst=u.drift.mul(.3).add(vec3(sin(T.mul(.4)),sin(T.mul(.33)),cos(T.mul(.47))).mul(.3));
+      const p=this._wrap(s.xyz,vec3(box),mix(mix(bug,dst,mo),flo,fl)).toVar(),d=max(cameraViewMatrix.mul(vec4(p,1)).z.negate(),.05).toVar(),r0=mix(mix(float(.007),float(.0035),mo),seed.mul(.007).add(.006),fl),size=max(r0,d.mul(u.pix).mul(.9)).toVar(),k=r0.div(size);
+      A.assign(k.mul(k).mul(mix(1,.75,fl)).mul(smoothstep(.5,.34,length(p.sub(cameraPosition)).div(box))).mul(smoothstep(mix(float(1),float(2),fl),mix(float(1.8),float(3.6),fl),length(p.sub(cameraPosition)))).mul(smoothstep(25,14,p.y.sub(this.gyA))).mul(step(fract(seed.mul(7.7)),u.amount.mul(mix(1,.6,fl)))));
+      V.assign(vec4(q,fl,mo));size.mulAssign(step(.01,A));const rt=cameraWorldMatrix.mul(vec4(1,0,0,0)).xyz,up=cameraWorldMatrix.mul(vec4(0,1,0,0)).xyz,an=seed.mul(60).add(u.t.mul(seed.sub(.5))),c=cos(an),n=sin(an),P=p.add(rt.mul(q.x.mul(c).sub(q.y.mul(n)).mul(size))).add(up.mul(q.x.mul(n).add(q.y.mul(c)).mul(size))).toVar();positionPrevious.assign(P);return P})();
+    const F=Fn(()=>{const r=length(V.xy),mu=max(normalize(positionWorld.sub(cameraPosition)).dot(u.sun),0),fw=mu.mul(mu).mul(mu).mul(mu).toVar(),al=smoothstep(1,0,r).mul(A).mul(mix(1,fw.mul(1.5).add(.14),V.w)).toVar();If(al.lessThan(.01),()=>{Discard()});
+      return vec4(mix(mix(mix(vec3(.03,.025,.02),u.sunC.mul(1.3),fw.mul(.8)),u.sunC.mul(vec3(1.2,1,.7)).mul(fw.mul(2).add(.4)),V.w),u.sunC.mul(fw.mul(1.8).add(.4)).add(u.sky.mul(.45)),V.z),al)})();m.colorNode=F.rgb;m.opacityNode=F.a;return this._amb(Math.round(2600*this.sc),m,30)}
   emit(kind,pos,vel,n,o){this.level(pos.y);super.emit(kind,pos,vel,n,o)}
   // ---------- leaves: a few at a time, tumbling and side-slipping, only where big trees stand
   leaves(world){
@@ -47,6 +59,8 @@ export class FX extends Particles{
     if(this.leaf&&(this.scan-=dt)<0){this.scan=.7;const c=this.cam.position,i=Math.floor(c.x/24),j=Math.floor(c.z/24);let q=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)q+=this.tg.get((i+a)+','+(j+b))||0;this.trees=min(1,q/9+(ELMS.has(this.w.placeName(c.x,c.z))?.7:0));this.gyT=this.w.terrain(c.x,c.z)}
     if(this.leaf){this.leafAmt.value+=(this.trees*.75-this.leafAmt.value)*min(1,dt*.8);this.gy.value=this.gyT||0;this.leaf.visible=this.leafAmt.value>.02&&this.cam.position.y<(this.gyT||0)+30}
     this.moth.visible=n>.5&&NEAR.length>0;if(this.moth.visible)for(let i=0;i<8;i++){const l=NEAR[i];l?this.lampPos[i].set(l[0],l[1]-.1,l[2],1):this.lampPos[i].set(0,-999,0,0)}
+    const c=this.cam.position,rm=this.w.room;if(rm!==this.rm){this.rm=rm;const b=rm?.b,o=b&&obbOf(b.ring);if(o){this.rA.value.set(o.cx,o.cz,o.ax,o.az);this.rB.value.set(o.w/2-.12,o.d/2-.12,b.y0-1,b.y0+b.h)}else this.rB.value.set(1,1,0,0)}
+    if(!w){if((this.gyN=(this.gyN||0)-dt)<0){this.gyN=.3;this.gyA.value=this.w.terrain(c.x,c.z)}for(const o of this.amb.summer||[])o.visible=c.y<this.gyA.value+38}
     super.update(dt);if(this.lightT===1)u.sunC.value.multiplyScalar(.6)} // nothing in the air casts or takes shadow, so it gets the light of a half-shaded street
   // ---------- called once a frame with every live car: breath of cold exhaust, dust off the road, powder, water
   cars(dt,list,own){
