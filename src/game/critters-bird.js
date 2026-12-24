@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {float,select,vec3} from 'three/tsl';
 import {birdPaint,goosePaint} from './critters-paint.js';
 import {Shape,Herd,joint,place,store,damp,clamp} from './critters-rig.js';
 const {sin,cos,PI,max,min,abs}=Math;
@@ -9,8 +10,8 @@ export const BIRD_BONES=RESTS.length;
 export const KINDS=['sparrow','chickadee','magpie','pigeon'];
 export const SIZE=[1.0,.88,1.62,1.42];
 function birdGeometry(){const s=new Shape();
-  s.loft([{c:[0,.150,-.098],r:[.008,.008],b:[0]},{c:[0,.146,-.085],r:[.030,.032],b:[0]},{c:[0,.128,-.055],r:[.044,.048],b:[0]},{c:[0,.114,-.015],r:[.050,.052],b:[0]},{c:[0,.110,.030],r:[.043,.043],b:[0]},{c:[0,.114,.070],r:[.024,.024],b:[0]},{c:[0,.117,.088],r:[.006,.006],b:[0]}],18,0);
-  s.ball(0,.170,-.088,.0345,.033,.036,1,B.head,16,12);
+  s.loft([{c:[0,.150,-.098],r:[.008,.008],b:[0]},{c:[0,.146,-.085],r:[.030,.032],b:[0]},{c:[0,.128,-.055],r:[.044,.048],b:[0]},{c:[0,.114,-.015],r:[.050,.052],b:[0]},{c:[0,.110,.030],r:[.043,.043],b:[0]},{c:[0,.114,.070],r:[.024,.024],b:[0]},{c:[0,.117,.088],r:[.006,.006],b:[0]}],16,0);
+  s.ball(0,.170,-.088,.0345,.033,.036,1,B.head,14,11);
   s.loft([{c:[0,.167,-.118],r:[.0105,.0095],b:[B.head]},{c:[0,.164,-.134],r:[.0065,.006],b:[B.head]},{c:[0,.159,-.150],r:[.0012,.0012],b:[B.head]}],7,2);
   for(const k of[-1,1]){s.ball(k*.0275,.176,-.103,.0072,.0078,.0075,3,B.head,8,6);
     s.ball(k*.042,.122,.008,.0125,.032,.062,4,B.fold,9,7,{fn:p=>{if(p.z>0)p.y*=1-.55*p.z}}); // folded wing
@@ -20,17 +21,18 @@ function birdGeometry(){const s=new Shape();
     s.loft([{c:[k*.02,.078,.008],r:[.009,.010],b:[k<0?B.legL:B.legR]},{c:[k*.02,.052,.010],r:[.0042,.0042],b:[k<0?B.legL:B.legR]},{c:[k*.02,.008,.002],r:[.0034,.0034],b:[k<0?B.legL:B.legR]}],5,7);
     for(const a of[-.5,0,.5])s.loft([{c:[k*.02,.0045,.002],r:[.0032,.003],b:[k<0?B.legL:B.legR]},{c:[k*.02+a*.026,.0035,-.026],r:[.0018,.002],b:[k<0?B.legL:B.legR]}],4,7)}
   s.loft([{c:[0,.116,.065],r:[.018,.009],b:[B.tail]},{c:[0,.117,.11],r:[.021,.005],b:[B.tail]},{c:[0,.119,.165],r:[.026,.0035],b:[B.tail]},{c:[0,.119,.172],r:[.018,.002],b:[B.tail]}],8,8);
+  s.loft([[.065,.014,.010],[.10,.018,.007],[.165,.0235,.0045],[.23,.021,.0032],[.285,.0125,.0024],[.315,.003,.001]].map(([z,a,b])=>({c:[0,.116+(z-.065)*.04,z],r:[a,b],b:[B.tail]})),8,12); // the magpie's tail, longer than the bird
   s.loft([{c:[0,.190,-.088],r:[.0355,.037],b:[B.hat]},{c:[0,.2005,-.087],r:[.0365,.038],b:[B.hat]},{c:[0,.202,-.086],r:[.031,.033],b:[B.hat]},{c:[0,.224,-.084],r:[.020,.021],b:[B.hat]},{c:[0,.234,-.083],r:[.004,.004],b:[B.hat]}],12,9);s.ball(0,.241,-.083,.0125,.0125,.0125,10,B.hat,8,6);
   return s.geometry()}
 const J=RESTS.map(()=>new THREE.Matrix4()),root=new THREE.Matrix4(),q=new THREE.Quaternion(),q2=new THREE.Quaternion(),v=new THREE.Vector3(),s3=new THREE.Vector3(),X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(0,0,1);
 export class BirdHerd extends Herd{
-  constructor(scene,max){super(scene,birdGeometry(),BIRD_BONES,max,{paint:({p,part,I,nv})=>birdPaint(p,part,I[0],nv),rough:.78,grain:.22})}
+  constructor(scene,max){super(scene,birdGeometry(),BIRD_BONES,max,{paint:({p,part,I,nv})=>birdPaint(p,part,I[0],nv),rough:.78,grain:.22,hide:(part,o)=>{const mag=o[0].x.sub(2).abs().lessThan(.5);return select(part.x.sub(8).abs().lessThan(.5).and(mag).or(part.x.sub(12).abs().lessThan(.5).and(mag.not())),float(1),float(0))}})}
   // b: {pos,h,fly 0..1,flap phase,peck,kind,seed,bank,pitch,hat,held}
   draw(b,dt,t,held){
     const i=this.n++,f=b.fly?1:0;b.open=damp(b.open??0,f,dt*16);const o=b.open,S=SIZE[b.kind]*(b.k??1),fl=sin(b.flap),peck=b.peck||0;
     place(J[0],0,R.body[1]-(o*.02),0,-peck*.62-(f?0:0),0,0);
-    joint(J[1],J[0],R.head,R.body,peck*-.55+(1-o)*(b.nod||0),(b.turn||0),0);
-    const lt=b.kind===2?2.35:b.kind===3?1.15:1;joint(J[2],J[0],R.tail,R.body,(1-o)*(b.kind===2?-.10:.10)+peck*.3+o*.06*fl,0,0);{const e=J[2].elements;for(let k=8;k<11;k++)e[k]*=lt;for(let k=0;k<3;k++)e[k]*=1+o*.9}
+    joint(J[1],J[0],R.head,R.body,peck*-.55+(1-o)*(b.nod||0),(b.turn||0),0,b.kind===3?.82:b.kind===2?.88:1);
+    const lt=b.kind===3?1.15:1;joint(J[2],J[0],R.tail,R.body,(1-o)*(b.kind===2?-.10:.10)+peck*.3+o*.06*fl,0,0);{const e=J[2].elements;for(let k=8;k<11;k++)e[k]*=lt;for(let k=0;k<3;k++)e[k]*=1+o*.9}
     const up=fl*(b.kind===2?.75:.95)*(b.glide?.1:1)+.08,tip=(sin(b.flap-.9)*.65)*(b.glide?.1:1),k=max(.001,o),sw=.25*(1-abs(fl));
     joint(J[3],J[0],R.w1L,R.body,0,-sw,-up,k);joint(J[4],J[3],R.w2L,R.w1L,0,sw*1.6,-tip,1);joint(J[5],J[0],R.w1R,R.body,0,sw,up,k);joint(J[6],J[5],R.w2R,R.w1R,0,-sw*1.6,tip,1);
     joint(J[7],J[0],R.fold,R.body,0,0,0,max(.001,1-o));
@@ -42,24 +44,26 @@ export class BirdHerd extends Herd{
     this.inst[0].setXYZW(i,b.kind,b.seed,0,0)}
 }
 const G={body:[0,.52,0],n1:[0,.62,-.24],n2:[0,.80,-.33],n3:[0,.98,-.36],head:[0,1.14,-.36],tail:[0,.56,.33],w1L:[-.14,.64,-.08],w2L:[-.55,.64,-.05],w1R:[.14,.64,-.08],w2R:[.55,.64,-.05],fold:[0,.6,0],legL:[-.095,.34,.05],legR:[.095,.34,.05],hat:[0,1.23,-.38],scarf:[0,.75,-.31]};
+// drawn standing .07 too tall, then let down onto its feet; the paint still speaks the old heights
+const LOW=.07;for(const k in G)G[k][1]-=LOW;
 const GR=Object.values(G),GB=Object.fromEntries(Object.keys(G).map((k,i)=>[k,i]));
 function gooseGeometry(){const s=new Shape();
-  s.loft([{c:[0,.60,-.31],r:[.03,.03],b:[0]},{c:[0,.59,-.27],r:[.12,.13],b:[0]},{c:[0,.55,-.16],r:[.19,.205],b:[0]},{c:[0,.52,.0],r:[.215,.225],b:[0]},{c:[0,.53,.16],r:[.185,.18],b:[0]},{c:[0,.56,.30],r:[.10,.095],b:[0]},{c:[0,.58,.38],r:[.02,.02],b:[0]}],26,0);
-  s.loft([{c:[0,.575,-.19],r:[.115,.12],b:[0]},{c:[0,.66,-.26],r:[.075,.082],b:[0,1,.8]},{c:[0,.75,-.31],r:[.058,.062],b:[1]},{c:[0,.86,-.342],r:[.052,.055],b:[1,2,.8]},{c:[0,.98,-.36],r:[.050,.052],b:[2,3,.5]},{c:[0,1.09,-.36],r:[.053,.055],b:[3,4,.5]},{c:[0,1.15,-.362],r:[.054,.056],b:[4]}],14,1);
-  s.ball(0,1.165,-.385,.068,.066,.088,2,GB.head,16,11);
+  s.loft([{c:[0,.595,-.335],r:[.03,.035],b:[0]},{c:[0,.58,-.295],r:[.112,.125],b:[0]},{c:[0,.55,-.19],r:[.178,.195],b:[0]},{c:[0,.53,-.02],r:[.204,.210],b:[0]},{c:[0,.538,.15],r:[.186,.178],b:[0]},{c:[0,.562,.30],r:[.128,.112],b:[0]},{c:[0,.585,.41],r:[.062,.050],b:[0]},{c:[0,.595,.46],r:[.012,.012],b:[0]}],20,0);
+  s.loft([{c:[0,.575,-.19],r:[.115,.12],b:[0]},{c:[0,.66,-.26],r:[.075,.082],b:[0,1,.8]},{c:[0,.75,-.31],r:[.058,.062],b:[1]},{c:[0,.86,-.342],r:[.048,.051],b:[1,2,.8]},{c:[0,.98,-.36],r:[.044,.047],b:[2,3,.5]},{c:[0,1.09,-.36],r:[.047,.050],b:[3,4,.5]},{c:[0,1.15,-.362],r:[.054,.056],b:[4]}],14,1);
+  s.ball(0,1.165,-.385,.068,.066,.088,2,GB.head,14,10);
   s.loft([{c:[0,1.165,-.455],r:[.038,.034],b:[4]},{c:[0,1.152,-.505],r:[.031,.020],b:[4]},{c:[0,1.147,-.552],r:[.021,.011],b:[4]},{c:[0,1.145,-.562],r:[.004,.004],b:[4]}],10,3);
-  s.loft([{c:[0,.565,.28],r:[.10,.05],b:[5]},{c:[0,.60,.42],r:[.115,.018],b:[5]},{c:[0,.615,.52],r:[.07,.006],b:[5]}],10,8);
+  s.loft([{c:[0,.585,.30],r:[.085,.045],b:[5]},{c:[0,.605,.44],r:[.098,.018],b:[5]},{c:[0,.612,.54],r:[.088,.008],b:[5]},{c:[0,.614,.575],r:[.050,.004],b:[5]}],10,8);
   for(const k of[-1,1]){s.ball(k*.052,1.182,-.418,.0125,.0135,.0125,4,4,9,7);s.loft([{c:[k*.030,1.207,-.45],r:[.012,.008],b:[4]},{c:[k*.062,1.222,-.405],r:[.012,.008],b:[4]}],5,2,{ref:[0,0,1]}); // brows: this bird is always annoyed
-    s.ball(k*.185,.585,.05,.045,.125,.30,5,GB.fold,12,8,{fn:p=>{if(p.z>0)p.y*=1-.5*p.z}});
+    s.ball(k*.172,.600,.075,.046,.118,.355,5,GB.fold,12,8,{fn:p=>{if(p.z<0)p.z*=.72;if(p.z>0){p.y=p.y*(1-.72*p.z)+.16*p.z;p.x-=k*1.75*p.z*p.z}else p.y*=1+.25*p.z}});
     const b1=k<0?GB.w1L:GB.w1R,b2=k<0?GB.w2L:GB.w2R;s.loft([[.10,.17,.02,0],[.30,.20,.03,0],[.55,.21,.04,.5],[.80,.17,.07,1],[1.0,.10,.13,1],[1.10,.03,.19,1]].map(([x,c,z,w],i)=>({c:[k*x,.64,z],r:[c,i>4?.006:.022],b:[b1,b2,w]})),10,6,{ref:[0,0,1]});
-    const lb=k<0?GB.legL:GB.legR;s.loft([{c:[k*.095,.38,.05],r:[.05,.055],b:[0,lb,.7]},{c:[k*.095,.26,.06],r:[.022,.022],b:[lb]},{c:[k*.095,.03,.03],r:[.017,.017],b:[lb]}],8,7);
-    s.loft([{c:[k*.095,.016,.05],r:[.02,.014],b:[lb]},{c:[k*.095,.013,-.04],r:[.052,.010],b:[lb]},{c:[k*.095,.010,-.115],r:[.072,.006],b:[lb]}],8,7)}
+    const lb=k<0?GB.legL:GB.legR;s.loft([{c:[k*.095,.42,.05],r:[.058,.075],b:[0,lb,.4]},{c:[k*.095,.335,.055],r:[.040,.046],b:[0,lb,.8]},{c:[k*.095,.27,.065],r:[.021,.023],b:[lb]},{c:[k*.095,.18,.062],r:[.0185,.021],b:[lb]},{c:[k*.095,.085,.03],r:[.0155,.017],b:[lb]}],8,7);
+    s.loft([{c:[k*.095,.090,.045],r:[.018,.012],b:[lb]},{c:[k*.095,.083,-.03],r:[.046,.009],b:[lb]},{c:[k*.095,.080,-.105],r:[.070,.005],b:[lb]}],8,7);for(const t of[-1,0,1])s.loft([{c:[k*.095+t*.012,.087,.02],r:[.007,.007],b:[lb]},{c:[k*.095+t*.060,.082,-.118+abs(t)*.012],r:[.005,.0055],b:[lb]}],4,7)}
   s.loft([{c:[0,1.205,-.385],r:[.071,.074],b:[GB.hat]},{c:[0,1.235,-.383],r:[.073,.077],b:[GB.hat]},{c:[0,1.24,-.382],r:[.062,.066],b:[GB.hat]},{c:[0,1.29,-.378],r:[.040,.042],b:[GB.hat]},{c:[0,1.31,-.376],r:[.006,.006],b:[GB.hat]}],14,9);s.ball(0,1.325,-.375,.026,.026,.026,10,GB.hat,9,7);
   s.loft([{c:[0,.715,-.295],r:[.079,.086],b:[GB.scarf]},{c:[0,.745,-.308],r:[.086,.094],b:[GB.scarf]},{c:[0,.785,-.322],r:[.072,.080],b:[GB.scarf]}],14,11);s.loft([{c:[.05,.745,-.39],r:[.034,.012],b:[GB.scarf]},{c:[.075,.63,-.43],r:[.040,.012],b:[GB.scarf]},{c:[.085,.52,-.42],r:[.040,.010],b:[GB.scarf]}],8,11);
-  return s.geometry()}
+  for(let i=1;i<s.p.length;i+=3)s.p[i]-=LOW;return s.geometry()}
 const GJ=GR.map(()=>new THREE.Matrix4());
 export class GooseHerd extends Herd{
-  constructor(scene,max=2){super(scene,gooseGeometry(),GR.length,max,{paint:({p,part,I,nv})=>goosePaint(p,part,I[0],nv),rough:.8,grain:.25})}
+  constructor(scene,max=2){super(scene,gooseGeometry(),GR.length,max,{paint:({p,part,I,nv})=>goosePaint(p.add(vec3(0,LOW,0)),part,I[0],nv),rough:.8,grain:.25})}
   // g: {pos,h,speed,neck (0 tall .. 1 stretched low and forward),wing 0..1,flap,roll,hat,scale}
   draw(g,dt,t){const i=this.n++,k=g.neck||0,w=max(.001,g.wing||0),fl=sin(g.flap||0),w8=min(1,(g.speed||0)/.5);g.gait=(g.gait||0)+dt*(3+g.speed*3.2);const a=sin(g.gait)*w8,wob=.10*sin(t*1.7);
     place(GJ[0],0,G.body[1]+.012*abs(a),0,(g.peck||0)*-.12,0,a*.09);

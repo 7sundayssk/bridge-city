@@ -7,7 +7,7 @@ vec4 catPaint(vec3 p,vec2 part,vec4 a,vec4 b,float nv){
   else if(pt==6.){c=vec3(.26,.045,.05);gloss=.5;}
   else if(pt==2.){c=k==1.?vec3(.13,.085,.09):vec3(.62,.30,.27);c*=.75+.5*n;gloss=p.z<-.30?.55:0.;}
   else{
-    float leg=(pt==4.||(p.y<.17&&pt<.5))?1.:0.;float belly=smoothstep(.20,.165,p.y)*(1.-leg);float bz=p.z*92.+abs(p.x)*22.+(n-.5)*3.4;
+    float leg=(pt==4.||(p.y<.17&&pt<.5))?1.:0.;float belly=smoothstep(.20,.165,p.y+(n-.5)*.045)*(1.-leg);float bz=p.z*92.+abs(p.x)*22.+(n-.5)*3.4;
     float st=leg>.5?str(p.y*175.+n*2.):pt==7.?str(p.z*98.+n):head>.5?max(step(.405,p.y)*str(p.x*190.+1.57)*step(-.29,p.z),str(p.y*150.+abs(p.x)*95.+n*2.)*smoothstep(.045,.07,abs(p.x))):str(bz)*smoothstep(.185,.225,p.y);
     if(pt==7.&&p.z>.51)st=1.;
     float spine=smoothstep(.030,.012,abs(p.x))*smoothstep(.29,.31,p.y)*(1.-head);st=max(st,spine*.8)*(.72+.5*f);
@@ -22,7 +22,7 @@ vec4 catPaint(vec3 p,vec2 part,vec4 a,vec4 b,float nv){
     else if(k==5.){c=mix(vec3(.68,.31,.085),vec3(.42,.135,.025),st*.85);c=mix(c,vec3(.86,.72,.55),max(muz,max(bib,belly*.9))*.9);if(sd>.985)c=mix(c,vec3(.88,.85,.79),sock);}
     else if(k==6.){c=vec3(.022,.020,.023);c=mix(c,vec3(.82,.795,.74),max(muz,max(bib,max(sock,belly))));if(head>.5&&pt<.5)c=mix(c,vec3(.82,.795,.74),smoothstep(.016,.008,abs(p.x))*step(p.z,-.27)*step(p.y,.425));if(pt==7.&&p.z>.52)c=vec3(.82,.795,.76);}
     else{c=vec3(.64,.53,.40);float d=max(max(sock,pt==7.?1.:0.),max(leg*smoothstep(.15,.05,p.y),head*smoothstep(.075,.035,length((p.xy-vec2(0.,.372))*vec2(1.,.9)))*step(p.z,-.24)));d=max(d,head*smoothstep(.435,.455,p.y));c=mix(c,vec3(.070,.045,.034),d);}
-    c*=(.70+.36*f+.24*g);
+    c*=(.70+.36*f+.24*g);if(pt==0.&&head<.5)c*=mix(.66,1.,smoothstep(leg>.5?.02:.15,leg>.5?.06:.215,leg>.5?abs(p.x):p.y));
     if(pt==1.){float s=part.y;vec2 e=(p.xy-vec2(s*.0335,.3945))/vec2(.0225,.0245);float lid=a.z;float up=e.y+abs(e.x)*.10;
       if(up>mix(-1.1,1.22,lid)||e.y<mix(-.55,-1.05,lid)){c*=.62;}
       else{gloss=1.;vec3 ir=a.w<.33?vec3(.62,.40,.04):a.w<.66?vec3(.24,.42,.10):vec3(.12,.36,.56);float r=length(e);float fib=.62+.76*kn(vec3(e/max(r,.05)*8.,r*2.5));

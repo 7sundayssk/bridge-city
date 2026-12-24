@@ -22,10 +22,10 @@ function geometry(){const s=new Shape();
   LEG.forEach(([x,,,,,az],i)=>{const u=5+i*2,f=i<2,o=x<0?-1:1,A=(m,y,z,a,b,...B)=>({c:[x*m,y,z],r:[a,b],b:B});
     s.loft(f?[A(.74,.455,-.182,.030,.060,0,u,.2),A(1.04,.36,-.172,.040,.055,0,u,.75),A(1.04,.285,-.153,.032,.041,u),A(1,.215,-.157,.0235,.027,u),A(1,.150,-.162,.0225,.0255,u,u+1,.5),A(1,.095,-.166,.0185,.0205,u+1),A(1,.040,-.182,.021,.023,u+1)]
       :[A(.62,.478,.215,.030,.062,0,u,.1),A(.88,.425,.205,.044,.080,0,u,.35),A(1.04,.355,.194,.046,.075,0,u,.8),A(1.08,.295,.172,.041,.060,u),A(1.02,.243,.180,.032,.044,u),A(1,.195,.226,.0215,.030,u),A(1,.150,.260,.0170,.0235,u,u+1,.5),A(1,.095,.255,.0155,.0190,u+1),A(1,.040,.243,.0185,.021,u+1)],11,6);
-    s.ball(x,.022,az-.018,.029,.021,.039,6,u+1,11,7,{fn:p=>{if(p.y<-.8)p.y=-.8}});for(const t of[-.0105,.0105])s.ball(x+t,.020,az-.050,.0118,.0148,.0145,6,u+1,7,5)});
+    s.ball(x,.022,az-.018,.029,.021,.039,6,u+1,11,7,{fn:p=>{if(p.y<-.8)p.y=-.8}});});
   return s.geometry()}
-// Only drawn on the dogs whose fur is drawn: outer toes, claws, the tag on the collar.
-function fine(){const s=new Shape();LEG.forEach(([x,,,,,az],i)=>{const b=6+i*2;for(const[t,z]of[[-.0245,-.037],[.0245,-.037]])s.ball(x+t,.0185,az+z,.0098,.0135,.0145,6,b,7,5);
+// Only drawn on the dogs whose fur is drawn: toes, claws, the tag on the collar.
+function fine(){const s=new Shape();LEG.forEach(([x,,,,,az],i)=>{const b=6+i*2;for(const[t,z]of[[-.0245,-.037],[.0245,-.037]])s.ball(x+t,.0185,az+z,.0098,.0135,.0145,6,b,7,5);for(const t of[-.0105,.0105])s.ball(x+t,.020,az-.050,.0118,.0148,.0145,6,b,7,5);
     for(const[t,z]of[[-.0255,-.050],[-.0108,-.064],[.0108,-.064],[.0255,-.050]])s.loft([{c:[x+t,.017,az+z],r:[.0036,.0040],b:[b]},{c:[x+t*1.04,.007,az+z-.0095],r:[.0008,.0008],b:[b]}],4,40)});
   s.ball(0,.494,-.352,.0125,.0145,.0028,41,1,9,6);return s.geometry()}
 // Breeds: size, body [wide,high,long], leg length [front,back], leg girth, neck, head [wide,high,long], ears, tail [lift at the root, curl, length, girth], head carried up, back sloping down behind.
