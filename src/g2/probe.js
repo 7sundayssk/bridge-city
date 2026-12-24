@@ -72,7 +72,7 @@ function bulbMat() {
 }
 const frontMat = () => { const t = attribute('tone', 'vec4'), y = positionGeometry.y, m = basic(out(t.rgb.mul(1.7).mul(U.night).mul(mix(float(.45), float(1), smoothstep(-.5, .35, y))))); return m; };
 
-const LEAF = {summer: [.30, .40, .17], spring: [.38, .46, .20], fall: [.62, .42, .13], winter: [.34, .31, .28]}, PINE = [.17, .25, .16];
+const LEAF = {summer: [.29, .355, .19], spring: [.36, .43, .23], fall: [.62, .42, .13], winter: [.34, .31, .28]}, PINE = [.17, .25, .16];
 // height of a full size tree, half width of its crown, where the crown sits
 const TREE = {elm: [16, 6.4, .62], ash: [10.5, 3.6, .62], maple: [9.5, 3.7, .6], youngelm: [7, 2.3, .62], young: [5, 1.4, .64], crab: [5, 2.3, .6], spruce: [13, 2.7, .52], blue: [11, 2.7, .52], pine: [13, 2.6, .58]};
 const M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), S3 = new THREE.Vector3(), P3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), COL = new THREE.Color(), {hypot, max: mx, min: mn, abs: ab} = Math;
