@@ -13,6 +13,7 @@ import {buildFlora,Grass} from './flora.js';
 import {cityPlants} from './flora-city.js';
 import {RoadField} from './ground-geo.js';import {Skyline} from './skyline.js';import {Batch} from './cull.js';import {FRAME} from './pool.js';
 import {town,C24,GARDEN,CAIRNS} from './props-town.js';
+import {addSolids} from '../world/solids.js';
 export const windU={uT:{value:0}};
 // set real=false if another module owns the point lights near the player
 export const LAMPS={real:true};
@@ -49,7 +50,7 @@ export class Scatter{
     const t0=performance.now();this.done=[];this.real(win);this.place(win);const t1=performance.now();this.dress(win);this.spadina();const t2=performance.now();this.w.pitGrid=new Grid(32);this.w.pits.forEach((p,i)=>this.w.pitGrid.add(i,p[0],p[0],p[1],p[1]));for(const p of this.w.pits)this.add('grate',p[0],p[1],p[2]+PI/2,.83);
     this.flora=buildFlora({trees:this.plants,world,season:this.season,quality:q});this.forest.group=this.flora.group;this.group.add(this.flora.group);
     this.grass=new Grass(world,{...opt,season:this.season,q,quality:q});this.group.add(this.grass.group);
-    this.buildSigns();this.buildWires();this.buildLenses();this.buildPools();this.index();this.ms=[t1-t0,t2-t1,performance.now()-t2].map(Math.round);
+    this.buildSigns();this.buildWires();this.buildLenses();this.buildPools();this.index();addSolids(world,this);this.ms=[t1-t0,t2-t1,performance.now()-t2].map(Math.round);
   }
   // ---------- bookkeeping
   add(k,x,z,h=0,s=1,o){const t=this.types[k];if(!t)return;const it={x,z,y:this.w.terrain(x,z)+(o?.dy||0),h,s,dead:false,...o};t.items.push(it);if(t.r){it.p=this.w.addProp(x,z,t.r,t.h);const p=this.w.props[it.p];p.brk=t.brk;p.item=it;p.type=k}return it}
