@@ -43,7 +43,10 @@ const LIGHT=new CityLamps();
 // where the bulbs hang on each kind of lamp (props.js), size of the glare
 const BULBS={hlamp:[[-.4,3.62,0,.8],[.4,3.62,0,.8],[0,6.1,0,1]],plamp:[[0,4.42,0,1]],lamp2:[[0,7.5,0,1.15]],lampb:[[0,8.02,-1.8,1.3]],lamp:[[0,9.1,-3.2,1.1]],llamp:[[0,5.15,0,1]],lampt:[[-1.5,7.68,0,1.2],[1.5,7.68,0,1.2]],sqlamp:[[0,4.86,-.18,.9]],shade:[[0,4.62,0,1]],disc:[[0,4.42,0,.9]]};
 const GLASS={shop:1,recess:1,doors2:1,arcade:1,entry:1};
-const WARM=[[1,.64,.33],[1,.70,.42],[1,.78,.55],[1,.84,.68],[1,.60,.28]];
+// shopfronts: warm bulbs, office white, cold tubes, now and then a neon sign
+const WARM=[[1,.60,.28],[1,.72,.44],[1,.86,.68],[.86,.95,1],[1,.66,.36],[.74,.90,1],[1,.80,.56],[1,.26,.30],[.30,.86,1]];
+// street lamps: most are warm LED, some whiter, a few old orange sodium ones. Lamps close together are of one kind
+const KINDS=[[1,.70,.40],[1,.70,.40],[1,.86,.66],[1,.50,.16],[1,.76,.48],[.94,.97,1]],lampKind=(x,z)=>KINDS[fl(hash(fl(x/70)*131+fl(z/70)*17+5)*KINDS.length)];
 export class CityLights{
   constructor(world,scene,opt){this.w=world;this.scene=scene;this.opt=opt;this.fronts=new Map();this.queue=[];this.at=[1e9,1e9];this.ver=-1;this.sigSum=0;this.shops=[];this.k=1;this.dirty=true;scene.add(LIGHT);opt.engine.bounce.world=world;
     this.group=new THREE.Group();this.group.name='city glow';scene.add(this.group);this.buildHalos();this.buildDome()}
@@ -77,15 +80,15 @@ export class CityLights{
     const L=DL,C=tC.image.data,P=this.pools,IM=P.instanceMatrix.array,A=P.geometry.attributes.pa.array;const ox=(fl(px/CELL)-N/2)*CELL,oz=(fl(pz/CELL)-N/2)*CELL;org.value.set(ox,oz);C.fill(-1,0,N*N*8);const W=this.wt||(this.wt=new Float32Array(N*N*SLOTS));W.fill(0);let n=0;NEAR.length=0;
     const put=(x,y,z,R,r,g,b,nx,nz,half,kind,h)=>{if(n>=CAP)return;const i=n++*12,j=i+4,k=i+8;L[i]=x;L[i+1]=y;L[i+2]=z;L[i+3]=R;L[j]=r;L[j+1]=g;L[j+2]=b;L[k]=nx;L[k+1]=nz;L[k+2]=half;L[k+3]=kind;const I=r+g+b,q=R+half,x0=mx(0,fl((x-q-ox)/CELL)),x1=min(N-1,fl((x+q-ox)/CELL)),z0=mx(0,fl((z-q-oz)/CELL)),z1=min(N-1,fl((z+q-oz)/CELL)),id=n-1;
       for(let cz=z0;cz<=z1;cz++)for(let cx=x0;cx<=x1;cx++){const mxx=ox+cx*CELL,mz=oz+cz*CELL,dx=mx(mxx-x,0,x-mxx-CELL),dz=mx(mz-z,0,z-mz-CELL),d2=mx(0,hypot(dx,dz)-half)**2;if(d2>R*R)continue;if(kind===2&&(mxx+CELL/2-x)*nx+(mz+CELL/2-z)*nz<-CELL*.75)continue;const e=I*(1-(d2/(R*R))**2)**2/(d2+h*h*.6+4),c=(cz*N+cx)*SLOTS;let s=SLOTS-1;if(e<=W[c+s])continue;const at=k=>(k<4?cz*N+cx:(cz+N)*N+cx)*4+(k&3);while(s>0&&W[c+s-1]<e){W[c+s]=W[c+s-1];C[at(s)]=C[at(s-1)];s--}W[c+s]=e;C[at(s)]=id}};
-    for(let i=0;i<P.count;i++){const m=i*16,a=i*4,x=IM[m+12],y=IM[m+13],z=IM[m+14],h=A[a+1],R=min(27,mx(15,h*3.3)),cool=A[a+2]>.5,shade=A[a]>9.6&&h>5.5||A[a]===12?1:.25,E=(cool?4.1:4.6)*h*h*(shade>.5?1.2:1.1);
-      put(x,y+h-.1,z,R,E,E*(cool?.74:.63),E*(cool?.47:.30),0,1,0,shade,h);if(NEAR.length<10)NEAR.push([x,y+h,z])}
-    for(const s of this.shops){const E=16;put(s.x,s.y,s.z,s.R,s.c[0]*E,s.c[1]*E,s.c[2]*E,s.nx,s.nz,s.half,2,2)}
+    for(let i=0;i<P.count;i++){const m=i*16,a=i*4,x=IM[m+12],y=IM[m+13],z=IM[m+14],h=A[a+1],R=min(27,mx(15,h*3.3)),shade=A[a]>9.6&&h>5.5||A[a]===12?1:.25,E=3.1*h*h*(shade>.5?1.2:1.1),T=lampKind(x,z);
+      put(x,y+h-.1,z,R,E*T[0],E*T[1],E*T[2],0,1,0,shade,h);if(NEAR.length<10)NEAR.push([x,y+h,z])}
+    for(const s of this.shops){const E=27;put(s.x,s.y,s.z,s.R,s.c[0]*E,s.c[1]*E,s.c[2]*E,s.nx,s.nz,s.half,2,2)}
     this.base=n;this.signals(put);this.count=n;tC.needsUpdate=true}
   // signals throw a little of their colour on the road and the poles
   signals(put){const S=this.lens;if(!S)return;const I=S.instanceMatrix.array,K=S.geometry.attributes.lc.array;for(let i=0;i<S.count;i++){if(K[i*4+3]>.4)continue;const m=i*16,s=hypot(I[m+8],I[m+10])||1,nx=-I[m+8]/s,nz=-I[m+10]/s,E=20;put(I[m+12]+nx*.3,I[m+13],I[m+14]+nz*.3,14,K[i*4]*E,K[i*4+1]*E,K[i*4+2]*E*.8,nx,nz,0,2,4)}}
   sum(){const S=this.lens;if(!S)return 0;const K=S.geometry.attributes.lc.array,I=S.instanceMatrix.array;let s=S.count;for(let i=0;i<S.count;i++)if(K[i*4+3]<.4)s+=(K[i*4]*3+K[i*4+1]*7)*(i+1)+I[i*16+12]*.01;return s}
   fillHalos(){const P=this.hp.array,K=this.hc.array;let n=0;
-    for(const[m,B]of this.bulbs){if(!m.visible)continue;const I=m.instanceMatrix.array;for(let i=0;i<m.count;i++)for(const b of B){if(n>=HALOS-80)break;const a=i*16;P[n*4]=I[a]*b[0]+I[a+4]*b[1]+I[a+8]*b[2]+I[a+12];P[n*4+1]=I[a+1]*b[0]+I[a+5]*b[1]+I[a+9]*b[2]+I[a+13];P[n*4+2]=I[a+2]*b[0]+I[a+6]*b[1]+I[a+10]*b[2]+I[a+14];P[n*4+3]=b[3]*1.5;K[n*4]=1.5;K[n*4+1]=.86;K[n*4+2]=.42;n++}}
+    for(const[m,B]of this.bulbs){if(!m.visible)continue;const I=m.instanceMatrix.array;for(let i=0;i<m.count;i++)for(const b of B){if(n>=HALOS-80)break;const a=i*16;P[n*4]=I[a]*b[0]+I[a+4]*b[1]+I[a+8]*b[2]+I[a+12];P[n*4+1]=I[a+1]*b[0]+I[a+5]*b[1]+I[a+9]*b[2]+I[a+13];P[n*4+2]=I[a+2]*b[0]+I[a+6]*b[1]+I[a+10]*b[2]+I[a+14];P[n*4+3]=b[3]*1.5;const T=lampKind(P[n*4],P[n*4+2]);K[n*4]=1.5*T[0];K[n*4+1]=1.5*T[1];K[n*4+2]=1.5*T[2];n++}}
     this.lampHalos=n}
   signalHalos(){const P=this.hp.array,K=this.hc.array,S=this.lens;let n=this.lampHalos||0;if(S){const I=S.instanceMatrix.array,A=S.geometry.attributes.lc.array,c=this.eye;for(let i=0;i<S.count&&n<HALOS;i++){if(A[i*4+3]>.4)continue;const a=i*16,s=hypot(I[a+8],I[a+10])||1,dx=c.x-I[a+12],dz=c.z-I[a+14],f=(-I[a+8]*dx-I[a+10]*dz)/(s*(hypot(dx,dz)||1));if(f<.1)continue;const e=min(1,f*1.6)*1.5;P[n*4]=I[a+12];P[n*4+1]=I[a+13];P[n*4+2]=I[a+14];P[n*4+3]=1.05;K[n*4]=A[i*4]*e;K[n*4+1]=A[i*4+1]*e;K[n*4+2]=A[i*4+2]*e;n++}}
     this.halo.geometry.instanceCount=n;this.hp.needsUpdate=this.hc.needsUpdate=true}
