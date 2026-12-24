@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {beastPaint} from './critters-paint.js';
 import {Shape,Herd,joint,place,store} from './critters-rig.js';
 const {sin,cos,min,max,abs,PI}=Math;
 // Moose and cows: one jointed four-legged rig, two bodies. Everything faces -Z, metres.
@@ -34,21 +35,9 @@ function cowGeo(){const R=rest('cow'),s=new Shape();
   s.loft([{c:[0,1.24,.90],r:[.03,.03],b:[3]},{c:[0,.95,.99],r:[.020,.020],b:[3]},{c:[0,.62,1.0],r:[.018,.018],b:[3]},{c:[0,.54,1.0],r:[.05,.05],b:[3]},{c:[0,.42,1.0],r:[.01,.01],b:[3]}],8,0);legs(s,R,false);
   s.loft([{c:[0,1.60,-1.10],r:[.15,.15],b:[16]},{c:[0,1.65,-1.10],r:[.155,.155],b:[16]},{c:[0,1.68,-1.10],r:[.20,.20],b:[16]},{c:[0,1.75,-1.10],r:[.18,.18],b:[16]},{c:[0,1.76,-1.10],r:[.02,.02],b:[16]}],18,26);s.loft([{c:[0,1.615,-1.22],r:[.12,.012],b:[16]},{c:[0,1.595,-1.34],r:[.08,.006],b:[16]}],10,27);
   return s.geometry()}
-const PAINT=`
-vec3 paint(){float pt=vPart.x;vec3 p=vRest;float f=kn(p*vec3(70.,60.,26.)),n=kn(p*7.),k=vI0.y;vec3 c;
-  if(pt==4.){gloss=1.;return vec3(.014,.010,.008);}
-  if(pt==20.)return mix(vec3(.90),vec3(.86,.10,.16),step(.55,fract((p.x+p.y)*11.)));if(pt==21.)return mix(vec3(.93,.90,.82),vec3(.10,.32,.62),step(.5,fract(p.y*9.)));if(pt==22.){vec2 q=fract(p.xy*9.)-.5;return mix(vec3(.96,.80,.22),vec3(.98),step(length(q),.26));}
-  if(pt==23.)return mix(vec3(.26,.16,.08),vec3(.62,.45,.24),step(.45,fract(p.y*38.+n*4.+atan(p.x,p.z+1.14)*2.)))*(.6+.6*f);if(pt==24.)return vec3(.98,.80,.16)*(.8+.3*f);if(pt==25.)return vec3(.96,.45,.08);
-  if(pt==26.){gloss=.3;return p.y<1.672?vec3(.02,.03,.08):vec3(.95,.95,.92);}if(pt==27.){gloss=.85;return vec3(.015);}
-  if(k<.5){if(pt==6.){c=mix(vec3(.42,.29,.16),vec3(.78,.64,.42),smoothstep(2.1,2.75,p.y+n*.2));return c*(.75+.4*f);}
-    c=mix(vec3(.115,.066,.036),vec3(.235,.140,.075),smoothstep(1.35,1.95,p.y+n*.25));if(pt==1.)c=mix(vec3(.52,.44,.34),c*.95,smoothstep(.62,1.05,p.y+n*.12));if(pt==1.&&p.y<.10){gloss=.35;return vec3(.03,.025,.02);}
-    if(pt==2.)c=mix(c,vec3(.33,.24,.17),smoothstep(-1.50,-1.74,p.z));if(pt==3.)c*=1.25;if(pt==5.)c=vec3(.02);return c*(.62+.72*f);}
-  float b=smoothstep(.50,.53,kn(p*vec3(2.6,2.4,2.2)+vI0.x*19.));vec3 dk=vI0.x>.6?vec3(.30,.12,.05):vec3(.030,.027,.026);c=mix(vec3(.90,.87,.80),dk,b);
-  if(pt==2.){c=mix(dk,vec3(.92,.89,.82),smoothstep(.062,.045,abs(p.x)));if(p.z<-1.44)c=vec3(.83,.55,.50);}if(pt==5.)c=p.y>1.?vec3(.25,.10,.10):vec3(.88,.60,.56);if(pt==6.)c=vec3(.80,.74,.62);if(pt==1.&&p.y<.10){gloss=.3;c=vec3(.05,.04,.035);}
-  return c*(.80+.32*f);}`;
 const J=Array.from({length:COUNT},()=>new THREE.Matrix4()),root=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(0,0,0,'YXZ'),v=new THREE.Vector3(),sc=new THREE.Vector3();
 export class BeastHerd extends Herd{
-  constructor(scene,kind,n){super(scene,kind==='moose'?mooseGeo():cowGeo(),COUNT,n,{paint:PAINT,rough:.84});this.kind=kind;this.R=rest(kind)}
+  constructor(scene,kind,n){super(scene,kind==='moose'?mooseGeo():cowGeo(),COUNT,n,{paint:({p,part,I,nv})=>beastPaint(p,part,I[0],nv),rough:.84,grain:.45});this.kind=kind;this.R=rest(kind)}
   // b: {pos,h,speed,graze 0..1,look,roll,pitch,lift (legs dangle),items [0|1,0|1,0|1],nest,hat,seed,scale}
   draw(b,dt,t){const i=this.n++,R=this.R,M=this.kind==='moose',sp=b.speed||0,w=min(1,sp/.7),run=min(1,max(0,sp-3)/5);b.gait=(b.gait||0)+dt*(2.2+sp*(M?1.15:1.7));const g=b.gait,z=b.graze||0,d=b.lift||0,wob=sin(t*1.3+(b.seed||0)*9);
     place(J[0],0,R[0][1]+w*(.03+.07*run)*abs(sin(g))+.008*wob,0,w*run*.07*sin(g*2),0,0);

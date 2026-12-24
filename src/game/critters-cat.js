@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {catPaint,catFur} from './critters-paint.js';
 import {Shape,Herd,joint,place,store,damp,clamp} from './critters-rig.js';
 const {sin,cos,atan2,acos,hypot,PI,exp,abs,max,min}=Math;
 // Bind pose, metres, nose at -z. Big head and big paws on purpose: a cat has to read as a cat from across a street.
@@ -36,34 +37,6 @@ function catGeometry(){
   return s.geometry();
 }
 // part: 0 fur 1 eye 2 pink skin 3 muzzle 4 paw 5 whisker 6 mouth 7 tail.  vI0 = coat, seed, eyelid, eye colour
-const PAINT=`
-float str(float x){return smoothstep(.15,.75,sin(x)*.5+.5);}
-vec3 paint(){float pt=vPart.x,k=floor(vI0.x+.5),sd=vI0.y;vec3 p=vRest;
-  if(pt>4.5&&pt<5.5)return vec3(.93);
-  if(pt>5.5&&pt<6.5)return vec3(.30,.05,.06);
-  if(pt>1.5&&pt<2.5)return k==1.?vec3(.20,.13,.14):vec3(.86,.47,.45);
-  vec3 q=p*vec3(1.,1.,1.)+sd*7.;float n=kn(q*26.),f=kn(q*vec3(170.,170.,90.));vec3 c;float head=step(p.z,-.17)*step(.31,p.y);
-  float leg=(pt==4.||(p.y<.17&&pt<.5))?1.:0.,belly=smoothstep(.20,.165,p.y)*(1.-leg);float bz=p.z*92.+abs(p.x)*22.+(n-.5)*3.4;
-  float st=leg>.5?str(p.y*175.+n*2.):pt==7.?str(p.z*98.+n):head>.5?max(step(.405,p.y)*str(p.x*190.+1.57)*step(-.29,p.z),str((p.y*150.+abs(p.x)*95.)+n*2.)*smoothstep(.045,.07,abs(p.x))):str(bz)*smoothstep(.185,.225,p.y);
-  if(pt==7.&&p.z>.51)st=1.;
-  float spine=smoothstep(.030,.012,abs(p.x))*smoothstep(.29,.31,p.y)*(1.-head);st=max(st,spine*.8);
-  float muz=pt==3.?1.:head*smoothstep(.052,.03,length((p.xy-vec2(0.,.352))*vec2(1.,1.15)))*step(p.z,-.25);
-  float bib=smoothstep(.050,.036,abs(p.x))*smoothstep(-.12,-.15,p.z)*smoothstep(.315,.285,p.y)*(1.-head);float sock=pt==4.||(leg>.5&&p.y<.062)?1.:0.;
-  if(k==0.){c=mix(vec3(.50,.385,.265),vec3(.115,.082,.06),st);c=mix(c,vec3(.80,.72,.60),max(muz,max(bib,belly*.8))*.9);}
-  else if(k==1.){c=vec3(.030,.028,.034);}
-  else if(k==2.){c=vec3(.88,.86,.82);c=mix(c,vec3(.36,.36,.38),head*smoothstep(.44,.46,p.y)*step(0.,p.x*(sd>.5?1.:-1.)));if(pt==7.)c=mix(c,vec3(.36,.36,.38),step(.35,p.z)*step(.6,sd));}
-  else if(k==3.){float a=kn(vec3(p.x*11.,p.y*7.,p.z*12.)+sd*31.),b=kn(vec3(p.x*10.,p.y*8.,p.z*10.)+sd*53.+9.);c=vec3(.88,.85,.79);if(pt==7.){a=.3+p.z*.9;b=.45;}float w=smoothstep(.13,.19,p.y);c=mix(c,vec3(.78,.33,.075),smoothstep(.50,.53,a)*w);c=mix(c,vec3(.045,.038,.04),smoothstep(.56,.59,b)*w);if(head>.5&&pt<.5){c=mix(vec3(.88,.85,.79),p.x>0.?vec3(.78,.33,.075):vec3(.05,.042,.044),smoothstep(.385,.40,p.y+abs(p.x)*.22));}c=mix(c,vec3(.9,.87,.82),max(muz,max(bib,sock)));}
-  else if(k==4.){c=mix(vec3(.245,.262,.30),vec3(.185,.20,.235),st*.45);c=mix(c,vec3(.55,.56,.58),muz*.5);}
-  else if(k==5.){c=mix(vec3(.88,.42,.115),vec3(.60,.205,.035),st*.85);c=mix(c,vec3(.95,.84,.68),max(muz,max(bib,belly*.9)));if(sd>.985)c=mix(c,vec3(.96,.93,.87),sock);}
-  else if(k==6.){c=vec3(.035,.033,.038);c=mix(c,vec3(.90,.88,.84),max(muz,max(bib,max(sock,belly))));if(head>.5&&pt<.5)c=mix(c,vec3(.90,.88,.84),smoothstep(.016,.008,abs(p.x))*step(p.z,-.27)*step(p.y,.425));if(pt==7.&&p.z>.52)c=vec3(.9,.88,.84);}
-  else{c=vec3(.76,.66,.53);float d=max(max(sock,pt==7.?1.:0.),max(leg*smoothstep(.15,.05,p.y),head*smoothstep(.075,.035,length((p.xy-vec2(0.,.372))*vec2(1.,.9)))*step(p.z,-.24)));d=max(d,head*smoothstep(.435,.455,p.y));c=mix(c,vec3(.115,.075,.06),d);}
-  c*=.86+.28*f;
-  if(pt==1.){float s=vPart.y;vec2 e=(p.xy-vec2(s*.0335,.3945))/vec2(.0225,.0245);float lid=vI0.z;float up=e.y+abs(e.x)*.10;
-    if(up>mix(-1.1,1.22,lid)||e.y<mix(-.55,-1.05,lid))return c*.72;
-    gloss=1.;vec3 ir=vI0.w<.33?vec3(.80,.60,.08):vI0.w<.66?vec3(.30,.62,.20):vec3(.22,.55,.75);float r=length(e);
-    float pu=smoothstep(.10,.0,length(e*vec2(1./max(.20,vI1.x),1.05))-.70);c=mix(ir*(1.25-.55*r),vec3(.008),pu);c=mix(c,vec3(.02),smoothstep(.86,.98,r));
-    c+=vec3(1.6)*smoothstep(.20,.10,length(e-vec2(-.28,.36)))+vec3(.5)*smoothstep(.12,.05,length(e-vec2(.30,-.30)));return c;}
-  return c;}`;
 // ---- pose: a small list of numbers per cat, eased toward the target pose, then solved into joints
 export const P={y:0,pit:1,z:2,yaw:3,cp:4,np:5,hp:6,hy:7,hr:8,f0:9,l0:10,f1:11,l1:12,f2:13,l2:14,f3:15,l3:16,t0:17,t1:18,t2:19,jaw:20,ear:21,lid:22,roll:23,puff:24,sw:25};
 const N=26,base=(o)=>{const a=new Float32Array(N);a[P.y]=.235;a[P.t0]=.5;a[P.t1]=.10;a[P.lid]=.95;a[P.puff]=1;for(const k in o)a[P[k]]=o[k];return a};
@@ -85,7 +58,7 @@ export const POSE={
 const J=RESTS.map(()=>new THREE.Matrix4()),I4=new THREE.Matrix4(),O=[0,0,0],root=new THREE.Matrix4(),q=new THREE.Quaternion(),qa=new THREE.Quaternion(),va=new THREE.Vector3(),vs=new THREE.Vector3(),ax=new THREE.Vector3(1,0,0),ay=new THREE.Vector3(0,1,0),az=new THREE.Vector3(0,0,1),mouthRest=new THREE.Vector3(0,.352,-.325),tmp=new THREE.Matrix4();
 const ang=(y,z)=>atan2(z,y);
 export class CatHerd extends Herd{
-  constructor(scene,max){super(scene,catGeometry(),CAT_BONES,max,{paint:PAINT,vecs:2,rough:.9});this.time=0}
+  constructor(scene,max){super(scene,catGeometry(),CAT_BONES,max,{paint:({p,part,I,nv})=>catPaint(p,part,I[0],I[1],nv),vecs:2,rough:.9,fur:{len:(p,part,a)=>catFur(p,part,a),lean:[0,-.35,.85],keep:k=>k===0||k===3||k===4||k===7,freq:400,layers:14,max:6,near:8}});this.time=0}
   make(o){return Object.assign({pose:POSE.stand.slice(),phase:Math.random(),scale:1.32,flip:0,tilt:0,mouth:new THREE.Matrix4(),twitch:0,blink:Math.random()*4,look:0},o)}
   // cat: {pos,h,speed,target pose name `act`,coat,seed,eye,crook,flip,tilt}
   draw(c,dt,t){
