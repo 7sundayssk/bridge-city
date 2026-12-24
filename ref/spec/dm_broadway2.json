@@ -1,0 +1,5785 @@
+{
+ "w1456294530": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6f675f",
+   "ridge": "NS",
+   "porch": {
+    "w": 13,
+    "d": 2.4,
+    "cover": true,
+    "posts": 6,
+    "style": "open",
+    "col": "#e9e6dc"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7a3f34"
+  },
+  "trim": "#e9e6dc",
+  "door": "#5a3a2c",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#7a3f34",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#b3a88f",
+      "win": {
+       "type": "casement",
+       "n": 3,
+       "w": 1.6,
+       "h": 1.7,
+       "sill": 0.8,
+       "frame": "#efeee8",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "brick below, beige siding above; front gable at the left with grey shakes in the peak; porch on brick and tan posts over the full width with a white railed balcony on top; lower wing to the right"
+ },
+ "w1456294505": {
+  "seen": true,
+  "storeys": 2,
+  "height": 9.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#5d504c"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#6b5b56"
+  },
+  "trim": "#4a413f",
+  "door": "#3a3330",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.8,
+     "mat": "stucco",
+     "col": "#6b5b56",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.2,
+       "mull": 3,
+       "frame": "#3f3a39"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "shop",
+       "w": 5.4,
+       "knee": 0.2,
+       "mull": 3,
+       "frame": "#3f3a39"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.0,
+      "mat": "stucco",
+      "col": "#6b5b56",
+      "win": {
+       "type": "picture",
+       "n": 2,
+       "w": 4.4,
+       "h": 2.8,
+       "sill": 0.4,
+       "frame": "#3f3a39"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   }
+  ],
+  "notes": "modern mauve-brown stucco; roof is two sloped planes, high at the outer right corner (about 9.3 m) and lower at the left (8 m); tall slanted window frames; small glass balcony at the upper right"
+ },
+ "w1456294513": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "simple",
+   "corniceCol": "#b7a888"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c6b998"
+  },
+  "trim": "#8d8069",
+  "door": "#3a3632",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.6,
+     "mat": "stucco",
+     "col": "#c6b998",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 2.0,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#4a4a48"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "shop",
+       "w": 6.0,
+       "knee": 0.2,
+       "mull": 4,
+       "frame": "#4a4a48"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "stucco",
+      "col": "#c6b998",
+      "win": {
+       "type": "picture",
+       "n": 3,
+       "w": 2.6,
+       "h": 2.0,
+       "sill": 0.4,
+       "frame": "#4a4a48"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   }
+  ],
+  "notes": "modern cream house; a curved balcony with a deep cream band and glass rail wraps the street corner; upper floor set back under a flat overhanging roof"
+ },
+ "w1456294523": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.3,
+  "eave": 5.9,
+  "roof": {
+   "type": "hip",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6a5a4e",
+   "chimney": "brick",
+   "ridge": "EW",
+   "porch": {
+    "w": 8.6,
+    "d": 1.4,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#7f8a78"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d3cdb4"
+  },
+  "trim": "#5f6a5c",
+  "door": "#a8683a",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#7f8a78",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#d3cdb4",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "foursquare with dark timber strips on the cream upper floor, green-grey siding below, dark shutters; shingle pent roof across the front, orange-brown wood door, brick chimney on the left"
+ },
+ "w1456294522": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 8.0,
+  "eave": 4.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#6e7070",
+   "chimney": "brick",
+   "dormers": 1,
+   "ridge": "EW"
+  },
+  "wall": {
+   "mat": "shingle",
+   "col": "#8b9086"
+  },
+  "trim": "#efeee8",
+  "door": "#5a4a3c",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "shingle",
+     "col": "#8b9086",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "shingle",
+      "col": "#8b9086",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey-green shingle house, tall grey roof sloping to the street with a skylight, bay window at the front, red brick chimney on the right (south-west) side"
+ },
+ "w1456294529": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "hip",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#6e5b4b",
+   "chimney": "brick",
+   "ridge": "EW",
+   "porch": {
+    "w": 2.2,
+    "d": 1.2,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#cfc4a6"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#cfc4a6"
+  },
+  "trim": "#9a7350",
+  "door": "#e7e3d8",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#cfc4a6",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#9a7350"
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#9a7350"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#cfc4a6",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#9a7350",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream stucco box, centre door under a small gabled hood, red-brown steps and base band"
+ },
+ "w1456294526": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 8.0,
+  "eave": 4.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#7a4238",
+   "ridge": "NS",
+   "porch": {
+    "w": 1.8,
+    "d": 1.2,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#8f8a6e"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8f8a6e"
+  },
+  "trim": "#efeee8",
+  "door": "#3f2f27",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#8f8a6e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#8f8a6e",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 2.0,
+       "h": 1.8,
+       "sill": 0.8,
+       "frame": "#efeee8",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "olive-tan gable to the street with dark red roof edges, white four-pane windows, gabled hood on brackets over the door at the left"
+ },
+ "w1456294510": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 5.8,
+  "roof": {
+   "type": "hip",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#4b4d52",
+   "dormers": 1,
+   "ridge": "EW",
+   "porch": {
+    "w": 9.6,
+    "d": 2.4,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#2f3d58"
+  },
+  "trim": "#efeee8",
+  "door": "#e8e6e0",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#2f3d58",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "door",
+       "w": 1.6
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#2f3d58",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.5,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#efeee8",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "navy siding, white trim; centre bay rises into a small gable; full-width white porch, square columns on stone piers, gable over the steps"
+ },
+ "w1456294509": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 5.9,
+  "roof": {
+   "type": "hip",
+   "pitch": 22,
+   "mat": "shingle",
+   "col": "#6b6d6e",
+   "chimney": "brick",
+   "ridge": "EW",
+   "porch": {
+    "w": 3.2,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a3f30"
+  },
+  "trim": "#efeee8",
+  "door": "#2f2a28",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#8a3f30",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "doors2",
+       "w": 1.8,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "brick",
+      "col": "#8a3f30",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.6,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   },
+   {
+    "dir": "NE",
+    "street": "13th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#8a3f30",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 6.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 6.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "brick",
+      "col": "#8a3f30",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "map h 3.6 is wrong; red brick colonial, two-storey white portico with arched gable and iron balcony in the middle, dark shutters, brick and iron fence round the lot; 13th Street side is guessed"
+ },
+ "w1456330370": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#9db3bd"
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#3d3f42"
+  },
+  "trim": "#26272a",
+  "door": "#26272a",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.8,
+     "mat": "panel",
+     "col": "#3d3f42",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 5.0
+      },
+      {
+       "type": "shop",
+       "w": 6.0,
+       "knee": 0.2,
+       "mull": 4,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "shop",
+       "w": 2.4,
+       "knee": 0.2,
+       "mull": 2,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "panel",
+      "col": "#3d3f42",
+      "win": {
+       "type": "picture",
+       "n": 2,
+       "w": 3.4,
+       "h": 2.2,
+       "sill": 0.5,
+       "frame": "#26272a"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   },
+   {
+    "dir": "SW",
+    "street": "13th Street East",
+    "ground": {
+     "h": 3.8,
+     "mat": "panel",
+     "col": "#3d3f42",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 4.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.6,
+      "mat": "panel",
+      "col": "#3d3f42",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#26272a"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "new modern house: charcoal box at the upper left over an open terrace, glass in the middle, tan stone block with two stacked windows at the right, wood soffit under a pale blue-grey roof edge; 13th Street side is guessed"
+ },
+ "w1456330372": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.6,
+  "eave": 4.2,
+  "roof": {
+   "type": "gable",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#777a7b",
+   "ridge": "NS",
+   "porch": {
+    "w": 7.6,
+    "d": 2.0,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a9b6ba"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#a9b6ba",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#a9b6ba",
+      "win": {
+       "type": "balcony",
+       "n": 1,
+       "w": 2.8,
+       "h": 1.9,
+       "sill": 0.1,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "pale blue-grey gable to the street, white railed deck across the front at the upper floor"
+ },
+ "w1456330371": {
+  "seen": true,
+  "storeys": 1,
+  "height": 4.3,
+  "eave": 2.9,
+  "roof": {
+   "type": "gable",
+   "pitch": 16,
+   "mat": "shingle",
+   "col": "#6b5a4a",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7d6a55"
+  },
+  "trim": "#5d4a3a",
+  "door": "#5d4a3a",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#7d6a55",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 6.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 5,
+       "frame": "#c9b89a"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low brown bungalow, a band of windows over most of the front, shallow roof, wild front garden"
+ },
+ "w1456350035": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.4,
+  "eave": 3.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 50,
+   "mat": "shingle",
+   "col": "#6b6f73",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e6e4de"
+  },
+  "trim": "#efeee8",
+  "door": "#7a7f80",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#e6e4de",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#e6e4de",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white stucco cottage with two steep front gables side by side, white steps at the left"
+ },
+ "w1456368304": {
+  "seen": true,
+  "storeys": 3,
+  "height": 10.0,
+  "eave": 6.4,
+  "roof": {
+   "type": "hip",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#6a6d70",
+   "dormers": 1,
+   "chimney": "brick",
+   "ridge": "NS",
+   "porch": {
+    "w": 11.5,
+    "d": 2.6,
+    "cover": true,
+    "posts": 5,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#ebe9e3"
+  },
+  "trim": "#efeee8",
+  "door": "#3a3a3a",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#ebe9e3",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#ebe9e3",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "white verandah over the whole front on round columns with a white balustraded balcony on top; big centre dormer with an arched window; black shutters"
+ },
+ "w1456368297": {
+  "seen": true,
+  "storeys": 2,
+  "height": 10.0,
+  "eave": 6.4,
+  "roof": {
+   "type": "hip",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#3f3834",
+   "dormers": 2,
+   "chimney": "stone",
+   "ridge": "NS",
+   "porch": {
+    "w": 4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#a8906f"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a8906f"
+  },
+  "trim": "#8a745a",
+  "door": "#3a2c24",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.3,
+     "mat": "stucco",
+     "col": "#a8906f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 2.0,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#4a3f36"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 2.0,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#4a3f36"
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "doors2",
+       "w": 2.0,
+       "frame": "#4a3f36"
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 2.0,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#4a3f36"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 2.0,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#4a3f36"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#a8906f",
+      "win": {
+       "type": "sash",
+       "n": 4,
+       "w": 1.0,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#4a3f36"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   }
+  ],
+  "notes": "French manor look: steep dark tile roof, pointed square tower roof over the centre bay, two round-top dormers, arched ground windows, iron balcony over double doors, stone fountain on the lawn"
+ },
+ "w1456368292": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.8,
+  "roof": {
+   "type": "gable",
+   "pitch": 18,
+   "mat": "shingle",
+   "col": "#7c7f7d",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e2e0d8"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.6,
+     "mat": "stucco",
+     "col": "#e2e0d8",
+     "bays": [
+      {
+       "type": "garage",
+       "w": 2.6
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "garage",
+       "w": 2.6
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.6,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "white raised bungalow; two dark garage doors at the left under a railed terrace, small front gable with an arched window at the right"
+ },
+ "w1456368302": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "metalcap",
+   "corniceCol": "#2b2928"
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#35312f"
+  },
+  "trim": "#26272a",
+  "door": "#26272a",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.9,
+     "mat": "panel",
+     "col": "#35312f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "shop",
+       "w": 5.4,
+       "knee": 0.2,
+       "mull": 4,
+       "frame": "#2a2a2c"
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.8,
+      "mat": "panel",
+      "col": "#35312f",
+      "win": {
+       "type": "curtain",
+       "n": 1,
+       "w": 6.0,
+       "h": 2.5,
+       "sill": 0.3,
+       "frame": "#2a2a2c"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "one of two matching modern black-brown boxes, teal-tinted glass, upper balcony with glass rail running to the right, glass-railed roof deck"
+ },
+ "w1456368298": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "metalcap",
+   "corniceCol": "#2b2928"
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#35312f"
+  },
+  "trim": "#26272a",
+  "door": "#26272a",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.9,
+     "mat": "panel",
+     "col": "#35312f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.2,
+       "mull": 3,
+       "frame": "#2a2a2c"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.8,
+      "mat": "panel",
+      "col": "#35312f",
+      "win": {
+       "type": "curtain",
+       "n": 1,
+       "w": 5.4,
+       "h": 2.6,
+       "sill": 0.6,
+       "frame": "#2a2a2c"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   },
+   {
+    "dir": "NE",
+    "street": "14th Street East",
+    "ground": {
+     "h": 3.9,
+     "mat": "panel",
+     "col": "#8b8d8c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 4.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#2a2a2c"
+      },
+      {
+       "type": "blank",
+       "w": 5.0
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 4.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#2a2a2c"
+      },
+      {
+       "type": "blank",
+       "w": 8.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.8,
+      "mat": "panel",
+      "col": "#35312f",
+      "win": {
+       "type": "fixed",
+       "n": 3,
+       "w": 2.2,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#2a2a2c"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "map h 3.6 is wrong; twin of the house next door; low grey stone garden wall with a gate at the corner; 14th Street side seen only from a flat angle"
+ },
+ "w1456391002": {
+  "seen": true,
+  "storeys": 1,
+  "height": 4.9,
+  "eave": 3.3,
+  "roof": {
+   "type": "hip",
+   "pitch": 22,
+   "mat": "shingle",
+   "col": "#7b5f47"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#dedbd0"
+  },
+  "trim": "#efeee8",
+  "door": "#4a5a4c",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#dedbd0",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#8a8f8c"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "small white corner house on a raised basement, deep brown shake roof edge, green door at the right"
+ },
+ "w1456390982": {
+  "seen": true,
+  "storeys": 2,
+  "height": 9.2,
+  "eave": 5.4,
+  "roof": {
+   "type": "gable",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#6b4a3c",
+   "ridge": "EW",
+   "porch": {
+    "w": 7,
+    "d": 2.4,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#e4e0d4"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e4e0d4"
+  },
+  "trim": "#5b3a2e",
+  "door": "#5b3a2e",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#e4e0d4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 5.4,
+       "h": 1.6,
+       "sill": 0.8,
+       "mull": 5,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#e4e0d4",
+      "win": {
+       "type": "casement",
+       "n": 1,
+       "w": 2.6,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Tudor: brown timbers on white stucco, two steep gables, one-storey sunroom with white windows across the front"
+ },
+ "w1456391004": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.0,
+  "eave": 3.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 35,
+   "mat": "shingle",
+   "col": "#75574a",
+   "dormers": 1,
+   "chimney": "brick",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b59c86"
+  },
+  "trim": "#efeee8",
+  "door": "#4a3a30",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#b59c86",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pinkish tan stucco, brown roof sloping to the street with a small front gable over the arched door, tall front steps, lower wing at the right; tan garden wall"
+ },
+ "w1456390989": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.8,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#55585a",
+   "ridge": "EW",
+   "porch": {
+    "w": 10,
+    "d": 2.6,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#e4e1d8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6f7269"
+  },
+  "trim": "#4a3f38",
+  "door": "#5a3a2c",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#6f7269",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#6f7269",
+      "win": {
+       "type": "casement",
+       "n": 2,
+       "w": 2.2,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "craftsman style: grey-green siding, open timber trusses in the front gables, porch and upper balcony on white tapered columns with stone bases, stone garden wall"
+ },
+ "w1456390990": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 8.8,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "pitch": 50,
+   "mat": "shingle",
+   "col": "#8b8377",
+   "dormers": 2,
+   "chimney": "brick",
+   "ridge": "NS",
+   "porch": {
+    "w": 2.2,
+    "d": 1.2,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#b7a77d"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b7a77d"
+  },
+  "trim": "#efeee8",
+  "door": "#8a5a34",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#b7a77d",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "big weathered shake roof falling to the street with two rows of dormer windows (two in the attic, two wider below), tall brick chimney in the middle, brick band under the windows, brown arched door at the left"
+ },
+ "w1456391016": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.8,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6c7680",
+   "dormers": 1,
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e6e6e2"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e6e6e2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 4.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "map h 3.4 is wrong; white bungalow, blue-grey roof with a wide white dormer, glazed front corner"
+ },
+ "w1456368301": {
+  "seen": true,
+  "storeys": 3,
+  "height": 10.2,
+  "eave": 6.6,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7a6a5a",
+   "dormers": 1,
+   "ridge": "EW",
+   "porch": {
+    "w": 14,
+    "d": 2.4,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#c98f86"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c98f86"
+  },
+  "trim": "#e6e0d6",
+  "door": "#e6e0d6",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#c98f86",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#5f5a55"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 4.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#5f5a55"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#c98f86",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#5f5a55"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "SW",
+    "street": "13th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#c98f86",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#5f5a55"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#5f5a55"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#c98f86",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#5f5a55"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "large pink corner house, brown shake hip roof with a front dormer, closed-in shake-roofed porch wrapping both street sides, ivy column at the middle"
+ },
+ "w1456368310": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.8,
+  "eave": 5.7,
+  "roof": {
+   "type": "gable",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#6b6660",
+   "ridge": "NS",
+   "porch": {
+    "w": 5.8,
+    "d": 2.0,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e8e6de"
+  },
+  "trim": "#efeee8",
+  "door": "#a03a2e",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e8e6de",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#e8e6de",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white gable to the street, the peak filled in dark red; porch across the front, red door at the right"
+ },
+ "w1456368305": {
+  "seen": true,
+  "storeys": 2,
+  "height": 9.0,
+  "eave": 6.0,
+  "roof": {
+   "type": "hip",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#55514e",
+   "ridge": "EW",
+   "porch": {
+    "w": 3,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#c3b294"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7d4b3d"
+  },
+  "trim": "#c3b294",
+  "door": "#4a3a30",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#7d4b3d",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#d8d2c4"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "doors2",
+       "w": 1.8,
+       "frame": "#d8d2c4"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#d8d2c4"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "brick",
+      "col": "#7d4b3d",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 2.0,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#d8d2c4"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "newer brown-red brick house, pale stone centre bay with an arched upper window, stone fence piers along the paved forecourt"
+ },
+ "w1456368289": {
+  "seen": true,
+  "storeys": 3,
+  "height": 9.4,
+  "eave": 5.7,
+  "roof": {
+   "type": "gable",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#5a5b5e",
+   "ridge": "NS",
+   "porch": {
+    "w": 7.4,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "shingle",
+   "col": "#64666b"
+  },
+  "trim": "#efeee8",
+  "door": "#a02f2a",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "shingle",
+     "col": "#64666b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "shingle",
+      "col": "#64666b",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     },
+     {
+      "storeys": 1,
+      "h": 2.3,
+      "mat": "shingle",
+      "col": "#64666b",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.0,
+       "h": 1.0,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark grey gable to the street, one small window in the peak, white porch across the front, red door and red steps"
+ },
+ "w1456368291": {
+  "seen": true,
+  "storeys": 3,
+  "height": 9.4,
+  "eave": 6.0,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#5b5350",
+   "dormers": 1,
+   "ridge": "EW",
+   "porch": {
+    "w": 2.6,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#2f4f93"
+  },
+  "trim": "#efeee8",
+  "door": "#e6e4de",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#2f4f93",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#2f4f93",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "bright blue foursquare, white windows and shutters, wide red-brown dormer with three windows, small roofed porch at the left"
+ },
+ "w1456368307": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.4,
+  "eave": 4.4,
+  "roof": {
+   "type": "gable",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#5c5a58",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a29c8e"
+  },
+  "trim": "#efeee8",
+  "door": "#c9a23a",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#a29c8e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#a29c8e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "map h 3.4 is wrong; grey-beige stucco, dark roof, yellow door in the centre; partly behind a spruce"
+ },
+ "w1456368308": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.5,
+  "eave": 3.5,
+  "roof": {
+   "type": "hip",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#55665a"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e4e2da"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#e4e2da",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white stucco bungalow on a raised basement, dark green roof, white side steps at the right"
+ },
+ "w1456368293": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#77736d",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#ded6bf"
+  },
+  "trim": "#e8e2d0",
+  "door": "#7a5a3c",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#ded6bf",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#2f2f30"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#2f2f30"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#ded6bf",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#2f2f30",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "cream house, black shutters, shingle pent roof between the floors, black window boxes, centre door"
+ },
+ "w1456368294": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "eave": 5.2,
+  "roof": {
+   "type": "gable",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#6b5a52",
+   "ridge": "EW",
+   "porch": {
+    "w": 3.4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#79836f"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#79836f"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#79836f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#79836f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "sage green siding, dark red shingles in the peaks, one large gable and a lower gabled porch room at the right with a white triple window"
+ },
+ "w1456368303": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.1,
+  "roof": {
+   "type": "gable",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#5b5d5f",
+   "chimney": "brick",
+   "ridge": "EW",
+   "porch": {
+    "w": 5.4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#9da2a2"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#9da2a2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "small grey cottage, dark shingle gable to the street, white glazed porch"
+ },
+ "w1456368309": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4f4a47",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#5a4337"
+  },
+  "trim": "#6b5a4c",
+  "door": "#4a3528",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#5a4337",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#8a7b68"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#8a7b68"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low wide dark brown house with a big dark roof, behind tall spruces; roof shape and openings are judged"
+ },
+ "w1456504990": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "eave": 5.5,
+  "roof": {
+   "type": "gable",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#5a5550",
+   "ridge": "NS",
+   "porch": {
+    "w": 2.6,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#8a5a48"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7f8c70"
+  },
+  "trim": "#efeee8",
+  "door": "#7a4a34",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#7f8c70",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#7f8c70",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "sage green gable to the street, reddish gabled hood over the centre steps, railed wood deck at the left"
+ },
+ "w1456504998": {
+  "seen": true,
+  "storeys": 3,
+  "height": 9.6,
+  "eave": 5.6,
+  "roof": {
+   "type": "hip",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#4a4340",
+   "dormers": 1,
+   "ridge": "EW",
+   "porch": {
+    "w": 8,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#6a5d54"
+   }
+  },
+  "wall": {
+   "mat": "shake",
+   "col": "#4d423c"
+  },
+  "trim": "#8a8278",
+  "door": "#4a3a30",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "shake",
+     "col": "#4d423c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#cfc9bc"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#cfc9bc"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "shake",
+      "col": "#4d423c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#cfc9bc"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark brown shake house, steep dark hip roof, covered front porch with steps"
+ },
+ "w1456297695": {
+  "seen": true,
+  "storeys": 3,
+  "height": 9.2,
+  "eave": 5.9,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4a4b4e",
+   "dormers": 1,
+   "ridge": "EW"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4f5259"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "University Drive",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#4f5259",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#4f5259",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark grey foursquare, white windows, small attic dormer, low side wing and driveway at the left"
+ },
+ "w1456297681": {
+  "seen": true,
+  "storeys": 2,
+  "height": 6.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#8d8878",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b3ad99"
+  },
+  "trim": "#5a4a3c",
+  "door": "#5a3f2e",
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "13th Street East",
+    "ground": {
+     "h": 3.3,
+     "mat": "stucco",
+     "col": "#b3ad99",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#2f2f30"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#2f2f30"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.1,
+      "mat": "stucco",
+      "col": "#b3ad99",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#2f2f30"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "E",
+    "street": "Dufferin Avenue",
+    "ground": {
+     "h": 3.3,
+     "mat": "stucco",
+     "col": "#b3ad99",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#2f2f30"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#2f2f30"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.1,
+      "mat": "stucco",
+      "col": "#b3ad99",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#2f2f30"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "modern beige stucco box with a lower glazed wing on the Dufferin side, wood pergola at the 13th Street entry, solar panels on the roof, cedar fence round the corner lot"
+ },
+ "w1456297683": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "eave": 5.0,
+  "roof": {
+   "type": "gable",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4d4f50",
+   "dormers": 1,
+   "ridge": "NS",
+   "porch": {
+    "w": 8.4,
+    "d": 2.2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6d7565"
+  },
+  "trim": "#efeee8",
+  "door": "#c8602f",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Dufferin Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#6d7565",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#6d7565",
+      "win": {
+       "type": "casement",
+       "n": 1,
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "green-grey craftsman, dark roof, white glazed porch across the front, orange door, wide dormer; high cedar fence on the street line"
+ },
+ "w1456298823": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.0,
+  "eave": 3.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#4a4b4d",
+   "chimney": "brick",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6b6d70"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "12th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#6b6d70",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#6b6d70",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "E",
+    "street": "Dufferin Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#6b6d70",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#6b6d70",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.0,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "dark grey siding, gable to 12th Street, dark metal awning over the picture window, wood deck and side door on Dufferin, red chimney at the north end"
+ },
+ "w1456298825": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 5.0,
+  "roof": {
+   "type": "gable",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#5b5d60",
+   "ridge": "NS",
+   "porch": {
+    "w": 3.2,
+    "d": 2.0,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#4d6d82"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4d6d82"
+  },
+  "trim": "#efeee8",
+  "door": "#e6e4de",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "12th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#4d6d82",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#4d6d82",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "blue siding, off-centre gable, small roofed entry room at the left with a white awning, orange-brown window boxes and deck"
+ },
+ "w1456298819": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "hip",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#6e5747",
+   "chimney": "brick",
+   "ridge": "EW",
+   "porch": {
+    "w": 7.2,
+    "d": 2.0,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#93734a"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "12th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#93734a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "brick",
+      "col": "#93734a",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "map h 3.6 is wrong; tan brick house of about 1910, brown roof, white glazed porch across the front"
+ },
+ "w1456298827": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#8f9496",
+   "ridge": "EW",
+   "porch": {
+    "w": 4,
+    "d": 2.4,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8a8c8f"
+  },
+  "trim": "#efeee8",
+  "door": "#4a4a4c",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "12th Street East",
+    "ground": {
+     "h": 3.4,
+     "mat": "stucco",
+     "col": "#8a8c8f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "doors2",
+       "w": 1.8,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#8a8c8f",
+      "win": {
+       "type": "balcony",
+       "n": 3,
+       "w": 1.8,
+       "h": 2.0,
+       "sill": 0.1,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "grey stucco walk-up apartments; two front gables with white stacked balconies, gabled entry porch in the middle up wide steps, lower wing at the left with a pale metal roof"
+ },
+ "w1456297694": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.1,
+  "roof": {
+   "type": "gable",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#7a7168",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c2b594"
+  },
+  "trim": "#efeee8",
+  "door": "#7a5a3c",
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "12th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#c2b594",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low beige house with several small gables, behind spruces and hedges on the point between University Drive and 12th Street; openings are judged"
+ },
+ "w1456585701": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 3.1,
+  "roof": {
+   "type": "gable",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#4a4f58",
+   "ridge": "NS"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c9803f"
+  },
+  "trim": "#2f4f86",
+  "door": "#2f4f86",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#c9803f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#2f4f86"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#2f4f86"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "map h 6 is wrong; one-storey cottage, gable to the street, whole front painted as a sunset: blue peak, orange, yellow and red bands"
+ },
+ "w1456585687": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 5.8,
+  "roof": {
+   "type": "hip",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#4a4c50",
+   "ridge": "EW",
+   "porch": {
+    "w": 3.4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 3,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#ddd6c6"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Dufferin Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#ddd6c6",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#ddd6c6",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#ddd6c6",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.8,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.8,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.8,
+       "sill": 0.8,
+       "mull": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 14.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#ddd6c6",
+      "win": {
+       "type": "fixed",
+       "n": 1,
+       "w": 1.6,
+       "h": 0.6,
+       "sill": 1.7,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream siding, dark roof, porch on white posts at the Dufferin entry, bay with its own small gable at the north corner, long plain side wall on 11th"
+ },
+ "w1456585691": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 8.0,
+  "eave": 4.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#5d5a52",
+   "ridge": "EW",
+   "porch": {
+    "w": 4.6,
+    "d": 2.0,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#5f8f73"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#5f8f73"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Dufferin Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#5f8f73",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "shingle",
+      "col": "#b5a98c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "map h 3.6 is wrong; green siding below, tan shingles in the big front gable, green glazed porch room at the right, steps at the left"
+ },
+ "w1455919974": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 4.8,
+  "roof": {
+   "type": "gable",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#5a4a42",
+   "chimney": "brick",
+   "ridge": "NS",
+   "porch": {
+    "w": 4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#cfcdc4"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#cfcdc4"
+  },
+  "trim": "#4a332a",
+  "door": "#4a332a",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#cfcdc4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#4a332a"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#4a332a"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#cfcdc4",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#4a332a"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "map h 3.4 is wrong; half-timbered gable to the street, dark brown timbers on pale stucco, lower gabled porch at the left, brick chimney at the right; behind a tall hedge"
+ },
+ "w1455919966": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.1,
+  "roof": {
+   "type": "gable",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#8b8d88",
+   "ridge": "EW"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e4e2dc"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e4e2dc",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "garage",
+       "w": 3.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "Eastlake Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e4e2dc",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "long white bungalow, grey roof, gable ends to Eastlake and to the drive at the east; white picket fence at the corner"
+ },
+ "w1456026889": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.1,
+  "roof": {
+   "type": "gable",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7d7767",
+   "ridge": "NS",
+   "porch": {
+    "w": 5,
+    "d": 2.0,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#c9c2a2"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c9c2a2"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#c9c2a2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream-beige bungalow, gable to the street, glazed porch"
+ },
+ "w1456026893": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 4.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 35,
+   "mat": "shingle",
+   "col": "#84867f",
+   "dormers": 1,
+   "ridge": "EW"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b08d55"
+  },
+  "trim": "#dcdad0",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#b08d55",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#dcdad0"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#dcdad0"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#d4d3cb",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#dcdad0"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "ochre front below, wide pale dormer on a grey-green roof above, white door at the right; partly behind a spruce"
+ },
+ "w1456026890": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.2,
+  "eave": 4.6,
+  "roof": {
+   "type": "gable",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#5a5f58",
+   "chimney": "brick",
+   "ridge": "NS",
+   "porch": {
+    "w": 7,
+    "d": 2.0,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#4f6a5a"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4f6a5a"
+  },
+  "trim": "#efeee8",
+  "door": "#a9b84a",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#4f6a5a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 4,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#4f6a5a",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark green siding, white glazed porch across the front, lime green door; the upper floor is mostly hidden by trees and is judged"
+ },
+ "w1485139990": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.4,
+  "eave": 4.0,
+  "roof": {
+   "type": "gable",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#5f5c5a",
+   "ridge": "NS",
+   "porch": {
+    "w": 5.6,
+    "d": 1.8,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#cf8f93"
+  },
+  "trim": "#efeee8",
+  "door": "#3a3a3a",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#cf8f93",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#cf8f93",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "Eastlake Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#cf8f93",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#cf8f93",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.0,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pink corner cottage, grey shingles in the peak, white railed porch at the 11th Street side; tall hedges on both streets"
+ },
+ "w1456028289": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.1,
+  "eave": 5.4,
+  "roof": {
+   "type": "gable",
+   "pitch": 35,
+   "mat": "shingle",
+   "col": "#66625e",
+   "ridge": "EW",
+   "porch": {
+    "w": 3.2,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#857d72"
+  },
+  "trim": "#efeee8",
+  "door": "#b02a2a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "Eastlake Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#857d72",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#857d72",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "taupe craftsman, gable to the street, red door at the right, white steps and porch rail"
+ },
+ "w1455919960": {
+  "seen": true,
+  "storeys": 3,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#5f5048",
+   "ridge": "EW",
+   "porch": {
+    "w": 5.6,
+    "d": 1.8,
+    "cover": true,
+    "posts": 3,
+    "style": "open",
+    "col": "#cbbf9e"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#cbbf9e"
+  },
+  "trim": "#efeee8",
+  "door": "#5a3a2c",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "Eastlake Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#cbbf9e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#cbbf9e",
+      "win": {
+       "type": "bay",
+       "n": 1,
+       "w": 2.4,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     },
+     {
+      "storeys": 1,
+      "h": 2.4,
+      "mat": "shingle",
+      "col": "#6e5a4c",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.0,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "tall narrow gable house, two-storey bay window at the left, brown shingles in the peak, roofed porch"
+ },
+ "w1455919969": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "eave": 5.0,
+  "roof": {
+   "type": "gable",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#5a4a40",
+   "ridge": "EW"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d6c78f"
+  },
+  "trim": "#5a4030",
+  "door": "#5a4030",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "Eastlake Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d6c78f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#5a4030"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#d6c78f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#5a4030"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "map h 3.4 is wrong; pale yellow gable to the street with dark brown trim, brown pent roof over the ground floor"
+ },
+ "w1455919967": {
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "eave": 2.9,
+  "roof": {
+   "type": "gable",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6c7278",
+   "ridge": "EW",
+   "porch": {
+    "w": 2.6,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#efeee8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7f9fb5"
+  },
+  "trim": "#efeee8",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "Eastlake Avenue",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#7f9fb5",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 2,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "small light blue cottage, white railed porch at the right"
+ },
+ "w1455919959": {
+  "seen": true,
+  "storeys": 3,
+  "height": 10.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "stepped",
+   "corniceCol": "#c9bfa8"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#6e4e38"
+  },
+  "trim": "#e2ddd0",
+  "door": "#a06a3c",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "12 Street East",
+    "ground": {
+     "h": 3.3,
+     "mat": "brick",
+     "col": "#6e4e38",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.8,
+       "mull": 3,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "doors2",
+       "w": 1.7,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "brick",
+      "col": "#6e4e38",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.3,
+       "h": 1.7,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     },
+     {
+      "storeys": 1,
+      "h": 3.1,
+      "mat": "brick",
+      "col": "#6e4e38",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#efeee8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "map h 6 is wrong; narrow brown brick apartment block with a stepped, notched parapet; dusty red roofed balcony in the middle of the second floor, wood double doors with a small hood at the right"
+ }
+}

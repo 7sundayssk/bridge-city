@@ -135,3 +135,5 @@ def _ends(d):
         v['wall']={'mat':mat,'col':col}
         v['faces']=[f for f in v['faces'] if f.get('dir') not in dirs]+[{'dir':q,'parts':[side,mid,side],'signs':[],'awnings':[],'extras':[]} for q in dirs]
 for _f in('dt_gaps','dt_east','dt_2nd_n','citypark_25th'):spec(_f,_ends)
+# demolished since the map was drawn (Street View): the same recipe as home.js clearLot
+rep('src/core/data.js',"d.bld=d.bld.map((b,i)=>({i,ring:undelta(b[0]),h:b[1],k:b[2],id:b[3],name:b[4],er:b[5]||0}));","d.bld=d.bld.map((b,i)=>({i,ring:undelta(b[0]),h:b[1],k:b[2],id:b[3],name:b[4],er:b[5]||0}));for(const b of d.bld)if(b.id==='w1375911378'||b.id==='w1456298818'||b.id==='w544575637'){b.skip=true;b.nosolid=true;b.k=9;b.er=0}",'demolished buildings are gone')
