@@ -7,7 +7,7 @@ import {Sky,Water,outskirts,buildPonds} from './world/sky.js';
 import {buildBridges} from './world/bridges.js';
 import {Scatter} from './world/scatter.js';
 import {LANDMARKS,landmarkMaterials} from './world/landmarks.js';
-import {createCarMesh} from './vehicles/models.js';
+import {createCarMesh,loadCars} from './vehicles/models.js';
 import {Vehicle,SkidFX} from './vehicles/physics.js';import {parkRocket} from './vehicles/rocket.js';import {installRamps,Ramps} from './world/ramps.js';
 import {Traffic,CARS} from './vehicles/traffic.js';
 import {Player} from './people/player.js';
@@ -47,7 +47,7 @@ async function boot(){
   const engine=await new Engine({quality:ENV.quality,webgl:Q.has('webgl'),fixed:Q.has('fixed')}).init();const {renderer,scene,camera}=engine;$('app').appendChild(renderer.domElement);
   // old callers (house, fight ring, duel) draw any scene through here
   const post={on:true,get info(){return engine.info},render:(s,c,n,look)=>engine.render(s,c,ctx.dt||.016,look)};
-  await step('Unpacking brick, stone and asphalt',10);await gTex.loadTextures?.(ENV.quality);gMat.materials?.();
+  await step('Unpacking brick, stone and asphalt',10);await Promise.all([gTex.loadTextures?.(ENV.quality),loadCars('assets/cars/')]);gMat.materials?.();
   const city=await loadCity();await step(`Surveying ${city.nodes.length.toLocaleString()} intersections`,16);const world=new World(city);world.makeMinimap();installRamps(world);/* RAMPS */
   Home.clearLot(world); // HOUSE
   const ctx=window.__game={THREE,engine,post,scene,camera,renderer,world,events:new Events(),rng:mulberry(306),settings,time:0,night:0,hour:settings.hour,timeOfDay:settings.hour,lines:{peds:PEDS,dj:DJ},paused:false,menuOpen:false};

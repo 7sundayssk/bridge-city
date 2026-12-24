@@ -35,7 +35,7 @@ export function peopleMaterial(lod){if(M[lod])return M[lod];const hq=!lod,m=new 
     const lip=S.r,fl=S.g,be=S.b.mul(f0.w),scalp=S.a.mul(f0.z),fq=texture3D(gr,positionGeometry.mul(9.7)).r,fr=texture3D(gr,positionGeometry.mul(3.1)).r;
     const face=step(.001,f1.x);
     col.assign(mix(col,Bc,lip.mul(face).mul(.86)));col.mulAssign(mix(vec3(1),vec3(1.10,.70,.66),fl.mul(face)));
-    col.mulAssign(mix(vec3(1),vec3(.74,.52,.40),smoothstep(.60,.72,fr).mul(fold).mul(gauss(positionGeometry.y.sub(1.664),.030)).mul(face)));
+    col.mulAssign(mix(vec3(1),vec3(.74,.52,.40),S.b.mul(fold).mul(smoothstep(.25,.45,fr)).mul(face)));
     if(hq){const g=texture3D(gr,positionGeometry.mul(46)).r;col.assign(mix(col,Cc.mul(.8),be.mul(face).mul(g.mul(.55).add(.40))));col.assign(mix(col,Cc.mul(.7),scalp.mul(face).mul(g.mul(.4).add(.6))));const d=texture(dt,f0.xy.div(.040)).depth(int(4));bump.addAssign(d.rg.sub(.5).mul(.55).mul(near).mul(float(1).sub(lip)));rough.addAssign(d.b.sub(.5).mul(.25).mul(near))}
     else{col.assign(mix(col,Cc.mul(.8),be.mul(face).mul(.62)));col.assign(mix(col,Cc.mul(.7),scalp.mul(face).mul(.8)))}
     col.mulAssign(fq.sub(.5).mul(.07).add(1));rough.assign(mix(rough,float(.34),lip.mul(face)));col.assign(mix(vec3(dot(col,vec3(.3,.6,.1))),col,1.28).mul(.93).max(.002));skin.assign(1);sc.assign(col.mul(vec3(1.9,.60,.36)).add(vec3(.07,.010,.004)));

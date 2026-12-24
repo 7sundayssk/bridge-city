@@ -24,8 +24,8 @@ function plan(l,lod){const P=[],cells=[],F=l.kid?'k':l.body==='f'?'f':'m',skin=C
  const print=(key,draw,box,zone,tall)=>{if(typeof document==='undefined')return null;const c=cell(key,draw,tall);if(c===255)return null;cells.push(c);return{c,x:box[0],y:box[1],w:box[2],h:box[3],zone}};
  const lipc=F==='f'?mul(mixc(skin,C('#a83a44'),.45),.80,.62,.64):mul(skin,.78,.46,.46),add=(name,o)=>{for(const p of part(name,lod))P.push({p,...o,...(o.sub?.[p.sub]||{})})};
  // head
- const lined=['buzz','fade','short'].includes(l.hairStyle)?.80:l.hairStyle==='bald'?(l.kid||F==='f'?0:.10):.30,photo=l.faceImage?.width?print('face'+(l.faceImage.__id||=(Math.random()*1e9|0)),(g,w,h)=>photoCell(g,w,h,l),[0,1.68,.232,.266],-1,true):null;
- add('head_'+F,{a:skin,b:lipc,c:mixc(l.beard==='none'?hair:beard,INK,.35),kind:flesh,rough:.50,sheen:0,lay:DET.skin,w:'head',face:F,stub:photo?0:l.beard==='stubble'?1:l.beard==='short'||l.beard==='full'?.85:0,scalp:photo?0:lined,freck:l.kid?1:l.freckles||0,photo,hue:hair});
+ const lined=['buzz','fade','short'].includes(l.hairStyle)?.80:l.kid?0:l.hairStyle==='bald'?(l.kid||F==='f'?0:.10):.30,photo=l.faceImage?.width?print('face'+(l.faceImage.__id||=(Math.random()*1e9|0)),(g,w,h)=>photoCell(g,w,h,l),[0,1.68,.232,.266],-1,true):null;
+ add('head_'+F,{a:skin,b:lipc,c:mixc(l.beard==='none'?hair:beard,INK,.35),kind:flesh,rough:.50,sheen:0,lay:DET.skin,w:'head',face:F,stub:photo?0:l.beard==='stubble'?1:l.beard==='short'||l.beard==='full'?.85:0,scalp:photo?0:lined,freck:l.kid&&l.freckles!==0?.85:0,photo,hue:hair});
  P.push({eyes:F,a:C(l.eyes),b:skin,c:mul(hair,.35),w:'head',lash:F==='f'?1:.55});
  if(!photo)add('brow_'+F,{a:mul(mixc(hair,INK,F==='k'?.05:.25),.85),kind:KIND.hair,rough:.6,w:'head',lay:7,pole:2});
  const under=hat==='cap'||hat==='trucker'||hat==='backcap'?1:hat==='toque'?2:0;

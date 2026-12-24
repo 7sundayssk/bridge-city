@@ -4,6 +4,7 @@
 //   g.seed 0..1: windows (which room, curtains, lit or not; use Geo.room()). In geometry for M.inst: seed 1 = this part takes the per-instance colour `icol`.
 //   g.wear 0..1: rain streaks and dirt on the next wall pieces, strongest at the TOP edge of each quad. Set it for the wall right under a window sill, a parapet cap or a sign, then back to 0.
 //   g.gy: ground height under the thing, needed for the dirt line and snow drift at the foot of walls.
+// Sign faces (M.sign, M.signMat): g.m(L.sign,[1,1,1],lit 0..1) then q with the 0..1 rectangle from atlas.add(). Other layers divide uv by their tile size.
 // L.glass: uv 0..1 spans the WHOLE window opening (one room). Panes of a split window: g.pane(a,b,c,d,out,u0,v0,u1,v1) with their share of 0..1, same seed. Rooms behind are drawn by M.arch in true metres.
 import * as THREE from 'three/webgpu';
 import earcut from 'earcut';

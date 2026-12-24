@@ -1,5 +1,5 @@
 // The shared materials. const M=materials() (same object every time). All geometry comes from geo.js.
-//   M.arch  static merged buildings and props      M.inst  the same for InstancedMesh: geometry needs an InstancedBufferAttribute `icol` vec4 = colour (parts with g.seed=1 take it), snow amount
+//   M.arch  static merged buildings and props      M.inst  the same for InstancedMesh: geometry needs an InstancedBufferAttribute `icol` vec4 = LINEAR colour as hex() gives it (parts with g.seed=1 take it), snow amount
 //   M.glassClear  see-through shop glass (model the inside yourself)      M.emit  lamps: tint colour, g.glow = strength, g.seed 1 = on by day too, 0 = only at night
 //   M.sign  sign faces drawn on the shared canvas M.atlas: const r=M.atlas.add(w,h,(ctx,w,h)=>draw) -> {u0,v0,u1,v1}; quads with TILE-free uv from r (Geo layer L.door keeps uv as given); g.glow 0..1 = lit from inside at night.  M.signMat(texture) makes one for your own canvas.
 // Weather and night come from env.js uniforms, nothing is baked. No haze here: scene.fogNode does it.

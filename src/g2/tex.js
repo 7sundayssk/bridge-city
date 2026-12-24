@@ -25,7 +25,7 @@ async function load(q,base){
       if(!ok){const r=gen(s,i,S);if(!e)A.set(r.a,i*LS);if(i<nn)N.set(r.n,i*LS);await new Promise(r=>setTimeout(r))}});
     for(const[t,d,m]of[[ta,A,n],[tn,N,nn]]){t.image={data:d,width:S,height:S,depth:m};t.anisotropy=q?8:2;t.userData.fill=1}}
   let k=0;await Promise.all(Array.from({length:8},async()=>{while(k<jobs.length)await jobs[k++]()}));
-  for(const t of[T.alb,T.nrm,T.galb,T.gnrm]){t.dispose();t.needsUpdate=true}
+  for(const t of[T.alb,T.nrm,T.galb,T.gnrm]){t.dispose();t.needsUpdate=true;t.onUpdate=()=>{t.image={data:null,width:S,height:S,depth:t.image.depth};t.onUpdate=null}}  // once on the graphics card the CPU copy goes: 440 MB at quality 2
   T.ready=true;return T}
 // an image made of planes side by side or stacked: spec = list of [x,y,w,h, channels] in fractions; channels e.g. 'rgb' or one letter meaning "luma goes to that byte"
 let cv=null,cx=null;
