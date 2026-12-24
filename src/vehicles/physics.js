@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import * as N from 'three/tsl';
+import * as N from 'three/tsl';import {MeshBasicNodeMaterial} from 'three/webgpu';
 import {NAMES} from './models.js';
 import {carPush,contact,level,walker,BODY} from './solid.js';
 
@@ -335,7 +335,7 @@ class Particles {
 
 // rubber on the road: soft at the edges, three tread ribs, thin where the stones stand proud
 function markMaterial(){
-  const m=new THREE.MeshBasicNodeMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  const m=new MeshBasicNodeMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
   const e=N.attribute('edge','vec2').x,c=N.attribute('mark','vec4'),far=N.smoothstep(26,6,N.positionWorld.sub(N.cameraPosition).length());
   const rib=N.cos(e.mul(9.4)).mul(.5).add(.5).mul(.45).add(.55),grit=N.mx_noise_float(N.positionWorld.xz.mul(38)).mul(.5).add(.72).clamp(0,1);
   m.colorNode=c.rgb;m.opacityNode=c.a.mul(N.smoothstep(1,.62,N.abs(e))).mul(N.mix(N.float(.8),rib.mul(grit),far));return m;

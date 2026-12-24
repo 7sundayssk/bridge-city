@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {texture,uv,positionWorld,vec2,vec3,float,mix,smoothstep,normalMap,mx_noise_float} from 'three/tsl';
-import {alb,nrm,L} from '../g2/tex.js';import {U} from '../g2/env.js';
+import {MeshStandardNodeMaterial} from 'three/webgpu';import {alb,nrm,L} from '../g2/tex.js';import {U} from '../g2/env.js';
 // RAMPS: stunt kickers in clear open spots (sites found with tools/ramp-sites.mjs: 60 m run-up, 95 m landing).
 // x,z = middle of the low edge; h = heading you drive up it.
 const SMALL={L:10,W:6.4,H:2},BIG={L:16,W:8,H:4.6};
@@ -36,11 +36,11 @@ export function installRamps(world){
 function paint(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 // plywood and planks from the scanned wood, paint worn through where tyres and boots have been, frost on top in winter
 function boards(map,deck){
-  const m=new THREE.MeshStandardNodeMaterial({side:deck?THREE.FrontSide:THREE.DoubleSide}),u=uv(),p=texture(map,u),g=deck?vec2(u.y.mul(6),u.x.mul(3)):u.mul(1.1);
+  const m=new MeshStandardNodeMaterial({side:deck?THREE.FrontSide:THREE.DoubleSide}),u=uv(),p=texture(map,u),g=deck?vec2(u.y.mul(6),u.x.mul(3)):u.mul(1.1);
   const w=alb(g,float(L.wood)),n=nrm(g,float(L.wood)),big=mx_noise_float(positionWorld.mul(1.7)),fine=mx_noise_float(positionWorld.mul(11));
   const track=deck?smoothstep(.13,.04,u.x.sub(.5).abs().sub(.2).abs()).mul(.35):smoothstep(.5,0,u.y).mul(.3),wear=smoothstep(.28,-.12,big.mul(.5).add(fine.mul(.4)).add(.42).sub(track)).mul(.85);
   const row=deck?smoothstep(0,.035,u.y.mul(20).fract()).mul(smoothstep(1,.965,u.y.mul(20).fract())).mul(.72).add(.28):float(1),ice=deck?U.snow.mul(smoothstep(-.1,.35,big.add(fine.mul(.4)).sub(track))).mul(.8):float(0);
-  const wood=w.rgb.mul(vec3(.80,.64,.46)).mul(big.mul(.22).add(.9));
+  const wood=w.rgb.mul(vec3(.52,.42,.32)).mul(big.mul(.22).add(.9));
   m.colorNode=mix(mix(wood,p.rgb.mul(fine.mul(.12).add(.86)),p.a.mul(wear.oneMinus())).mul(row),vec3(.72,.77,.84),ice);
   m.roughnessNode=mix(n.b.clamp(.55,.95),float(.5),p.a.mul(wear.oneMinus()).mul(.7)).sub(U.wet.mul(.18));m.normalNode=normalMap(vec3(n.xy,1),vec2(1));return m}
 export class Ramps{

@@ -97,8 +97,8 @@ export class CityLights{
     this.eye=cam.position;const p=cam.position,v=this.pools.instanceMatrix.version,far=hypot(p.x-this.at[0],p.z-this.at[1])>30;
     if(v!==this.ver||far||this.miss){const first=this.ver<0||hypot(p.x-this.at[0],p.z-this.at[1])>120;this.ver=v;this.at=[p.x,p.z];this.miss=this.gather(p.x,p.z,first);this.fill(p.x,p.z);this.bulbList();this.fillHalos();this.sigSum=this.sum();
       let q=0;for(let i=0;i<this.pools.count;i++){const m=i*16,I=this.pools.instanceMatrix.array;if(hypot(I[m+12]-p.x,I[m+14]-p.z)<130)q++}this.lit=min(1,q/22)}
-    else if((this.tick=(this.tick||0)+1)%6===0){const s=this.sum();if(s!==this.sigSum){this.sigSum=s;this.fill(p.x,p.z)}}
-    this.signalHalos()}
+    this.tick=(this.tick||0)+1;if(this.tick%6===0){const s=this.sum();if(s!==this.sigSum){this.sigSum=s;this.fill(p.x,p.z)}}
+    if(this.tick%3===0||this.halo.geometry.instanceCount===0)this.signalHalos()}
   // among street lamps the eye stops down and moonlight all but disappears; out of town it keeps its full strength
   moon(on){const s=this.opt.engine?.sun;if(!s)return;if(s.intensity!==this.set)this.raw=s.intensity;const t=on?1-.78*(this.lit||0)*amt.value:1;this.k+=(t-this.k)*(this.moved?.05:1);this.moved=true;s.intensity=this.set=this.raw*this.k}
   dispose(){LIGHT.removeFromParent();this.group.removeFromParent();for(const o of this.group.children){o.geometry.dispose();o.material.dispose()}}

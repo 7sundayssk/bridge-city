@@ -26,7 +26,7 @@ export class FX extends Particles{
     const an=T.mul(q.x.mul(1.6).add(1.1)).add(sin(T.mul(1.9)).mul(.9)),bn=T.mul(q.y.sub(.5).mul(2.4)).add(q.z.mul(6.3));
     m.positionNode=Fn(()=>{const fall=fract(q.y.sub(T.mul(q.z.mul(.05).add(.075)))),sw=sin(T.mul(1.7).add(q.x.mul(40)));
       const drift=vec2(U.wind.x,U.wind.z).mul(T.mul(1.1)).add(vec2(sw,cos(T.mul(1.3).add(q.z.mul(30)))).mul(.55)),h=q.xz.mul(38).add(drift).sub(cameraPosition.xz).div(38).add(.5);const c=fract(h).sub(.5).mul(38).add(cameraPosition.xz);
-      const p=vec3(c.x,gy.add(fall.mul(box.y)).add(.03),c.y),d=length(p.sub(cameraPosition)),size=max(q.w.mul(.018).add(.024),d.mul(.0011)).mul(step(q.w,am)).mul(smoothstep(19,14,d)).mul(smoothstep(.5,1.2,d));
+      const p=vec3(c.x,gy.add(fall.mul(box.y)).add(.03),c.y),d=length(p.sub(cameraPosition)),size=max(q.w.mul(.02).add(.034),d.mul(.0011)).mul(step(q.w,am)).mul(smoothstep(19,14,d)).mul(smoothstep(.5,1.2,d));
       return p.add(roll(positionGeometry,an,bn).mul(size))})();
     m.normalNode=normalize(cameraViewMatrix.mul(vec4(roll(vec3(positionGeometry.x.sign().mul(-.27),1,0),an,bn),0)).xyz).mul(faceDirection);
     m.colorNode=mix(mix(vec3(.075,.13,.028),vec3(.30,.24,.045),smoothstep(.35,.8,q.x)),vec3(.23,.11,.035),smoothstep(.82,.95,q.x));m.emissiveNode=m.colorNode.mul(U.sunCol).mul(.22).mul(U.night.oneMinus());
@@ -44,7 +44,7 @@ export class FX extends Particles{
     const n=U.night.value,k=1-n,u=this.u,w=ENV.season==='winter';u.sky.value.copy(this.skyDay).multiplyScalar(mx(.035,k));u.gnd.value.copy(this.gndDay).multiplyScalar(mx(.03,k));
     // snow comes and goes over a few minutes; fluff and insects are thin in the city
     const t=this.t;u.amount.value=w?.62+.28*ms(t*.021+1)+.1*ms(t*.057):.3*mx(.25,k);
-    if(this.leaf&&(this.scan-=dt)<0){this.scan=.7;const c=this.cam.position,i=Math.floor(c.x/24),j=Math.floor(c.z/24);let q=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)q+=this.tg.get((i+a)+','+(j+b))||0;this.trees=min(1,q/9);this.gyT=this.w.terrain(c.x,c.z)}
+    if(this.leaf&&(this.scan-=dt)<0){this.scan=.7;const c=this.cam.position,i=Math.floor(c.x/24),j=Math.floor(c.z/24);let q=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)q+=this.tg.get((i+a)+','+(j+b))||0;this.trees=min(1,q/9+(ELMS.has(this.w.placeName(c.x,c.z))?.7:0));this.gyT=this.w.terrain(c.x,c.z)}
     if(this.leaf){this.leafAmt.value+=(this.trees*.75-this.leafAmt.value)*min(1,dt*.8);this.gy.value=this.gyT||0;this.leaf.visible=this.leafAmt.value>.02&&this.cam.position.y<(this.gyT||0)+30}
     this.moth.visible=n>.5&&NEAR.length>0;if(this.moth.visible)for(let i=0;i<8;i++){const l=NEAR[i];l?this.lampPos[i].set(l[0],l[1]-.1,l[2],1):this.lampPos[i].set(0,-999,0,0)}
     super.update(dt)}
@@ -58,4 +58,4 @@ export class FX extends Particles{
   tyre(x,y,z,dx,dy,dz){P.set(x,y,z);W.set(dx,dy*.7,dz);O.size=.52;O.life=.75;O.spread=.35;O.color=ENV.season==='winter'?0xdfe6ee:undefined;this.emit(ENV.season==='winter'?'powder':'smoke',P,W,1,O)}
   spark(x,y,z,dx,dy,dz){P.set(x,y,z);W.set(dx,dy,dz);O.size=.011;O.life=.8;O.spread=1.6;O.color=undefined;this.emit('spark',P,W,1,O)}
 }
-const abs_=Math.abs;
+const abs_=Math.abs,ELMS=new Set(['City Park','Nutana','Varsity View','Caswell Hill','North Park','Buena Vista']);
