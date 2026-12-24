@@ -35,7 +35,7 @@ function rdp(p,tol){const keep=new Uint8Array(p.length);keep[0]=keep[p.length-1]
 const dome=(t,m,p=.5)=>t<m?0:pow(max(0,1-pow((t-m)/(1.02-m),2)),p);
 export const SPEC={
   elm:{n:4,H:[16.4,15.4,17.6,14.2],R:[8.5,7.9,8.9,7.2],b:[3.1,2.6,3.6,2.4],low:2.3,arch:1,tr:[.42,.38,.47,.35],lead:[3,4,3,2],A:1350,kill:1.0,step:.42,gap:.40,up:.10,
-    shape:t=>t<.58?.26+.74*pow(t/.58,.62):dome(t,.58),hollow:.62,skirt:.36,leaf:['elm','elm2'],mid:'elmC',size:.95,cards:2650,bark:0,droop:.42,mc:215,msz:1.12},
+    shape:t=>t<.58?.26+.74*pow(t/.58,.62):dome(t,.58),hollow:.62,skirt:.36,leaf:['elm','elm2'],mid:'elmC',size:.95,cards:2300,bark:0,droop:.42,mc:215,msz:1.12},
   ash:{n:3,H:[12.8,11.4,13.6],R:[4.3,4.0,4.6],b:[2.7,2.4,3.0],tr:[.24,.21,.26],lead:[1,2,1],A:760,kill:.92,step:.38,gap:.40,up:.16,low:.9,shape:t=>pow(sin(PI*cl(t*.84+.12)),.62),hollow:.5,leaf:['ash'],mid:'ashC',size:.82,cards:1250,bark:1,droop:.05,mc:150,msz:.92},
   maple:{n:2,H:[10.6,9.4],R:[5.4,5.0],b:[1.7,1.3],tr:[.30,.27],lead:[3,2],A:740,kill:.95,step:.4,gap:.42,up:.05,lean:.9,shape:t=>pow(sin(PI*cl(t*.8+.17)),.55),hollow:.5,skirt:.2,leaf:['ash'],mid:'ashC',size:.90,cards:1250,bark:1,droop:.15,mc:160,msz:.98},
   poplar:{n:2,H:[20.5,18],R:[6.0,5.2],b:[4.2,3.6],tr:[.46,.38],lead:[2,1],A:980,kill:1.1,step:.48,gap:.44,up:.18,shape:t=>pow(sin(PI*cl(t*.82+.14)),.7),hollow:.5,leaf:['poplar'],mid:'poplarC',size:1.05,cards:2300,bark:0,droop:.02,mc:215,msz:1.0},

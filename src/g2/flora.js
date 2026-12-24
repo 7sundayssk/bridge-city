@@ -19,7 +19,7 @@ export const F={eye:uniform(new THREE.Vector3()),t:uniform(0),t0:uniform(0),fram
 export const VIEW={cam:null,n:0,pl:new Float32Array(16),h:900};
 export const dither=()=>interleavedGradientNoise(screenCoordinate.xy.add(F.frame.mul(5.588238)));
 export class LeafLight extends THREE.PhysicalLightingModel{
-  constructor(tr,leaf){super();this.tr=tr;this.sheen=leaf.mul(-.72).add(1)}
+  constructor(tr,leaf){super();this.tr=tr;this.sheen=leaf.mul(-.80).add(1)}
   direct(d,b){const{lightDirection:L,lightColor:C,reflectedLight:R}=d;const back=normalView.dot(L).negate().mul(.62).add(.38).clamp(),fw=positionViewDirection.dot(L).negate().clamp().pow(5);
     R.directDiffuse.addAssign(C.mul(diffuseColor.rgb).mul(vec3(1.30,1.16,.42)).mul(this.tr).mul(back.mul(.68).add(fw.mul(1.42))).mul(1/PI));const s=R.directSpecular.toVar();super.direct(d,b);R.directSpecular.assign(mix(s,R.directSpecular,this.sheen))}
   indirect(b){super.indirect(b);b.context.reflectedLight.indirectSpecular.mulAssign(this.sheen)} // a crown is rough: it never mirrors the sky
@@ -76,7 +76,7 @@ function treeMaterial(T,sheet,W,lod){
   const leafC=mix(N.smp.rgb,vec3(.035,.05,.032),under).mul(mix(vec3(.80,.90,.92),vec3(1.24,1.10,.92),hue)).mul(V.tint).mul(ao.mul(.45).add(.55)).mul(nm.a.mul(.42).add(.58)).mul(N.tone);
   const tip=mix(vec3(1),vec3(1.34,1.26,1.06),smoothstep(.45,.95,ao).mul(up.mul(.5).add(.5)).mul(T.win?.2:1)); // the outer, upper leaves are the young, light ones
   const barkC=N.smp.rgb.mul(mix(vec3(1),vec3(1.25,.34,.26),red)).mul(ao.mul(.6).add(.4)).mul(nm.a.mul(.75).add(.25)).mul(U.wet.mul(-.35).add(1));
-  m.colorNode=vec4(mix(mix(barkC,T.win?mix(leafC.mul(tip),vec3(.30,.31,.35),N.air.mul(.6)):leafC.mul(tip),leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.58),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.a,nm.a.mul(.5).add(.5),leaf));
+  m.colorNode=vec4(mix(mix(barkC,T.win?mix(leafC.mul(tip),vec3(.30,.31,.35),N.air.mul(.6)):leafC.mul(tip),leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.64),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.a,nm.a.mul(.5).add(.5),leaf));
   m.normalNode=facing(bend(viewN(nw),nxy.mul(snow.oneMinus()).add(N.tilt),V.uv,mix(float(1.05),float(.9),leaf)),leaf);m.leaf=leaf;const thin=nm.b.mul(1.5).mul(leaf),sh=max(V.k.w,0);m.trans=thin.mul(sh.mul(.7).add(.3)).mul(T.win?.25:1);
   // a little of the sunlight that bounced down through the leaves above, most of it toward the sun: the inside of a crown is dim, never black
   const sd=normalize(cameraViewMatrix.mul(vec4(U.sunDir,0)).xyz),into=positionViewDirection.dot(sd).negate().clamp().pow(3);
@@ -97,7 +97,7 @@ function paintTrees({trees,small,TW,TH,VW,BARK0}){const S=64,TAU=Math.PI*2,hypot
     for(let vw=0;vw<VW;vw++){Z.fill(-1e9);M.fill(0);const A=vw*TAU/VW,ca=Math.cos(A),sa=Math.sin(A);const X=[0,0,0,0],Yy=[0,0,0,0],D=[0,0,0,0];
       for(let k=0;k<Q.count;k++){for(let j=0;j<4;j++){const i=(k*4+j)*3,x=P[i]*ca-P[i+2]*sa,z=P[i]*sa+P[i+2]*ca;X[j]=w/2+x*sx;Yy[j]=h-SS-P[i+1]*sy;D[j]=z}const kk=k*20,layer=Q.k[kk],hue=Q.k[kk+3],sh=Q.k[kk+4],wood=layer>=BARK0||sh<0;
         for(const[a,b,c]of[[0,1,2],[2,1,3]]){const x0=X[a],y0=Yy[a],x1=X[b],y1=Yy[b],x2=X[c],y2=Yy[c],det=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(Math.abs(det)<1e-4)continue;const mx=Math.max(0,Math.floor(Math.min(x0,x1,x2)-.3)),Mx=Math.min(w-1,Math.ceil(Math.max(x0,x1,x2)+.3)),my=Math.max(0,Math.floor(Math.min(y0,y1,y2))),My=Math.min(h-1,Math.ceil(Math.max(y0,y1,y2)));const eps=wood?-.02:-1e-4;
-          for(let y=my;y<=My;y++)for(let x=mx;x<=Mx;x++){const px=x+.5,py=y+.5,l1=((px-x0)*(y2-y0)-(x2-x0)*(py-y0))/det,l2=((x1-x0)*(py-y0)-(px-x0)*(y1-y0))/det,l0=1-l1-l2;if(l0<eps||l1<eps||l2<eps)continue;const z=D[a]*l0+D[b]*l1+D[c]*l2,o=y*w+x;if(z<=Z[o])continue;const ia=(k*4+a)*2,ib=(k*4+b)*2,ic=(k*4+c)*2;let u=Q.uv[ia]*l0+Q.uv[ib]*l1+Q.uv[ic]*l2,v=Q.uv[ia+1]*l0+Q.uv[ib+1]*l1+Q.uv[ic+1]*l2;u-=Math.floor(u);v-=Math.floor(v);const s=((layer*S+Math.min(S-1,v*S|0))*S+Math.min(S-1,u*S|0))*4;if(!wood&&small[s+3]<rand()*.62+.10)continue;
+          for(let y=my;y<=My;y++)for(let x=mx;x<=Mx;x++){const px=x+.5,py=y+.5,l1=((px-x0)*(y2-y0)-(x2-x0)*(py-y0))/det,l2=((x1-x0)*(py-y0)-(px-x0)*(y1-y0))/det,l0=1-l1-l2;if(l0<eps||l1<eps||l2<eps)continue;const z=D[a]*l0+D[b]*l1+D[c]*l2,o=y*w+x;if(z<=Z[o])continue;const ia=(k*4+a)*2,ib=(k*4+b)*2,ic=(k*4+c)*2;let u=Q.uv[ia]*l0+Q.uv[ib]*l1+Q.uv[ic]*l2,v=Q.uv[ia+1]*l0+Q.uv[ib+1]*l1+Q.uv[ic+1]*l2;u-=Math.floor(u);v-=Math.floor(v);const s=((layer*S+Math.min(S-1,v*S|0))*S+Math.min(S-1,u*S|0))*4;if(!wood&&small[s+3]<rand()*.86+.07)continue;
             Z[o]=z;M[o]=1;const A0=Q.k[kk+a*5+1]*l0+Q.k[kk+b*5+1]*l1+Q.k[kk+c*5+1]*l2,g=wood?A0*.6+.4:A0*.55+.45,hv=wood?[1,1,1]:[.80+.44*hue,.90+.20*hue,.92];for(let e=0;e<3;e++)C[o*3+e]=small[s+e]*g*hv[e];const na=(k*4+a)*3,nb=(k*4+b)*3,nc=(k*4+c)*3,nx=Q.n[na]*l0+Q.n[nb]*l1+Q.n[nc]*l2,ny=Q.n[na+1]*l0+Q.n[nb+1]*l1+Q.n[nc+1]*l2,nz=Q.n[na+2]*l0+Q.n[nb+2]*l1+Q.n[nc+2]*l2;N[o*4]=nx*ca-nz*sa;N[o*4+1]=ny;N[o*4+2]=nx*sa+nz*ca;N[o*4+3]=wood?0:Math.max(0,sh)}}}
       const at=(ti*VW+vw)*TH*TW;let mr=0,mg=0,mb=0,mc=0;for(let o=0;o<w*h;o++)if(M[o]){mr+=C[o*3];mg+=C[o*3+1];mb+=C[o*3+2];mc++}mc=mc||1;mr/=mc;mg/=mc;mb/=mc;
       for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){let r=0,g=0,b=0,nx=0,ny=0,nz=0,tr=0,c=0;for(let v=0;v<SS;v++)for(let u=0;u<SS;u++){const o=(y*SS+v)*w+x*SS+u;if(!M[o])continue;r+=C[o*3];g+=C[o*3+1];b+=C[o*3+2];nx+=N[o*4];ny+=N[o*4+1];nz+=N[o*4+2];tr+=N[o*4+3];c++}const o=(at+y*TW+x)*4,z=c||1,G=v=>Math.min(255,255*Math.pow(v,1/2.2));if(!c){r=mr;g=mg;b=mb;nz=1;ny=.2}
@@ -119,10 +119,10 @@ function farMaterial(T,I){
   const lm=max(log2(max(dot(dFdx(V.uv),dFdx(V.uv)),dot(dFdy(V.uv),dFdy(V.uv))).mul(I.TW*I.TH).add(1e-9)).mul(.5),0),al=c.a.mul(lm.mul(.10).add(1.06));
   const n2=fract(n.mul(7.31).add(.37));// winter: bare crowns are haze, not balls. Evergreens keep their body
   const twig=T.win?float(1).sub(smoothstep(.02,.09,c.g.sub(c.r))).mul(smoothstep(.3,2.0,lm)):float(0);
-  const cut=al.greaterThan(T.win?mix(n2.mul(.62).add(.14),n2.mul(1.75).add(.04),twig):n2.mul(.40).add(.28));
+  const cut=al.greaterThan(T.win?mix(n2.mul(.62).add(.14),n2.mul(1.75).add(.04),twig):n2.mul(.70).add(.12));
   m.maskNode=cut.and(n.greaterThanEqual(V.fade.x.oneMinus())).and(n.lessThan(V.fade.y));m.maskShadowNode=al.greaterThan(.4).and(n.greaterThanEqual(V.fade.x.oneMinus()));
-  m.colorNode=vec4(mix(c.rgb,c.rgb.mul(vec3(1.25,1.32,1.5)).add(.035),twig).mul(V.tint).mul(T.win?1:1.25),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);
-  m.emissiveNode=c.rgb.mul(V.tint).mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(HIGH).mul(q.a.mul(.55).add(smoothstep(.0,.2,q.a).mul(.42)).add(.07)).mul(T.win?.12:1);return m}
+  m.colorNode=vec4(mix(c.rgb,c.rgb.mul(vec3(1.25,1.32,1.5)).add(.035),twig).mul(V.tint).mul(T.win?1:.98),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);
+  m.emissiveNode=c.rgb.mul(V.tint).mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(HIGH).mul(q.a.mul(.38).add(smoothstep(.0,.2,q.a).mul(.16)).add(.06)).mul(T.win?.12:1);return m}
 // ---------- the forest
 let LIB=null;
 export function library(season,q){ // textures and models are kept between rebuilds of the same season
