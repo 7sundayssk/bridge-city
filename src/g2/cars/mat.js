@@ -3,7 +3,7 @@
 import {phonePic} from '../cull.js';
 import * as THREE from 'three/webgpu';
 import {attribute, uniform, texture, uv, vec2, vec3, vec4, float, mix, smoothstep, clamp, abs, max, min, normalize, positionGeometry, normalGeometry, positionPrevious, positionView, normalView, floor, fract, sin, cos, dot, hash, step, mod, sign, length, select, Fn} from 'three/tsl';
-import {U, ENV} from '../env.js';
+import {U} from '../env.js';
 import {drawAtlas, PLATE_STEP} from './atlas.js';
 import {streetEnv} from '../probe.js';
 
@@ -46,18 +46,16 @@ function deform(h, wheels) {
 }
 const bent = h => { if (!h.crush) return normalView; const p = positionGeometry; return normalize(normalView.add(vec3(sin(p.z.mul(21).add(p.y.mul(17))), sin(p.x.mul(19).add(p.z.mul(23))), sin(p.y.mul(29).add(p.x.mul(11)))).mul(h.crush.mul(.17)))); };
 
-// rain standing on the body: x, y tilt of the shine, z how much bead
-const beads = g => { const c = g.q.mul(62), i = floor(c), f = fract(c).sub(.5), r = hash(i.x.add(i.y.mul(157)).add(4e4)), o = vec2(hash(i.x.add(i.y.mul(311)).add(6e4)), hash(i.x.add(i.y.mul(97)).add(8e4))).sub(.5).mul(.5), d = f.sub(o).div(r.mul(.26).add(.08)), l = length(d); return vec3(d, 1).mul(smoothstep(1, .82, l).mul(step(.38, r))).mul(near(1.5, 6)).mul(U.wet); };
 const cache = {}, street = gain => NODOM ? null : streetEnv(gain);
 const near = (a, b) => smoothstep(b, a, positionView.z.negate());
 export const colAttr = () => { const c = attribute('col', 'vec4'); return vec4(c.rgb.mul(c.rgb), c.a); };
 export function paintMat({inst = false, livery = null, far = false, rust = false, matte = 0} = {}) {
   const key = 'p' + inst + (livery ? livery.id : '') + far + rust + matte; if (cache[key]) return cache[key];
-  const h = car(inst), m = cache[key] = new THREE.MeshPhysicalNodeMaterial({clearcoat: 1, clearcoatRoughness: .03}), c = colAttr().toVar(), g = grime(h), p = positionGeometry, n = normalGeometry; m.name = 'car-paint'; m.envNode = street(1.5);
+  const h = car(inst), m = cache[key] = new THREE.MeshPhysicalNodeMaterial({clearcoat: 1, clearcoatRoughness: .03}), c = colAttr().toVar(), g = grime(h), p = positionGeometry, n = normalGeometry; m.name = 'car-paint'; m.envNode = street(1.4);
   const own = mix(c.rgb, h.col.mul(c.rgb), c.a), lum = dot(h.col, vec3(.2126, .7152, .0722)), hi = max(h.col.x, max(h.col.y, h.col.z)), lo = min(h.col.x, min(h.col.y, h.col.z)), sat = hi.sub(lo).div(hi.add(.01));
   // metal paint goes dark and deep where you look along it, bright where you look straight in
-  const nv = abs(dot(normalize(positionView.negate()), normalView)), flop = own.mul(mix(float(.58), float(1.12), smoothstep(.05, .85, nv)));
-  let metal = smoothstep(.68, .38, lum).mul(mix(float(.78), float(.42), sat)).mul(c.a), col = mix(own, flop, smoothstep(0, .4, metal));
+  const nv = abs(dot(normalize(positionView.negate()), normalView)), flop = own.mul(mix(float(.66), float(1.12), smoothstep(.05, .85, nv)));
+  let metal = smoothstep(.68, .38, lum).mul(mix(float(.70), float(.24), sat)).mul(c.a), col = mix(own, flop, smoothstep(0, .4, metal));
   if (livery) { const l = liveryNode(livery, p, n); col = mix(own, l, c.a); metal = float(0); }
   let k = g.amt, rs = null;
   if (rust) { const low = smoothstep(.85, .22, p.y).mul(.36), edge = smoothstep(.56, .70, g.b.g.mul(.62).add(g.a.g.mul(.32)).add(low)); rs = edge; const rc = mix(vec3(.085, .026, .010), vec3(.33, .125, .04), g.b.b); col = mix(mix(col, col.mul(.72).add(.03), smoothstep(.5, .7, g.a.r)), rc, rs); k = max(k, rs.mul(.95)); metal = metal.mul(.5); }
@@ -66,9 +64,9 @@ export function paintMat({inst = false, livery = null, far = false, rust = false
   m.metalnessNode = metal.mul(fl); m.roughnessNode = mix(mix(float(.46), float(.27), metal), float(.92), k); m.clearcoatNode = fl.mul(1 - matte).mul(rust ? .55 : 1); m.clearcoatRoughnessNode = mix(float(rust ? .22 : .025), float(.5), k).add(U.wet.mul(-.01));
   const N = bent(h).toVar(); let shine = N;
   if (!far) {
-    // flakes glint within a few metres; the clear coat is never quite flat (orange peel), and rain stands on it in beads
+    // flakes glint within a few metres; the clear coat is never quite flat (orange peel)
     const amt = near(1.2, 5).mul(metal).mul(.24), cell = floor(p.mul(420)), h3 = vec3(hash(cell.dot(vec3(1, 157, 113)).add(4e5)), hash(cell.dot(vec3(57, 1, 217)).add(7e5)), hash(cell.dot(vec3(13, 71, 1)).add(9e5))).sub(.5); m.normalNode = normalize(N.add(h3.mul(amt)));
-    shine = N.add(vec3(g.a.r, g.b.r, g.b.g).sub(.5).mul(near(4, 16).mul(.016))); if (ENV.quality > 1) shine = shine.add(vec3(beads(g).xy, 0).mul(.38)); shine = normalize(shine);
+    shine = N.add(vec3(g.a.r, g.a.g, g.b.r).sub(.5).mul(near(4, 16).mul(.011))); shine = normalize(shine);
   } else m.normalNode = N;
   m.clearcoatNormalNode = shine;
   const d = deform(h, false); if (d) m.positionNode = d; return m;
@@ -91,9 +89,9 @@ export function glassMat({inst = false} = {}) {
   const w = x => { const d = vec2(p.x.sub(x), p.y.sub(roof).add(.56).mul(1.5)), r = length(d); return smoothstep(.70, .67, r).mul(smoothstep(.10, .14, r)); }, clean = max(w(.12), w(-.52)).mul(front), edge = front.mul(float(1).sub(clean)).mul(h.dirt).mul(g.b.g.mul(.6).add(.5)).mul(mix(float(.10), float(.42), U.snow)).mul(float(1).sub(U.wet.mul(.6)));
   const film = g.b.g.mul(.5).add(g.runs.mul(.5)).mul(g.amt.mul(.8).add(h.dirt.mul(.045))).mul(b.y).mul(mix(float(1), float(.25), clean)).add(edge).toVar();
   const fr = h.snow.mul(b.y).mul(smoothstep(.35, .75, g.b.g.add(g.a.r).mul(.5).add(.18))).mul(.92).mul(mix(float(1), float(.12), clean)), sn = max(fr, g.snow.mul(float(1).sub(clean))), cr = h.crush ? h.crush.mul(smoothstep(.06, .0, abs(fract(g.a.g.mul(6).add(g.b.g.mul(3))).sub(.5)))).mul(.75) : float(0);
-  const cover = clamp(tint.add(film).add(sn).add(cr), 0, 1).toVar(), bead = ENV.quality > 1 ? beads(g).mul(float(1).sub(clean.mul(.8))) : vec3(0);
+  const cover = clamp(tint.add(film).add(sn).add(cr), 0, 1).toVar();
   m.colorNode = mix(mix(mix(c.rgb, g.col.mul(1.3), clamp(film.div(cover.max(.05)), 0, 1)), g.snowCol, sn), vec3(.6), cr).mul(cover); m.opacityNode = cover.add(float(1).sub(cover).mul(f)); m.roughnessNode = clamp(float(.02).add(film.mul(1.1)).add(sn).add(cr), .02, 1);
-  m.normalNode = normalize(normalView.add(vec3(g.a.r, g.a.g, g.b.r).sub(.5).mul(.012)).add(vec3(bead.xy, 0).mul(.5)));
+  m.normalNode = normalize(normalView.add(vec3(g.a.r, g.a.g, g.b.r).sub(.5).mul(.012)));
   const d = deform(h, false); if (d) m.positionNode = d; return m;
 }
 // headlight wash on the road ahead and the red glow behind, night only: one flat fan per car

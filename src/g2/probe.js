@@ -30,8 +30,8 @@ class StreetEnv extends THREE.Node {
   setup(b) {
     const d0 = b.context.getUV(this, b), rough = b.context.getTextureLevel(this), env = b.scene?.environment || null, d1 = vec3(d0).toVar(); if (env) this.pm ??= pmremTexture(env);
     // blur: by roughness, and never finer than the pixels can show, or far cars would sparkle
-    const wide = max(length(dFdx(d1)), length(dFdy(d1))).mul(RES.mul(.5)), lod = clamp(log2(max(max(rough.mul(rough).mul(RES.mul(.62)), wide), 1)), 0, 6.5).toVar(), pm = env && pmremTexture(env, d1, rough), self = this; this.pm = pm;
-    return Fn(() => { const o = vec3(0).toVar(), d = normalize(d1).toVar(), P = positionWorld; If(on.greaterThan(.5), () => { o.assign(look(A, d, P, lod)); If(fade.greaterThan(.002), () => { o.assign(mix(o, look(B, d, P, lod), fade)); }); }).Else(() => { if (self.pm) o.assign(self.pm); }); return o.mul(mix(float(self.gain), float(1), smoothstep(.06, .25, rough))); })();
+    const wide = max(length(dFdx(d1)), length(dFdy(d1))).mul(RES.mul(.5)), lod = clamp(log2(max(max(rough.mul(rough).mul(RES.mul(.62)), wide), 1)), 0, 6.5).toVar(), pm = env && pmremTexture(env, d1, rough), self = this, soft = rough.isConstNode && rough.value === 1; this.pm = pm; // soft: the light all around, half of it as everything else in town gets it
+    return Fn(() => { const o = vec3(0).toVar(), d = normalize(d1).toVar(), P = positionWorld; If(on.greaterThan(.5), () => { o.assign(look(A, d, P, lod)); If(fade.greaterThan(.002), () => { o.assign(mix(o, look(B, d, P, lod), fade)); }); }).Else(() => { if (self.pm) o.assign(self.pm); }); if (soft && self.pm) o.assign(mix(o, self.pm, .5)); return o.mul(mix(float(self.gain), float(1), smoothstep(.06, .25, rough))); })();
   }
 }
 // gain: how much stronger than real the sharp reflections are
@@ -55,8 +55,8 @@ function wallMat() {
 }
 function groundMat() {
   const c = attribute('col', 'vec4'), s = attribute('suv', 'vec2'); // s: metres outside the road edge, sunlit
-  return basic(Fn(() => { const w = fwidth(s.x).max(.12), off = smoothstep(w.negate(), w, s.x), curb = exp(abs(s.x.sub(.1)).div(w.add(.16)).negate()).mul(.10), road = mix(vec3(.105, .102, .098), vec3(.42, .43, .46), U.snow).mul(mix(float(1), float(.5), U.wet));
-    const a = mix(road, c.rgb.mul(c.rgb), off).add(curb), e = lightOn(vec3(0, 1, 0), s.y); return out(a.mul(e.add(LIT.lamp.mul(1.3)))); })());
+  return basic(Fn(() => { const w = fwidth(s.x).max(.12), off = smoothstep(w.negate(), w, s.x), curb = exp(abs(s.x.sub(.1)).div(w.add(.16)).negate()).mul(.10), road = mix(vec3(.105, .102, .098), vec3(.42, .43, .46), U.snow).mul(mix(float(1), float(.8), U.wet));
+    const a = mix(road, c.rgb.mul(c.rgb), off).add(curb), e = lightOn(vec3(0, 1, 0), s.y); const v = normalize(positionWorld.sub(cameraPosition)), damp = float(1).sub(abs(v.y)).pow(5).mul(U.wet).mul(.38); return out(a.mul(e.add(LIT.lamp.mul(1.3))).add(LIT.sky.mul(damp))); })());
 }
 function treeMat() {
   const t = attribute('tone', 'vec4');
@@ -140,7 +140,7 @@ class Probe {
     const g = l?.halo?.geometry; b.visible = dark && !!g?.instanceCount; if (b.visible) { if (b.geometry.attributes.hp !== g.attributes.hp) { for (const k of ['position', 'hp', 'hc']) b.geometry.setAttribute(k, g.attributes[k]); b.geometry.setIndex(g.index); } b.geometry.instanceCount = g.instanceCount; }
   }
   light() {
-    const s = this.vis.sky, L = this.engine.sun, k = L.intensity / Math.PI, a = s.avg || [.2, .25, .3]; LIT.sun.value.setRGB(L.color.r * k, L.color.g * k, L.color.b * k); LIT.sky.value.setRGB(a[0], a[1], a[2]); LIT.dir.value.copy(s.lightDir); LIT.k.value = 1 / mx(s.lumN || .2, .004); const n = U.night.value; LIT.lamp.value.setRGB(.085 * n, .056 * n, .030 * n);
+    const s = this.vis.sky, L = this.engine.sun, k = L.intensity / Math.PI / (s.K.env || 1), a = s.avg || [.2, .25, .3]; LIT.sun.value.setRGB(L.color.r * k, L.color.g * k, L.color.b * k); LIT.sky.value.setRGB(a[0], a[1], a[2]); LIT.dir.value.copy(s.lightDir); LIT.k.value = 1 / mx(s.lumN || .2, .004); const n = U.night.value; LIT.lamp.value.setRGB(.085 * n, .056 * n, .030 * n);
   }
   // the lens moves on
   aim() {
