@@ -1,6 +1,7 @@
 // What lies where: the GPU draws the map (walks, lanes, lots, grass, paint, tar seals) into a few distance-field textures around the player.
 // A texel holds "metres inside the edge", so an edge stays razor sharp at any distance. Bytes: 0.5 = on the edge, range +-R metres.
-//   N  sets A,B,C,D (2x2) at 0.125 m a texel, 128 m wide.   F  the same at 0.36 m, 550 m wide.   W  whole city at 5 m: sets A,B,D stacked.   P  paint: 5 cm and 15 cm side by side.
+//   N  sets A,B,C,D (2x2) at 0.125 m a texel, 128 m wide.   M  one picture with six layers, so that the ground needs few texture slots (16 is the limit):
+//   0, 1 = P, paint at 5 cm and 15 cm.   2 = F, the sets of N at 0.54 m, 550 m wide.   3, 4, 5 = W, the whole city at 5 m: sets A, B, D.
 //   A: road, lot asphalt, gravel lane, open concrete   B: park path, bare dirt, walks and driveways, building   C: unit pavers, rink/pool, mulch bed, rail ballast   D: park, woods, field, pitch
 //   P: white, yellow, slab joint sawtooth (walks) or marks of use (roads and lots), tar seal
 //   marks of use: up to .3 = polished by turning tyres, .36 to .49 = rubber, oil or the tar rim of a repair, .5 and more = inside a repair (metres in from its edge +.5)
@@ -35,10 +36,10 @@ const q0=(s,b,sg)=>sg*(s.half-b.d+.22+(b.d+.75)/2);
 // gravel lots the map does not know: south of the Flint, west of the Bessborough, by the red tower
 const GRAVEL=[[-229.5,452,-262,442.5,15],[104,452,146,464,17],[122,443,150,451,16]];
 export class Fields{
-  constructor(w,r,q){this.w=w;this.r=r;this.q=q;const S1=this.S1=q?1536:768,S0=this.S0=q?1024:512,SP=this.SP=q?2048:1024;this.t1=.36*1536/S1;this.t0=.125*1024/S0;
-    const mk=(a,b)=>{const t=new THREE.RenderTarget(a,b,{depthBuffer:false,format:THREE.RGBAFormat,type:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});t.texture.colorSpace=THREE.NoColorSpace;return t};
-    const b=w.bounds,cw=b.maxX-b.minX,ch=b.maxZ-b.minZ;this.cw=q?2112:1056;this.ch=Math.ceil(this.cw*ch/cw);
-    this.F=mk(S1*2,S1*2);this.N=mk(S0*2,S0*2);this.W=mk(this.cw,this.ch*3);this.P=mk(SP*2,SP);this.E=mk(S1,Math.max(S1,this.ch));this.I=mk(S1,Math.max(S1,this.ch));this.E2=null;
+  constructor(w,r,q){this.w=w;this.r=r;this.q=q;const SP=this.SP=q?2048:1024,S1=this.S1=SP/2,S0=this.S0=q?1024:512;this.t1=q?.54:.8;this.t0=.125*1024/S0;
+    const mk=(a,b,depth=1)=>{const t=new THREE.RenderTarget(a,b,{depth,depthBuffer:false,format:THREE.RGBAFormat,type:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});t.texture.colorSpace=THREE.NoColorSpace;return t};
+    const b=w.bounds,cw=b.maxX-b.minX,ch=b.maxZ-b.minZ;
+    this.N=mk(S0*2,S0*2);this.M=mk(SP,SP,6);this.E=mk(SP,SP);this.I=mk(SP,SP);
     this.c0=uniform(new THREE.Vector2(1e6,1e6));this.c1=uniform(new THREE.Vector2(1e6,1e6));this.p0=uniform(new THREE.Vector2(1e6,1e6));this.p1=uniform(new THREE.Vector2(1e6,1e6));this.org=new THREE.Vector2(b.minX,b.minZ);this.ext=new THREE.Vector2(cw,ch);
     this.sp0=.05*2048/SP;this.sp1=.15*2048/SP;
     this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.uH=uniform(new THREE.Vector2(1,1));this.uR=uniform(3);this.uS=uniform(new THREE.Vector2(1,1));
@@ -65,10 +66,10 @@ export class Fields{
   load(m,l){m.visible=l.n>0;if(!l.n)return;if(m.userData.cap<l.n){const c=m.userData.cap=Math.ceil(l.n*1.5/256)*256,g=m.geometry.clone();m.geometry.dispose();m.geometry=g;const ib=new THREE.InstancedInterleavedBuffer(new Float32Array(c*8),8,1);ib.setUsage(THREE.DynamicDrawUsage);m.userData.ib=ib;g.setAttribute('iA',new THREE.InterleavedBufferAttribute(ib,4,0));g.setAttribute('iB',new THREE.InterleavedBufferAttribute(ib,4,4))}
     const ib=m.userData.ib;ib.array.set(l.d.subarray(0,l.n*8));ib.needsUpdate=true;m.geometry.instanceCount=l.n}
   loadT(m,l){m.visible=l.n>0;if(!l.n)return;if(m.userData.cap<l.n){const c=m.userData.cap=Math.ceil(l.n*1.5/999)*999;const g=new THREE.BufferGeometry();m.geometry.dispose();m.geometry=g;const a=new THREE.BufferAttribute(new Float32Array(c*3),3);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('position',a)}const a=m.geometry.attributes.position;a.array.set(l.d.subarray(0,l.n*3));a.needsUpdate=true;m.geometry.setDrawRange(0,l.n)}
-  draw(scene,rt,x,y,w,h,clear){const r=this.r,o=r.getRenderTarget(),ac=r.autoClear,mrt=r.getMRT(),cc=r.getClearColor(this._cc||(this._cc=new THREE.Color())).getHex(),ca=r.getClearAlpha();r.setMRT(null);r.setClearColor(0,0);rt.viewport.set(x,y,w,h);rt.scissor.set(x,y,w,h);rt.scissorTest=!clear;r.setRenderTarget(rt);r.autoClear=clear;r.render(scene,this.cam);r.setRenderTarget(o);r.autoClear=ac;r.setMRT(mrt);r.setClearColor(cc,ca)}
+  draw(scene,rt,x,y,w,h,clear,layer=0){const r=this.r,o=r.getRenderTarget(),ac=r.autoClear,mrt=r.getMRT(),cc=r.getClearColor(this._cc||(this._cc=new THREE.Color())).getHex(),ca=r.getClearAlpha();r.setMRT(null);r.setClearColor(0,0);rt.viewport.set(x,y,w,h);rt.scissor.set(x,y,w,h);rt.scissorTest=!clear;r.setRenderTarget(rt,layer);r.autoClear=clear;r.render(scene,this.cam);r.setRenderTarget(o);r.autoClear=ac;r.setMRT(mrt);r.setClearColor(cc,ca)}
   // one set of four channels into its place
-  set(k,rt,x,y,w,h,cx,cz,hx,hz,R,res){this.uH.value.set(hx,hz);this.uR.value=R;this.uS.value.set(w/this.E.width,h/this.E.height);const L=this.L,X=this.X,T=this.T;L.reset();X.reset();T.reset();this.gather(k,cx,cz,hx+R,hz+R,res);
-    this.load(this.ms,L);this.load(this.me,X);this.loadT(this.mf,T);this.draw(this.sE,this.E,0,0,w,h,true);this.draw(this.sI,this.I,0,0,w,h,true);this.draw(this.sR,rt,x,y,w,h,false)}
+  set(k,rt,x,y,w,h,cx,cz,hx,hz,R,res,layer=0){this.uH.value.set(hx,hz);this.uR.value=R;this.uS.value.set(w/this.E.width,h/this.E.height);const L=this.L,X=this.X,T=this.T;L.reset();X.reset();T.reset();this.gather(k,cx,cz,hx+R,hz+R,res);
+    this.load(this.ms,L);this.load(this.me,X);this.loadT(this.mf,T);this.draw(this.sE,this.E,0,0,w,h,true);this.draw(this.sI,this.I,0,0,w,h,true);this.draw(this.sR,rt,x,y,w,h,false,layer)}
   tris(o){if(o._t)return o._t;const c=o.ring.map(p=>new THREE.Vector2(p[0],p[1]));let f=[];try{f=THREE.ShapeUtils.triangulateShape(c,[])}catch{}return o._t=f}
   poly(o,ch,cx,cz){const r=o.ring,n=r.length;for(let i=0;i<n;i++){const a=r[i],b=r[(i+1)%n];this.X.add(a[0]-cx,a[1]-cz,b[0]-cx,b[1]-cz,0,ch)}for(const t of this.tris(o))for(const i of t)this.T.add(r[i][0]-cx,r[i][1]-cz,ch)}
   ring(o,h,ch,cx,cz){const r=o.ring,n=r.length;for(let i=0;i<n;i++){const a=r[i],b=r[(i+1)%n];this.L.add(a[0]-cx,a[1]-cz,b[0]-cx,b[1]-cz,h,ch)}}
@@ -92,12 +93,12 @@ export class Fields{
   bands(cx,cz,hx,hz){const w=this.w,o=[];for(const i of w.gS.box(cx-hx,cx+hx,cz-hz,cz+hz)){const s=w.streets[i];if(s.ys||!s.core)continue;const b=s.bulb;for(const sg of[-1,1]){if(sg<0&&s.oneway&&s.tw)continue;if(b){const h=(b.d+.75)/2,q=sg*(s.half-b.d+.22+h);for(const e of[0,1]){const T=e?b.B:b.A;if(!T)continue;const tr=e?s.tB:s.tA;e?along(s.pts,q,s.len-T,tr*.5,null,(a,c,d,f)=>o.push([a,c,d,f,h])):along(s.pts,q,tr*.5,s.len-T,null,(a,c,d,f)=>o.push([a,c,d,f,h]))}}
         if(b?.M)for(const m of b.M)along(s.pts,q0(s,b,sg),m-MID+.35,s.len-m-MID+.35,null,(a,c,d,f)=>o.push([a,c,d,f,(b.d+.75)/2]));
         if(s.pave&&s.pave<3){const h=[0,.9,1][s.pave];along(s.pts,sg*(s.half+.19+h),(s.tA||0)*.6,(s.tB||0)*.6,null,(a,c,d,f)=>o.push([a,c,d,f,h]))}else if(s.pave===3&&sg===s.river)along(s.pts,sg*(s.half+2.7),2,2,null,(a,c,d,f)=>o.push([a,c,d,f,2.5]))}}return o}
-  city(){const b=this.w.bounds,W=this.cw,H=this.ch,hx=(b.maxX-b.minX)/2,hz=(b.maxZ-b.minZ)/2,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;if(W>this.E.width){this.E.setSize(W,this.E.height);this.I.setSize(W,this.I.height)}['A','B','D'].forEach((k,i)=>this.set(k,this.W,0,H*i,W,H,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/W))}
+  city(){const b=this.w.bounds,S=this.SP,hx=(b.maxX-b.minX)/2,hz=(b.maxZ-b.minZ)/2,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;['A','B','D'].forEach((k,i)=>this.set(k,this.M,0,0,S,S,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/S,3+i))}
   update(x,z,force){const S1=this.S1,S0=this.S0,snap=(v,t)=>Math.round(v/(t*8))*t*8;let n=0;const go=(c,tex,S,slack,f)=>{const h=tex*S/2;if(!force&&Math.max(Math.abs(x-c.value.x),Math.abs(z-c.value.y))<slack||n&&!force)return;n++;const cx=snap(x,tex),cz=snap(z,tex);c.value.set(cx,cz);f(cx,cz,h)};
     go(this.p0,this.sp0,this.SP,9,(a,b,h)=>this.paint(0,a,b,h,this.sp0));
     go(this.c0,this.t0,S0,14,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.N,(i&1)*S0,(i>>1)*S0,S0,S0,a,b,h,h,RNG.near,this.t0)));
     go(this.p1,this.sp1,this.SP,34,(a,b,h)=>this.paint(1,a,b,h,this.sp1));
-    go(this.c1,this.t1,S1,60,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.F,(i&1)*S1,(i>>1)*S1,S1,S1,a,b,h,h,RNG.mid,this.t1)));return n}
+    go(this.c1,this.t1,S1,60,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.M,(i&1)*S1,(i>>1)*S1,S1,S1,a,b,h,h,RNG.mid,this.t1,2)));return n}
   paint(lv,cx,cz,h,res){const L=this.L;L.reset();const R=RNG.paint;this.uH.value.set(h,h);this.uR.value=R;const wd=v=>v<0?v/2:Math.max(v/2,res*.62),P=(ax,az,bx,bz,hw,ch,t=1,k=0)=>L.add(ax-cx,az-cz,bx-cx,bz-cz,hw,ch,t,k);const w=this.w,d=w.d,nd=w.graph.nodes;const B=[cx-h-1,cx+h+1,cz-h-1,cz+h+1];const hit=(a,b,c,e)=>!(Math.max(a,c)<B[0]||Math.min(a,c)>B[1]||Math.max(b,e)<B[2]||Math.min(b,e)>B[3]);
     const mark=(ax,az,bx,bz,hw,t=0,k=0)=>{if(hit(ax,az,bx,bz))P(ax,az,bx,bz,hw,2,t,k)},clip=res*1.6;
     // what drips from a parked car: a few spots under the engine
@@ -126,7 +127,7 @@ export class Fields{
     for(const i of w.gV.box(...B)){const s=d.svc[i];if(s.alley||s.half!==2.9)continue;for(const o of[-1,1])for(let t=4,L=slen(s);t<L-4;t+=2.76){const g=at(s.pts,t);if(!g)break;const nx=-g[3]*o,nz=g[2]*o;P(g[0]+nx*3,g[1]+nz*3,g[0]+nx*8,g[1]+nz*8,wd(.1),0);drip(g[0]+nx*6.7+g[2]*1.38,g[1]+nz*6.7+g[3]*1.38,g[2],g[3],t+i*o)}}
     for(const i of w.gL.box(...B)){const l=d.land[i];if(l.k===2)for(const[a,b,c,e,q]of field(l).lines)if(hit(a,b,c,e))P(a,b,c,e,wd(q),0)}
     if(!lv)for(const i of w.gP.box(...B)){const s=d.paths[i];if(s.k)continue;let v=0;for(let j=1;j<s.pts.length;j++){const a=s.pts[j-1],b=s.pts[j],l=hyp(b[0]-a[0],b[1]-a[1]);if(l>.02&&hit(a[0],a[1],b[0],b[1])&&!inCore((a[0]+b[0])/2,(a[1]+b[1])/2))P(a[0],a[1],b[0],b[1],s.half,2,2,v+1.5*(i*37%701));v+=l}}
-    this.load(this.mp,L);this.draw(this.sP,this.P,lv*this.SP,0,this.SP,this.SP,false)}
+    this.load(this.mp,L);this.draw(this.sP,this.M,0,0,this.SP,this.SP,false,lv)}
   // ---- forty winters of digging: trenches from the curb, strips along a pipe, a ring round every manhole, cold patch in the holes
   repairs(s,mark,clip){const L=s.mk||(s.mk=this.dig(s));for(const m of L)mark(m[0],m[1],m[2],m[3],m[4],m[5]===1?1:0,m[5]===2?0:clip)}
   dig(s){const o=[],I=irons(s),h=k=>hash(s.id*1.73+k*9.17),lim=s.half,box=(ax,az,bx,bz,w)=>o.push([ax,az,bx,bz,w,1]);
@@ -154,6 +155,6 @@ export class Fields{
         if(i.c+j.c>5||cr>0)two(P,i.c+j.c>7?-.2:-.28);if(H(J+2)<.09)two(P.slice(0,4),-.07)});
       if(N.signal||N.stop)for(const p of i.p)if(H(p[0]|0)<.42){const l=3+H(9)*9,x=p[0]-i.fx*(1+H(8)*3),z=p[1]-i.fz*(1+H(8)*3);two([[x-i.fx*l,z-i.fz*l],[x,z]],-.055)}});
     return o}
-  dispose(){for(const t of[this.F,this.N,this.W,this.P,this.E,this.I])t.dispose();for(const m of[this.ms,this.me,this.mf,this.mp,this.mr,this.mb]){m.geometry.dispose();m.material.dispose()}}
+  dispose(){for(const t of[this.N,this.M,this.E,this.I])t.dispose();for(const m of[this.ms,this.me,this.mf,this.mp,this.mr,this.mb]){m.geometry.dispose();m.material.dispose()}}
 }
 const slen=s=>{if(s.L)return s.L;let L=0;for(let i=1;i<s.pts.length;i++)L+=hyp(s.pts[i][0]-s.pts[i-1][0],s.pts[i][1]-s.pts[i-1][1]);return s.L=L};

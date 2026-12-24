@@ -46,13 +46,13 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null,engine=nu
     const A=vec4(-3).toVar(),B=vec4(-3).toVar(),C=vec4(-3).toVar(),D=vec4(-16).toVar(),Pt=vec4(-.5,-.5,0,-.5).toVar();
     const S1=F.S1,S0=F.S0,h0=S0*F.t0/2,hh1=S1*F.t1/2,dz=interleavedGradientNoise(screenCoordinate.xy).mul(.05);
     const q0=xz.sub(F.c0).div(h0).toVar(),q1=xz.sub(F.c1).div(hh1).toVar(),l0=max(abs(q0.x),abs(q0.y)).add(dz),l1=max(abs(q1.x),abs(q1.y)).add(dz);
-    const smp=(tex,q,x,y,s,W,H,R)=>texture(tex.texture,q.mul(.5).add(.5).mul(s).add(vec2(x,y)).div(vec2(W,H))).level(0).sub(.5).mul(2*R);
-    const uW=clamp(xz.sub(vec2(F.org.x,F.org.y)).div(vec2(F.ext.x,F.ext.y)),.001,.999).toVar(),city=(i)=>texture(F.W.texture,vec2(uW.x,uW.y.add(i).div(3))).level(0).sub(.5).mul(2*RNG.city);
+    const lay6=(i,u)=>texture(F.M.texture,u).depth(int(i)).level(0),smp=(tex,q,x,y,s,W,H,R)=>{const u=q.mul(.5).add(.5).mul(s).add(vec2(x,y)).div(vec2(W,H));return(tex===F.N?texture(tex.texture,u).level(0):lay6(2,u)).sub(.5).mul(2*R)};
+    const uW=clamp(xz.sub(vec2(F.org.x,F.org.y)).div(vec2(F.ext.x,F.ext.y)),.001,.999).toVar(),city=(i)=>lay6(3+i,uW).sub(.5).mul(2*RNG.city);
     const four=(tex,q,s)=>{[A,B,C,D].forEach((v,i)=>v.assign(smp(tex,q,(i&1)*s,(i>>1)*s,s,s*2,s*2,RNG.near)))};
-    const field=()=>{If(l0.lessThan(.98),()=>{four(F.N,q0,S0)}).ElseIf(l1.lessThan(.98),()=>{four(F.F,q1,S1)})
+    const field=()=>{If(l0.lessThan(.98),()=>{four(F.N,q0,S0)}).ElseIf(l1.lessThan(.98),()=>{four(F.M,q1,S1)})
     .Else(()=>{A.assign(city(0));B.assign(city(1));D.assign(city(2))})};if(winter)field();else If(rd.x.lessThanEqual(0).or(rd.x.greaterThan(50)),field); // open road needs none of it
     const s0=F.SP*F.sp0/2,s1=F.SP*F.sp1/2,r0=xz.sub(F.p0).div(s0).toVar(),r1=xz.sub(F.p1).div(s1).toVar(),m0=max(abs(r0.x),abs(r0.y)),m1=max(abs(r1.x),abs(r1.y)).toVar();
-    const pt=(q,i)=>{const t=texture(F.P.texture,q.mul(.5).add(.5).add(vec2(i,0)).div(vec2(2,1))).level(0);return vec4(t.x.sub(.5),t.y.sub(.5),t.z,t.w.sub(.5))};
+    const pt=(q,i)=>{const t=lay6(i,q.mul(.5).add(.5));return vec4(t.x.sub(.5),t.y.sub(.5),t.z,t.w.sub(.5))};
     const mk=float(0).toVar();If(m0.lessThan(.985),()=>{Pt.assign(pt(r0,0));mk.assign(Pt.z)}).ElseIf(m1.lessThan(.985),()=>{Pt.assign(pt(r1,1));mk.assign(Pt.z.mul(smoothstep(.985,.86,m1)));Pt.z.assign(0)});
     const farT=step(50,rd.x).toVar(),e=mix(rd.x,A.x,farT).toVar(),us=rd.y,v=rd.z,it=mix(ST.x,float(1),farT).toVar();
     // ---- result
