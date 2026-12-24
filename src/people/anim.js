@@ -16,18 +16,19 @@ export class Animator {
     this.mode='foot'; this.feet=[limb('L',-1),limb('R',1)];
     this.q=new THREE.Quaternion();this.v=new THREE.Vector3();this.w=new THREE.Vector3();
     this.axis=new THREE.Vector3(); this.grip=new THREE.Vector3(); this.combo=0;this.punchTime=0;
+    this.own=Math.random();   // everybody stands and swings a little differently
   }
   punch(combo=0){this.combo=combo%3;this.punchTime=0;}
   // Solve in the vertical plane through the displaced hip and the ankle.
   // Cancel the leg rotation at the ankle, then align the sole to its ground plane.
-  leg(b,L,x,y,z,pitch,roll){
+  leg(b,L,x,y,z,pitch,roll,yaw=0){
     const a=.46,d=.422,h=hypot(x,y),r=clamp(hypot(h,z),.04,a+d-.00001);
     const thigh=b[L.thigh],shin=b[L.shin],foot=b[L.foot];
     const bend=acos(clamp((r*r-a*a-d*d)/(2*a*d),-1,1));
     thigh.rotation.set(atan2(-z,h)+atan2(d*sin(bend),a+d*cos(bend)),0,atan2(x,y),'ZXY');
     shin.rotation.x=-bend;
     this.q.copy(thigh.quaternion).multiply(shin.quaternion).invert();
-    foot.rotation.set(pitch,0,roll);
+    foot.rotation.set(pitch,yaw,roll);
     foot.quaternion.premultiply(this.q);
   }
   // Hand target in shoulder space. Project the elbow pole off the reach ray.
@@ -74,7 +75,7 @@ export class Animator {
     this.speed=speed;
     if(ground&&this.air>.08) this.land=Math.min(.185,.055+this.air*.09);
     this.air=ground?0:this.air+dt; this.land*=Math.exp(-dt*9);
-    char.resetPose();
+    char.resetPose();b.hips.rotation.order='XYZ';
     const aim=state.aim;
     b.head.rotation.y=clamp(-(typeof aim==='number'?aim:aim?.yaw??aim?.x??0)-turn*.23+idle*sin(time*.84)*.10,-1,1);
     b.head.rotation.x=clamp(aim?.pitch??aim?.y??0,-.6,.63)+.018*breath;
@@ -155,16 +156,23 @@ export class Animator {
     const step=hz>0?speed*duty/(hz*char.scale)*smooth(speed/.36):0;
     // The stance travels exactly v*dt in model space. In swing, heel recovery
     // precedes the passing pose and extension slows into the next contact.
-    const a=TAU*(this.phase-duty*.5),sway=.029*idle*sin(.99*time)+.032*move*cos(a);
+    // Standing: the weight rests on one leg and changes over every quarter minute; the free leg goes soft and a little ahead.
+    const own=this.own,rest=idle*(1-run)*(ground&&mode!=='punch'?1:0),side=rest*clamp(sin(time*.23+own*TAU)*4,-1,1);
+    const a=TAU*(this.phase-duty*.5),sway=-.036*side+.006*idle*sin(.99*time)+.032*move*cos(a);
     const bob=-.015*move*cos(2*a-.68)-.021*run*cos(2*a-1.2);
     let hip=.947+.004*breath*idle+bob-this.land-.026*run;
     b.hips.position.x=-sway;
     const twist=sin(a)*move*(.13+.11*run);
-    b.spine.rotation.y=-twist*.46; b.chest.rotation.y=-twist*.54;
-    b.head.rotation.y+=twist*.74;
+    // Hips turn with the leading leg and drop over the free one; the spine takes both back, so chest and head stay level.
+    const turnHip=-sin(a)*move*(.10+.05*run)*(ground?1:0),drop=.065*side-.030*cos(a)*move*(1-run*.5)*(ground?1:0);
+    b.hips.rotation.set(0,turnHip,drop,'YZX');
+    b.spine.rotation.y=-twist*.46-turnHip; b.chest.rotation.y=-twist*.54+rest*.05*(own-.5);
+    b.spine.rotation.z=-drop*1.35;
+    b.head.rotation.y+=twist*.74;b.head.rotation.z=rest*(.05*side+.05*(own-.5));
     b.spine.rotation.x=-.035*move-.125*run-.085*sprint-this.lean-this.land*1.28;
     b.neck.rotation.x=-b.spine.rotation.x*.70;
-    b.chest.rotation.z=-.036*cos(a)*move-turn*.12*move+.026*idle*sin(.99*time);
+    b.chest.rotation.z=-.030*cos(a)*move-turn*.12*move-.018*side;
+    const cd=cos(drop),sd=sin(drop),ct=cos(turnHip),st=sin(turnHip);
     for(let i=0;i<2;i++){
       const L=feet[i],s=L.s,u=(this.phase+i*.5)%1;
       const swing=Math.max(0,(u-duty)/(1-duty)), arc=sin(PI*swing);
@@ -181,13 +189,16 @@ export class Animator {
         L.pitch-=jump*.29;
         if(i===0)b.spine.rotation.x-=clamp((state.vy||0)*.025,-.17,.16);
       }
-      hip=Math.min(hip,L.y+sqrt(Math.max(.03,.88**2-L.z**2-sway**2)));
+      // the free foot stands a little ahead and out; hz, hy: how far turning and dropping the hips moved this leg's joint
+      const free=Math.max(0,s*side);L.x=sway+s*(.012+.020*free)*rest;L.z-=.055*free;
+      L.hz=-s*char.leg*cd*st;L.hy=s*char.leg*sd;L.hx=s*char.leg*(cd*ct-1);
+      hip=Math.min(hip,L.y-L.hy+sqrt(Math.max(.03,.88**2-(L.z-L.hz)**2-(L.x-L.hx)**2)));
       const upper=b[L.upper], fore=b[L.fore];
-      upper.rotation.z=s*(.135+.04*move+.025*breath+.09*char.look.build);
-      upper.rotation.x=-.11-s*sin(a)*move*(.46+.39*run+.18*sprint)-.39*run;
-      fore.rotation.x=.22+run*.98+.12*move*(1+s*cos(a));
+      upper.rotation.z=s*((char.look.kid?.120:.085)+.02*move+.012*breath+.09*char.look.build+.05*rest*own);
+      upper.rotation.x=-.05-.06*move-s*sin(a)*move*(.36+.10*own+.43*run+.18*sprint)-.39*run+rest*.09*(own-.5)*s;
+      fore.rotation.x=.24+run*.98+.13*move*(1+s*cos(a))+rest*.12*(.5+(own*7%1-.5)*s);
       b[L.clav].rotation.z=s*.012*breath;
-      b[L.fingers].rotation.z=-s*(.23+.48*run);
+      b[L.fingers].rotation.z=-s*((char.look.kid?.23:.52)+(char.look.kid?.48:.40)*run);
       if(!ground){upper.rotation.z+=s*.68;upper.rotation.x+=s*.48;}
       if(mode==='handsup'){upper.rotation.z=s*2.32;fore.rotation.z=s*.78;fore.rotation.x=.25;b[L.fingers].rotation.z=0;}
       if(mode==='phone'&&s===1){
@@ -201,7 +212,8 @@ export class Animator {
     }
     b.hips.position.y=hip;
     for(let i=0;i<2;i++){
-      const L=feet[i];this.leg(b,L,sway,hip-L.y,L.z,L.pitch,L.roll);
+      const L=feet[i];this.leg(b,L,L.x-L.hx,hip+L.hy-L.y,L.z-L.hz,L.pitch,L.roll,-L.s*(.13-.05*move)*(1-run));
+      b[L.thigh].quaternion.premultiply(this.q.copy(b.hips.quaternion).invert());
     }
     if(mode==='punch'){
       this.punchTime+=dt;

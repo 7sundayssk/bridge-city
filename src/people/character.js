@@ -1,5 +1,5 @@
-// People. createCharacter(look,{lod}) -> {group,look,setLook,resetPose,setPose,dispose,mesh,bones,skeleton,leg,shoulder,scale}. lod 0 near (about 15k triangles), lod 1 crowd (about 2k), one draw each.
-// Shapes are baked by tools/bake-people.mjs into src/g2/people/pack.js; build.js dresses them, mat.js shades them, skel.js adds soft joints, eyes and blinking.
+// People. createCharacter(look,{lod}) -> {group,look,setLook,resetPose,setPose,dispose,mesh,bones,skeleton,leg,shoulder,scale}. lod 0 near (at most 15k triangles), lod 1 crowd (about 2k), one draw each.
+// Shapes are baked by tools/blend/people and tools/bake-people.mjs into assets/people/people.bin; dress.js dresses grown-ups, build.js the child, mat.js shades them, skel.js adds soft joints, eyes and blinking.
 import * as THREE from 'three/webgpu';
 import {take,drop,leanOf,KID_TALL} from '../g2/people/build.js';
 import {peopleMaterial} from '../g2/people/mat.js';
@@ -30,21 +30,23 @@ export function cleanLook(q){
   l.name=String(q?.name??'').slice(0,20);l.topText=String(q?.topText??'').slice(0,16);l.topBadge=String(q?.topBadge??'').slice(0,2);l.faceImage=null;
   return l;
 }
+// Clothes people really wear together: mostly dark, grey, blue and earth tones, now and then one bright piece. [tops, trousers]
+const WEAR=[['#23252b #2c3038 #1d2430 #303038','#22334e #545965 #3f5878 #86745d #66819b'],['#8b8f94 #a3a6a5 #6f757c #b9b7b0','#22334e #28333b #1f2126 #434439'],['#e8e3d8 #efe9dc #dcd5c6 #f0ede6','#3f5878 #22334e #86745d #6c7f95 #28333b'],['#293c55 #1f3150 #34506e #447d95','#86745d #9a8a70 #545965 #22334e #28333b'],['#4d5638 #5c5a3e #415650 #6b6244','#28333b #22334e #1f2126 #86745d'],['#7a5a3c #a07c50 #c2a67c #82786a','#22334e #28333b #3f5878 #434439'],['#722737 #8c3a30 #b73829 #c28b32 #725f85 #2f6b4f','#28333b #22334e #1f2126 #545965']];
 export function randomLook(rng=Math.random, season='summer') {
   const pick = s => { const a=s.split(' '); return a[Math.floor(rng()*a.length)]; };
-  const winter=season==='winter', body=pick('m f'), hairColor=pick('#241914 #573623 #17171a #b38650 #884129 #d6be92 #544737 #a39a90');
+  const winter=season==='winter', wear=WEAR[Math.floor(rng()*(rng()<.6?6:7))], body=pick('m f'), hairColor=pick('#241914 #573623 #17171a #b38650 #884129 #d6be92 #544737 #a39a90');
   return {...DEFAULT_LOOK, name:pick('Alex Sam Quinn Riley Charlie Taylor Blair Drew Jordan Jules Robin Avery'),
     height:(body==='m'?1.66:1.54)+rng()*.28, build:rng(), body,
     skin:pick('#79442d #b67754 #e6b793 #eec2a2 #cc936a #59372b #a2684c #dda782 #e3ae88'),
-    hairColor, hairStyle:pick(body==='m'?'fade messy short buzz bald curls long short messy':'long bun messy ponytail long curls ponytail'), face:rng(),
-    beard:body==='f'?'none':pick('none none stubble short full moustache'), beardColor:hairColor,
+    hairColor, hairStyle:pick(body==='m'?'fade messy short buzz bald curls cowlick short messy fade short':'long long bun messy ponytail long curls long ponytail'), face:rng(),
+    beard:body==='f'?'none':pick('none none stubble stubble short full none moustache'), beardColor:hairColor,
     eyes:pick('#4c3328 #755331 #76919a #68856f'), glasses:pick('none none none none clear shades'),
     top:winter?pick('parka parka parka jacket'):pick('hoodie crew jacket tee tee plaid jersey'),
-    topColor:pick('#415650 #722737 #293c55 #c28b32 #b73829 #a3b3b2 #efddc8 #725f85 #447d95 #303038 #82786a'),
-    topText:rng()<.14?'SEVEN SUNDAYS':'', bottom:pick(winter?'jeans cargo joggers':'jeans cargo jeans shorts joggers'),
-    bottomColor:pick('#22334e #545965 #434439 #86745d #28333b #66819b'),
-    shoes:winter?'boots':pick('sneakers sneakers boots'), shoeColor:pick('#ede3d1 #40342b #212126 #915738'),
-    hat:winter?pick('toque toque toque none'):pick('none none none cap trucker backcap'), hatColor:pick('#24374a #bf4d32 #a68855 #372f32 #efe0c4')};
+    topColor:pick(wear[0]),
+    topText:rng()<.08?'SEVEN SUNDAYS':'', bottom:pick(winter?'jeans cargo joggers':'jeans cargo jeans shorts joggers'),
+    bottomColor:pick(wear[1]),
+    shoes:winter?'boots':pick('sneakers sneakers boots'), shoeColor:pick('#e9e4da #ede3d1 #40342b #212126 #2a2b30 #7a4c33 #5d6168'),
+    hat:winter?pick('toque toque toque none'):pick('none none none cap trucker backcap'), hatColor:pick('#24374a #1f2126 #a68855 #372f32 #7d8288 #4d5638 #8c3a30')};
 }
 const clamp=THREE.MathUtils.clamp;
 export function createCharacter(look={}, {lod=0}={}) {

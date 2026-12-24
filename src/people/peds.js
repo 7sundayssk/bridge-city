@@ -16,7 +16,7 @@ export class Peds {
     this.fauna=new Fauna(ctx);this.geese=this.fauna.birds;
     this.sources=[];this.refresh(ctx.player?.pos??new THREE.Vector3());
     for(let i=0;i<50;i++){
-      const look=randomLook(this.rng,ctx.settings?.season),low=createCharacter(look,{lod:1});
+      const look=this.dress(ctx.settings?.season),low=createCharacter(look,{lod:1});
       const p={id:i,pos:new THREE.Vector3(),heading:0,vel:new THREE.Vector3(),look,low,char:low,
         name:look.name,anim:new Animator(low),slot:null,pace:.89+this.rng()*.82,speed:0,
         pause:0,phone:i%8===1,dog:i%12===0,down:0,angry:0,flee:0,scareX:0,scareZ:0,
@@ -31,9 +31,9 @@ export class Peds {
     this.offSettings=ctx.events?.on('settings',e=>{
       if(e?.key!=='season')return;
       for(const p of this.list){
-        const outfit=randomLook(this.rng,e.value);
+        const outfit=this.dress(e.value);
         const l=p.look;
-        l.top=outfit.top;l.bottom=outfit.bottom;l.shoes=outfit.shoes;l.hat=outfit.hat;
+        l.top=outfit.top;l.topColor=outfit.topColor;l.bottomColor=outfit.bottomColor;l.bottom=outfit.bottom;l.shoes=outfit.shoes;l.hat=outfit.hat;
         p.low.setLook(l);
         if(p.slot)p.char.setLook(l);
       }
@@ -43,6 +43,12 @@ export class Peds {
       for(const p of this.list)if(dist2(p.pos,e)<24*24&&!p.angry)this.scare(p,e,5);
     });
     this.offDriver=ctx.events?.on('ejectDriver',e=>this.eject(e));
+  }
+  // a look nobody else of the last twenty wears: neither the same coat in the same colour nor the same hair over the same coat
+  dress(season){
+    const seen=this.seen??=[];let l;
+    for(let k=0;k<12;k++){l=randomLook(this.rng,season);if(!seen.some(o=>o.top===l.top&&(o.topColor===l.topColor||o.hairStyle===l.hairStyle&&o.hairColor===l.hairColor)))break;}
+    seen.push(l);if(seen.length>20)seen.shift();return l;
   }
   refresh(center){
     this.origin.copy(center);this.sources.length=0;

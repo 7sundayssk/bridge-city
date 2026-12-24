@@ -1,5 +1,5 @@
 // node tools/view.mjs tools/try-people.js people '{"season":"summer","range":10,"el":35,"az":140,"set":"line"}' 1600 900     sets: line, faces, hats, winter, crowd, kid, poses
-import * as THREE from 'three/webgpu';import {createCharacter,DEFAULT_LOOK,BECKETT,RAGS,randomLook} from '../src/people/character.js';import {U} from '../src/g2/env.js';import {Animator} from '../src/people/anim.js';
+import './blend/people/embed.js';import * as THREE from 'three/webgpu';import {createCharacter,DEFAULT_LOOK,BECKETT,RAGS,randomLook} from '../src/people/character.js';import {U} from '../src/g2/env.js';import {Animator} from '../src/people/anim.js';
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const G='#c58a69',L=(o)=>({...DEFAULT_LOOK,beard:'none',hat:'none',topText:'',...o});
 export const CAST=[
