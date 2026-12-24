@@ -46,11 +46,11 @@ export function fitOut(G,world,b){
   const clerk=person({name:'Clerk',skin:'#b67754',hairStyle:'bun',hairColor:'#2a1c17',beard:'none',body:'f',height:1.7,topColor:'#3f5a49',hat:'toque',hatColor:'#caa45a',glasses:'clear'},.15,.01,-10.6,Math.PI,0);
   const anim=new Animator(clerk),idle={mode:'foot',speed:0,vy:0,grounded:true,turn:0,aim:0};
 
-  R.traverse(o=>{o.castShadow=false}); // the building already shades the room
+  R.traverse(o=>{o.castShadow=o.name==='shade'}); // one plain box shades the room
   let swing=0,was=false,quiet=0,night=0,eye=0;
   const U=G.userData;
   // by day the lamps only have to hold their own against the street; your eye opens up once you are in
-  const light=()=>{level.lamp.value=.62+.30*eye*(1-night)+.55*night;level.day.value=(1-night)*(1+.25*eye)};U.night=n=>{night=n;light()};light();
+  const light=()=>{level.lamp.value=.68+.42*eye*(1-night)+.55*night;level.day.value=(1-night)*(1+.25*eye)};U.night=n=>{night=n;light()};light();
   U.station=p=>{if(!inside(p.x,p.z))return null;const u=lx(p.x,p.z),v=lz(p.x,p.z);let best=null,m=1;for(const q of STATIONS){const d=Math.hypot(q.x-u,q.z-v)/q.r;if(d<m){m=d;best=q}}return best};
   // Trying clothes on: by the mirror, facing the room, so the outfit camera has space.
   U.mirror=p=>{const u=-2.7,v=-7;p.pos.set(gx+u*c+v*s,p.pos.y,gz-u*s+v*c);p.vel.set(0,0,0);p.heading=Math.atan2(c,s);p.char.group.position.copy(p.pos)};

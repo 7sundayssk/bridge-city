@@ -9,6 +9,7 @@ export function buildBoutique(world){
   // the spec measures the front in bays from the south end; the door stands 3.2 m from the north end
   const face=SPEC[b.id]?.faces?.find(f=>f.dir==='E'),bays=face?.ground?.bays||[],W=bays.reduce((s,q)=>s+q.w,0)||15.2,k=L/W,at=n=>bays.slice(0,n).reduce((s,q)=>s+q.w,0)*k,c=3.2,xa=(bays.length?at(7):7.1*k)-L+c,xb=(bays.length?at(10):14.7*k)-L+c;
   if(face)face.signs=face.signs.filter(s=>s.text!=='SEVEN SUNDAYS'); // drawn here, in the shop's own letters
+  if(face)for(const o of[face.ground,...face.upper])if(o.col==='#4a4740')o.col='#625d54'; // the panels as the photo shows them in open shade
   const G=new THREE.Group();G.name='boutique';G.position.set(p[0]+tx*c,b.y0,p[1]+tz*c);G.rotation.y=Math.atan2(nx,nz);
   const F=buildFront(xa,xb);G.add(F.group,spill());b.gap=[i,c-xb,c-xa,face?.ground?.h||2.8];
   G.userData.pane=F.pane;G.userData.leaf=F.leaf;fitOut(G,world,b);
