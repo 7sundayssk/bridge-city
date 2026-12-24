@@ -31,7 +31,8 @@ let _s=null;export function sheet(){if(_s)return _s;const W=CW,H=CH,D=new Uint8A
  // faces: u = angle round the head 0..pi, v = 1.50..1.84. r lips, g flush, b beard, a scalp
  const DOT=[];for(let i=0,s=7;i<64;i++){const r=()=>(s=s*16807%2147483647)/2147483647,x=.004+r()**.8*.052,y=1.6600+(r()+r()-1)*.017-(x>.03?.002:0);DOT.push([x,y,.00055+r()*.00075,.45+r()*.55])}
  const freck=(X,Y,f)=>{let m=0;if(f&&Y>1.638&&Y<1.682)for(const d of DOT){const e=Math.hypot(X-d[0],Y-d[1]);if(e<.003)m=Math.max(m,d[3]*ss(d[2]*1.5,d[2]*.5,e))}return m};
- ['m','f','k'].forEach((k,i)=>{const P=FACES[k],w=680;for(let y=0;y<512;y++)for(let x=0;x<w;x++){const a=x/(w-1)*Math.PI,Y=1.5+y/511*.34,r=.082,X=Math.sin(a)*r*.93,front=Math.cos(a),o=((2048+y)*W+i*w+x)*4,q=X/P.mw,my=P.my+P.smile*Math.min(1.56,q*q)-.0008*gs(X,0,.005),v=Y-my,f=front>0?1:0;
+ grown(D,W);
+ ['m','f','k'].forEach((k,i)=>{if(i<2)return;const P=FACES[k],w=680;for(let y=0;y<512;y++)for(let x=0;x<w;x++){const a=x/(w-1)*Math.PI,Y=1.5+y/511*.34,r=.082,X=Math.sin(a)*r*.93,front=Math.cos(a),o=((2048+y)*W+i*w+x)*4,q=X/P.mw,my=P.my+P.smile*Math.min(1.56,q*q)-.0008*gs(X,0,.005),v=Y-my,f=front>0?1:0;
    const up=(.0074*P.lip)*(1-.22*gs(X,0,.0036))*Math.pow(Math.max(0,1-q*q*.93),.55),lo=(.0098*P.lip)*Math.pow(Math.max(0,1-q*q*.95),.6);
    const lip=f*(v>0?ss(up+.0007,up-.0009,v):ss(lo+.0008,lo-.0012,-v))*ss(1.03,.94,q),ey=(X-P.ex)/P.w,ev=(Y-P.ey)/P.h;
    const fl=f*(.75*gs(X,.043,.017)*gs(Y,1.660,.015)+.55*gs(X,0,.013)*gs(Y,1.655,.011)+.35*gs(X,.004,.02)*gs(Y,1.592,.012)+.5*gs(Math.hypot(ey,ev),1.05,.22))+.75*gs(a,1.62,.20)*gs(Y,1.682,.034);
@@ -39,6 +40,18 @@ let _s=null;export function sheet(){if(_s)return _s;const W=CW,H=CH,D=new Uint8A
    const hf=1.7880-.0065*gs(X,0,.022)-ss(.70,.95,a)*.045,hl=a<1.35?hf:a<1.95?1.722:1.64;
    D[o]=lip*255;D[o+1]=Math.min(1,fl)*255;D[o+2]=(i===2?freck(X,Y,f):Math.max(jaw*bald,mu*bald))*255*.95;D[o+3]=ss(hl-.004,hl+.012,Y)*255}});
  const t=new THREE.DataTexture(D,W,H,THREE.RGBAFormat);arr(t);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return _s=t}
+// make-up of the grown faces, same layout: u = angle round the head seen from 5 cm behind the face, v = height on the plain head. b also holds the brows and the lash line (above the eyes)
+export const GROWN={m:{lip:1.6245,top:1.6354,low:1.6116,mw:.285,ey:1.7012,brow:1.7178,bt:.0055,sub:1.6468,lash:.5},f:{lip:1.6310,top:1.6438,low:1.6168,mw:.258,ey:1.7053,brow:1.7245,bt:.0034,sub:1.6525,lash:1}};
+export const lerpAt=(x,X,Y)=>{let i=1;while(i<X.length-1&&x>X[i])i++;const t=Math.min(1,Math.max(0,(x-X[i-1])/(X[i]-X[i-1])));return Y[i-1]+(Y[i]-Y[i-1])*t};
+function grown(D,W){const w=680;['m','f'].forEach((k,i)=>{const G=GROWN[k],m=i?0:1;for(let y=0;y<512;y++)for(let x=0;x<w;x++){const a=x/(w-1)*Math.PI,Y=1.5+y/511*.34,o=((2048+y)*W+i*w+x)*4,q=a/G.mw,v=Y-G.lip+.0006*q*q;
+   const up=(G.top-G.lip)*(1-.17*gs(a,0,.032))*Math.pow(Math.max(0,1-q*q),.62),lo=(G.lip-G.low)*Math.pow(Math.max(0,1-q*q),.55),lip=q<1.05?(v>0?ss(up+.0010,up-.0012,v):ss(lo+.0012,lo-.0016,-v)):0;
+   const e=(a-.365)/.158,ev=Y-G.ey,rim=Math.sqrt(Math.max(0,1-e*e)),t=(a-.140)/(i?.575:.605),yc=G.brow+.0072*Math.sin(Math.PI*Math.min(1,Math.max(0,t)*.80))-.0045*t*t,n1=vn(a*120+Y*900*(t<.25?.5:1.2),Y*700,997,31+i),n2=vn(a*300,Y*2200,997,41+i),th=G.bt*(1-.62*Math.max(0,t))*(t<0?.6:1);
+   const brow=ss(1.15,.45,Math.abs(Y-yc)/th)*ss(-.07,.10,t)*ss(1.06,.86,t)*Math.min(1,.62+.75*n1*(.4+n2)),lash=G.lash*Math.max(ss(.0017,.0004,Math.abs(ev-.0058*rim+.0004))*(Math.abs(e)<1.12?1:0)*(.55+.45*ss(-1,1,e)),.35*ss(.0012,.0003,Math.abs(ev+.0050*rim))*(Math.abs(e)<1?1:0));
+   const line=lerpAt(a,[0,.35,.60,.9,1.25,1.45,1.62],[G.sub-.0005,G.sub-.001,G.lip+.005,1.650,1.670,1.692,1.705]),low=lerpAt(a,[0,.6,1.2,1.7],[1.548,1.550,1.572,1.610]),mouth=Math.hypot(a/(G.mw+.03),(Y-G.lip+.001)/.0135)-1,nose=Math.hypot(a/.15,(Y-G.sub-.003)/.0055)-1,sp=vn(x*.9,y*1.1,997,51);
+   const beard=ss(line+.004,line-.005,Y)*ss(low-.004,low+.010,Y)*ss(1.66,1.52,a)*ss(-.06,.16,mouth)*ss(-.1,.4,nose)*(1-.55*gs(a,.52,.10)*gs(Y,G.lip+.010,.010))*(.62+.5*sp);
+   const hl=lerpAt(a,[0,.50,.80,1.02,1.25,1.40,1.60,1.66,2.12,2.24,2.55,3.15],[1.7830,1.7850+.004*m,1.772+.004*m,1.748,1.728,1.700-.006*m,1.700-.006*m,1.7260,1.7260,1.680,1.640,1.634]);
+   const fl=.50*gs(a,.52,.17)*gs(Y,G.sub+.016,.015)+.55*gs(a,.03,.13)*gs(Y,G.sub+.014,.009)+.6*gs(a,1.9,.22)*gs(Y,1.690,.028)+.45*gs(a,.365,.2)*gs(Y,G.ey+.001,.010)+.22*gs(a,0,.16)*gs(Y,G.lip-.030,.010);
+   D[o]=lip*235;D[o+1]=Math.min(1,fl)*255;D[o+2]=(Y>G.ey-.012?Math.max(brow*1,lash):beard)*255;D[o+3]=ss(hl-.003,hl+.012,Y+(vn(a*90,Y*160,997,61)-.5)*.010)*255}})}
 function paint(g,n,back,i){const leg=TILES.indexOf(n)>7,[w,y0,h]=leg?LEGR:TOPR,cx=(i%COLS)*2048/COLS,cy=Math.floor(i/COLS)*512,tw=2048/COLS,sx=tw/w,sy=512/h,X=x=>cx+(x/w+.5)*tw,Y=y=>cy+512-(y-y0)/h*512;
  g.save();g.beginPath();g.rect(cx,cy,tw,512);g.clip();g.lineCap='round';g.lineJoin='round';
  const path=P=>{g.beginPath();P.forEach((p,k)=>p.length>2?g.quadraticCurveTo(X(p[0]),Y(p[1]),X(p[2]),Y(p[3])):k?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])))};

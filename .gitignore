@@ -10,3 +10,4 @@ from-digimini/
 NOTE-FROM-DIGIMINI.md
 tools/.*.mjs
 play/
+__pycache__/
