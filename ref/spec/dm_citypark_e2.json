@@ -1,0 +1,10109 @@
+{
+ "w544579689": {
+  "name": "YWCA",
+  "seen": true,
+  "storeys": 1,
+  "height": 7.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4440",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7c4a37"
+  },
+  "trim": "#3a3835",
+  "door": "#8a2f24",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "25th Street East",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#b9ad93",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 30.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 12.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "downpipe"
+    ]
+   }
+  ],
+  "notes": "seen from the west parking lot only, photo May 2013: windowless red-brown brick gym box 7.2 m high on the north-west, blank cream pebble-dash wing about 5 m high south of it with one red door up a steel stair; street front not seen"
+ },
+ "w544886702": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3a3a"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7a4738"
+  },
+  "trim": "#2b3033",
+  "door": "#2b3033",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#7a4738",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 9.0
+      },
+      {
+       "type": "recess",
+       "w": 2.4,
+       "depth": 1.4,
+       "door": "glass",
+       "frame": "#2b3033"
+      },
+      {
+       "type": "blank",
+       "w": 8.0
+      },
+      {
+       "type": "arcade",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.0,
+      "mat": "glass",
+      "col": "#5d6d73",
+      "win": {
+       "type": "curtain",
+       "n": 12,
+       "w": 1.8,
+       "h": 3.8,
+       "sill": 0.8,
+       "frame": "#2b3033"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "plain red-brown brick ground floor; mirrored blue-grey glass box upper floor, brick pier full height at the south end; long white and blue tenant board beside the entrance not readable"
+ },
+ "w544612677": {
+  "addr": "565 Queen St",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "metalcap",
+   "corniceCol": "#2f3437"
+  },
+  "wall": {
+   "mat": "glass",
+   "col": "#6b7a7d"
+  },
+  "trim": "#2b2f31",
+  "door": "#2b2f31",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Queen Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "concrete",
+     "col": "#8d8373",
+     "bays": [
+      {
+       "type": "arcade",
+       "w": 16.0
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 5.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.5,
+      "mat": "glass",
+      "col": "#6b7a7d",
+      "win": {
+       "type": "curtain",
+       "n": 14,
+       "w": 1.6,
+       "h": 3.4,
+       "sill": 0.8,
+       "frame": "#2b2f31"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "mirror-glass box over open ground-level parking on columns; tan block base at the east end; leasing board on the lawn"
+ },
+ "w521065062": {
+  "name": "Hy-Grade Millwork",
+  "addr": "622 Lauriston St",
+  "seen": true,
+  "storeys": 1,
+  "height": 7.6,
+  "eave": 0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 12,
+   "mat": "shingle",
+   "col": "#8b9092"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#4b4e52"
+  },
+  "trim": "#2a2b2d",
+  "door": "#2a2b2d",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "ribbed",
+     "col": "#4b4e52",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 14.0
+      },
+      {
+       "type": "loading",
+       "w": 4.0
+      },
+      {
+       "type": "blank",
+       "w": 8.0
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 2.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 2.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 2.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 6.0
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.2,
+       "sill": 3.5,
+       "mull": 3,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 14.0
+      },
+      {
+       "type": "loading",
+       "w": 4.0
+      },
+      {
+       "type": "blank",
+       "w": 8.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "HY-GRADE MILLWORK LTD.",
+      "x": 0.45,
+      "w": 14,
+      "y": 6.6,
+      "h": 0.9,
+      "style": "channel",
+      "font": "sans",
+      "col": "#b3262b",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "charcoal metal; flat-roofed west front with an orange-brown brick entrance bay under red letters, long low metal gable shed on the east; pale green dust collector tower at the east end; gravel yard with parking in front"
+ },
+ "w521083429": {
+  "addr": "660 Lauriston St",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#3f5f78"
+  },
+  "wall": {
+   "mat": "precast",
+   "col": "#cfc6b4"
+  },
+  "trim": "#2f3336",
+  "door": "#2f3336",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 3.6,
+     "mat": "precast",
+     "col": "#cfc6b4",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3336"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.4,
+      "mat": "precast",
+      "col": "#cfc6b4",
+      "win": {
+       "type": "none",
+       "n": 0,
+       "w": 1,
+       "h": 1,
+       "sill": 0.8,
+       "frame": "#2f3336"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.7,
+        "out": 0.1,
+        "mat": "ribbed",
+        "col": "#4a6d88"
+       },
+       {
+        "y": 2.3,
+        "h": 1.2,
+        "out": 0.1,
+        "mat": "ribbed",
+        "col": "#4a6d88"
+       }
+      ]
+     }
+    ],
+    "signs": [
+     {
+      "text": "Impact Marketing Services",
+      "x": 0.05,
+      "w": 8,
+      "y": 3.6,
+      "h": 0.6,
+      "style": "channel",
+      "font": "serif",
+      "col": "#e8e8e4",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "long stepped office-warehouse; blue ribbed metal band 1.2 m at the roof edge and 0.6 m above the ground-floor windows; parking the whole length in front"
+ },
+ "w517110612": {
+  "addr": "514 Duchess St",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#3d3632"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#cbbda6"
+  },
+  "trim": "#26272a",
+  "door": "#26272a",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 4.2,
+     "mat": "stucco",
+     "col": "#cbbda6",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.1,
+       "mull": 2,
+       "transom": false,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 2.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "door",
+       "w": 1.8
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#26272a"
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#26272a"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream painted wall over a red-brown brick base 1.2 m high up to the window sills"
+ },
+ "w517111774": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#4a3a34"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#934c3b"
+  },
+  "trim": "#2f3133",
+  "door": "#2f3133",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#934c3b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3133"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3133"
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3133"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f3133"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.4,
+      "mat": "brick",
+      "col": "#934c3b",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#2f3133"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "seen at a flat angle from the west: red brick, higher than its cream neighbour; window count judged; map height 5.4 looks low"
+ },
+ "w517112962": {
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#3a2a26"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8c4433"
+  },
+  "trim": "#2a2b2d",
+  "door": "#2a2b2d",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#8c4433",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": false,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "pier",
+       "w": 0.6
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": false,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "pier",
+       "w": 0.6
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": false,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "pier",
+       "w": 0.6
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": false,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "pier",
+       "w": 0.6
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": false,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "pier",
+       "w": 0.6
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": false,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "row of small shops, dark glass fronts between red-brown brick piers; seen at a flat angle, tenant names not readable"
+ },
+ "w517478109": {
+  "name": "Wheatland Regional Library Headquarters",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#3b3a38"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b9a582"
+  },
+  "trim": "#2c2d2f",
+  "door": "#2c2d2f",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 4.0,
+     "mat": "brick",
+     "col": "#b9a582",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2c2d2f"
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2c2d2f"
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2c2d2f"
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "door",
+       "w": 1.8
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2c2d2f"
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2c2d2f"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "seen from 45 m east: tan masonry, flat roof, regular dark windows; bay count judged"
+ },
+ "w517482126": {
+  "seen": true,
+  "storeys": 3.5,
+  "height": 11.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "metalcap",
+   "corniceCol": "#3b2f29"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#6b5445"
+  },
+  "trim": "#2b2724",
+  "door": "#2b2724",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 1.7,
+     "mat": "brick",
+     "col": "#6b5445",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.9,
+      "mat": "siding",
+      "col": "#7a6555",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 3.0,
+       "h": 2.1,
+       "sill": 0.8,
+       "frame": "#2b2724"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "1970s walk-up: brown brick piers, brown vertical siding strips, dark stained wood balconies, half-sunk ground floor, wide dark overhanging roof edge"
+ },
+ "w517482125": {
+  "addr": "1100 Warburton St",
+  "seen": true,
+  "storeys": 3.5,
+  "height": 11.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "metalcap",
+   "corniceCol": "#3b2f29"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#70533f"
+  },
+  "trim": "#2b2724",
+  "door": "#2b2724",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "Warburton Street",
+    "ground": {
+     "h": 1.7,
+     "mat": "brick",
+     "col": "#70533f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2724"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.9,
+      "mat": "siding",
+      "col": "#7d6656",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 3.0,
+       "h": 2.1,
+       "sill": 0.8,
+       "frame": "#2b2724"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "twin of the Duchess Street block: brown brick, taupe siding strips, dark wood balconies, teal rental board at the west end"
+ },
+ "w517482124": {
+  "seen": true,
+  "storeys": 3.5,
+  "height": 11.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "metalcap",
+   "corniceCol": "#4a3526"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b8974f"
+  },
+  "trim": "#3a2c22",
+  "door": "#3a2c22",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "Warburton Street",
+    "ground": {
+     "h": 1.7,
+     "mat": "brick",
+     "col": "#b8974f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a2c22"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a2c22"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a2c22"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a2c22"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a2c22"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a2c22"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.9,
+      "mat": "brick",
+      "col": "#b8974f",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 3.0,
+       "h": 2.1,
+       "sill": 0.8,
+       "frame": "#3a2c22"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "same plan as its brown neighbour but gold-yellow brick with dark brown wood balconies"
+ },
+ "w553565173": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 5.6,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6d5a4b",
+   "chimney": "brick",
+   "porch": {
+    "w": 8,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#59626c"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6f7a86"
+  },
+  "trim": "#e6e6e2",
+  "door": "#e6e6e2",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#6f7a86",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e6e6e2"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e6e6e2"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#6f7a86",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#e6e6e2"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "full-width porch with a railed balcony on top"
+ },
+ "w553565171": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "eave": 5.6,
+  "roof": {
+   "type": "hip",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4a4a48",
+   "dormers": 1
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d9c486"
+  },
+  "trim": "#ecebe4",
+  "door": "#e9e9e4",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d9c486",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#ecebe4"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#d9c486",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#ecebe4"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "small gable centred on the front roof edge; pent shingle strip over the ground floor; dark green upper shutters"
+ },
+ "w553565170": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#7b5f47",
+   "dormers": 2,
+   "porch": {
+    "w": 4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#f1f1ee"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#39414c"
+  },
+  "trim": "#f1f1ee",
+  "door": "#8a2f2a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#39414c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.7,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.9,
+      "mat": "siding",
+      "col": "#39414c",
+      "win": {
+       "type": "sash",
+       "n": 4,
+       "w": 1,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#f1f1ee",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "side-by-side double house: two tall front gables, two-storey bays each side, white gabled double porch with two white stairs"
+ },
+ "w553565169": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.2,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#6b5646"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8d7a62"
+  },
+  "trim": "#d9d2c0",
+  "door": "#7a2b22",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#8d7a62",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#d9d2c0"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 4,
+       "frame": "#d9d2c0"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low brown bungalow, bank of four windows, steps with red rail at the right"
+ },
+ "w553565168": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.8,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 35,
+   "mat": "shingle",
+   "col": "#6b5a4a",
+   "dormers": 1,
+   "porch": {
+    "w": 7,
+    "d": 2,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#b7a68a"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a08c6e"
+  },
+  "trim": "#d8cdb4",
+  "door": "#5a3d2c",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#a08c6e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#d8cdb4"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#d8cdb4"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan 1.5-storey, broad roof carried over the porch, partly behind a spruce"
+ },
+ "w553565167": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6e5e4e",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#efeee9"
+  },
+  "trim": "#2f4035",
+  "door": "#f3f3ef",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#efeee9",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#2f4035"
+      },
+      {
+       "type": "blank",
+       "w": 0.9
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.9
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#2f4035"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#efeee9",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#2f4035"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white colonial on the King St corner: dark green shutters, red-brown pent roof strip over the ground floor, small arched hood on the door, white picket fence"
+ },
+ "w556072054": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 3.0,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 25,
+   "mat": "shingle",
+   "col": "#7d7266"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c0ab8a"
+  },
+  "trim": "#f0efea",
+  "door": "#7b4a38",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#c0ab8a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f0efea"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f0efea"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "plain tan bungalow behind a big elm"
+ },
+ "w556072058": {
+  "addr": "817 7 Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#53504c",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "shake",
+   "col": "#c98f2e"
+  },
+  "trim": "#f4f3ee",
+  "door": "#8a5a34",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "shake",
+     "col": "#c98f2e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f4f3ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f4f3ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "shake",
+      "col": "#c98f2e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f4f3ee"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "shake",
+      "col": "#c98f2e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.8,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f4f3ee",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "mustard-yellow shingles, white trim, shallow box bay right of the door, dark pent strip at the gable base"
+ },
+ "w556072059": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#5a5854",
+   "chimney": "brick",
+   "porch": {
+    "w": 6.5,
+    "d": 2,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#f1f1ec"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b9b2a3"
+  },
+  "trim": "#f1f1ec",
+  "door": "#f1f1ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#b9b2a3",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#b9b2a3",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f1f1ec"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "siding",
+      "col": "#b9b2a3",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.7,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#f1f1ec",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white porch posts and rail; partly behind a tree"
+ },
+ "w556072060": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#4e4a46"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8f4a34"
+  },
+  "trim": "#2f4a3a",
+  "door": "#2f4a3a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#8f4a34",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#2f4a3a"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#8f4a34",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#2f4a3a"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "shake",
+      "col": "#9a4f38",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.7,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#2f4a3a",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "rust-red upper storey and gable with dark green trim; ground floor hidden by lilacs, judged"
+ },
+ "w556072062": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#6b7078"
+  },
+  "wall": {
+   "mat": "shake",
+   "col": "#8b96a5"
+  },
+  "trim": "#f3f3f0",
+  "door": "#f3f3f0",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "shake",
+     "col": "#8b96a5",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f3f3f0"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "shake",
+      "col": "#8b96a5",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f3f3f0"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "shake",
+      "col": "#8b96a5",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 0.7,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#f3f3f0",
+       "group": 3
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue-grey gable with a white three-light window; ground floor hidden by lilacs, judged"
+ },
+ "w556072064": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#5a4b40",
+   "porch": {
+    "w": 3,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#8a5a48"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a39a86"
+  },
+  "trim": "#f0efe9",
+  "door": "#5a3428",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#a39a86",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 4,
+       "frame": "#f0efe9"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f0efe9"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "craftsman bungalow, two overlapping low front gables with red-brown trim, banks of white windows"
+ },
+ "w556072065": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#4c4a4a",
+   "porch": {
+    "w": 6,
+    "d": 2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#a5a7a8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#9b9d9e"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#9b9d9e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale grey, windowed front porch, side steps; partly behind elms"
+ },
+ "w556072068": {
+  "addr": "831 7 Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#5a564f"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a89c87"
+  },
+  "trim": "#f0efea",
+  "door": "#1f4fae",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#a89c87",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#f0efea"
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#f0efea"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#f0efea"
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#f0efea"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "small taupe cottage, bright blue door dead centre"
+ },
+ "w556072069": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.6,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#4a4e54",
+   "chimney": "brick",
+   "porch": {
+    "w": 7,
+    "d": 2,
+    "cover": true,
+    "posts": 3,
+    "style": "enclosed",
+    "col": "#f1f1ee"
+   }
+  },
+  "wall": {
+   "mat": "shake",
+   "col": "#6f8494"
+  },
+  "trim": "#f1f1ee",
+  "door": "#d9b98a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "shake",
+     "col": "#6f8494",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.6,
+      "gable": true,
+      "mat": "shake",
+      "col": "#6f8494",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f1f1ee",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "slate-blue shingles, flared gable eaves, white glazed sun porch"
+ },
+ "w556072070": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#a3a6a8",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d5d6d3"
+  },
+  "trim": "#f3f3f1",
+  "door": "#f3f3f1",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d5d6d3",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low pale-grey house behind a tall hedge, windows judged"
+ },
+ "w544886707": {
+  "addr": "901 7 Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 8.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#d8d9d6"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#bb8450"
+  },
+  "trim": "#e8e8e4",
+  "door": "#3a2f28",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 2.0,
+     "mat": "brick",
+     "col": "#bb8450",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "recess",
+       "w": 2.4,
+       "depth": 1.5,
+       "door": "glass",
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "blank",
+       "w": 4.0
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#e8e8e4"
+      },
+      {
+       "type": "blank",
+       "w": 2.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.9,
+      "mat": "brick",
+      "col": "#bb8450",
+      "win": {
+       "type": "slider",
+       "n": 4,
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#e8e8e4"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "walk-up block: tan-orange brick ends and centre pier, pale grey lap-siding panels between with the windows; six small square lights over the entry; hedge hides the garden level"
+ },
+ "w1373832591": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#565a60",
+   "porch": {
+    "w": 6.4,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "enclosed",
+    "col": "#3a3034"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d6d8d8"
+  },
+  "trim": "#26282b",
+  "door": "#26282b",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d6d8d8",
+     "bays": [
+      {
+       "type": "window",
+       "w": 5.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 5,
+       "frame": "#26282b"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#d6d8d8",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#26282b"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "siding",
+      "col": "#d6d8d8",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.7,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#26282b",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale grey narrow house, glazed front porch in dark trim"
+ },
+ "w1373832592": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#7b7f82"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#2f6fae"
+  },
+  "trim": "#f3f3f0",
+  "door": "#f3f3f0",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#2f6fae",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f3f3f0"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#2f6fae",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f3f3f0"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "siding",
+      "col": "#2f6fae",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.9,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#f3f3f0"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "bright blue twin of its pale grey neighbour, white trim"
+ },
+ "w1373832593": {
+  "seen": false,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#3f3d3c"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#5a5450"
+  },
+  "trim": "#e6e4de",
+  "door": "#3a332e",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#5a5450",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e6e4de"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#5a5450",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#e6e4de"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "guess: only a dark roof edge visible; third of the row of three narrow twins"
+ },
+ "w1373832594": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#4a4c50",
+   "porch": {
+    "w": 6,
+    "d": 2,
+    "cover": true,
+    "posts": 3,
+    "style": "open",
+    "col": "#f1f1ee"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4b5563"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#4b5563",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#4b5563",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f1f1ee"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark slate-blue, white porch and window trim; seen at the picture edge"
+ },
+ "w1373832601": {
+  "addr": "921 7 Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#7a6450"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b9ab93"
+  },
+  "trim": "#efece2",
+  "door": "#f0efea",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#b9ab93",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#efece2"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#efece2"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#b9ab93",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efece2"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "shake",
+      "col": "#9b8465",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.9,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#efece2"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan front, brown shingled gable"
+ },
+ "w1373832595": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#6d5a48"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a3916f"
+  },
+  "trim": "#efece2",
+  "door": "#5a4432",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#a3916f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#efece2"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#a3916f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#efece2"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "shake",
+      "col": "#8d7352",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.7,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#efece2",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "olive-tan with brown shingled gable; ground floor behind shrubs, judged"
+ },
+ "w1373832596": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 35,
+   "mat": "shingle",
+   "col": "#55585c",
+   "dormers": 1,
+   "porch": {
+    "w": 6.6,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#3f4650"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#3f4650"
+  },
+  "trim": "#e9e9e5",
+  "door": "#e9e9e5",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#3f4650",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e9e9e5"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#e9e9e5"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#3f4650",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#e9e9e5"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark slate siding, full-width porch"
+ },
+ "w1373832597": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 46,
+   "mat": "shingle",
+   "col": "#8b8f92",
+   "porch": {
+    "w": 5,
+    "d": 2,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#e9eae8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e9eae8"
+  },
+  "trim": "#f5f5f3",
+  "door": "#5b5f63",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e9eae8",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f5f5f3"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#e9eae8",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f5f5f3"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "siding",
+      "col": "#e9eae8",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.7,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#f5f5f3",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white narrow house, small porch with grey roof"
+ },
+ "w1373832598": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#5b5f63",
+   "porch": {
+    "w": 7,
+    "d": 2.2,
+    "cover": true,
+    "posts": 3,
+    "style": "open",
+    "col": "#e3e2dc"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d5d4cc"
+  },
+  "trim": "#f0efeb",
+  "door": "#5a4a3c",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d5d4cc",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f0efeb"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f0efeb"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "only the pale porch with solid rail and grey roof is clear, the upper part is behind a tree; no sign of the 10.4 m height on the map"
+ },
+ "w1373832599": {
+  "addr": "935 7 Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 46,
+   "mat": "shingle",
+   "col": "#5e6266",
+   "chimney": "brick",
+   "porch": {
+    "w": 6.5,
+    "d": 2.2,
+    "cover": true,
+    "posts": 3,
+    "style": "open",
+    "col": "#cfd2d1"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d9dcdb"
+  },
+  "trim": "#f3f3f1",
+  "door": "#6b4a3a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d9dcdb",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#d9dcdb",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f3f3f1"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "siding",
+      "col": "#d9dcdb",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f3f3f1"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale grey, open balcony on the porch roof, steps at the right"
+ },
+ "w1373775357": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 25,
+   "mat": "shingle",
+   "col": "#6e5a50"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a8583f"
+  },
+  "trim": "#efeeea",
+  "door": "#2d3a52",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#a8583f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#efeeea"
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#efeeea"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#a8583f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efeeea"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "orange-red brick two-storey block on the Duchess corner, base 1 m painted dark navy"
+ },
+ "w556072071": {
+  "seen": false,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6b5d50"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8a7a66"
+  },
+  "trim": "#e9e7e0",
+  "door": "#5a4432",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#8a7a66",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#e9e7e0"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#e9e7e0"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "guess: only a brown edge visible beside a tree"
+ },
+ "w553566520": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.8,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#4b4d50",
+   "porch": {
+    "w": 5,
+    "d": 2.4,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#a8703c"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c4b58e"
+  },
+  "trim": "#2b2d30",
+  "door": "#2b2d30",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#c4b58e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#2b2d30"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#2b2d30"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2b2d30"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "ramp"
+    ]
+   }
+  ],
+  "notes": "house turned office at Queen St: tan siding, black trim, big cedar-timber gable porch with long black-railed stairs"
+ },
+ "w553566997": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6e7378",
+   "dormers": 1
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8f9ba6"
+  },
+  "trim": "#f3f3f1",
+  "door": "#f3f3f1",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#8f9ba6",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale blue-grey bungalow, small gable dormer, white door at the right with two steps, driveway on its south side"
+ },
+ "w553566998": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 25,
+   "mat": "shingle",
+   "col": "#77797a"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b9bcba"
+  },
+  "trim": "#f1f1ee",
+  "door": "#6b4a3a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#b9bcba",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low pale-grey bungalow, small gabled hood and wood rail at the door"
+ },
+ "w553566999": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#5c5550",
+   "chimney": "brick",
+   "porch": {
+    "w": 6.5,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#d9d4c8"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a5242"
+  },
+  "trim": "#efece4",
+  "door": "#5a3a2c",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#8a5242",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#efece4"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#8a5242",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efece4"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "shake",
+      "col": "#8a5a3c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.8,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#efece4",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "red-brown brick, brown shingled gable, white trim, full-width porch"
+ },
+ "w553567001": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#7f8284"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d9d9d4"
+  },
+  "trim": "#f3f3f0",
+  "door": "#f3f3f0",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d9d9d4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f3f3f0"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.0,
+      "gable": true,
+      "mat": "siding",
+      "col": "#d9d9d4",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.9,
+       "h": 0.9,
+       "sill": 0.8,
+       "frame": "#f3f3f0"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white cottage behind an elm"
+ },
+ "w553567002": {
+  "addr": "624 7 Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6b7468",
+   "porch": {
+    "w": 5,
+    "d": 2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#dcdccf"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#dcdccf"
+  },
+  "trim": "#3f7a55",
+  "door": "#e9e9e2",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#dcdccf",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4,
+       "frame": "#3f7a55"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3f7a55"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "tiny cream cottage, bright green trim, two stepped front gables, windowed porch, wooden garden gate"
+ },
+ "w553567003": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 5.4,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#5d5248",
+   "porch": {
+    "w": 2.4,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#8b745a"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8b745a"
+  },
+  "trim": "#efe9da",
+  "door": "#efe9da",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#8b745a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#efe9da"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#efe9da"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.6,
+      "mat": "stucco",
+      "col": "#8b745a",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 0.9,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#efe9da"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "brown two-storey, cream windows, small porch; a big spruce covers the south half"
+ },
+ "w553567006": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 5.4,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6a665f"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b9b39f"
+  },
+  "trim": "#e9e7df",
+  "door": "#5a4a3a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#b9b39f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#e9e7df"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#e9e7df"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.6,
+      "mat": "stucco",
+      "col": "#b9b39f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#e9e7df"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "greenish-cream two-storey seen at the picture edge, details judged"
+ },
+ "w556070868": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#474a4c",
+   "dormers": 1
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#3b423f"
+  },
+  "trim": "#efefeb",
+  "door": "#efefeb",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#3b423f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#efefeb"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#efefeb"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "very dark green-grey, white windows, one wide front dormer; Duke St corner"
+ },
+ "w556070869": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#45413e"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4a4038"
+  },
+  "trim": "#efece4",
+  "door": "#efece4",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#4a4038",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 3.6,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 4,
+       "frame": "#efece4"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#efece4"
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark brown bungalow, white window bank and white gable trim"
+ },
+ "w556070864": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.8,
+  "eave": 3.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#4a4c50",
+   "dormers": 1,
+   "porch": {
+    "w": 6.4,
+    "d": 2,
+    "cover": true,
+    "posts": 3,
+    "style": "enclosed",
+    "col": "#55585a"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#6b6e70"
+  },
+  "trim": "#8b8e90",
+  "door": "#3a3c3e",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#6b6e70",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#8b8e90"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "all charcoal-grey, steep roof with a large gable dormer over a dark porch"
+ },
+ "w556070863": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#3f4144"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4b4e52"
+  },
+  "trim": "#8b8e90",
+  "door": "#3a3c3e",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#4b4e52",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#8b8e90"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#4b4e52",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#8b8e90"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "siding",
+      "col": "#4b4e52",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#8b8e90"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "tall dark grey front gable; ground floor behind a lilac, judged"
+ },
+ "w556070862": {
+  "seen": false,
+  "storeys": 2.5,
+  "height": 9.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 46,
+   "mat": "shingle",
+   "col": "#4a4a4a"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6d675e"
+  },
+  "trim": "#e9e7e0",
+  "door": "#5a4a3a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "7th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#6d675e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e9e7e0"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#6d675e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#e9e7e0"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "guess: only a gable peak visible behind trees"
+ },
+ "w1392742483": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.1,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#5a4a44",
+   "porch": {
+    "w": 3,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#8f2f2a"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8f2f2a"
+  },
+  "trim": "#f1efe8",
+  "door": "#5a3a2c",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#8f2f2a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1efe8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1efe8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "deep red bungalow, white windows, recessed porch at the right"
+ },
+ "w1392742482": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.0,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#6b4a40"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c4644a"
+  },
+  "trim": "#f1efe8",
+  "door": "#8a4a38",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#c4644a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1efe8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1efe8"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.4,
+      "gable": true,
+      "mat": "stucco",
+      "col": "#c4644a",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#f1efe8"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "terracotta-orange house touching its red neighbour, small sun porch, front gable; north half behind trees"
+ },
+ "w1392742481": {
+  "seen": false,
+  "storeys": 1.5,
+  "height": 6.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#7a7c7c"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d3d5d3"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d3d5d3",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "guess: a patch of pale grey wall visible through trees, nothing else"
+ },
+ "w1392742480": {
+  "addr": "923 6th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7b6a5a",
+   "chimney": "stucco"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d3c7ab"
+  },
+  "trim": "#efece2",
+  "door": "#8f2f2a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#d3c7ab",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#efece2"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#efece2"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream cottage, steep little gable at the left over the window, red door"
+ },
+ "w1373775351": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 8.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#cfcac0"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a9593c"
+  },
+  "trim": "#f0efea",
+  "door": "#3a2f28",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 2.0,
+     "mat": "brick",
+     "col": "#a9593c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f0efea"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.4
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f0efea"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#a9593c",
+      "win": {
+       "type": "slider",
+       "n": 3,
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f0efea"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "orange-red brick walk-up, white windows, half-sunk ground floor"
+ },
+ "w1392742479": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6b7580",
+   "chimney": "stucco"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#dfe3e4"
+  },
+  "trim": "#32466b",
+  "door": "#e9eaea",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#dfe3e4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#32466b"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#32466b"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white siding, blue-grey roof with a gable to the street, navy trim on the big window; tall hedge in front"
+ },
+ "w1392742478": {
+  "addr": "937 6th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 2.9,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#8b8f92"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c7cac8"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#c7cac8",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "small pale-grey front-gable cottage, north half behind three tall columnar cedars"
+ },
+ "w1392742477": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.1,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#5a5d62",
+   "porch": {
+    "w": 5,
+    "d": 2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#85736e"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#85736e"
+  },
+  "trim": "#f1f0ec",
+  "door": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#85736e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f0ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f0ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 4,
+       "frame": "#f1f0ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "mauve-taupe bungalow on the Duchess corner, windowed front porch, pipe-rail fence"
+ },
+ "w1392733617": {
+  "addr": "926 6th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "eave": 4.2,
+  "roof": {
+   "type": "shed",
+   "ridge": "NS",
+   "pitch": 6,
+   "mat": "shingle",
+   "col": "#3a3c3f"
+  },
+  "wall": {
+   "mat": "cedar",
+   "col": "#b3a289"
+  },
+  "trim": "#2c2e31",
+  "door": "#2c2e31",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.9,
+     "mat": "cedar",
+     "col": "#b3a289",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 4.0,
+       "h": 2.8,
+       "sill": 0.2,
+       "mull": 4,
+       "frame": "#2c2e31"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1.2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "recess",
+       "w": 3.0,
+       "depth": 2.0,
+       "door": "glass",
+       "frame": "#2c2e31"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "modern bungalow: pale horizontal wood boards, floor-to-roof corner glazing, thin dark low-slope roof on posts over a deck at the south end; house number 926 on the wall"
+ },
+ "w1392733616": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 35,
+   "mat": "shingle",
+   "col": "#6b6e72",
+   "porch": {
+    "w": 7,
+    "d": 2.2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#a9acad"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a9acad"
+  },
+  "trim": "#f3f3f1",
+  "door": "#7a2b2a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#a9acad",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f3f1"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#a9acad",
+      "win": {
+       "type": "slider",
+       "n": 2,
+       "w": 1.3,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#f3f3f1"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey siding, white trim, hipped glazed sun porch across the front with white steps"
+ },
+ "w1392733618": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 5.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6a5d4e"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c9ac62"
+  },
+  "trim": "#efece2",
+  "door": "#5a4432",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "6th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#c9ac62",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#efece2"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#efece2"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.6,
+      "mat": "siding",
+      "col": "#c9ac62",
+      "win": {
+       "type": "slider",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.1,
+       "sill": 0.8,
+       "frame": "#efece2"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "yellow-tan upper storey visible, the rest hidden by big spruces and judged"
+ },
+ "w1373775333": {
+  "addr": "908 8 Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.0,
+  "roof": {
+   "type": "hip",
+   "ridge": "NS",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#8a5a48"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e3decf"
+  },
+  "trim": "#f1f1ec",
+  "door": "#efece2",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e3decf",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "long low cream bungalow, red-brown roof, flat-roofed carport on the south side"
+ },
+ "w1373775335": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#5f6264",
+   "porch": {
+    "w": 4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#e9e8e2"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e9e8e2"
+  },
+  "trim": "#f5f5f3",
+  "door": "#6b4a3a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e9e8e2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f5f5f3"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f5f5f3"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white cottage, one gable over the porch in front of the main gable"
+ },
+ "w1373775336": {
+  "seen": false,
+  "storeys": 1.5,
+  "height": 7.0,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#4a4c50"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#5d6166"
+  },
+  "trim": "#e9e9e5",
+  "door": "#e9e9e5",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#5d6166",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e9e9e5"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "guess: only a dark grey gable visible past the neighbour"
+ },
+ "w1373775327": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#26272a"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a4a38"
+  },
+  "trim": "#1d1e20",
+  "door": "#1d1e20",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3.3,
+     "mat": "brick",
+     "col": "#8a4a38",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.9,
+       "sill": 0.6,
+       "mull": 2,
+       "frame": "#1d1e20"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.1,
+      "mat": "brick",
+      "col": "#8a4a38",
+      "win": {
+       "type": "fixed",
+       "n": 1,
+       "w": 3,
+       "h": 1.9,
+       "sill": 0.8,
+       "frame": "#1d1e20"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "new infill: flat roof, red-brown brick box around stacked black windows on the right, black recessed panel with slot windows above the door, brick fin wall at the left"
+ },
+ "w1373775326": {
+  "addr": "936 8 Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "eave": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 22,
+   "mat": "shingle",
+   "col": "#2f3033"
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#e6e7e5"
+  },
+  "trim": "#1d1e20",
+  "door": "#1d1e20",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3.2,
+     "mat": "panel",
+     "col": "#e6e7e5",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.9,
+       "sill": 0.6,
+       "mull": 2,
+       "frame": "#1d1e20"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "panel",
+      "col": "#e6e7e5",
+      "win": {
+       "type": "fixed",
+       "n": 1,
+       "w": 3,
+       "h": 1.9,
+       "sill": 0.8,
+       "frame": "#1d1e20"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "new infill twin: white panels, stacked black windows at the left, black panel strip with slot windows over the door, dark wood soffit in the gable"
+ },
+ "w1373775325": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#8b8f92"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d8d8d2"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "8th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d8d8d2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "low white bungalow on the Duchess corner behind evergreens, details judged"
+ },
+ "w1392737822": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#5a5c60",
+   "chimney": "brick",
+   "porch": {
+    "w": 2.6,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#d9dcc8"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c9cdb2"
+  },
+  "trim": "#f1f1ec",
+  "door": "#e9e9e2",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#c9cdb2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale sage bungalow on the Duke corner, gabled entry with square posts and white steps"
+ },
+ "w1373775350": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "metalcap",
+   "corniceCol": "#c9c2b0"
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#d3cbb8"
+  },
+  "trim": "#5a564e",
+  "door": "#5a564e",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.4,
+     "mat": "panel",
+     "col": "#d3cbb8",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 7.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.2,
+      "mat": "panel",
+      "col": "#d3cbb8",
+      "win": {
+       "type": "slider",
+       "n": 1,
+       "w": 1.2,
+       "h": 1.0,
+       "sill": 0.8,
+       "frame": "#5a564e"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "plain cream block with tall flat panels and dark joints, almost no openings to the street, side garden"
+ },
+ "w1392737810": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4f5356"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4d5652"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#4d5652",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark green-grey front-gable cottage, white windows, small basement window"
+ },
+ "w1392737809": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 2.9,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#7c8082",
+   "porch": {
+    "w": 3,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#e9e9e6"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#dfe1df"
+  },
+  "trim": "#f3f3f1",
+  "door": "#6b4a3a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#dfe1df",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f3f1"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white cottage on the Duchess corner, small covered stoop, columnar cedars"
+ },
+ "w1373820064": {
+  "addr": "915 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#8a7d70"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a8967e"
+  },
+  "trim": "#f3f2ee",
+  "door": "#f3f2ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#a8967e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f3f2ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#f3f2ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "taupe front-gable bungalow, raised wood deck with white rail, small arched hood on the door"
+ },
+ "w1373820063": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 5.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#4a4240"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6e2a2a"
+  },
+  "trim": "#e9e6de",
+  "door": "#e9e6de",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#6e2a2a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#e9e6de"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#e9e6de"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.6,
+      "mat": "siding",
+      "col": "#6e2a2a",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#e9e6de"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark red siding visible between two big spruces, the rest judged"
+ },
+ "w1351023430": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 25,
+   "mat": "shingle",
+   "col": "#3f4144",
+   "porch": {
+    "w": 10,
+    "d": 2,
+    "cover": true,
+    "posts": 5,
+    "style": "open",
+    "col": "#2e2f31"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d5ccb4"
+  },
+  "trim": "#2e2f31",
+  "door": "#2e2f31",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#d5ccb4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2e2f31"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2e2f31"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2e2f31"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.9,
+      "mat": "stucco",
+      "col": "#d5ccb4",
+      "win": {
+       "type": "slider",
+       "n": 3,
+       "w": 1.5,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#2e2f31"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "newer multi-unit house: cream stucco, charcoal trim and gables, dark full-width porch with stone bases"
+ },
+ "w1373820062": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7d8082",
+   "chimney": "brick",
+   "porch": {
+    "w": 2.4,
+    "d": 1.4,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#efece0"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e3dcc4"
+  },
+  "trim": "#3a3d3a",
+  "door": "#7a2b2a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#e3dcc4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a3d3a"
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a3d3a"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#e3dcc4",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#3a3d3a"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream colonial, dark shutters, grey pent roof over the ground floor, arched hood on columns, steps the width of the front"
+ },
+ "w1373820061": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#8a7350",
+   "porch": {
+    "w": 4,
+    "d": 1.6,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#d9b75e"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d9b75e"
+  },
+  "trim": "#f1efe6",
+  "door": "#f1efe6",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d9b75e",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1efe6"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1efe6"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "yellow cottage, white trim, steep steps to a centre door"
+ },
+ "w1373820060": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6a7068"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e6e8df"
+  },
+  "trim": "#2f5a45",
+  "door": "#2f5a45",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e6e8df",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f5a45"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2f5a45"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white cottage with dark green trim, green base and green door hood"
+ },
+ "w1373820059": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 3.0,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 25,
+   "mat": "shingle",
+   "col": "#8f5a48"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e3e3dd"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e3e3dd",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white walls and red-brown roof above a high hedge, openings judged"
+ },
+ "w1373820057": {
+  "seen": true,
+  "storeys": 2,
+  "height": 6.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#33353a"
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#8d8a83"
+  },
+  "trim": "#232527",
+  "door": "#232527",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3.2,
+     "mat": "panel",
+     "col": "#8d8a83",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#232527"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#232527"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.0,
+      "mat": "panel",
+      "col": "#55585c",
+      "win": {
+       "type": "fixed",
+       "n": 3,
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#232527"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "newer flat-roofed two-storey on the Duchess corner, charcoal and warm grey panels, dark windows, hedge in front"
+ },
+ "w517109279": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 2.9,
+  "roof": {
+   "type": "hip",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#3f4347"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#3a4150"
+  },
+  "trim": "#d9dbd8",
+  "door": "#d9dbd8",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#3a4150",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#d9dbd8"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#d9dbd8"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark navy-grey corner bungalow under a dark hip roof, shrubs in front"
+ },
+ "w517109505": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.0,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 25,
+   "mat": "shingle",
+   "col": "#7d7f80"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e9e9e5"
+  },
+  "trim": "#7b8186",
+  "door": "#e9e9e5",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#e9e9e5",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#7b8186"
+      },
+      {
+       "type": "blank",
+       "w": 0.7
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#7b8186"
+      },
+      {
+       "type": "blank",
+       "w": 0.9
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#7b8186"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white stucco, low front gable, grey window trim, black iron fence with an arch gate"
+ },
+ "w517110000": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.2,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 45,
+   "mat": "shingle",
+   "col": "#4a4c50"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8a8c8c"
+  },
+  "trim": "#26282b",
+  "door": "#26282b",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#8a8c8c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#26282b"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "gable": true,
+      "mat": "shake",
+      "col": "#6f7172",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.8,
+       "h": 0.9,
+       "sill": 0.8,
+       "frame": "#26282b"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "small grey house, steep front gable, black windows"
+ },
+ "w517110148": {
+  "addr": "502 Duchess St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4238"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#b3a78d"
+  },
+  "trim": "#2a2b2d",
+  "door": "#2a2b2d",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.2,
+     "mat": "brick",
+     "col": "#ab9468",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 0.8,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan ribbed-metal hall, tan brick street front with narrow dark windows, white tenant board above (not readable)"
+ },
+ "w517113776": {
+  "name": "Bayshore Home Health",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#26336b"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a8402c"
+  },
+  "trim": "#e9ecef",
+  "door": "#26336b",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#a8402c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#e9ecef"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#e9ecef"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#e9ecef"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 1.6,
+      "mat": "ribbed",
+      "col": "#2c3c86",
+      "win": {
+       "type": "none",
+       "n": 0
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "Bayshore",
+      "x": 0.45,
+      "w": 4.5,
+      "y": 3.8,
+      "h": 0.9,
+      "style": "board",
+      "font": "script",
+      "col": "#26336b",
+      "bg": "#f1f1ee",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "painted orange-red brick, royal-blue ribbed metal band 1.6 m deep across the top"
+ },
+ "w517114080": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 5.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#5d6064"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a83f2b"
+  },
+  "trim": "#26282b",
+  "door": "#7a2b22",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#a83f2b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#26282b"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "brick",
+      "col": "#a83f2b",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#26282b"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "old two-storey brick house painted orange-red on the 7th Ave corner, front gable to Duchess, black-railed stoop left of centre; map height 3.6 is wrong"
+ },
+ "w517137957": {
+  "name": "City Park vet",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "metalcap",
+   "corniceCol": "#242628"
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#8b8e8f"
+  },
+  "trim": "#242628",
+  "door": "#242628",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.4,
+     "mat": "panel",
+     "col": "#8b8e8f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#242628"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#242628"
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey panels, deep black fascia, set back behind its parking lot; round logo window sign not copied"
+ },
+ "w523474209": {
+  "addr": "706 Duchess St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 20,
+   "mat": "shingle",
+   "col": "#45484b"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8f9293"
+  },
+  "trim": "#2a2b2d",
+  "door": "#e9e9e6",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#8f9293",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#2a2b2d"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "long low grey building, dark shingle roof, parking in front; joined to the vet on its west"
+ },
+ "w517478750": {
+  "seen": true,
+  "storeys": 1,
+  "height": 6.2,
+  "eave": 5.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 12,
+   "mat": "shingle",
+   "col": "#8a8f94"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#5f6b78"
+  },
+  "trim": "#e3e6e8",
+  "door": "#e3e6e8",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 5,
+     "mat": "ribbed",
+     "col": "#5f6b78",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "loading",
+       "w": 3.6
+      },
+      {
+       "type": "blank",
+       "w": 5.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue-grey metal workshop, low gable, white overhead door at the west"
+ },
+ "w517479336": {
+  "name": "Musicraft Instrument Repair",
+  "addr": "844 Duchess St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 35,
+   "mat": "shingle",
+   "col": "#7b5c44",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e9e8e3"
+  },
+  "trim": "#26282b",
+  "door": "#8a6a4a",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Duchess Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#e9e8e3",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#26282b"
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#26282b"
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white cottage, two staggered brown gables, weathered picket fence; map height 7.8 is too high; no shop sign seen"
+ },
+ "w521062191": {
+  "addr": "510 Lauriston St",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#1f2123"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#26282b"
+  },
+  "trim": "#26282b",
+  "door": "#26282b",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 3.8,
+     "mat": "ribbed",
+     "col": "#26282b",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.2
+      },
+      {
+       "type": "loading",
+       "w": 4.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.0,
+      "mat": "ribbed",
+      "col": "#26282b",
+      "win": {
+       "type": "ribbon",
+       "n": 1,
+       "w": 6,
+       "h": 1.3,
+       "sill": 1.9,
+       "frame": "#1a1b1c"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "510",
+      "x": 0.05,
+      "w": 0.7,
+      "y": 6.4,
+      "h": 2.6,
+      "style": "channel",
+      "font": "sans",
+      "col": "#26282b",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "unit 10 of one new two-storey strip that the map cuts into three: black ribbed metal, pale grey ribbed piers between units, orange-brown wood panel under the upper windows, thin black roof overhanging 1.5 m; 510 is written downwards on the end pier"
+ },
+ "w521062192": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#1f2123"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#26282b"
+  },
+  "trim": "#26282b",
+  "door": "#26282b",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 3.8,
+     "mat": "ribbed",
+     "col": "#26282b",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.0
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.2,
+       "mull": 3,
+       "transom": false,
+       "frame": "#26282b"
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "pier",
+       "w": 1.0
+      },
+      {
+       "type": "shop",
+       "w": 3.4,
+       "knee": 0.2,
+       "mull": 3,
+       "transom": false,
+       "frame": "#26282b"
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.0,
+      "mat": "ribbed",
+      "col": "#26282b",
+      "win": {
+       "type": "ribbon",
+       "n": 2,
+       "w": 4.4,
+       "h": 1.3,
+       "sill": 1.9,
+       "frame": "#1a1b1c"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "units 20 and 30 of the 510 strip: orange-brown wood around the shopfronts, black upper wall, pale grey piers; tenant boards not copied"
+ },
+ "w521062189": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#1f2123"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#26282b"
+  },
+  "trim": "#26282b",
+  "door": "#26282b",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 3.8,
+     "mat": "ribbed",
+     "col": "#26282b",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.0
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.2,
+       "mull": 3,
+       "transom": false,
+       "frame": "#26282b"
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "pier",
+       "w": 1.0
+      },
+      {
+       "type": "shop",
+       "w": 4.0,
+       "knee": 0.2,
+       "mull": 3,
+       "transom": false,
+       "frame": "#26282b"
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "pier",
+       "w": 1.0
+      },
+      {
+       "type": "loading",
+       "w": 3.4
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 4.0,
+      "mat": "ribbed",
+      "col": "#26282b",
+      "win": {
+       "type": "ribbon",
+       "n": 3,
+       "w": 4.4,
+       "h": 1.3,
+       "sill": 1.9,
+       "frame": "#1a1b1c"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "east end of the 510 strip, same materials; last bay judged from the side"
+ },
+ "w521065059": {
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "eave": 3.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 15,
+   "mat": "shingle",
+   "col": "#4a4c50"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#3f4246"
+  },
+  "trim": "#8b8e90",
+  "door": "#3f4246",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 3.6,
+     "mat": "ribbed",
+     "col": "#3f4246",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#8b8e90"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "loading",
+       "w": 3.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "small dark grey metal building seen past the 510 strip, openings judged"
+ },
+ "w552668987": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.4,
+  "eave": 5.8,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#4a4a4c",
+   "dormers": 1,
+   "porch": {
+    "w": 8,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "open",
+    "col": "#4b4f55"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#4b4f55"
+  },
+  "trim": "#e6e6e2",
+  "door": "#e6e6e2",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Queen Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#4b4f55",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e6e6e2"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#e6e6e2"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#4b4f55",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#e6e6e2"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark grey foursquare set back behind parking, large gable dormer with a three-light window, deep porch"
+ },
+ "w552668989": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#2f3134"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e6e7e4"
+  },
+  "trim": "#1f2123",
+  "door": "#1f2123",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Queen Street",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#e6e7e4",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#1f2123"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#1f2123"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#e6e7e4",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#1f2123"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white house with black windows and black roof at the back of the lot, seen past its dark neighbour"
+ },
+ "w554994317": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.1,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#5f6266"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8b857d"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#8b857d",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey-taupe bungalow on the King St corner, white window banks, white lattice gate on its north side"
+ },
+ "w554994313": {
+  "addr": "705 9 Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.0,
+  "eave": 4.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 18,
+   "mat": "shingle",
+   "col": "#a08a5c"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#ddd08f"
+  },
+  "trim": "#f1f1ec",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 4.2,
+     "mat": "siding",
+     "col": "#ddd08f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.2,
+       "sill": 1.6,
+       "mull": 2,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "garage",
+       "w": 5.0
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale yellow split-level: low gable, white double garage standing forward at the right, half-sunk window at the left, wide concrete drive"
+ },
+ "w554994314": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#5c4a42",
+   "porch": {
+    "w": 6.5,
+    "d": 2.2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#8c8c68"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8c8c68"
+  },
+  "trim": "#efece0",
+  "door": "#6a3a30",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#8c8c68",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 5,
+       "frame": "#efece0"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#8c8c68",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#efece0"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "olive green, dark brown shingled gable peak, glazed porch under a brown roof"
+ },
+ "w554994312": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.6,
+  "eave": 5.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#4a4d52",
+   "chimney": "brick",
+   "porch": {
+    "w": 4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 3,
+    "style": "open",
+    "col": "#f1f1ee"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#3a414b"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#3a414b",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#3a414b",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#f1f1ee"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "charcoal-navy, crisp white trim, red brick chimney on the south wall, small white porch at the right"
+ },
+ "w554994308": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.0,
+  "eave": 5.6,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#5d5f62",
+   "porch": {
+    "w": 4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#efeee9"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b5aea2"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#b5aea2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#b5aea2",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f1f1ee"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey-beige stucco two-storey seen from both sides at an angle, openings judged"
+ },
+ "w554994309": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#4e5358",
+   "chimney": "brick",
+   "porch": {
+    "w": 3,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open",
+    "col": "#f1f1ee"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#34567a"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#34567a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#34567a",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.1,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f1f1ee"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue siding, white porch steps and rail; big spruce in front"
+ },
+ "w554994310": {
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#7e8182"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e4e3da"
+  },
+  "trim": "#26352f",
+  "door": "#26352f",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#e4e3da",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#26352f"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#26352f"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white stucco cottage, dark green-black shutters and door, arched hood over the door, straight front walk"
+ },
+ "w554994311": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.8,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#6b6e72",
+   "dormers": 1
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#dfded8"
+  },
+  "trim": "#8b8e90",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#dfded8",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#8b8e90"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#8b8e90"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white, grey roof, mostly behind two tall spruces; low fieldstone and brick garden wall along the walk, drive on its north side"
+ },
+ "w554994306": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.8,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#8a8578",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c3b694"
+  },
+  "trim": "#4a4038",
+  "door": "#c07a2e",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#c3b694",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#4a4038"
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#4a4038"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#4a4038"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "storybook cottage: cream-tan stucco, gable with curved eaves, round-topped orange wood door up concrete steps, tall red brick chimney at the left"
+ },
+ "w554994303": {
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9.8,
+  "eave": 6.0,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#5a5450",
+   "chimney": "brick",
+   "porch": {
+    "w": 4,
+    "d": 2.2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#f1f1ee"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a8492f"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "brick",
+     "col": "#a8492f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 5,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.9,
+      "mat": "brick",
+      "col": "#a8492f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.1,
+       "h": 1.5,
+       "sill": 0.8,
+       "frame": "#f1f1ee"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "orange-red brick, white glazed sun porch at the north end; a huge spruce hides the south half, judged"
+ },
+ "w554994302": {
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "eave": 5.6,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 20,
+   "mat": "shingle",
+   "col": "#5c4a3c",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b8924a"
+  },
+  "trim": "#3a2f28",
+  "door": "#5a4030",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#b8924a",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#3a2f28"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#3a2f28"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#b8924a",
+      "win": {
+       "type": "slider",
+       "n": 3,
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#3a2f28"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "gold-tan boxy two-storey on the Princess corner, brown trim and shutters, two columnar cedars"
+ },
+ "w545479114": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.4,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "metal",
+   "col": "#3f7a68"
+  },
+  "wall": {
+   "mat": "shake",
+   "col": "#5a4436"
+  },
+  "trim": "#8a6a4a",
+  "door": "#5a4436",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "shake",
+     "col": "#5a4436",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#8a6a4a"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#8a6a4a"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.6,
+      "gable": true,
+      "mat": "shake",
+      "col": "#5a4436",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.8,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#8a6a4a",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark brown shakes under a green metal roof; seen at the picture edge, shape from citypark_w-notes.md"
+ },
+ "w545479113": {
+  "addr": "817 9 Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 5.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 22,
+   "mat": "shingle",
+   "col": "#4e4438"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d8ceae"
+  },
+  "trim": "#4a3a2c",
+  "door": "#5a4230",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#d8ceae",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.8,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#4a3a2c"
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 1,
+       "frame": "#4a3a2c"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#d8ceae",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#4a3a2c"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "1970s cream two-storey, low wide gable, dark wood window panels, big spruces and a wood fence"
+ },
+ "w545479112": {
+  "seen": true,
+  "storeys": 2,
+  "height": 8.4,
+  "eave": 5.6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#7d7f80",
+   "porch": {
+    "w": 5.6,
+    "d": 2.2,
+    "cover": true,
+    "posts": 0,
+    "style": "enclosed",
+    "col": "#e8dcae"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#dcbc62"
+  },
+  "trim": "#f1f1ec",
+  "door": "#efeee8",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#dcbc62",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 4.4,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 6,
+       "frame": "#f1f1ec"
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#dcbc62",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f1f1ec"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "yellow cross-gabled house, one-storey wing at the left with two gables, white-trimmed glazed porch and yellow stair at the right, white shutters"
+ },
+ "w545479111": {
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7.2,
+  "eave": 3.8,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#8f9698"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e3e2dc"
+  },
+  "trim": "#5a6068",
+  "door": "#5a6068",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "stucco",
+     "col": "#e3e2dc",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#5a6068"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#5a6068"
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "white house with a pale grey roof, gable end with one square window faces south, small hooded entry"
+ },
+ "w545479110": {
+  "seen": false,
+  "storeys": 1.5,
+  "height": 7.0,
+  "eave": 3.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 36,
+   "mat": "shingle",
+   "col": "#7d8388"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c9ccca"
+  },
+  "trim": "#f1f1ee",
+  "door": "#f1f1ee",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "9th Avenue North",
+    "ground": {
+     "h": 3.0,
+     "mat": "siding",
+     "col": "#c9ccca",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2,
+       "frame": "#f1f1ee"
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "guess: only a grey roof and white porch post visible at the far edge"
+ }
+}
