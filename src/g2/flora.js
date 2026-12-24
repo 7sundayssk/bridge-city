@@ -79,14 +79,13 @@ function treeMaterial(T,sheet,W,lod){
   return m}
 // ---------- far portraits, rasterised here from the street-distance models
 function portraits(set,T,TW,TH,VW){
-  const n=T.n,S=64,q=n/S,small=new Float32Array(NL*S*S*4);for(let l=0;l<NL;l++)for(let y=0;y<S;y++)for(let x=0;x<S;x++){let r=0,g=0,b=0,a=0;for(let v=0;v<q;v+=2)for(let u=0;u<q;u+=2){const i=((l*n+(y*q+v|0))*n+(x*q+u|0))*4;r+=T.colData[i];g+=T.colData[i+1];b+=T.colData[i+2];a+=T.colData[i+3]}const c=ceil(q/2)**2,o=((l*S+y)*S+x)*4;small[o]=(r/c/255)**2.2;small[o+1]=(g/c/255)**2.2;small[o+2]=(b/c/255)**2.2;small[o+3]=a/c/255}
   const cnt=set.length*VW,cols=ceil(Math.sqrt(cnt*TH/TW)),rows=ceil(cnt/cols),AW=cols*TW,AH=rows*TH,col=new Uint8Array(AW*AH*4),nor=new Uint8Array(AW*AH*4);
   const tx=(d,srgb)=>{const t=new THREE.DataTexture(d,AW,AH,THREE.RGBAFormat,THREE.UnsignedByteType);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t};
   const I={col:tx(col,true),nor:tx(nor,false),cols,rows,VW,TW,TH};
   // drawn on other cores while the game goes on loading; each job takes every fourth tree
-  const jobs=[0,1,2,3].map(j=>{const mine=set.map((t,i)=>i).filter(i=>i%4===j),trees=mine.map(i=>{const t=set[i],Q=t.mid,P=Q.p;let R=.1,H=.1;for(let k=0;k<P.length;k+=3){R=Math.max(R,hypot(P[k],P[k+2]));H=Math.max(H,P[k+1])}R*=.97;t.fw=R*2*TW/(TW-4);t.fh=H*TH/(TH-3);t.tile=i*VW;return{p:P,n:Q.n,uv:Q.uv,k:Q.k,count:Q.count,R,H}});
-    return work(paintTrees,{trees,small,TW,TH,VW,BARK0}).then(r=>mine.forEach((i,m)=>{for(let v=0;v<VW;v++){const q=i*VW+v,ox=(q%cols)*TW,oy=(q/cols|0)*TH;for(let y=0;y<TH;y++){const a=((m*VW+v)*TH+y)*TW*4,b=((oy+y)*AW+ox)*4;col.set(r.col.subarray(a,a+TW*4),b);nor.set(r.nor.subarray(a,a+TW*4),b)}}}))});
-  Promise.all(jobs).then(()=>{I.col.needsUpdate=I.nor.needsUpdate=true}).catch(e=>console.error('tree pictures',e));return I}
+  const parts=[0,1,2,3].map(j=>{const mine=set.map((t,i)=>i).filter(i=>i%4===j),trees=mine.map(i=>{const t=set[i],Q=t.mid,P=Q.p;let R=.1,H=.1;for(let k=0;k<P.length;k+=3){R=Math.max(R,hypot(P[k],P[k+2]));H=Math.max(H,P[k+1])}R*=.97;t.fw=R*2*TW/(TW-4);t.fh=H*TH/(TH-3);t.tile=i*VW;return{p:P,n:Q.n,uv:Q.uv,k:Q.k,count:Q.count,R,H}});
+    return small=>work(paintTrees,{trees,small,TW,TH,VW,BARK0}).then(r=>mine.forEach((i,m)=>{for(let v=0;v<VW;v++){const q=i*VW+v,ox=(q%cols)*TW,oy=(q/cols|0)*TH;for(let y=0;y<TH;y++){const a=((m*VW+v)*TH+y)*TW*4,b=((oy+y)*AW+ox)*4;col.set(r.col.subarray(a,a+TW*4),b);nor.set(r.nor.subarray(a,a+TW*4),b)}}}))});
+  I.ready=T.ready.then(small=>Promise.all(parts.map(f=>f(small)))).then(()=>{I.col.needsUpdate=I.nor.needsUpdate=true}).catch(e=>console.error('tree pictures',e));return I}
 // runs on another core (pool.js): no outside names in here
 function paintTrees({trees,small,TW,TH,VW,BARK0}){const S=64,TAU=Math.PI*2,hypot=Math.hypot,SS=2,w=TW*SS,h=TH*SS,cnt=trees.length*VW,col=new Uint8Array(cnt*TW*TH*4),nor=new Uint8Array(cnt*TW*TH*4),Z=new Float32Array(w*h),C=new Float32Array(w*h*3),N=new Float32Array(w*h*4),M=new Uint8Array(w*h);let rs=1;const rand=()=>{rs=Math.imul(rs^rs>>>15,0x2c1b3c6d)+0x9e3779b9|0;return(rs>>>0)/4294967296};
   trees.forEach((Q,ti)=>{const P=Q.p,R=Q.R,H=Q.H;const sx=(w-4*SS)/(2*R),sy=(h-3*SS)/H;
@@ -125,7 +124,7 @@ export function library(season,q){ // textures and models are kept between rebui
     D[o]=Q.p[p];D[o+1]=Q.p[p+1];D[o+2]=Q.p[p+2];D[o+3]=cl(round(Q.uv[i*2]*512),0,4095)*4096+cl(round(Q.uv[i*2+1]*512),0,4095);D[o+4]=o8(x*.5+.5)*4096+o8(y*.5+.5);D[o+5]=Q.k[k]*1024+round(cl(Q.k[k+1])*1023);D[o+6]=round(cl(Q.k[k+2])*1023)*4096+round(cl(Q.k[k+3])*1023);D[o+7]=Q.k[k+4]}};
   for(const t of set){pack(t.near,t.b0);pack(t.mid,t.b1)}
   const sheet=new THREE.DataTexture(D,W,rows,THREE.RGBAFormat,THREE.FloatType);sheet.minFilter=sheet.magFilter=THREE.NearestFilter;sheet.generateMipmaps=false;sheet.needsUpdate=true;
-  const I=portraits(set,T,q>1?128:96,q>1?144:108,4);T.colData=T.norData=null;const by={};for(const t of set)(by[t.kind]??=[]).push(t);for(const t of set){t.nq=t.near.count;t.mq=t.mid.count;t.near=t.mid=null}
+  const I=portraits(set,T,q>1?128:96,q>1?144:108,4);const by={};for(const t of set)(by[t.kind]??=[]).push(t);for(const t of set){t.nq=t.near.count;t.mq=t.mid.count;t.near=t.mid=null}
   LIB={season,q,T,set,by,sheet,W,I,near:treeMaterial(T,sheet,W,0),mid:treeMaterial(T,sheet,W,1),far:farMaterial(T,I),dispose(){for(const x of[T.col,T.nor,sheet,I.col,I.nor,this.near,this.mid,this.far])x.dispose();LIB=null}};return LIB}
 function instanced(name,quads,cap,mat,shadow,billboard){
   const g=new THREE.InstancedBufferGeometry();if(billboard){g.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,.5,0,0,-.5,1,0,.5,1,0],3));g.setIndex([0,1,2,2,1,3])}else{g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(quads*12),3));const I=quads*4>65535?new Uint32Array(quads*6):new Uint16Array(quads*6);for(let i=0;i<quads;i++)I.set([i*4,i*4+1,i*4+2,i*4+2,i*4+1,i*4+3],i*6);g.setIndex(new THREE.BufferAttribute(I,1))}

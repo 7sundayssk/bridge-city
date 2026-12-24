@@ -26,7 +26,7 @@ export class CurbCars{
     if(this.ctx.scene?.isScene)this.meshes();
   }
   meshes(){
-    const q=({low:0,medium:1})[this.ctx.settings?.quality]??2;this.g=new THREE.Group();this.g.name='curb';this.b=new Map();[this.near,this.mid,this.far]=[[0,20,130],[10,42,200],[14,60,260]][q];this.ctx.scene.add(this.g);
+    const q=({low:0,medium:1})[this.ctx.settings?.quality]??2;this.g=new THREE.Group();this.g.name='curb';this.b=new Map();[this.near,this.mid,this.far]=[[0,20,130],[10,42,200],[14,50,260]][q];this.ctx.scene.add(this.g);
     // near cars throw the shadow of their simple body: the shadow cameras get a layer of their own
     const e=this.ctx.engine;if(e?.sun?.shadow){for(const s of[e.sun.shadow,...(e.csm?.C||[]).map(c=>c.lamp?.shadow)])s?.camera.layers.enable(SHADE);carEye.shade=true}}
   // the drawn copies of one body style at one level of detail
