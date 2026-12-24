@@ -5,6 +5,16 @@
 **Guessed:** heights are by storey count; tenants SaskTel, Una Pizza, Broadway Dental, Oakberry, Londin Lash and Spectrum Hair come from the map's own list, their sign colours are mine. Backs and lane sides are plain. Five Corners Cafe sign: name from the map, look not readable.
 **Not drawn:** the school's green hip roof (one footprint with wings), its row of tall spruces, the painted panels on the cafe, the wavy top line of Outter Limits (straight steps instead). Not looked at: Arrand Block, 3 Hall, the small houses by the river, w1375911378.
 **The street, as seen:** concrete walk with a red and grey brick strip behind the curb; trees in brick-edged pits, street trees 5 to 8 m, bigger elms on the median; black lamp posts with cream globes and tall striped banners; red and black bins; plain white crosswalk lines at 11th and 12th, no brick crosswalks there.
-**Ready patch for the owners of the ground, scatter and grass files** (tested in a private copy Dec 23: 3.3 to 4.0 M triangles, 387 to 481 calls at high; 1.04 M and 247 at low). It paves the walks, adds the brick strip, parking ticks and banners, and stops grass growing on the pavement. Driving surface is not touched. Apply with `patch -p1`:
-```diff
+**Ready patch for the owners of the ground, scatter and grass files** (tested in a private copy Dec 23: 3.3 to 4.0 M triangles, 387 to 481 calls at high; 1.04 M and 247 at low). It paves the walks, adds the brick strip, parking ticks and banners, and stops grass growing on the pavement. Driving surface is not touched. The lines in these files are very long and other people are in them, so it is a small script that swaps exact strings and stops if one has changed. Run `python3 FILE .` from the game folder:
+```python
+import sys,re
+R=sys.argv[1]
+def p(f,a,b):
+    s=open(R+f).read();assert s.count(a)==1,(f,a[:40],s.count(a));open(R+f,'w').write(s.replace(a,b))
+p('/src/g2/ground-geo.js',"export const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]&&inRing(x,z,CORE)&&!leafy(x,z);","// Broadway: shop walks, the plaza at Five Corners and the walk by the school are paved like downtown, wall to curb\nconst BWY=[[324,1133],[346,1111],[359,1129],[375,1138],[375,1290],[336,1290],[336,1143]];\nexport const bwy=(x,z)=>x>320&&x<376&&z>1110&&inRing(x,z,BWY);\nexport const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]?inRing(x,z,CORE)&&!leafy(x,z):bwy(x,z);")
+p('/src/g2/ground.js',"s.core=inRing(p[0][0],p[0][1],CORE)&&inRing(q[0],q[1],CORE);","s.core=inRing(p[0][0],p[0][1],CORE)&&inRing(q[0],q[1],CORE)||/^Broadway/.test(s.name)&&Math.min(p[0][1],q[1])>1130;")
+p('/src/g2/ground.js',"/^(21st Street|3rd Avenue)/.test(nm)?2","/^(21st Street|3rd Avenue|Broadway)/.test(nm)?2")
+p('/src/g2/scatter.js',"if(LK!=='hlamp'&&/^(2nd|3rd|1st|4th) Ave|^2[0-3]\\w+ St/.test(s.name))","if(/^Broadway/.test(s.name)||LK!=='hlamp'&&/^(2nd|3rd|1st|4th) Ave|^2[0-3]\\w+ St/.test(s.name))")
+p('/src/g2/flora-grass.js',"w.surfaceAt(i+u,j+v)==='grass'||leafy(i+u,j+v)","w.surfaceAt(i+u,j+v)==='grass'&&!bwy(i+u,j+v)||leafy(i+u,j+v)")
+s=open(R+'/src/g2/flora-grass.js').read();m=re.search(r"import \{([^}]*leafy[^}]*)\} from",s);open(R+'/src/g2/flora-grass.js','w').write(s.replace(m.group(0),"import {"+m.group(1)+",bwy} from",1))
 ```
