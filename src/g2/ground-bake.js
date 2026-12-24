@@ -40,7 +40,7 @@ export class Fields{
   constructor(w,r,q){this.w=w;this.r=r;this.q=q;const SP=this.SP=q?2048:1024,S1=this.S1=SP/2,S0=this.S0=q?1024:512;this.t1=q?.54:.8;this.t0=.125*1024/S0;
     const mk=(a,b,depth=1)=>{const t=new THREE.RenderTarget(a,b,{depth,depthBuffer:false,format:THREE.RGBAFormat,type:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});t.texture.colorSpace=THREE.NoColorSpace;return t};
     const b=w.bounds,cw=b.maxX-b.minX,ch=b.maxZ-b.minZ;
-    this.N=mk(S0*2,S0*2);this.M=mk(SP,SP,6);this.W=mk(SP*3/8,SP*27/32);this.E=mk(SP,SP);this.I=mk(SP,SP);
+    this.N=mk(S0*2,S0*2);this.M=mk(SP,SP,6);this.W=mk(SP*3/8,SP*27/32);this.E=mk(S1,S1);this.I=mk(S1,S1);
     this.c0=uniform(new THREE.Vector2(1e6,1e6));this.c1=uniform(new THREE.Vector2(1e6,1e6));this.p0=uniform(new THREE.Vector2(1e6,1e6));this.p1=uniform(new THREE.Vector2(1e6,1e6));this.org=new THREE.Vector2(b.minX,b.minZ);this.ext=new THREE.Vector2(cw,ch);
     this.sp0=.05*2048/SP;this.sp1=.15*2048/SP;
     this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.uH=uniform(new THREE.Vector2(1,1));this.uR=uniform(3);this.uS=uniform(new THREE.Vector2(1,1));
@@ -94,7 +94,7 @@ export class Fields{
   bands(cx,cz,hx,hz){const w=this.w,o=[];for(const i of w.gS.box(cx-hx,cx+hx,cz-hz,cz+hz)){const s=w.streets[i];if(s.ys||!s.core)continue;const b=s.bulb;for(const sg of[-1,1]){if(sg<0&&s.oneway&&s.tw)continue;if(b){const h=(b.d+.75)/2,q=sg*(s.half-b.d+.22+h);for(const e of[0,1]){const T=e?b.B:b.A;if(!T)continue;const tr=e?s.tB:s.tA;e?along(s.pts,q,s.len-T,tr*.5,null,(a,c,d,f)=>o.push([a,c,d,f,h])):along(s.pts,q,tr*.5,s.len-T,null,(a,c,d,f)=>o.push([a,c,d,f,h]))}}
         if(b?.M)for(const m of b.M)along(s.pts,q0(s,b,sg),m-MID+.35,s.len-m-MID+.35,null,(a,c,d,f)=>o.push([a,c,d,f,(b.d+.75)/2]));
         if(s.pave&&s.pave<3){const h=[0,.9,1][s.pave];along(s.pts,sg*(s.half+.19+h),(s.tA||0)*.6,(s.tB||0)*.6,null,(a,c,d,f)=>o.push([a,c,d,f,h]))}else if(s.pave===3&&sg===s.river)along(s.pts,sg*(s.half+2.7),2,2,null,(a,c,d,f)=>o.push([a,c,d,f,2.5]))}}return o}
-  city(){const b=this.w.bounds,S=this.SP,hx=(b.maxX-b.minX)/2,hz=(b.maxZ-b.minZ)/2,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;['A','B','D'].forEach((k,i)=>this.set(k,this.M,0,0,S,S,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/S,3+i));const g=this.W.width,k=this.W.height/3;this.set('D',this.W,0,k*2,g,k,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/g)}
+  city(){const b=this.w.bounds,S=this.SP,S1=this.S1,hx=(b.maxX-b.minX)/2,hz=(b.maxZ-b.minZ)/2,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;['A','B','D'].forEach((k,i)=>{for(let j=0;j<4;j++)this.set(k,this.M,(j&1)*S1,(j>>1)*S1,S1,S1,cx+((j&1)-.5)*hx,cz+((j>>1)-.5)*hz,hx/2,hz/2,RNG.city,(b.maxX-b.minX)/S,3+i)});const g=this.W.width,k=this.W.height/3;this.set('D',this.W,0,k*2,g,k,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/g)}
   update(x,z,force){const S1=this.S1,S0=this.S0,snap=(v,t)=>Math.round(v/(t*8))*t*8;let n=0;const go=(c,tex,S,slack,f)=>{const h=tex*S/2;if(!force&&Math.max(Math.abs(x-c.value.x),Math.abs(z-c.value.y))<slack||n&&!force)return;n++;const cx=snap(x,tex),cz=snap(z,tex);c.value.set(cx,cz);f(cx,cz,h)};
     go(this.p0,this.sp0,this.SP,9,(a,b,h)=>this.paint(0,a,b,h,this.sp0));
     go(this.c0,this.t0,S0,14,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.N,(i&1)*S0,(i>>1)*S0,S0,S0,a,b,h,h,RNG.near,this.t0)));
