@@ -46,12 +46,12 @@ function deform(h, wheels) {
 }
 const bent = h => { if (!h.crush) return normalView; const p = positionGeometry; return normalize(normalView.add(vec3(sin(p.z.mul(21).add(p.y.mul(17))), sin(p.x.mul(19).add(p.z.mul(23))), sin(p.y.mul(29).add(p.x.mul(11)))).mul(h.crush.mul(.17)))); };
 
-const cache = {}, street = gain => NODOM ? null : streetEnv(gain);
+const cache = {}, street = (gain, blur) => NODOM ? null : streetEnv(gain, blur);
 const near = (a, b) => smoothstep(b, a, positionView.z.negate());
 export const colAttr = () => { const c = attribute('col', 'vec4'); return vec4(c.rgb.mul(c.rgb), c.a); };
 export function paintMat({inst = false, livery = null, far = false, rust = false, matte = 0} = {}) {
   const key = 'p' + inst + (livery ? livery.id : '') + far + rust + matte; if (cache[key]) return cache[key];
-  const h = car(inst), m = cache[key] = new THREE.MeshPhysicalNodeMaterial({clearcoat: 1, clearcoatRoughness: .03}), c = colAttr().toVar(), g = grime(h), p = positionGeometry, n = normalGeometry; m.name = 'car-paint'; m.envNode = street(1.4);
+  const h = car(inst), m = cache[key] = new THREE.MeshPhysicalNodeMaterial({clearcoat: 1, clearcoatRoughness: .03}), c = colAttr().toVar(), g = grime(h), p = positionGeometry, n = normalGeometry; m.name = 'car-paint'; m.envNode = street(1.4, 2);
   const own = mix(c.rgb, h.col.mul(c.rgb), c.a), lum = dot(h.col, vec3(.2126, .7152, .0722)), hi = max(h.col.x, max(h.col.y, h.col.z)), lo = min(h.col.x, min(h.col.y, h.col.z)), sat = hi.sub(lo).div(hi.add(.01));
   // metal paint goes dark and deep where you look along it, bright where you look straight in
   const nv = abs(dot(normalize(positionView.negate()), normalView)), flop = own.mul(mix(float(.66), float(1.12), smoothstep(.05, .85, nv)));
@@ -72,7 +72,7 @@ export function paintMat({inst = false, livery = null, far = false, rust = false
   const d = deform(h, false); if (d) m.positionNode = d; return m;
 }
 export function miscMat({inst = false, wheels = false} = {}) {
-  const key = 'm' + inst + wheels; if (cache[key]) return cache[key]; const h = car(inst), m = cache[key] = new THREE.MeshStandardNodeMaterial(), c = colAttr().toVar(), b = attribute('pbr', 'vec4').toVar(), g = grime(h), ch = b.z.mul(255); m.name = 'car-parts'; m.envNode = street(1);
+  const key = 'm' + inst + wheels; if (cache[key]) return cache[key]; const h = car(inst), m = cache[key] = new THREE.MeshStandardNodeMaterial(), c = colAttr().toVar(), b = attribute('pbr', 'vec4').toVar(), g = grime(h), ch = b.z.mul(255); m.name = 'car-parts'; m.envNode = street(1, 1);
   const i = floor(h.seed.mul(15.99)), plate = step(abs(ch.sub(9)), .5), t = uv().add(vec2(mod(i, 8).mul(PLATE_STEP[0]), floor(i.div(8)).mul(PLATE_STEP[1])).mul(plate)), base = c.rgb.mul(texture(atlas(), t).rgb).toVar(), lit = b.w.mul(8).mul(lampPower(h, ch)).toVar(), k = max(g.amt.mul(c.a).mul(mix(float(.72), float(.95), U.snow)), g.snow.mul(step(.05, c.a))).mul(float(1).sub(min(lit, 1)));
   m.colorNode = mix(mix(base, g.col, k), g.snowCol, g.snow.mul(step(.05, c.a))); m.roughnessNode = clamp(mix(b.x.add(g.b.b.sub(.5).mul(.10)), float(.93), k), .045, 1); m.metalnessNode = b.y.mul(float(1).sub(k)); m.emissiveNode = base.mul(lit);
   m.normalNode = bent(h); const d = deform(h, wheels); if (d) m.positionNode = d; return m;
@@ -81,7 +81,7 @@ export function miscMat({inst = false, wheels = false} = {}) {
 const roof = uniform(1.4).onObjectUpdate(({object}) => { const g = object.geometry; if (!g.boundingBox) g.computeBoundingBox(); return g.boundingBox.max.y; });
 // Glass adds its reflection on top of what is behind it, whole: the blend is colour + behind x (1 - cover), and the shader puts the cover into its own dust and tint.
 export function glassMat({inst = false} = {}) {
-  const key = 'g' + inst; if (cache[key]) return cache[key]; const h = car(inst), m = cache[key] = new THREE.MeshPhysicalNodeMaterial({transparent: true, depthWrite: false, metalness: 0, ior: 1.75, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor}), c = colAttr().toVar(), b = attribute('pbr', 'vec4'), g = grime(h), p = positionGeometry, n = normalGeometry; m.name = 'car-glass'; m.envNode = street(1.25);
+  const key = 'g' + inst; if (cache[key]) return cache[key]; const h = car(inst), m = cache[key] = new THREE.MeshPhysicalNodeMaterial({transparent: true, depthWrite: false, metalness: 0, ior: 1.75, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor}), c = colAttr().toVar(), b = attribute('pbr', 'vec4'), g = grime(h), p = positionGeometry, n = normalGeometry; m.name = 'car-glass'; m.envNode = street(1.25, 1.2);
   const f = float(1).sub(abs(dot(normalize(positionView.negate()), normalView))).pow(5), pane = step(.3, c.a).mul(step(.7, b.y)), front = pane.mul(step(n.z, -.28)), behind = pane.mul(max(step(.35, p.z), step(.3, n.z)));
   // clear windscreen with a dark strip along the top, darker glass behind the front seats
   const tint = mix(mix(mix(c.a, float(.40), pane), float(.70), behind), smoothstep(-.17, -.04, p.y.sub(roof)).mul(.62).add(.20), front);

@@ -4,38 +4,40 @@
 // A picture taken in one spot is bent to fit every other spot (box projection onto the walls of the street), so house fronts slide past a moving car.
 // Use: material.envNode = streetEnv(). updateProbe(ctx,p,dt) once a frame before the picture is drawn. Scenes that are not the city keep their own sky light.
 import * as THREE from 'three/webgpu';
-import {Fn, If, Discard, attribute, abs, clamp, cubeTexture, dFdx, dFdy, dot, exp, float, floor, fract, fwidth, length, log2, max, min, mix, normalize, normalWorldGeometry, pmremTexture, positionGeometry, positionWorld, cameraPosition, cameraWorldMatrix, select, sin, smoothstep, step, uniform, vec2, vec3, vec4} from 'three/tsl';
+import {Fn, If, Discard, attribute, abs, clamp, cubeTexture, dFdx, dFdy, dot, exp, float, floor, fract, fwidth, length, exp2, log2, max, min, mix, normalize, normalWorldGeometry, pmremTexture, positionGeometry, positionWorld, cameraPosition, cameraWorldMatrix, select, sin, smoothstep, step, uniform, vec2, vec3, vec4} from 'three/tsl';
 import {Grid, inRing} from '../core/data.js';
 import {U, ENV} from './env.js';
 import {areaOf, obbOf} from './arch/walls.js';
 
-const SIZE = [0, 128, 256], REACH = 130, HN = 72, HC = 4, EYE = 1.35; // picture size by quality, metres of town in it, height map: cells and metres a cell, height of the lens over the road
+const SIZE = [0, 128, 128], REACH = 130, HN = 72, HC = 4, EYE = 1.35; // picture size by quality, metres of town in it, height map: cells and metres a cell, height of the lens over the road
 const V2 = () => uniform(new THREE.Vector2()), V3 = () => uniform(new THREE.Vector3()), C3 = () => uniform(new THREE.Color(0, 0, 0));
 // one picture and the box it is stretched on: at = where it was taken, ax = along the street, lo and hi = walls behind, ahead, left and right
 const side = () => ({rt: null, tex: cubeTexture(new THREE.CubeTexture()), at: V3(), ax: V2(), lo: V2(), hi: V2()}), A = side(), B = side(), fade = uniform(0), RES = uniform(1);
 let city = null; const on = uniform(0).onRenderUpdate(({scene}) => scene === city ? 1 : 0);
 
 // what a mirror at P sees in direction d
-const look = (S, d, P, lod) => {
+const look = (S, d, P, lod, one) => {
   const q = P.sub(S.at), turn = w => vec2(dot(w, S.ax), dot(w, vec2(S.ax.y.negate(), S.ax.x))), l = turn(d.xz).toVar(), p = clamp(turn(q.xz), S.lo.mul(.9), S.hi.mul(.9)).toVar(), y = clamp(q.y, .1 - EYE, 4).toVar();
   const wall = select(l.greaterThan(0), S.hi, S.lo).sub(p).div(select(abs(l).lessThan(1e-4), vec2(1e-4), l)), t = min(min(wall.x, wall.y), select(d.y.lessThan(-1e-3), y.add(EYE).negate().div(min(d.y, -1e-3)), float(1e4))).toVar(), h = p.add(l.mul(t)).toVar();
   // the road right beside a car lies in its shade
   const shade = mix(float(.45), float(1), smoothstep(.1, 1.9, t));
-  return S.tex.sample(vec3(h.x.mul(S.ax.x).sub(h.y.mul(S.ax.y)), y.add(d.y.mul(t)), h.x.mul(S.ax.y).add(h.y.mul(S.ax.x)))).level(lod).rgb.mul(shade);
+  const v = vec3(h.x.mul(S.ax.x).sub(h.y.mul(S.ax.y)), y.add(d.y.mul(t)), h.x.mul(S.ax.y).add(h.y.mul(S.ax.x))).toVar(), at = o => S.tex.sample(o ? v.add(vec3(...o).mul(s)) : v).level(lod).rgb; if (one) return at().mul(shade);
+  // four looks half a texel apart, at the corners of a tetrahedron (on any side of the cube that is a square): one look shows the texels as squares on a flat pane close by
+  const s = max(abs(v.x), max(abs(v.y), abs(v.z))).mul(exp2(lod)).div(RES).toVar(); return at([1, 1, 1]).add(at([1, -1, -1])).add(at([-1, 1, -1])).add(at([-1, -1, 1])).mul(shade.mul(.25));
 };
 class StreetEnv extends THREE.Node {
   static get type() { return 'StreetEnv'; }
-  constructor(gain = 1) { super('vec3'); this.pm = null; this.gain = gain; this.updateBeforeType = THREE.NodeUpdateType.RENDER; }
+  constructor(gain = 1, blur = 0) { super('vec3'); this.pm = null; this.gain = gain; this.blur = blur; this.updateBeforeType = THREE.NodeUpdateType.RENDER; }
   updateBefore({scene}) { if (this.pm && scene?.environment) this.pm.value = scene.environment; }
   setup(b) {
     const d0 = b.context.getUV(this, b), rough = b.context.getTextureLevel(this), env = b.scene?.environment || null, d1 = vec3(d0).toVar(); if (env) this.pm ??= pmremTexture(env);
     // blur: by roughness, and never finer than the pixels can show, or far cars would sparkle
-    const wide = max(length(dFdx(d1)), length(dFdy(d1))).mul(RES.mul(.5)), lod = clamp(log2(max(max(rough.mul(rough).mul(RES.mul(.62)), wide), 1)), 0, 6.5).toVar(), pm = env && pmremTexture(env, d1, rough), self = this, soft = rough.isConstNode && rough.value === 1; this.pm = pm; // soft: the light all around, half of it as everything else in town gets it
-    return Fn(() => { const o = vec3(0).toVar(), d = normalize(d1).toVar(), P = positionWorld; If(on.greaterThan(.5), () => { o.assign(look(A, d, P, lod)); If(fade.greaterThan(.002), () => { o.assign(mix(o, look(B, d, P, lod), fade)); }); }).Else(() => { if (self.pm) o.assign(self.pm); }); if (soft && self.pm) o.assign(mix(o, self.pm, .5)); return o.mul(mix(float(self.gain), float(1), smoothstep(.06, .25, rough))); })();
+    const wide = max(length(dFdx(d1)), length(dFdy(d1))).mul(RES.mul(.5)), lod = clamp(log2(max(max(rough.mul(rough).mul(RES.mul(.62)), wide), 1)), this.blur, 5.5).toVar(), pm = env && pmremTexture(env, d1, rough), self = this, soft = rough.isConstNode && rough.value === 1; this.pm = pm; // soft: the light all around, half of it as everything else in town gets it
+    return Fn(() => { const o = vec3(0).toVar(), d = normalize(d1).toVar(), P = positionWorld; If(on.greaterThan(.5), () => { o.assign(look(A, d, P, lod, soft)); If(fade.greaterThan(.002), () => { o.assign(mix(o, look(B, d, P, lod, soft), fade)); }); }).Else(() => { if (self.pm) o.assign(self.pm); }); if (soft && self.pm) o.assign(mix(o, self.pm, .5)); return o.mul(mix(float(self.gain), float(1), smoothstep(.06, .25, rough))); })();
   }
 }
-// gain: how much stronger than real the sharp reflections are
-export const streetEnv = gain => ENV.quality ? new StreetEnv(gain) : null;
+// gain: how much stronger than real the sharp reflections are. blur: the finest level ever shown (0 = .7 degrees a texel, each step doubles it); the simple town is only believable a little out of focus
+export const streetEnv = (gain, blur) => ENV.quality ? new StreetEnv(gain, blur) : null;
 
 // ---------- the simple town
 const LIT = {sun: C3(), sky: C3(), dir: V3(), k: uniform(1), lamp: C3()};
