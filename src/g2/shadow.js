@@ -6,7 +6,7 @@ import {Fn,If,uniform,float,vec2,vec3,vec4,max,abs,min,smoothstep,step,clamp,dot
 // R: half width in metres, ahead: how far in front of the camera the square sits, every/on: refresh rhythm in frames and its beat (beats never meet, so no frame draws more than two maps)
 const SETS=[
   [{R:58,ahead:42,every:3,on:0,size:1024}],
-  [{R:20,ahead:13,every:1,on:0,size:2048},{R:80,ahead:46,every:3,on:0,size:2048},{R:350,ahead:120,every:12,on:1,size:2048}],
+  [{R:20,ahead:13,every:2,on:0,size:2048},{R:80,ahead:46,every:4,on:1,size:2048},{R:350,ahead:120,every:12,on:3,size:2048}],
   [{R:15,ahead:10,every:1,on:0,size:2048},{R:46,ahead:30,every:2,on:0,size:2048},{R:135,ahead:84,every:4,on:1,size:2048},{R:390,ahead:130,every:12,on:3,size:2048}]];
 import {shadeBegin,shadeEnd,MAPS} from './cull.js';
 const UP=new THREE.Vector3(0,1,0),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3(),P=new THREE.Vector3(),F=new THREE.Vector3(),A=new THREE.Vector3(),V=new THREE.Vector3();

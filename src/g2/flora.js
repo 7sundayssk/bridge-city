@@ -136,13 +136,13 @@ const COLD={cedar:[.66,.66,.60],juniper:[.72,.70,.62],spruce:[.86,.86,.84],blue:
 import {Batch,MAPS,hits} from './cull.js';
 const TINT={elm:[1,1,1],ash:[1.04,1.02,.95],blue:[.98,1.16,1.42],spruce:[1,1,.94],pine:[1.04,1,.92]};
 export function buildFlora({trees=[],shrubs=[],beds=[],world=null,season=ENV.season,quality=ENV.quality}={}){
-  const lib=library(season,quality),group=new THREE.Group();group.name='flora';const q=quality;F.R0.value=[20,42,58][q];F.R1.value=[74,138,176][q];
+  const lib=library(season,quality),group=new THREE.Group();group.name='flora';const q=quality;F.R0.value=[20,38,58][q];F.R1.value=[74,125,176][q];
   const max3=(f)=>Math.max(1,...lib.set.filter(f).map(t=>t.nq)),c0=max3(t=>t.nq<=1130),c1=max3(t=>t.nq<=2120),c2=max3(()=>true),lim=[1130,2120,1e9];
   const nears=[instanced('plants small near',c0,q?150:50,lib.near,false),instanced('trees slim near',c1,q?70:20,lib.near,false),instanced('trees large near',c2,q?56:14,lib.near,false)];
   const mid=instanced('trees street',Math.max(...lib.set.map(t=>t.mq)),q?900:320,lib.mid,q>0);let far=null;group.add(...nears,mid);
   // which maps the street trees go into: [near maps' trees, + trees in the picture, all]
   const shades=[mid,...nears].map(m=>new Batch([m],1));let c0n=0,c1n=0,seeN=0;const farB=[],cells=[];F.far.value=[1400,3200,4200][q];shades[0].main=()=>seeN;shades[0].shade=c=>!MAPS.C?shades[0].n:c.R<30?c0n:c.R<100?c1n:shades[0].n;for(const b of shades.slice(1)){b.main=()=>b.n;b.shade=()=>0}
-  const budget=[42e3,250e3,620e3][q],midBudget=[30e3,115e3,250e3][q];
+  const budget=[42e3,190e3,620e3][q],midBudget=[30e3,85e3,250e3][q];
   let n=0,slot,where,A,B,C,Ty,Dead,LK,items=[],bedGroup=null;
   const api={group,kinds:KINDS,stats:{},lib,F};
   // one record per plant; shared by all distances
