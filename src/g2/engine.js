@@ -107,7 +107,7 @@ export class View{
         const dd=k.sub(sv).toVar(),R=length(dd),stk=exp(abs(dd.y).mul(-190)).mul(exp(abs(dd.x).mul(-3.2))).mul(.10);g.addAssign(u.sunCol.mul(stk.add(exp(R.mul(-9)).mul(.06))));o.addAssign(g.mul(vis.mul(u.sunOn).mul(u.flare)))});
       // exposure leans toward the metered level without flattening the scene
       const ev=clamp(log2(u.key).sub(this.mOut.r).mul(.5),-.85,.85).toVar();
-      if(zone){const l=log2(max(dot(c0,LW),.002)).toVar(),s=float(0).toVar(),w=float(1e-3).toVar();for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const b=zone.sample(p.add(vec2(i*1.6/64,j*1.6/36))).r.toVar(),d=b.sub(l),k=exp(d.mul(d).mul(-.22)).mul(Math.exp(-.35*(i*i+j*j)));s.addAssign(b.mul(k));w.addAssign(k)}
+      if(zone){const l=log2(max(dot(c0,LW),.002)).toVar(),s=float(0).toVar(),w=float(1e-3).toVar();for(const[i,j]of[[0,0],[-1,-1],[1,-1],[-1,1],[1,1]]){const b=zone.sample(p.add(vec2(i*1.7/64,j*1.7/36))).r.toVar(),d=b.sub(l),k=exp(d.mul(d).mul(-.22)).mul(i?.6:1);s.addAssign(b.mul(k));w.addAssign(k)}
         ev.addAssign(clamp(this.mOut.r.sub(s.div(w)).mul(u.local),-.45,1))}
       o.mulAssign(u.exposure.mul(pow(float(2),ev)));
       const r2=length(p.sub(.5).mul(vec2(1.05,.9)));o.mulAssign(mix(float(1),mix(float(.70),float(1),smoothstep(.86,.30,r2)),this.vig));
