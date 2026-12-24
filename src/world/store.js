@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {buildRoom,level,X0,X1,D,H,DOOR,PORCH,PL} from '../g2/stores/seven.js';import {materials} from '../g2/mat.js';import {Geo} from '../g2/geo.js';import {L} from '../g2/tex.js';
+import {buildRoom,shopLit,print,level,X0,X1,D,H,DOOR,PORCH,PL} from '../g2/stores/seven.js';import {materials} from '../g2/mat.js';import {Geo} from '../g2/geo.js';import {L} from '../g2/tex.js';
 import {createCharacter} from '../people/character.js';
 import {Animator} from '../people/anim.js';
 import {createCarMesh} from '../vehicles/models.js';
@@ -33,14 +33,14 @@ export function fitOut(G,world,b){
       for(const w of[X0,X1]){const t=(w-x)/dx;hit(t,w,z+dz*t)}let t=(-D-z)/dz;hit(t,x+dx*t,-D);t=(H-y)/dy;hit(t,x+dx*t,z+dz*t);return best}};
 
   const R=new THREE.Group();R.name='store';G.add(R);const M=materials();
-  R.add(buildRoom({x:gx,y:y0,z:gz,yaw:G.rotation.y}));
+  const room=buildRoom({x:gx,y:y0,z:gz,yaw:G.rotation.y});R.add(room);
   // the whole line-up in miniature on the stone display, with the real prices
   const toys=new THREE.Group();R.add(toys);const tg=new Geo(200),cars=Object.entries(RIDES).filter(([,r])=>r.price);cars.forEach(([k,r],i)=>{const z=-2.24-i*2.92/Math.max(1,cars.length-1),m=createCarMesh(k,k==='sport'?'#e0a52a':k==='muscle'?'#2f6fb0':'#7d1f1c'),q=k==='bus'?.075:.125;m.scale.setScalar(q);m.position.set(2.60,.737,z);m.rotation.y=Math.PI/2;toys.add(m);
-    const R2=M.atlas.add(300,110,(g,w,h)=>{g.fillStyle='#f6f1e6';g.fillRect(0,0,w,h);g.fillStyle='#24252a';g.textAlign='center';g.textBaseline='middle';g.font=`600 ${h*.36}px "Helvetica Neue",Arial,sans-serif`;g.fillText(r.name,w/2,h*.32,w*.92);g.font=`500 ${h*.30}px "Helvetica Neue",Arial,sans-serif`;g.fillText('$'+r.price.toLocaleString('en-CA'),w/2,h*.72)}),n=.105;tg.m(L.sign,[1,1,1],.5,0);tg.q([2.115,.738,z-n],[2.115,.738,z+n],[2.155,.800,z+n],[2.155,.800,z-n],[-1,.5,0],R2.u0,R2.v0,R2.u1,R2.v1)});
+    const R2=print('ride'+k,300,110,(g,w,h)=>{g.fillStyle='#f6f1e6';g.fillRect(0,0,w,h);g.fillStyle='#24252a';g.textAlign='center';g.textBaseline='middle';g.font=`600 ${h*.36}px "Helvetica Neue",Arial,sans-serif`;g.fillText(r.name,w/2,h*.32,w*.92);g.font=`500 ${h*.30}px "Helvetica Neue",Arial,sans-serif`;g.fillText('$'+r.price.toLocaleString('en-CA'),w/2,h*.72)}),n=.105;tg.m(L.sign,[1,1,1],.5,0);tg.q([2.115,.738,z-n],[2.115,.738,z+n],[2.155,.800,z+n],[2.155,.800,z-n],[-1,.5,0],R2.u0,R2.v0,R2.u1,R2.v1)});
   toys.add(new THREE.Mesh(tg.build(),M.sign));
 
   // two mannequins in the window and a clerk
-  const person=(look,x,y,z,ry,lod)=>{const q=createCharacter(look,{lod});q.group.position.set(x,y,z);q.group.rotation.y=ry;R.add(q.group);return q};
+  const person=(look,x,y,z,ry,lod)=>{const q=createCharacter(look,{lod});q.group.position.set(x,y,z);q.group.rotation.y=ry;q.mesh.material=shopLit(q.mesh.material);R.add(q.group);return q};
   const bare={skin:'#d8d2c6',hairStyle:'bald',beard:'none',hat:'none',eyes:'#d8d2c6',name:'Mannequin'};
   const dolls=[person({...bare,topColor:'#7a8a5e',bottomColor:'#2b2c30'},-3.72,.2,-.66,Math.PI-.25,1),person({...bare,body:'f',height:1.7,topColor:'#ece6d8',bottomColor:'#46566b'},-1.98,.2,-.52,Math.PI+.2,1)];
   const clerk=person({name:'Clerk',skin:'#b67754',hairStyle:'bun',hairColor:'#2a1c17',beard:'none',body:'f',height:1.7,topColor:'#3f5a49',hat:'toque',hatColor:'#caa45a',glasses:'clear'},.15,.01,-10.6,Math.PI,0);
@@ -50,7 +50,7 @@ export function fitOut(G,world,b){
   let swing=0,was=false,quiet=0,night=0,eye=0;
   const U=G.userData;
   // by day the lamps only have to hold their own against the street; your eye opens up once you are in
-  const light=()=>{level.lamp.value=.68+.42*eye*(1-night)+.55*night;level.day.value=(1-night)*(1+.25*eye)};U.night=n=>{night=n;light()};light();
+  const light=()=>{level.lamp.value=.68+.42*eye*(1-night)+.55*night;level.day.value=(1-night)*(1+.25*eye);level.warm.value=night};U.night=n=>{night=n;light()};light();
   U.station=p=>{if(!inside(p.x,p.z))return null;const u=lx(p.x,p.z),v=lz(p.x,p.z);let best=null,m=1;for(const q of STATIONS){const d=Math.hypot(q.x-u,q.z-v)/q.r;if(d<m){m=d;best=q}}return best};
   // Trying clothes on: by the mirror, facing the room, so the outfit camera has space.
   U.mirror=p=>{const u=-2.7,v=-7;p.pos.set(gx+u*c+v*s,p.pos.y,gz-u*s+v*c);p.vel.set(0,0,0);p.heading=Math.atan2(c,s);p.char.group.position.copy(p.pos)};
@@ -64,5 +64,5 @@ export function fitOut(G,world,b){
       head.angle=1.25;head.intensity=9;head.position.set(e.x,y0+H-.2,e.z);head.target.position.set(p.x,y0+.9,p.z)} // shop light from over your shoulder
     else{idle.aim=0;if(was)head.angle=.52}
     was=now;anim.update(dt,idle)};
-  U.dispose=()=>{clerk.dispose();for(const d of dolls)d.dispose()};
+  U.dispose=()=>{clerk.dispose();for(const d of dolls)d.dispose();room.userData.dispose()};
 }
