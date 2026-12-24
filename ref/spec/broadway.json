@@ -894,14 +894,9 @@
    ],
    "steps": [
     [
-     0.16,
-     0.84,
-     0.3
-    ],
-    [
-     0.32,
-     0.68,
-     0.6
+     0.3,
+     0.7,
+     0.4
     ]
    ]
   },
@@ -1034,7 +1029,7 @@
   },
   "wall": {
    "mat": "brick_buff",
-   "col": "#b7a588"
+   "col": "#b5a78f"
   },
   "faces": [
    {
@@ -1044,7 +1039,7 @@
      "h": 3.7,
      "head": 2.8,
      "mat": "brick_buff",
-     "col": "#b7a588",
+     "col": "#b5a78f",
      "bays": [
       {
        "type": "pier",
@@ -1114,7 +1109,7 @@
       "storeys": 1,
       "h": 4.2,
       "mat": "brick_buff",
-      "col": "#b7a588",
+      "col": "#b5a78f",
       "win": {
        "type": "arched",
        "n": 3,
@@ -1525,24 +1520,14 @@
    ],
    "steps": [
     [
-     0.1,
-     0.4,
-     0.3
+     0.13,
+     0.36,
+     0.38
     ],
     [
-     0.17,
-     0.33,
-     0.55
-    ],
-    [
-     0.48,
-     0.8,
-     0.3
-    ],
-    [
-     0.55,
-     0.73,
-     0.55
+     0.51,
+     0.76,
+     0.38
     ]
    ]
   },
@@ -1614,7 +1599,7 @@
         "storeys": 1,
         "h": 3.1,
         "mat": "stucco",
-        "col": "#b98a50",
+        "col": "#ae8d63",
         "win": {
          "type": "fixed",
          "n": 3,
@@ -1701,7 +1686,7 @@
         "storeys": 1,
         "h": 3.1,
         "mat": "stucco",
-        "col": "#b98a50",
+        "col": "#ae8d63",
         "win": {
          "type": "fixed",
          "n": 3,
@@ -2337,15 +2322,14 @@
       "col": "#a4603f",
       "win": {
        "type": "ribbon",
-       "n": 1,
-       "w": 20,
+       "n": 4,
+       "w": 5.9,
        "h": 1.85,
        "sill": 1.15,
        "frame": "#2a2826",
        "lintel": "none",
        "sillMat": "none",
-       "pane": 1.5,
-       "margin": 0.5
+       "pane": 1.5
       },
       "bands": [],
       "piers": {
@@ -2463,15 +2447,14 @@
       "col": "#a4603f",
       "win": {
        "type": "ribbon",
-       "n": 1,
-       "w": 20,
+       "n": 3,
+       "w": 5.9,
        "h": 1.85,
        "sill": 1.15,
        "frame": "#2a2826",
        "lintel": "none",
        "sillMat": "none",
-       "pane": 1.5,
-       "margin": 0.5
+       "pane": 1.5
       },
       "bands": [],
       "piers": {
@@ -2565,15 +2548,14 @@
       "col": "#a4603f",
       "win": {
        "type": "ribbon",
-       "n": 1,
-       "w": 20,
+       "n": 4,
+       "w": 5.9,
        "h": 1.85,
        "sill": 1.15,
        "frame": "#2a2826",
        "lintel": "none",
        "sillMat": "none",
-       "pane": 1.5,
-       "margin": 0.5
+       "pane": 1.5
       },
       "bands": [],
       "piers": {
@@ -2654,15 +2636,14 @@
       "col": "#a4603f",
       "win": {
        "type": "ribbon",
-       "n": 1,
-       "w": 20,
+       "n": 3,
+       "w": 5.9,
        "h": 1.85,
        "sill": 1.15,
        "frame": "#2a2826",
        "lintel": "none",
        "sillMat": "none",
-       "pane": 1.5,
-       "margin": 0.5
+       "pane": 1.5
       },
       "bands": [],
       "piers": {
@@ -2698,7 +2679,7 @@
   },
   "wall": {
    "mat": "brick_buff",
-   "col": "#b69a68"
+   "col": "#b3a07e"
   },
   "faces": [
    {
@@ -2708,7 +2689,7 @@
      "h": 2.2,
      "head": 1.6,
      "mat": "brick_buff",
-     "col": "#b69a68",
+     "col": "#b3a07e",
      "base": {
       "h": 0.5,
       "mat": "concrete",
@@ -2740,6 +2721,94 @@
       {
        "type": "blank",
        "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
       }
      ]
     },
@@ -2748,10 +2817,10 @@
       "storeys": 1,
       "h": 4.2,
       "mat": "brick_buff",
-      "col": "#b69a68",
+      "col": "#b3a07e",
       "win": {
        "type": "fixed",
-       "n": 8,
+       "n": 40,
        "w": 1.15,
        "h": 2.1,
        "sill": 0.95,
@@ -2777,10 +2846,10 @@
       "storeys": 1,
       "h": 4.2,
       "mat": "brick_buff",
-      "col": "#b69a68",
+      "col": "#b3a07e",
       "win": {
        "type": "fixed",
-       "n": 8,
+       "n": 40,
        "w": 1.15,
        "h": 2.1,
        "sill": 0.95,
@@ -2814,7 +2883,7 @@
      "h": 2.2,
      "head": 1.6,
      "mat": "brick_buff",
-     "col": "#b69a68",
+     "col": "#b3a07e",
      "base": {
       "h": 0.5,
       "mat": "concrete",
@@ -2846,6 +2915,39 @@
       {
        "type": "blank",
        "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
       }
      ]
     },
@@ -2854,10 +2956,10 @@
       "storeys": 1,
       "h": 4.2,
       "mat": "brick_buff",
-      "col": "#b69a68",
+      "col": "#b3a07e",
       "win": {
        "type": "fixed",
-       "n": 8,
+       "n": 20,
        "w": 1.15,
        "h": 2.1,
        "sill": 0.95,
@@ -2883,10 +2985,10 @@
       "storeys": 1,
       "h": 4.2,
       "mat": "brick_buff",
-      "col": "#b69a68",
+      "col": "#b3a07e",
       "win": {
        "type": "fixed",
-       "n": 8,
+       "n": 20,
        "w": 1.15,
        "h": 2.1,
        "sill": 0.95,
@@ -2919,7 +3021,7 @@
      "h": 2.2,
      "head": 1.6,
      "mat": "brick_buff",
-     "col": "#b69a68",
+     "col": "#b3a07e",
      "base": {
       "h": 0.5,
       "mat": "concrete",
@@ -2973,6 +3075,50 @@
       {
        "type": "blank",
        "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "sill": 0.5,
+       "h": 0.9,
+       "frame": "#d9d6cc"
+      },
+      {
+       "type": "blank",
+       "w": 1.6
       }
      ]
     },
@@ -2981,10 +3127,10 @@
       "storeys": 1,
       "h": 4.2,
       "mat": "brick_buff",
-      "col": "#b69a68",
+      "col": "#b3a07e",
       "win": {
        "type": "fixed",
-       "n": 16,
+       "n": 32,
        "w": 1.15,
        "h": 2.1,
        "sill": 0.95,
@@ -3010,10 +3156,10 @@
       "storeys": 1,
       "h": 4.2,
       "mat": "brick_buff",
-      "col": "#b69a68",
+      "col": "#b3a07e",
       "win": {
        "type": "fixed",
-       "n": 16,
+       "n": 32,
        "w": 1.15,
        "h": 2.1,
        "sill": 0.95,
@@ -3046,7 +3192,7 @@
     "ground": {
      "h": 4.4,
      "mat": "brick_buff",
-     "col": "#b69a68",
+     "col": "#b3a07e",
      "bays": [
       {
        "type": "blank",
@@ -3069,7 +3215,7 @@
       "storeys": 1,
       "h": 6.2,
       "mat": "brick_buff",
-      "col": "#b69a68",
+      "col": "#b3a07e",
       "win": {
        "type": "fixed",
        "n": 2,
@@ -3118,7 +3264,7 @@
   },
   "wall": {
    "mat": "stucco",
-   "col": "#bba888"
+   "col": "#b5a892"
   },
   "faces": [
    {
@@ -3241,7 +3387,7 @@
       "storeys": 10,
       "h": 3.17,
       "mat": "stucco",
-      "col": "#bba888",
+      "col": "#b5a892",
       "win": {
        "type": "slider",
        "n": 8,
@@ -3321,7 +3467,7 @@
         "storeys": 10,
         "h": 3.17,
         "mat": "stucco",
-        "col": "#bba888",
+        "col": "#b5a892",
         "win": {
          "type": "balcony",
          "n": 1,
@@ -3405,7 +3551,7 @@
         "storeys": 10,
         "h": 3.17,
         "mat": "stucco",
-        "col": "#bba888",
+        "col": "#b5a892",
         "win": {
          "type": "slider",
          "n": 2,
@@ -3597,7 +3743,7 @@
         "storeys": 10,
         "h": 3.17,
         "mat": "stucco",
-        "col": "#bba888",
+        "col": "#b5a892",
         "win": {
          "type": "slider",
          "n": 2,
@@ -3677,7 +3823,7 @@
         "storeys": 10,
         "h": 3.17,
         "mat": "stucco",
-        "col": "#bba888",
+        "col": "#b5a892",
         "win": {
          "type": "balcony",
          "n": 2,
@@ -3806,7 +3952,7 @@
       "storeys": 10,
       "h": 3.17,
       "mat": "stucco",
-      "col": "#bba888",
+      "col": "#b5a892",
       "win": {
        "type": "slider",
        "n": 5,
@@ -3915,7 +4061,7 @@
       "storeys": 10,
       "h": 3.17,
       "mat": "stucco",
-      "col": "#bba888",
+      "col": "#b5a892",
       "win": {
        "type": "slider",
        "n": 4,
@@ -4024,7 +4170,7 @@
       "storeys": 10,
       "h": 3.17,
       "mat": "stucco",
-      "col": "#bba888",
+      "col": "#b5a892",
       "win": {
        "type": "slider",
        "n": 4,
