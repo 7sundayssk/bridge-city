@@ -45,19 +45,19 @@ export class Buildings{
   // ---- building one chunk, a building at a time so a frame never stalls
   begin(c,lod){return{c,lod,n:0,list:c.list,parts:[],lamps:[],clear:new Geo(256),g:this.blank(),done:false,full:false}}
   blank(){const g=this.geo||(this.geo=new Geo(this.q?170000:70000));g.v=g.i=g.glow=g.wear=g._w=0;g.snow=1;return g} // one work buffer for all: a mesh takes a copy, so nothing is thrown away while driving
-  step(J){if(J.full){J.full=false;this.part(J,J.g,this.M.arch);this.blank();return}const b=J.list[J.n++];if(b){this.make(J,b);J.full=J.g.v>40000;return}
+  step(J){if(J.full){J.full=false;this.part(J,J.g,this.M.arch);this.blank();return}if(!J.it){const b=J.list[J.n++];if(b){J.it=this.make(J,b);J.b=b;J.top=0}}if(J.it){const t=performance.now(),q=J.it.next(),ms=performance.now()-t,b=J.b;this.ms[J.lod]+=ms;if(ms>J.top)J.top=ms;if(q.done){J.it=null;J.full=J.g.v>40000;this.count[J.lod]++;if(J.lod)b.ms1=J.top;else b.ms0=J.top}return}
     if(J.g.v)this.part(J,J.g,this.M.arch);if(J.clear.v&&this.M.glassClear)this.part(J,J.clear,this.M.glassClear,false);const s=J.c.signs,q=s?.panelGeo(J.lod);if(q){const m=new THREE.Mesh(q,s.mat);m.userData.sign=true;this.add(J,m,false)}J.done=true;J.wait=1}
   add(J,m,cast){m.castShadow=cast;m.receiveShadow=true;m.matrixAutoUpdate=false;m.geometry.setDrawRange(0,0);m.frustumCulled=false;J.parts.push(m);this.group.add(m)} // zero-length draw: the graphics card gets the data now, one part a frame, and shows it later
   part(J,g,mat,cast=true){this.add(J,new THREE.Mesh(g.build(),mat),cast)}
   finish(J){const c=J.c,G={isSet:true,parts:J.parts,lod:J.lod};for(const m of J.parts){m.geometry.setDrawRange(0,Infinity);m.frustumCulled=true}const old=J.lod?c.far:c.near;if(J.lod)c.far=G;else c.near=G;if(old)this.free(old);this.show(c)}
   show(c){const n=c.near,f=c.far;n&&f?SWAP.set(c,[n.parts,f.parts]):SWAP.delete(c);if(f)for(const m of f.parts)m.visible=!n;this.far.show(c.i,c.j,!n&&!f)}
   free(G){if(!G)return null;for(const m of G.parts||[]){this.group.remove(m);m.geometry.dispose()}return null}
-  make(J,b){const w=this.w,lod=J.lod,g=J.g,F=frameOf(w,b),S=this.spec(b,F),clear=J.clear;g.gy=clear.gy=b.y0;g.seed=clear.seed=F.seed;const v=g.v,i=g.i,cv=clear.v,ci=clear.i,t0=performance.now(),signs=[];
-    const ctx={F,world:w,season:ENV.season,rand:rng(b.i*7919+13),clear:lod?null:clear,sign:o=>signs.push(o),plant:o=>plant(g,o,ENV.season,lod)};
-    const top=S.roof?.type,cap=!(S.kind in HOME)&&b.k!==5&&(top==='gable'||top==='hip'),fn=S.kind in HOME?Homes[S.kind]:b.k===5?church:Shops.commercial;try{if(cap)S.roof.units??=[];const o=fn(g,b,S,lod,ctx);if(lod===1&&o?.walls)slabs(g,o,F);if(cap)lid(g,F,S,lod);if(o?.lamps)J.lamps.push(...o.lamps);if(b.hollow&&!lod){hollow(g,i,b.hollow);hollow(clear,ci,b.hollow)}}catch(e){g.v=v;g.i=i;clear.v=cv;clear.i=ci;signs.length=0;const k=(e.stack||''+e).split('\n').slice(0,3).join(' ');if(!this.errs.has(k)){this.errs.set(k,b.id||b.i);console.error('building',b.id||b.i,S.kind,k)}standin(g,F,S,lod)}
+  // one building, wall by wall when it is a detailed one. b.ms0 and b.ms1 remember its longest step
+  *make(J,b){const w=this.w,lod=J.lod,g=J.g,F=frameOf(w,b),S=this.spec(b,F),clear=J.clear;g.gy=clear.gy=b.y0;g.seed=clear.seed=F.seed;const v=g.v,i=g.i,cv=clear.v,ci=clear.i,signs=[];
+    const ctx={F,world:w,season:ENV.season,rand:rng(b.i*7919+13),clear:lod?null:clear,step:true,sign:o=>signs.push(o),plant:o=>plant(g,o,ENV.season,lod)};
+    const top=S.roof?.type,cap=!(S.kind in HOME)&&b.k!==5&&(top==='gable'||top==='hip'),fn=S.kind in HOME?Homes[S.kind]:b.k===5?church:Shops.commercial;try{if(cap)S.roof.units??=[];let o=fn(g,b,S,lod,ctx);if(o?.next)o=yield*o;if(lod===1&&o?.walls)slabs(g,o,F);if(cap)lid(g,F,S,lod);if(o?.lamps)J.lamps.push(...o.lamps);if(b.hollow&&!lod){hollow(g,i,b.hollow);hollow(clear,ci,b.hollow)}}catch(e){g.v=v;g.i=i;clear.v=cv;clear.i=ci;signs.length=0;const k=(e.stack||''+e).split('\n').slice(0,3).join(' ');if(!this.errs.has(k)){this.errs.set(k,b.id||b.i);console.error('building',b.id||b.i,S.kind,k)}standin(g,F,S,lod)}
     for(const f of S.faces||[])if(f.extras?.some(e=>(e.type||e)==='mural'))for(const W of wallsFor(F,f))signs.push({mural:f,id:b.id,x:W.x(W.L/2),y:b.y0,z:W.z(W.L/2),nx:W.nx,nz:W.nz,w:W.L,h:F.H}); // both detail levels, or the atlas is baked without it
-    if(signs.length){const q=J.c.signs||(J.c.signs=new SignSet([80,110,128][this.q]));for(const o of signs)q.place(g,o,lod)}
-    const ms=performance.now()-t0;if(lod)b.ms1=ms;else b.ms0=ms;this.ms[lod]+=ms;this.count[lod]++}
+    if(signs.length){const q=J.c.signs||(J.c.signs=new SignSet([80,110,128][this.q]));for(const o of signs)q.place(g,o,lod)}}
   stream(x,z,burst=1){
     if(!this.todo&&!this.more&&!this.job&&Math.hypot(x-this.at[0],z-this.at[1])<8)return;const all=burst>4,T=performance.now(),lim=all?1e9:3-FRAME.ms;if(lim<=0)return; // the ground had this frame
     this.at=[x,z];const{R0,R1,R2}=this;
@@ -67,7 +67,7 @@ export class Buildings{
       if(c.near&&D>R0+36&&(c.far||D>R1)){c.near=this.free(c.near);this.show(c)}if(c.far&&!c.near&&D>R1+70){c.far=this.free(c.far);this.show(c)}if(!c.near&&!c.far&&c.signs&&D>R1+70&&this.job?.c!==c){c.signs.dispose();c.signs=null}}
     let ft=null,fd=1e9;for(const t of this.far.tiles.values()){const D=Math.hypot(Math.max(t.x-x,0,x-t.x-896),Math.max(t.z-z,0,z-t.z-896));if(!t.mesh&&D<R2){if(all)this.far.build(t);else if(D<fd){fd=D;ft=t}}else if(t.mesh&&D>R2+900)this.far.drop(t);if(t.mesh){const k=D>[600,2300,2800][this.q]?t.big:Infinity;t.mesh.geometry.setDrawRange(0,k);t.mesh.visible=k>0}} // past 2.8 km a house is two pixels high: only the big ones are drawn
     Q.sort((a,b)=>a[0]-b[0]);let k=0;
-    for(;;){if(!this.job){const n=Q[k++];if(!n)break;this.job=this.begin(n[1],n[2])}const J=this.job;while(!J.done&&performance.now()-T<lim){if(!all&&performance.now()-T>.4&&(J.full||J.list[J.n]&&this.cost(J.list[J.n],J.lod)>lim-performance.now()+T))break;this.step(J)}if(!J.done||(!all))break;this.finish(J);this.job=null}
+    for(;;){if(!this.job){const n=Q[k++];if(!n)break;this.job=this.begin(n[1],n[2])}const J=this.job;while(!J.done&&performance.now()-T<lim){if(!all&&performance.now()-T>.4&&!J.it&&(J.full||J.list[J.n]&&this.cost(J.list[J.n],J.lod)>lim-performance.now()+T))break;this.step(J)}if(!J.done||(!all))break;this.finish(J);this.job=null}
     if(ft&&!this.job&&!Q.length)this.far.slice(ft,lim-performance.now()+T);
     let half=false;if(this.q)for(const c of this.chunks.values())if(c.near&&!c.far){half=true;break}FRAME.ms+=performance.now()-T;
     this.todo=!!this.job||k<Q.length||!!ft||half;this.more=all} // after a jump the rings beyond 380 m follow in the next frames

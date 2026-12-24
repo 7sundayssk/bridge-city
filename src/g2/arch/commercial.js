@@ -32,7 +32,9 @@ function layBays(bays,T){const fx=bays.reduce((s,b)=>s+(FIX.has(b.type)?b.w:0),0
 function cutBays(B,a,b){const o=[];for(const y of B){const s0=Math.max(y.s0,a),s1=Math.min(y.s1,b);if(s1-s0<.25)continue;const keep=(s1-s0)/(y.s1-y.s0);o.push({...y,type:keep<.6&&FIX.has(y.type)?'blank':y.type,s0:s0-a,s1:s1-a})}if(o.length){o[0].s0=0;o[o.length-1].s1=b-a}return o}
 export function defaultFace(b,w,r=Math.random){const st=Math.max(1,Math.round((b.h-.6)/3.6)),n=Math.max(1,Math.round(w.l/3.2));const bays=[];for(let i=0;i<n;i++)bays.push(i===(n>>1)?{type:'recess',w:1.8,depth:.9}:{type:'shop',w:3,knee:.5,mull:2,transom:true});return{dir:DIR[Math.round(w.deg/45)%8],ground:{h:Math.min(3.9,b.h-.5),bays},upper:st>1?[{storeys:st-1,h:3.3,win:{type:'sash',n,w:1.1,h:1.7,sill:.8,sillMat:'stone',lintel:'stone'}}]:[],signs:[],extras:[]}}
 
-export function commercial(g,b,spec={},lod=0,ctx={}){
+// One wall at a time: with ctx.step the caller gets the steps and drives them itself (a big front takes 10 to 30 ms), otherwise it runs to the end.
+export function commercial(g,b,spec,lod,ctx={}){const it=steps(g,b,spec,lod,ctx);if(ctx.step)return it;let q;do q=it.next();while(!q.done);return q.value}
+function*steps(g,b,spec={},lod=0,ctx={}){
   const F=ctx.F||(b.walls?b:null),r=ctx.r||ctx.rand||rng(h32(b.id||b.i||1)),q=P.cleanRing(b.ring);if(q.length<3)return null;const W=F?wallsF(F):wallsOf(q),y0=b.y0||0,H=Math.max(2.6,F?F.H:spec.height||b.h||5),yT=y0+H,base=Math.min(b.lo??y0,y0)-1;
   g.gy=y0;const sd=g.seed;if(!F)g.seed=r();const wallC=spec.wall||{mat:'brick',col:'#8a5c48'},wm=matOf(wallC.mat,wallC.col),rf={type:'flat',cornice:'metalcap',...spec.roof};const par=clamp(rf.parapet??.6,.12,Math.min(2.4,H*.4)),ry=yT-par;
   if(!spec.faces?.length){const c=F?.front?W[F.walls.indexOf(F.front)]:W.reduce((a,w)=>w.l*(w.i===b.front?9:1)>a.l*(a.i===b.front?9:1)?w:a);spec={...spec,faces:[defaultFace(b,c,r)]}}
@@ -41,8 +43,8 @@ export function commercial(g,b,spec={},lod=0,ctx={}){
   ctx.wallOut=(w,y,s)=>{const i=F?F.walls.indexOf(w):w.i,c=(s?.x??.5)*(w.l||w.L),hw=(s?.w||1)/2,hh=(s?.h||.5)/2;let o=.012;for(const q of E.outs)if(q.i===i&&q.s1>c-hw&&q.s0<c+hw&&q.y1>y0+y-hh+.02&&q.y0<y0+y+hh-.02)o=Math.max(o,q.o);return Math.min(o,.45)};
   // chamfered corners take their windows from the bigger neighbour
   for(const w of W)if(!w.face&&w.l>1.6&&w.l<7&&w.L.face&&w.R.face&&w.mL>.12&&w.mR>.12){const f=(w.L.l>w.R.l?w.L:w.R).face;w.face={...f,signs:[],awnings:[],extras:[],ground:{...f.ground,bays:[{type:'pier',w:.35},{type:w.l>2.6?'doors2':'door',w:w.l-.7},{type:'pier',w:.35}]},upper:(f.upper||[]).map(u=>({...u,win:u.win&&{...u.win,n:1,group:1}}))};w.run=[0,w.l,w.l]}
-  for(const w of W){const f=w.face;if(!f)sideWall(E,w);else if(!f.parts)front(E,w);else{const T=f.parts.reduce((s,p)=>s+p.w,0);let s=0;f.parts.forEach((p,j)=>{const a=s,b=s+=p.w*w.l/T,A=w.p(a,0),B=w.p(b,0),none={face:null,cov:1e9},v=P.wallFrame(A[0],A[2],B[0],B[2],w.nx,w.nz);Object.assign(v,{i:w.i,off:a,run:[0,v.l,v.l],L:j?none:w.L,R:j<f.parts.length-1?none:w.R,mL:j?0:w.mL,mR:j<f.parts.length-1?0:w.mR,face:{signs:[],...f,...p,parts:null}});front(E,v)});if(lod<2)for(const o of f.portals||[])portal(E,w,o)}}
-  caps(E);roof(E);g.seed=sd;return{y0,top:yT,roof:ry,walls:W}}
+  for(const w of W){const f=w.face;if(!f)sideWall(E,w);else if(!f.parts)front(E,w);else{const T=f.parts.reduce((s,p)=>s+p.w,0);let s=0;for(const[j,p]of f.parts.entries()){const a=s,b=s+=p.w*w.l/T,A=w.p(a,0),B=w.p(b,0),none={face:null,cov:1e9},v=P.wallFrame(A[0],A[2],B[0],B[2],w.nx,w.nz);Object.assign(v,{i:w.i,off:a,run:[0,v.l,v.l],L:j?none:w.L,R:j<f.parts.length-1?none:w.R,mL:j?0:w.mL,mR:j<f.parts.length-1?0:w.mR,face:{signs:[],...f,...p,parts:null}});front(E,v);yield}if(lod<2)for(const o of f.portals||[])portal(E,w,o)}yield}
+  caps(E);yield;roof(E);g.seed=sd;return{y0,top:yT,roof:ry,walls:W}}
 
 // ---- street walls
 function front(E,w){const{g,lod,r,y0,yT,base,wm}=E,f=w.face,gr=f.ground||{h:3.6,bays:[]},ups=(f.upper||[]).filter(u=>u&&(u.h||u.win)),[ra,rb,T]=w.run,Lw=w.l;const gm=matOf(gr.mat||ups[0]?.mat||E.spec.wall?.mat,gr.col||ups[0]?.col||E.spec.wall?.col);let gh=clamp(gr.h||3.8,2.2,E.H-.15);
