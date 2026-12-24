@@ -13,7 +13,8 @@ export function cityPlants(w,out){
   const onRoad=(x,z,m=0)=>near(x,z,m,s=>s.kind==='road'||s.kind==='lane'),onWalk=(x,z,m=0)=>near(x,z,m,s=>s.kind==='sidewalk'||s.kind==='path');
   const free=(x,z,r=1)=>{for(const i of w.bgrid.box(x-r,x+r,z-r,z+r)){const b=d.bld[i];if(x>b.box[0]-r&&x<b.box[1]+r&&z>b.box[2]-r&&z<b.box[3]+r){if(inRing(x,z,b.ring))return false;for(let k=0,j=b.ring.length-1;k<b.ring.length;j=k++){const a=b.ring[j],c=b.ring[k];if(w.segDist({ax:a[0],az:a[1],bx:c[0],bz:c[1]+1e-6},x,z)<r)return false}}}return true};
   const pits=[],TR={elm:.42,ash:.27,maple:.32,poplar:.48,aspen:.16,willow:.3,spruce:.3,blue:.26,pine:.26,crab:.14,young:.12,youngelm:.13};
-  const put=(k,x,z,s,id)=>out(k,x,z,hash(id+9)*6.283,s,(TR[k]||0)*s,TR[k]?6:0);
+  const BARE=[[168,442,13]]; // the Bessborough's south-west corner: open brick paving in the photos, no trees
+  const put=(k,x,z,s,id)=>BARE.some(q=>Math.hypot(x-q[0],z-q[1])<q[2])||out(k,x,z,hash(id+9)*6.283,s,(TR[k]||0)*s,TR[k]?6:0);
   const along=(s,step,fn,m0=8)=>{let acc=0,next=(s.tA||0)+m0,k=0;const end=s.len-(s.tB||0)-m0;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.01)continue;const dx=(b[0]-a[0])/L,dz=(b[1]-a[1])/L;while(next<=acc+L&&next<end){const t=next-acc;fn(a[0]+dx*t,a[1]+dz*t,dx,dz,k++);next+=step}acc+=L}};
   let id=1;
   for(const[x,z]of d.trees){id++;if(!free(x,z,.8)||onRoad(x,z,1.2)||w.isWater(x,z))continue;const c=core(x,z),pn=c?'':w.placeName(x,z),sl=AGE[pn];const k=c?pick(hash(id*3),[['young',.5],['ash',.18],['youngelm',.18],['elm',.10],['spruce',.04]]):pick(hash(id*3),sl?YOUNG:OLD);put(k,x,z,.84+hash(id)*.28,id)}
