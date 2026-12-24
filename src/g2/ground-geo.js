@@ -10,7 +10,10 @@ const EDGE=prof(0),CB=ringBox(CORE);
 // 24th and Spadina: Knox, St John's, McNaughton Place and the Riverfront stand on lawn behind a grass boulevard, not on downtown paving
 const LEAFY=[[446,-225],[760,-200],[660,50],[575,125],[505,115],[440,60],[446,-20]];
 export const leafy=(x,z)=>x>440&&x<760&&z>-225&&z<125&&inRing(x,z,LEAFY);
-export const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]&&inRing(x,z,CORE)&&!leafy(x,z);
+// Broadway: shop walks, the plaza at Five Corners and the walk by the school are paved like downtown, wall to curb
+const BWY=[[324,1133],[346,1111],[359,1129],[375,1138],[375,1290],[336,1290],[336,1143]];
+export const bwy=(x,z)=>x>320&&x<376&&z>1110&&inRing(x,z,BWY);
+export const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]?inRing(x,z,CORE)&&!leafy(x,z):bwy(x,z);
 export const MID=6.2; // half length of a mid-block bulb
 // corners that step out into the parking strip: the road is narrow near the crossing, wide between. d = metres inside the full width, v = metres along
 function bulb(q,d,v){const n=d-q.d,r=1.5;let t=min(q.A?v-q.A:99,q.B?q.L-q.B-v:99);if(q.M)for(const m of q.M)t=min(t,abs(v-m)-MID);let w=min(d,t);if(d<r&&t<r)w=max(r,w)-hypot(r-d,r-t);const R=2.4,A=R+n,B=R+w;let e=max(n,w);if(A>0&&B>0){const f=sqrt(A*A+B*B)-max(R,min(-n,-w));if(f>e)e=f}return e}

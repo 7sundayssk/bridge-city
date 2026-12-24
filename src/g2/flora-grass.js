@@ -7,7 +7,7 @@ import {T as GT,G} from './tex.js';
 import {F,PlantMaterial,windAt,viewN,facing,dither,library,VIEW} from './flora.js';
 import {Y,rnd} from './flora-tex.js';
 import {inRing} from '../core/data.js';
-import {leafy} from './ground-geo.js';
+import {leafy,bwy} from './ground-geo.js';
 const {hypot}=Math,N=96,TAU=Math.PI*2;
 const h2=p=>fract(sin(dot(p,vec2(12.9898,78.233))).mul(43758.5453));
 const V={n:varyingProperty('vec3','gGN'),c:varyingProperty('vec3','gGC'),k:varyingProperty('vec3','gGK'),uv:varyingProperty('vec3','gGU')};
@@ -15,7 +15,7 @@ const V={n:varyingProperty('vec3','gGN'),c:varyingProperty('vec3','gGC'),k:varyi
 function turf(fields,xz){
   const rot=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return vec2(v.x.mul(c).sub(v.y.mul(s)),v.x.mul(s).add(v.y.mul(c)))},nz=(m,a,l)=>{const t=texture(GT.galb,rot(xz,a).div(m)).depth(int(G.noise)).level(l);return vec4(max(t.rgb,vec3(1e-5)).pow(vec3(.4545)),t.a)};
   const n0=nz(410,.5,1).toVar(),n1=nz(63,1.1,1).toVar(),n2=nz(9.1,.3,2).toVar();let bad=float(-3).toVar(),wall=float(-3).toVar(),D=vec4(-16).toVar();
-  if(fields){const S0=fields.S0,S1=fields.S1,FS=S1*2,h0=S0*fields.t0/2,q=xz.sub(fields.c0).div(h0).toVar(),s=(x,y)=>texture(fields.F.texture,q.mul(.5).add(.5).mul(S0).add(vec2(x,y)).div(FS)).level(0).sub(.5).mul(6);const A=s(S1,S1).toVar(),B=s(S1+S0,S1).toVar(),C=s(S1,S1+S0).toVar();
+  if(fields){const S0=fields.S0,FS=S0*2,h0=S0*fields.t0/2,q=xz.sub(fields.c0).div(h0).toVar(),s=(x,y)=>texture(fields.N.texture,q.mul(.5).add(.5).mul(S0).add(vec2(x,y)).div(FS)).level(0).sub(.5).mul(6);const A=s(0,0).toVar(),B=s(S0,0).toVar(),C=s(0,S0).toVar();
     bad.assign(max(max(max(A.x,A.y),max(A.z,A.w)),max(max(max(B.x,B.y),max(B.z,B.w)),max(max(C.x,C.y),max(C.z,C.w)))));bad.assign(mix(float(9),bad,step(max(abs(q.x),abs(q.y)),.985)));wall.assign(B.w);
     const u=xz.sub(vec2(fields.org.x,fields.org.y)).div(vec2(fields.ext.x,fields.ext.y)).clamp(.001,.999);D.assign(texture(fields.W.texture,vec2(u.x,u.y.add(2).div(3))).level(0).sub(.5).mul(32))}
   const park=smoothstep(-6,6,D.x).toVar(),pitch=smoothstep(-1,1.5,D.w),field=smoothstep(-3,3,D.z);
@@ -74,7 +74,7 @@ export class Grass{
     m.maskNode=smp.a.mul(lm.mul(.08).add(1)).greaterThan(float(.42).add(n.sub(.45).mul(lm.sub(.5).mul(.5).clamp()).mul(.7)));m.colorNode=vec4(smp.rgb.mul(V.c).mul(V.k.x.mul(.7).add(.42)),1);m.normalNode=facing(viewN(normalize(V.n)),float(1));m.aoNode=V.k.y;m.roughnessNode=float(.85);m.trans=V.k.x.mul(.8);m.leaf=float(1);return m}
   corner(i,j){const a=((i%N)+N)%N,b=((j%N)+N)%N,k=b*N+a;if(this.key[k*2]===i&&this.key[k*2+1]===j)return k;this.key[k*2]=i;this.key[k*2+1]=j;const w=this.w,y=w.terrain(i,j);this.Yc[k]=y;this.Ec[k]=this.road?this.road.e(i,j):w.surfaceAt(i,j)==='grass'?-3:3;
     const sl=hypot(w.terrain(i+2.5,j)-w.terrain(i-2.5,j),w.terrain(i,j+2.5)-w.terrain(i,j-2.5))/5;let v=y<17&&y>.3?Math.min(1,Math.max(0,(sl-.15)*9)):0;if(y<2.4&&y>.3)v=Math.max(v,.5);for(const q of w.lgrid.at(i,j)){const l=w.d.land[q];if((l.k===7||l.k===10)&&inRing(i,j,l.ring))v=Math.max(v,l.k===7?.75:.9);else if(l.k===1&&sl<.24&&inRing(i,j,l.ring))v=0;else if(l.k===2)v=0}this.Wc[k]=v;return k}
-  look(i,j){const a=((i%N)+N)%N,b=((j%N)+N)%N,k=b*N+a;if(this.fkey[k*2]===i&&this.fkey[k*2+1]===j)return this.flag[k];this.fkey[k*2]=i;this.fkey[k*2+1]=j;const w=this.w;let g=0;for(const[u,v]of SPOTS)if(w.surfaceAt(i+u,j+v)==='grass'||leafy(i+u,j+v)){g=1;break}return this.flag[k]=g}
+  look(i,j){const a=((i%N)+N)%N,b=((j%N)+N)%N,k=b*N+a;if(this.fkey[k*2]===i&&this.fkey[k*2+1]===j)return this.flag[k];this.fkey[k*2]=i;this.fkey[k*2+1]=j;const w=this.w;let g=0;for(const[u,v]of SPOTS)if(w.surfaceAt(i+u,j+v)==='grass'&&!bwy(i+u,j+v)||leafy(i+u,j+v)){g=1;break}return this.flag[k]=g}
   // x,z = where the player is. p (optional) = feet, so grass gives way underfoot
   update(x,z,dt,p){if(!this.made){const g=this.opt.ground||this.w.ground||globalThis.__game?.vis?.ground;if(!g?.fields&&!this.opt.alone&&(this.tries=(this.tries||0)+1)<3)return;this.build(g?.fields?g:null)}
     if(p?.y!==undefined)this.foot.value.set(p.x,p.y,p.z);const e=F.eye.value,ex=e.x,ez=e.z,all=[...this.rings,this.weeds,this.tall];const gy=this.w.terrain(ex,ez);if(e.y-gy>45||!ex&&!ez){for(const m of all)if(m)m.visible=false;return}
