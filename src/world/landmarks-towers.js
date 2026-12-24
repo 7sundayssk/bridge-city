@@ -1,32 +1,10 @@
 import { rect, edges } from './landmarks-geometry.js';
-import { stone, pale, bronze, glass, ink, band, windows, panel, slab, curtain, plant, roof, pyramid, letters } from './landmarks-facades.js';
+import { stone, pale, bronze, band, windows, panel, slab, curtain, plant, pyramid, letters } from './landmarks-facades.js';
 import { riverGroup } from '../g2/landmarks/riverlanding.js';
 
 const silver=0xb6c0c0;
 function scale(p,s,x=0,z=0){return p.map(([u,v])=>[u*s+x,v*s+z]);}
-export function nutrien(b,{p}){
-  curtain(b,p,0,9.6,2,2.08,0x3e4a4e,0x2c2a29);
-  const upper=[p[2],p[3],p[6],p[7],p[8],p[9],p[10],p[11],p[12],p[13],p[0],p[1]];
-  // Chamfered river corner, extended vertical fins and inset mechanical crown.
-  curtain(b,upper,9.6,80.6,19,1.64,0x5d7681,0x7d8a8e);
-  edges(upper,e=>{
-    const n=Math.ceil(e.l/6.2);
-    for(let i=0;i<n;i++){
-      const y=80.9+1.52*Math.cos(i*.67+e.i);
-      slab(b,e,silver,e.l*i/n,(9.6+y)/2,.23,y-9.6,.67,.23);
-    }
-  });
-  for(const h of [5,9.6])band(b,p,silver,h,.56,.67);
-  // entrance on 19th Street: deep dark canopy, cedar soffit, white lettering
-  b.box(0x2a2523,9,8.75,-20,42,1.5,5);b.box(0xa06a40,9,7.98,-20,41.4,.06,4.7);for(let i=0;i<26;i++)b.box(0x7d5031,-11+i*1.6,7.94,-20,.05,.05,4.7);
-  for(let i=0;i<9;i++){b.use(2).box(0xffe0b0,-9+i*4.4,7.92,-20.4,.3,.05,.3);b.use(0)}
-  for(const x of[-11.4,29.4])b.box(0x2a2523,x,4,-18.7,1.1,8,1.4);
-  letters(b,'NUTRIEN TOWER',0xf1efe9,6,8.75,-22.56,Math.PI,.86,.98);
-  const pod=rect(-23,-18.2,16,2.8);b.use(1);curtain(b,pod,0,4.6,1,1.6,0x3f9a58,0x2a2a2a);b.use(0);b.box(0x2a2a2b,-23,5,-18.2,16.6,.8,3.4);
-  curtain(b,scale(upper,.93),80.6,85.25,1,1.7,0x668793);
-  b.prism(0x758890,scale(upper,.82),85.25,88.5);
-  for(let i=0;i<6;i++)band(b,scale(upper,.82),silver,85.53+.51*i,.108,.27);
-}
+export function nutrien(b,site){b.group=riverGroup('nutrien',site)}
 export function eastTower(b,site){b.group=riverGroup('eastTower',site)}
 export function alt(b,site){b.group=riverGroup('alt',site)}
 function balconies(b,p,lo,hi,rows,spacing,filter,col){

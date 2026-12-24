@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import {Geo} from '../geo.js';import {L} from '../tex.js';import {materials} from '../mat.js';import {ENV,hex} from '../env.js';
 import {wallFrame,wbox,wbev,holedWall,reveal,glass,doorSet,downlight,panel,mul3,flatPoly} from '../arch/parts.js';
 import {letters} from '../arch/signs.js';
-const RUST=hex('#7a3a2c'),MESH=hex('#4d3029'),CONC=hex('#d2cabb'),SOFF=hex('#c9c5bc'),CEDAR=hex('#b0743f'),BLK=hex('#17191b'),CHAR=hex('#2f3237'),BLOCK=hex('#55575a'),NAVY=hex('#363d47'),WHITE=hex('#eceae4'),BEIGE=hex('#c9bfa9'),SLAB=hex('#bcb3a1');
+const RUST=hex('#673f33'),MESH=hex('#3b2924'),CONC=hex('#d2cabb'),SOFF=hex('#c9c5bc'),CEDAR=hex('#b0743f'),BLK=hex('#17191b'),CHAR=hex('#2f3237'),BLOCK=hex('#55575a'),NAVY=hex('#363d47'),WHITE=hex('#eceae4'),BEIGE=hex('#bfb8a8'),SLAB=hex('#b7b0a3');
 const BLUE=[.60,.80,1],TEAL=[.60,.84,.86],DEEP=[.42,.55,.62],DN=[0,-1,0],UP=[0,1,0];
 const W=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(b[0]-a[0])/l,z=(b[1]-a[1])/l;return wallFrame(a[0],a[1],b[0],b[1],-z,x)};
 // walls of a map ring, each left to right as seen from outside
@@ -18,14 +18,14 @@ class Kit{
 }
 // glass wall: panes that each catch the sky a little differently, black caps, floor lines
 function cw(K,w,s0,s1,y0,y1,{rows=1,pitch=1.5,z=0,tint=BLUE,clear=.04,kind='work',frame=BLK,fw=.028,fd=.07,tr=.03,vary=.16,folded=false,far=4}={}){const{g,hi,r}=K,n=Math.max(1,Math.round((s1-s0)/(hi?pitch:pitch*far))),H=(y1-y0)/rows,D=(s1-s0)/n;
-  for(let j=0;j<rows;j++)for(let i=0;i<n;i++)glass(g,w,s0+D*i,s0+D*(i+1),y0+H*j,y0+H*(j+1),z,{tint:mul3(tint,1-vary*r()),clear,kind,seed:r()});
+  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){const a=s0+D*i,b=a+D,c=y0+H*j,d=c+H,k=1-(hi?vary:vary*.4)*r();if(hi){glass(g,w,a,b,c,d,z,{tint:mul3(tint,k),clear,kind,seed:r()});continue}g.m(L.glass,mul3(tint,k),0,clear);g.seed=Geo.room(kind,r());g.q(w.p(a,c,z),w.p(b,c,z),w.p(b,d,z),w.p(a,d,z),w.n,0,0,1,1);g.seed=0}
   g.m(L.plain,frame,0,.2);if(hi)for(let i=0;i<=n;i++)for(let j=0;j<(folded?rows:1);j++)wbox(g,w,s0+D*i-fw,s0+D*i+fw,folded?y0+H*j:y0,folded?y0+H*(j+1):y1,z-.03,z+fd,7);
   for(let j=0;j<=rows;j++)wbox(g,w,s0,s1,y0+H*j-tr,y0+H*j+tr,z-.03,z+fd*.6,hi?25:1)}
 // upright fins that follow the wall
 function fins(K,w,s0,s1,y0,y1,{pitch=1.5,d=.32,t=.035,col=BLK,rows=1,skip=0}={}){if(!K.hi)return;const g=K.m(L.plain,col,1,.2),n=Math.max(1,Math.round((s1-s0)/pitch)),H=(y1-y0)/rows;for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n,a=skip?Math.floor(K.r()*skip):0;for(let j=a;j<rows;j++)wbox(g,w,s-t,s+t,y0+H*j,y0+H*(j+1),.02,d,7)}}
 // folded rust-red metal: tall sheets that never quite match, thin standing ribs
-function rust(K,w,s0,s1,y0,y1,{z=0,col=RUST,seg=1.22,rows=2}={}){const{g,hi,r}=K;if(!hi){K.m(L.panel,col,.96);panel(g,w,s0,s1,y0,y1,z);return}
-  const n=Math.max(1,Math.round((s1-s0)/seg)),D=(s1-s0)/n,H=(y1-y0)/rows;for(let i=0;i<n;i++){for(let j=0;j<rows;j++){K.m(L.ribbed,col,1.05+r()*.22);panel(g,w,s0+D*i,s0+D*(i+1),y0+H*j,y0+H*(j+1),z)}K.m(L.plain,col,.72);wbox(g,w,s0+D*i-.03,s0+D*i+.03,y0,y1,z,z+.06,7)}
+function rust(K,w,s0,s1,y0,y1,{z=0,col=RUST,seg=1.22,rows=2}={}){const{g,hi,r}=K;if(!hi){K.m(L.panel,col,.6);panel(g,w,s0,s1,y0,y1,z);return}
+  const n=Math.max(1,Math.round((s1-s0)/seg)),D=(s1-s0)/n,H=(y1-y0)/rows;for(let i=0;i<n;i++){for(let j=0;j<rows;j++){K.m(L.ribbed,col,.56+r()*.12);panel(g,w,s0+D*i,s0+D*(i+1),y0+H*j,y0+H*(j+1),z)}K.m(L.plain,col,.6);wbox(g,w,s0+D*i-.03,s0+D*i+.03,y0,y1,z,z+.06,7)}
   K.m(L.plain,col,.55);for(let j=1;j<rows;j++)wbox(g,w,s0,s1,y0+H*j-.02,y0+H*j+.02,z,z+.06,25);K.m(L.plain,col,.8);wbox(g,w,s0,s1,y1-.16,y1+.03,z-.3,z+.09,31);wbox(g,w,s0,s1,y0-.02,y0+.14,z-.3,z+.09,31)}
 // pierced copper-coloured screen standing in front of dark glass
 function mesh(K,w,s0,s1,y0,y1,{z=0,rows=2,pitch=.56}={}){const{g,hi,r}=K;if(!hi){K.m(L.ribbed,MESH,1.05);panel(g,w,s0,s1,y0,y1,z);return}
@@ -89,7 +89,7 @@ function roundabout(K,at){const{g,r}=K,cx=-316,cz=790,Y=(x,z)=>9.55-.054*(z-cz)-
   for(let i=0,k=0;i<60&&k<20;i++){const row=k%5,line=(k/5)|0,x=cx-4.6+line*3.1+(r()-.5)*1.1+row*.2,z=cz-4.7+row*2.35+(r()-.5)*1.1;if(Math.hypot(x-cx,z-cz)>6.6){k++;continue}k++;const l=at(x,z),y=Y(x,z)+.2,h=14+r()*4;K.m(L.concrete,CONC);g.lathe(l[0],y-.1,l[1],[[.6,0],[.6,.48],[.57,.52],[0,.52]],16);K.m(L.plain,[.9,.9,.9],1,.2);g.tube([[l[0],y+.4,l[1]],[l[0],y+h,l[1]]],[.105,.09],8);g.lathe(l[0],y+.42,l[1],[[.2,0],[.2,.04],[.11,.06]],10)}}
 
 // ---------- stone arches from the old school, 19th and 2nd
-function arch(K,at,X,Z,y,yaw){const{g,r}=K,l=at(X,Z),c=Math.cos(yaw),s=Math.sin(yaw),w=wallFrame(l[0]-c*1.8-s*-.5,l[1]-s*1.8-c*.5+0,l[0]+c*1.8-s*-.5,l[1]+s*1.8-c*.5,s,-c),b=shiftIn(w,1),R=1.1,sp=2.55,H=4.5,ST=hex('#cfc3a6');
+function arch(K,at,X,Z,y,yaw){const{g,r}=K,l=at(X,Z),c=Math.cos(yaw),s=Math.sin(yaw),w=wallFrame(l[0]-c*1.8-s*-.5,l[1]-s*1.8-c*.5+0,l[0]+c*1.8-s*-.5,l[1]+s*1.8-c*.5,s,-c),R=1.1,sp=2.55,H=4.5,ST=hex('#cfc3a6');
   const N=10,front=(v,o,h)=>{K.m(L.tyndall,ST);const q=(s0,s1,y0,y1)=>g.q(v.p(s0,y+y0,o),v.p(s1,y+y0,o),v.p(s1,y+y1,o),v.p(s0,y+y1,o),h,s0,y0,s1,y1);q(0,.7,-.6,sp);q(2.9,3.6,-.6,sp);q(0,.7,sp,H);q(2.9,3.6,sp,H);for(let i=0;i<N;i++){const a=Math.PI*(1-i/N),d=Math.PI*(1-(i+1)/N),x0=1.8+R*Math.cos(a),x1=1.8+R*Math.cos(d),y0=sp+R*Math.sin(a),y1=sp+R*Math.sin(d);g.q(v.p(x0,y+y0,o),v.p(x1,y+y1,o),v.p(x1,y+H,o),v.p(x0,y+H,o),h,x0,y0,x1,H)}};
   front(w,0,w.n);front(w,-1,[-w.nx,0,-w.nz]);K.m(L.tyndall,ST,.95);const deep=(p,q,h)=>g.q(w.p(p[0],y+p[1],0),w.p(q[0],y+q[1],0),w.p(q[0],y+q[1],-1),w.p(p[0],y+p[1],-1),h,0,0,Math.hypot(p[0]-q[0],p[1]-q[1]),1);deep([0,-.6],[0,H],w.nl);deep([3.6,-.6],[3.6,H],w.r);deep([.7,-.6],[.7,sp],w.r);deep([2.9,-.6],[2.9,sp],w.nl);
   for(let i=0;i<N;i++){const a=Math.PI*(1-i/N),d=Math.PI*(1-(i+1)/N),m=(a+d)/2;deep([1.8+R*Math.cos(a),sp+R*Math.sin(a)],[1.8+R*Math.cos(d),sp+R*Math.sin(d)],[-Math.cos(m)*w.rx,-Math.sin(m),-Math.cos(m)*w.rz]);const e0=[1.8+(R+.42)*Math.cos(a),sp+(R+.42)*Math.sin(a)],k=.88+r()*.2;K.m(L.tyndall,ST,k);const a1=a-.012,d1=d+.012,P=(q,t,o)=>w.p(1.8+q*Math.cos(t),y+sp+q*Math.sin(t),o);for(const[o,h]of[[.05,w.n],[-1.05,[-w.nx,0,-w.nz]]])g.q(P(R,a1,o),P(R,d1,o),P(R+.42,d1,o),P(R+.42,a1,o),h,0,0,.35,.42)}
@@ -126,7 +126,7 @@ function no1Geo(hi,S,p){const K=new Kit(hi,17),{g,r}=K,Q=walls(p),B=4.8,T=62.4,n
 
 // ---------- 409 East Tower: three blocks of blue mirror glass that slide past each other, folded skin, black and cedar portal
 function eastGeo(hi,S,p){const K=new Kit(hi,23),{g,r}=K,Q=walls(p),F=3.95,G=11.9;
-  const skin=(w,y0,rows,seed,dark)=>{const T=y0+rows*F,k=seed%2?1:-1,f=(s,y)=>{const u=k>0?s/w.l:1-s/w.l,v=(y-y0)/(T-y0);return w.l<9?0:1.15*Math.max(0,Math.min(1,(v-.12)*.9)-Math.abs(u-.28-.5*v)*1.5)},v=fold(w,f);cw(K,v,0,w.l,y0,T,{rows,pitch:1.5,tint:dark||BLUE,clear:.03,vary:.14,fd:.05,folded:true});return[v,T]};
+  const skin=(w,y0,rows,seed,dark)=>{const T=y0+rows*F,k=seed%2?1:-1,f=(s,y)=>{const u=k>0?s/w.l:1-s/w.l,v=(y-y0)/(T-y0);return w.l<9?0:1.15*Math.max(0,Math.min(1,(v-.12)*.9)-Math.abs(u-.28-.5*v)*1.5)},v=fold(w,f);cw(K,v,0,w.l,y0,T,{rows,pitch:1.5,tint:dark||BLUE,clear:.03,vary:.05,fd:.05,folded:true});return[v,T]};
   Q.forEach((w,i)=>{K.m(L.granite,[.3,.31,.32]);panel(g,w,0,w.l,-3,.2,.02);cw(K,w,0,w.l,.2,G,{rows:3,pitch:1.5,tint:[.42,.58,.55],clear:.2,vary:.3});const[v,T]=skin(w,G,10,i);const east=w.nx>.85;if(w.l>40)for(const[a,b,o,k,h]of[[0,.3,.55,1,9],[.36,.72,1.1,2,10],[.78,1,.5,3,9]]){const m=wallFrame(w.x+w.rx*w.l*a+w.nx*o,w.z+w.rz*w.l*a+w.nz*o,w.x+w.rx*w.l*b+w.nx*o,w.z+w.rz*w.l*b+w.nz*o,w.nx,w.nz),[mv,mt]=skin(m,G-(k===2?0:7.9),k===2?10:h+2,k);if(k!==2)fins(K,mv,0,m.l,G,mt-F,{rows:9,pitch:1.5,skip:6});for(const e of[0,m.l]){K.m(L.plain,[.12,.15,.18]);wbox(g,m,e-.04,e+.04,G-(k===2?0:7.9),mt,-o-.05,.05,31)}if(k===2){K.m(L.panel,BLK,1.4);wbev(g,m,-2,m.l+6,G-.5,G+.6,-.4,3.4,.03);K.m(L.wood,CEDAR);g.q(m.p(-1.9,G-.52,-.3),m.p(m.l+5.9,G-.52,-.3),m.p(m.l+5.9,G-.52,3.3),m.p(-1.9,G-.52,3.3),DN,0,0,m.l+7.8,3.6)}}if(east)fins(K,v,0,w.l,G,T,{rows:10,d:.36,pitch:1.5,skip:5});K.m(L.plain,[.2,.22,.24]);wbox(g,w,-.03,w.l+.03,T,T+.3,-.3,.05,31)});
   roof(K,p,G+10*F-.6,[.55,.55,.54]);
   // the middle block stands higher
@@ -146,13 +146,29 @@ function slabTower(K,ring,y0,rows,F,cap){const{g,hi,r}=K,T=y0+rows*F;for(const w
     else{cw(K,w,0,w.l,y0,T,{rows,pitch:1.5,z:-.25,tint:[.22,.26,.30],clear:.16,kind:'work',vary:.4,far:2});if(hi){K.m(L.panel,hex('#2f3438'));for(let j=0;j<rows;j++)wbox(g,w,0,w.l,y0+j*F,y0+j*F+.9,-.25,-.12,17)}K.m(L.precast,BEIGE,.98);const n=Math.max(1,Math.round(w.l/3.3));for(let i=0;i<=n;i++){const s=w.l*i/n;wbox(g,w,Math.max(0,s-.3),Math.min(w.l,s+.3),y0,T,-.3,.4,7)}}
     K.m(L.precast,BEIGE,1.03);hi?wbev(g,w,-.1,w.l+.1,T,T+cap,-.4,.42,.04):wbox(g,w,-.1,w.l+.1,T,T+cap,-.4,.42,31)}
   roof(K,ring,T+.2,[.5,.49,.47],L.gravel);return T+cap}
-function blankBase(K,ring,h,skip){const{g,hi}=K;for(const w of walls(ring)){K.m(L.precast,hex('#c2b8a3'));panel(g,w,0,w.l,-3,h);if(!hi)continue;K.m(L.plain,hex('#c2b8a3'),.5);for(let s=3;s<w.l-.5;s+=3)wbox(g,w,s-.015,s+.015,-1,h,0,.005,1);K.m(L.precast,BEIGE,1.05);wbev(g,w,-.05,w.l+.05,h-.12,h+.45,-.3,.12,.03);for(let s=4.5;s<w.l-2;s+=9){K.m(L.plain,[.1,.1,.1]);wbox(g,w,s-.12,s+.12,3.5,3.85,0,.2,31);g.m(L.plain,[1,.8,.55],.8,0);panel(g,w,s-.08,s+.08,3.52,3.56,.205)}}roof(K,ring,h,[.55,.53,.5],L.gravel)}
+function blankBase(K,ring,h,skip){const{g,hi}=K;for(const w of walls(ring)){K.m(L.precast,hex('#bab3a3'));panel(g,w,0,w.l,-3,h);if(!hi)continue;K.m(L.plain,hex('#bab3a3'),.5);for(let s=3;s<w.l-.5;s+=3)wbox(g,w,s-.015,s+.015,-1,h,0,.005,1);K.m(L.precast,BEIGE,1.05);wbev(g,w,-.05,w.l+.05,h-.12,h+.45,-.3,.12,.03);for(let s=4.5;s<w.l-2;s+=9){K.m(L.plain,[.1,.1,.1]);wbox(g,w,s-.12,s+.12,3.5,3.85,0,.2,31);g.m(L.plain,[1,.8,.55],.8,0);panel(g,w,s-.08,s+.08,3.52,3.56,.205)}}roof(K,ring,h,[.55,.53,.5],L.gravel)}
 function renGeo(hi,S,p){const K=new Kit(hi,31),{g}=K;blankBase(K,p,8);const y=slabTower(K,p,8,20,2.9,1);K.m(L.precast,BEIGE,.95);const q=inset(p,.5);for(const w of walls(q))panel(g,w,0,w.l,y-1,y+1.6);roof(K,q,y+1.6);if(hi){K.m(L.plain,[.3,.3,.3]);for(const[x,z]of[[0,0],[2,3],[-2,-4]])g.tube([[x,y+1.4,z],[x,y+7,z]],[.05,.03],5)}return K}
 function deltaGeo(hi,S,p,parts){const K=new Kit(hi,37),{g,r}=K;blankBase(K,p,9);const y=slabTower(K,parts[0],9,16,3.05,1);K.m(L.precast,BEIGE,.95);const q=inset(parts[0],.45);for(const w of walls(q))panel(g,w,0,w.l,y-1,y+2.2);roof(K,q,y+2.2);
   // green glass corner on the parking side, plant on the podium roof
   const w=walls(p).filter(q=>q.nz>.2).sort((a,b)=>b.l-a.l)[0];if(w)cw(K,w,w.l*.35,w.l*.8,1,6.4,{rows:2,pitch:1.6,z:.06,tint:[.5,.85,.68],clear:.3});plant(K,10,9,-18,8,2.4,5,[.6,.58,.54]);plant(K,8,9,6,5,2,4,[.6,.58,.54]);if(hi&&parts[0]){const f=walls(parts[0]).sort((a,b)=>b.l-a.l)[0];letters(g,f,f.l/2,y-.95,.0001+1.1,'DELTA',{font:'bold',o:.44,depth:.12,col:[.12,.13,.15]})}return K}
 
-const GEO={remai:remaiGeo,alt:altGeo,no1:no1Geo,eastTower:eastGeo,renaissance:renGeo,radisson:deltaGeo};
+// ---------- Nutrien Tower: two blocks of folded sky-blue glass, white fins on the west half, bank podium on the corner, cedar portal on 19th
+function nutrienGeo(hi){const K=new Kit(hi,43),{g,r}=K,F=4.15,G=9.4,SKY=[.66,.84,1],GREEN=hex('#3f9a45');
+  const skin=(w,y0,rows,k)=>{const T=y0+rows*F,f=(s,y)=>{const u=k>0?s/w.l:1-s/w.l,v=(y-y0)/(T-y0);return w.l<9?0:1.3*Math.max(0,Math.min(1,(v-.08)*.9)-Math.abs(u-.25-.55*v)*1.4)},v=fold(w,f);cw(K,v,0,w.l,y0,T,{rows,pitch:1.5,tint:SKY,clear:.03,vary:.05,fd:.05,folded:true});K.m(L.plain,[.35,.4,.44]);wbox(g,w,-.03,w.l+.03,T,T+1.3,-.3,.05,31);return v};
+  const tall=box4(-16.5,-17.4,22.9,1.2),low=box4(-18.6,1.2,22.4,18.7),east=box4(22.4,-19.1,31.1,-.4);
+  const block=(b,rows,k)=>{for(const n of['S','E','N','W']){const w=b[n];if(b===low&&n==='N'){cw(K,w,0,w.l,G,G+rows*F,{rows,pitch:3,tint:SKY,clear:.03});continue}const v=skin(w,G,rows,k*(n==='N'||n==='S'?1:-1));if(n==='W'||n==='N'&&b===tall||n==='S'&&b===low){const s0=n==='N'?w.l*.45:0,s1=n==='S'?w.l*.5:w.l;fins(K,v,s0,s1,G,G+rows*F,{rows,pitch:1.5,d:.4,t:.04,col:hex('#dfe5e8'),skip:6})}}roof(K,b.ring,G+rows*F+.9,[.6,.61,.62])};
+  block(tall,18,1);block(low,15,-1);block(east,16,1);plant(K,2,G+18*F+.9,-8,20,2,9,[.45,.5,.53]);plant(K,2,G+15*F+.9,10,16,1.8,8,[.45,.5,.53]);
+  for(const b of[tall,low,east])for(const n of['S','E','N','W']){const w=b[n];K.m(L.panel,BLK,1.6);panel(g,w,0,w.l,-3,.4,.02);cw(K,w,0,w.l,.4,G,{rows:2,pitch:1.6,tint:[.45,.55,.58],clear:.3,vary:.3})}
+  // bank at 2nd and 19th: green glass under a black roof edge with a grass-green line, glass rail on the terrace
+  const pod=box4(-30.9,-17.3,-16.5,7);for(const n of['S','N','W']){const w=pod[n];K.m(L.granite,[.2,.2,.2]);panel(g,w,0,w.l,-3,.4);cw(K,w,0,w.l,.4,6.4,{rows:2,pitch:1.6,tint:[.45,.95,.6],clear:.45,kind:'work',fd:.12});K.m(L.panel,GREEN,1.1);wbox(g,w,-1.6,w.l+1.6,6.4,6.85,-.2,1.6,31);K.m(L.panel,BLK,1.5);wbox(g,w,-1.7,w.l+1.7,6.85,8.1,-.2,1.7,31);rail(K,w,-1.4,w.l+1.4,8.1,1.4,1.1)}roof(K,pod.ring,8.12,[.45,.45,.45]);
+  if(hi){for(const w of[pod.N,pod.W]){const s=w===pod.N?w.l-1.2:2;K.m(L.plain,GREEN,1.25);wbev(g,w,s-1,s+1,4.6,6.6,1.5,1.9,.04);letters(g,w,s,5.15,.95,'TD',{font:'bold',o:1.9,depth:.05,col:[.95,.95,.95],glow:.3})}K.m(L.panel,[.05,.05,.05]);for(let i=0;i<9;i++)g.box(-26.5+i*.9,10.6,-6,.12,.2,8,0,false);for(const x of[-27,-18.8])for(const z of[-9.8,-2.2])g.box(x,8.1,z,.2,2.6,.2)}
+  // three-storey portal on 19th Street
+  const w=tall.N,q=(s0,s1,o0,o1,y)=>{K.m(L.wood,CEDAR);g.q(w.p(s0,y,o0),w.p(s1,y,o0),w.p(s1,y,o1),w.p(s0,y,o1),DN,s0,o0,s1,o1)};K.m(L.panel,BLK,1.5);wbev(g,w,3,29,10,11.6,-.4,5,.03);for(const s of[3,27.9])wbev(g,w,s,s+1.1,-2,10,0,1.5,.02);q(3.1,28.9,0,4.9,9.98);
+  if(hi){for(let i=0;i<9;i++){const a=w.p(4.5+i*2.9,9.96,2.4);g.m(L.plain,[1,.82,.56],.8,0);g.q([a[0]-.8,a[1],a[2]-.05],[a[0]+.8,a[1],a[2]-.05],[a[0]+.8,a[1],a[2]+.05],[a[0]-.8,a[1],a[2]+.05],DN)}letters(g,w,16,10.35,.9,'NUTRIEN TOWER',{font:'bold',o:5.02,depth:.12,col:[.92,.92,.9],glow:.2});doorSet(g,w,13,18,.2,3.4,{o:.14,leaves:4,frame:BLK,r,lit:.7});K.m(L.tyndall,CONC,.85);const e=east.N;wbev(g,e,1,7.6,-1,7,.05,.6,.03);
+    for(const[v,s]of[[tall.N,6.5],[tall.S,33]])letters(g,v,s,G+18*F-3.4,2.5,'Nutrien',{font:'bold',o:.35,depth:.2,col:hex('#1f3a33'),glow:.12})}
+  return K}
+
+const GEO={nutrien:nutrienGeo,remai:remaiGeo,alt:altGeo,no1:no1Geo,eastTower:eastGeo,renaissance:renGeo,radisson:deltaGeo};
 export const riverGroup=(key,site)=>()=>{const M=materials(),out=new THREE.Group(),lod=new THREE.LOD();out.name=key;lod.name=key+'-lod';const far=ENV.quality>0?430:210;
   for(const[hi,d]of[[true,0],[false,far]]){const K=GEO[key](hi,site,site.p,site.parts),m=new THREE.Mesh(K.g.build(),M.arch);m.name=key+(hi?'-near':'-far');m.castShadow=m.receiveShadow=true;if(K.c.i){const c=new THREE.Mesh(K.c.build(),M.glassClear);c.name=key+'-rails';c.renderOrder=2;m.add(c)}lod.addLevel(m,d,.04)}
   out.add(lod);return out};
