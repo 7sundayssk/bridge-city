@@ -127,9 +127,10 @@ async function boot(){
     vis.ground.wet(ctx.hour,ctx.night);engine.main.speedFx.value=v&&live?Math.min(1,Math.max(0,(Math.abs(v.speed)-8)/30)):0;engine.render(scene,camera,forced||Math.min(.25,raw));
     fps+=(1/Math.max(raw,.001)-fps)*.05;ctx.fps=fps;
   };
-  await step('Saskatoon is ready',100);
+  await step('Painting the city. Only the first visit is slow.',96);
   if(Q.has('auto')||ctx.free){ctx.player.setLook({...BECKETT,...(lk||{}),faceImage:null})}else{if(!Q.has('hour')){intro=ctx.hour;setHour(DAWN)}ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onStart:l=>{if(intro)setHour(intro);intro=0;ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}})}
   ctx.home.onMenu(ctx.menu);if(Q.has('hangout')){ctx.menu?.start();ctx.home.enter()} // HOUSE
+  if(!Q.has('manual'))await engine.prepare(()=>loop(performance.now()),(n,all)=>$('bar').style.width=96+n/all*4+'%');
   $('load').hidden=true;if(Q.has('manual'))ctx.ready=true;else renderer.setAnimationLoop(t=>loop(t));ctx.ready=true;
 }
 boot().catch(e=>{console.error(e);const m=$('msg');if(m)m.textContent='Could not start: '+e.message});

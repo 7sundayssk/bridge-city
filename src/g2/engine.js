@@ -26,6 +26,10 @@ export class Engine{
   render(scene,camera,dt,look){let v=this.views.get(scene);if(!v){v=new View(this,scene,scene===this.scene?this.camera:new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.05,2000),null);this.views.set(scene,v);v.setLook({...PLAIN,...look})}
     if(camera!==v.camera){camera.updateMatrixWorld();const c=v.camera;c.near=camera.near;c.far=camera.far;c.fov=camera.fov;c.aspect=camera.aspect;c.updateProjectionMatrix();camera.matrixWorld.decompose(c.position,c.quaternion,c.scale);c.layers.mask=camera.layers.mask}
     if(v===this.main&&this.isGPU&&!this.warmed){this.warmed=true;this.warm(dt)}this.renderer.info.reset();v.render(dt);FRAME.ms=0;const i=this.renderer.info.render;this.info={calls:i.drawCalls,tris:i.triangles,scale:+this.scale.toFixed(2)};this.pace(dt)}
+  // A computer that never saw the game needs up to 80 s for its 170 pipelines one by one, and the page is frozen meanwhile. So: draw the first picture behind the loading screen,
+  // let the graphics chip make them side by side (what is not ready is left out of that picture), and wait for all. frame() draws one frame, tell(done, all) moves the bar.
+  async prepare(frame,tell){if(!this.isGPU)return frame();const P=this.renderer._pipelines,all=[];let n=0;P.updateForRender=o=>P.getForRender(o,all);
+    try{for(let k=0,from=0;k<3;k++){frame();const job=all.slice(from);from=all.length;if(!job.length)break;await Promise.all(job.map(q=>q.then(()=>tell(++n,all.length))))}}finally{delete P.updateForRender}}
   // behind the loading screen: one picture with every kind of thing in it, in every shadow map too, so that shaders and pipelines are ready before the first drive
   warm(dt){const seen=new Set(),undo=[],set=(o,k,v)=>{if(o[k]!==v){undo.push([o,k,o[k]]);o[k]=v}},lamp=o=>{let l=false;o.traverse(q=>{if(q.isLight)l=true});return l};
     this.scene.traverse(o=>{const g=o.geometry,m=o.material;if(!g||!m)return;const k=[[m].flat().map(q=>q.uuid),Object.keys(g.attributes),o.isInstancedMesh?1+!!o.instanceColor:0,!!o.isSkinnedMesh,o.castShadow,o.receiveShadow].join();if(seen.has(k))return;const up=[];for(let p=o;p&&p!==this.scene;p=p.parent)if(!p.visible)up.push(p);
