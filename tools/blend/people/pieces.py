@@ -60,7 +60,7 @@ def tops():
 def legs(): return {'jeans':(1900,320),'cargo':(1900,320),'joggers':(1850,310),'shorts':(1200,210)}
 RIB = dict(hoodie=(.065,.060),crew=(.065,.060),jacket=(.055,.045),plaid=(0,.055),parka=(0,.05),joggers=(0,.055))
 # how far the neckline drops below the simulated one: front, side, nape
-DROP = {'crew':(.046,.020,.010),'tee':(.052,.026,.012),'jersey':(.056,.026,.012),'hoodie':(.040,.016,.006),'plaid':(.030,.012,.004),'jacket':(.012,.006,0),'parka':(.016,.008,0)}
+DROP = {'crew':(.044,.012,.006),'tee':(.050,.017,.008),'jersey':(.054,.017,.008),'hoodie':(.040,.016,.006),'plaid':(.030,.012,.004),'jacket':(.012,.006,0),'parka':(.016,.008,0)}
 def neckline(name, g):
     Q, T, dn = g['P'], g['T'], g['dneck']
     if name not in DROP: return Q, T, None
@@ -145,7 +145,7 @@ def head():
         for i in range(4): o.add(f'{i}', lod, r[3+i]+(V-p), r[7+i])
     o.save()
 # ---- hair: a shell close to the skull and ribbons of strands over it
-HAIR = dict(buzz=dict(n=0, vol=(.003,.002)), short=dict(n=340, len=.044, w=.019, vol=(.012,.005), lift=.22, fwd=.75, jit=.13, seg=3), fade=dict(n=230, len=.034, w=.018, vol=(.012,.0012), lift=.35, fwd=.65, topo=1, seg=3), messy=dict(n=300, len=.070, w=.022, vol=(.017,.010), lift=.42, fwd=.45, jit=.34), cowlick=dict(n=300, len=.050, w=.019, vol=(.014,.006), lift=.5, fwd=.1, jit=.2, seg=3), curls=dict(n=420, len=.036, w=.022, vol=(.032,.022), lift=1.5, fwd=0, jit=1.2, curl=1, seg=3), long=dict(n=135, len=.36, w=.044, vol=(.016,.011), lift=.02, down=1, seg=9, jit=.05), bun=dict(n=150, len=.12, w=.030, vol=(.013,.008), lift=.05, to=(0,1.772,.052), jit=.07), ponytail=dict(n=150, len=.12, w=.030, vol=(.013,.008), lift=.05, to=(0,1.752,.056), jit=.07))
+HAIR = dict(buzz=dict(n=0, vol=(.003,.002)), short=dict(n=270, len=.044, w=.019, vol=(.012,.005), lift=.22, fwd=.75, jit=.13, seg=3), fade=dict(n=230, len=.034, w=.018, vol=(.012,.0012), lift=.35, fwd=.65, topo=1, seg=3), messy=dict(n=225, len=.070, w=.022, vol=(.016,.009), lift=.24, fwd=.55, jit=.22), cowlick=dict(n=300, len=.050, w=.019, vol=(.014,.006), lift=.5, fwd=.1, jit=.2, seg=3), curls=dict(n=300, len=.036, w=.022, vol=(.032,.022), lift=1.5, fwd=0, jit=1.2, curl=1, seg=3), long=dict(n=112, len=.36, w=.044, vol=(.016,.011), lift=.02, down=1, seg=9, jit=.05), bun=dict(n=150, len=.12, w=.030, vol=(.013,.008), lift=.05, to=(0,1.772,.052), jit=.07), ponytail=dict(n=150, len=.12, w=.030, vol=(.013,.008), lift=.05, to=(0,1.752,.056), jit=.07))
 def hairline(p):
     zc = -.05; ear = np.array([1.68, 2.10]); a = abs(np.arctan2(p[:,0], -(p[:,2]-zc))); m = 0 if f else 1
     hl = np.interp(a, [0,.50,.80,1.02,1.25,1.40,1.60,1.66,2.12,2.24,2.55,3.15], [1.7830,1.7850+.004*m,1.772+.004*m,1.748,1.728,1.700-.006*m,1.700-.006*m,1.7260,1.7260,1.680,1.640,1.634]); return p[:,1]-hl
@@ -193,7 +193,9 @@ def groom(style, name=None, field=None):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=11, radius=1); m = bpy.context.object; q = co(m.data); t, _ = tris_of(m.data); bpy.data.objects.remove(m); th = np.arctan2(q[:,1], q[:,0]); q = q*(1+.05*np.sin(th*7+q[:,2]*9))[:,None]; ball = (np.stack([q[:,0]*.036, q[:,1]*.034, q[:,2]*.027], 1)+np.array(to)+[0,.004,.020], t, th)
     for lod in (0,1):
         V, F2 = dec(big, SF, 460 if not lod else 110); _, _, (vn, src) = Near(big, SF).find(V, (vnorm(big, SF), SV)); vn /= np.linalg.norm(vn, axis=1, keepdims=True); h_ = hairline(src) if not beard else field(src); fd = flow(src, vn); cols = [(V, vn, F2, fd, .35*np.ones(len(V)), .5*np.ones(len(V)), np.interp(h_, [0,.012], [.55,.75]), 255*np.ones(len(V)))]
-        if ball: q, t, th = ball; bn = vnorm(q, t); cols.append((q, bn, t, np.cross(bn, [0,0,1.])+[0,0,.35], .5*np.ones(len(q)), .4*np.ones(len(q)), .55+.35*np.clip(bn[:,1], 0, 1), 255*np.ones(len(q))))
+        if ball and lod: q, t, th = ball; q, t = dec(q, t, 60); th = q[:,0]*0
+        elif ball: q, t, th = ball
+        if ball: bn = vnorm(q, t); cols.append((q, bn, t, np.cross(bn, [0,0,1.])+[0,0,.35], .5*np.ones(len(q)), .4*np.ones(len(q)), .55+.35*np.clip(bn[:,1], 0, 1), 255*np.ones(len(q))))
         for rows, ns, dirs, wd, seed, lay, S in ribs:
             pick = np.arange(len(wd)) if not lod else np.arange(0, len(wd), 9 if S < 6 else 5); rr = range(S+1) if not lod else ([0, S//2, S]); wm = wd*(1 if not lod else 2.3); K = len(pick); vs, nv, dv, tp, sd, la, ao = [], [], [], [], [], [], []
             for r in rr:
@@ -205,7 +207,7 @@ def groom(style, name=None, field=None):
         for q in cols: TT.append(q[2]+k); k += len(q[0])
         V, n_, dv, tp, sd, ao, la = (np.concatenate([q[i] for q in cols]) for i in (0,1,3,4,5,6,7)); n_ = n_/np.linalg.norm(n_, axis=1, keepdims=True); dv = dv/(np.linalg.norm(dv, axis=1, keepdims=True)+1e-9); o.add('', lod, V, n_, np.concatenate(TT), dv[:,:2], dv[:,2], tp, sd, ao, la, headw(V))
     o.save()
-HAIRB = dict(short=dict(n=150, len=.012, w=.008, vol=(.0022,.0022), lift=.25, fwd=0, jit=.25, seg=2), full=dict(n=260, len=.030, w=.011, vol=(.007,.007), lift=.45, fwd=0, jit=.22, seg=3), moustache=dict(n=80, len=.017, w=.008, vol=(.004,.004), lift=.3, fwd=0, jit=.15, seg=3))
+HAIRB = dict(short=dict(n=150, len=.012, w=.008, vol=(.0022,.0022), lift=.25, fwd=0, jit=.25, seg=2), full=dict(n=165, len=.030, w=.014, vol=(.007,.007), lift=.45, fwd=0, jit=.22, seg=3), moustache=dict(n=80, len=.017, w=.008, vol=(.004,.004), lift=.3, fwd=0, jit=.15, seg=3))
 def beardf(style):
     L = LM[sex]
     def fn(p):
