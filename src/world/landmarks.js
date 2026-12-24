@@ -11,7 +11,7 @@ import * as park from './landmarks-park.js';
 export const landmarkMaterials=[];
 const builders={...heroes,...towers,...churches,...downtown,...park};
 // drawn better from a photo spec by src/g2/arch (their map ids are left to it)
-const RETIRED=new Set(['senator','canada','birks','nutrien']);
+const RETIRED=new Set(['senator','canada','birks']);
 export const LANDMARKS=Object.entries(sites).filter(([key])=>!RETIRED.has(key)).map(([key,site])=>{
   const {osm,x,z,a,p}=site;
   return {key,osm,x,z,build(ctxLike){
