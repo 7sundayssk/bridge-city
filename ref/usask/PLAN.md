@@ -29,7 +29,7 @@
 - Per building `lidar`: `ground`, `roof` (median), `high` (92nd percentile), `top`, `low`, `masses` (heights of separate parts), `pitched` (share of sloped roof), `holes` (share with no roof return).
 - `campus_relief.jpg`: 1 m relief from above, x 1000..2750, z -1450..950 (1 pixel = 1 m), red = map outline, yellow = path, blue = indoor link. Best single picture for roof shapes and tree cover.
 - `commons_photos.json`: 253 openly licensed photos with licence, credit, place.
-- `raw/`: Overpass answers (gzip, in git) and LiDAR windows (`*.npz`, 16 MB, on disk only; `lidar.py` fetches them again in about 3 minutes). `tools/`: `fetch.sh`, `lidar.py`, `clean.py`, `compare.py`, `commons.py`, `mapstat.py`. All can be re-run.
+- `raw/`: Overpass answers (gzip, in git) and LiDAR windows (`*.npz`, 11 MB, on disk only; `lidar.py` fetches them again in about 3 minutes). `tools/`: `fetch.sh`, `lidar.py`, `clean.py`, `compare.py`, `commons.py`, `mapstat.py`. All can be re-run.
 - **LiDAR trap:** flat roofs above roughly 35 m were dropped as noise. Arts Tower and The Luther read as ground. Arts Tower: 14 x 40 m, corners (1679,-233) (1691,-195) (1678,-191) (1666,-228), 11 floors; height about 40 m is an ESTIMATE, only edge returns at 28 m survive. Check by photo.
 
 ## 4. The buildings
