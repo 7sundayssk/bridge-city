@@ -27,6 +27,8 @@ export class Engine{
     for(const v of[{camera:this.camera},...this.views.values()]){v.camera.aspect=w/h;v.camera.updateProjectionMatrix();if(v.u){v.u.aspect.value=w/h}}this.inner()}
   // the size of the 3D passes and how much the shading helpers may cost (ease 0, 1, 2)
   inner(){const s=this.scale;MIP.value=Math.log2(s);GRAD.value=s;for(const v of this.views.values())v.inner(s,this.ease);if(this.csm)this.csm.C.forEach((c,i)=>{c.rhythm??=c.every;c.every=this.ease>1&&i>=this.quality?c.rhythm*2:c.rhythm})}
+  // waits, without holding the page, until the graphics card has done all it was given: a big upload right behind a pile of work would block instead
+  calm(){return this.isGPU?this.renderer.backend.device.queue.onSubmittedWorkDone():null}
   // sun or moon. Safe to call every frame: only the first call builds the shadow cascades.
   sunLight(dir,color,intensity){
     const L=this.sun;L.color.set(color);L.intensity=intensity;L.position.copy(dir).multiplyScalar(300);(this.sunDir||(this.sunDir=V3())).copy(dir).normalize();if(this.csm)return;
@@ -40,15 +42,16 @@ export class Engine{
   // 1. short turns: after 120 ms of new shaders and uploads the rest of the city is left out of that picture and comes in the next turn.
   // 2. a line for the pipelines: the browser draws the page itself with the same few threads. With all 190 in front of it, it stood still until the last one was done (8 s).
   // frame() draws one frame, tell(done, all) moves the bar. Only main.render is cut into turns: other pictures (ground, sky light) are drawn once and must be whole.
-  async prepare(frame,tell){if(!this.isGPU)return frame();const r=this.renderer,P=r._pipelines,D=r.backend.device,M=this.main,make=D.createRenderPipelineAsync,draw=r._renderObjectDirect,room=Math.max(2,(navigator.hardwareConcurrency||4)-4),all=[],line=[];let city=false,t0=0,left=0,busy=0,n=0;
+  async prepare(frame,tell){if(!this.isGPU)return frame();const r=this.renderer,P=r._pipelines,D=r.backend.device,M=this.main,make=D.createRenderPipelineAsync,draw=r._renderObjectDirect,room=Math.max(2,(navigator.hardwareConcurrency||4)-4),all=[],line=[];let dry=true,city=false,t0=0,left=0,busy=0,n=0;
     const next=()=>{while(busy<room&&line.length){const[d,ok,no]=line.shift();busy++;make.call(D,d).then(ok,no).finally(()=>{busy--;next()})}};
     D.createRenderPipelineAsync=d=>new Promise((ok,no)=>{line.push([{...d,multisample:{...d.multisample}},ok,no]);next()}); // a copy: three uses one description for all
     P.updateForRender=o=>{const k=all.length;P.getForRender(o,city?all:null);for(const q of all.slice(k))q.then(()=>tell(++n,all.length))};
     r._renderObjectDirect=function(o,m,s,c,l,g,clip,id){// only look whether three knows this object: one that is made here and never drawn would later be built outside its picture and spoil the shader for all of its kind
       if(city&&!o.isQuadMesh){const k=[o,m,this._currentRenderContext,l],src=this._currentSourceMaterial;if(src!==null)k.push(src);if(!this._objects.getChainMap(id).get(k)){const t=performance.now();t0||=t;if(t-t0>120){left++;return}}}draw.call(this,o,m,s,c,l,g,clip,id)};
-    M.render=dt=>{city=true;try{View.prototype.render.call(M,dt)}finally{city=false}};
+    M.render=dt=>{if(dry)return;city=true;try{View.prototype.render.call(M,dt)}finally{city=false}};
+    // the first turn is dry: the city gets ready, nothing is drawn
     const turn=async()=>{left=t0=0;r._nodes.nodeFrame.update();frame();await new Promise(q=>setTimeout(q))};
-    try{do{this.warmed=false;await turn()}while(left);for(let k=0,from=-1;k<3&&from<all.length;k++){from=all.length;do await turn();while(left);await Promise.all(all)}}
+    try{await turn();dry=false;await this.calm();do{this.warmed=false;await turn()}while(left);for(let k=0,from=-1;k<3&&from<all.length;k++){from=all.length;do await turn();while(left);await Promise.all(all)}}
     finally{delete D.createRenderPipelineAsync;delete P.updateForRender;delete r._renderObjectDirect;delete M.render}}
   // behind the loading screen: one picture with every kind of thing in it, in every shadow map too, so that shaders and pipelines are ready before the first drive
   warm(dt){const seen=new Set(),undo=[],set=(o,k,v)=>{if(o[k]!==v){undo.push([o,k,o[k]]);o[k]=v}},lamp=o=>{let l=false;o.traverse(q=>{if(q.isLight)l=true});return l};

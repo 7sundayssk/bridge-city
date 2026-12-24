@@ -58,7 +58,7 @@ async function boot(){
     world.props.length=0;world.pgrid.m.clear();for(const b of city.bld)b.hero=false;world.broken=[];
     ENV.season=settings.season;U.snow.value=settings.season==='winter'?1:0;const opt={season:settings.season,quality:settings.quality,q:ENV.quality,renderer,engine};
     await step('Hanging the prairie sky',24);const sky=new(gSky.Sky||Sky)(scene,renderer,opt,engine);sky.set(settings.hour);const water=soft('water',()=>new(gWater.Water||Water)(world,sky,opt),{mesh:new THREE.Group(),update(){}});
-    await step(`Paving ${Math.round(world.streets.reduce((s,e)=>s+e.len,0)/1000)} km of streets`,32);const ground=soft('ground',()=>new(gGround.Ground||Ground)(world,opt),idle());
+    await step(`Paving ${Math.round(world.streets.reduce((s,e)=>s+e.len,0)/1000)} km of streets`,32);await engine.calm();const ground=soft('ground',()=>new(gGround.Ground||Ground)(world,opt),idle());
     await step(`Raising ${city.bld.length.toLocaleString()} buildings`,46);const hero=new Set(LANDMARKS.flatMap(l=>l.osm));const buildings=soft('buildings',()=>new(gArch.Buildings||Buildings)(world,opt,hero),idle());buildings.link(sky.u);
     await step('Laying stone at the Bessborough',58);const marks=new THREE.Group();marks.name='landmarks';for(const l of LANDMARKS){try{const g=l.build({season:settings.season,THREE});let y=1e9,n=0,s=0;const b=city.bld.find(b=>l.osm.includes(b.id));if(b){y=b.y0}else y=world.terrain(l.x,l.z);g.position.y=y;g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}o.updateMatrix();o.matrixAutoUpdate=false});marks.add(g)}catch(e){console.error('landmark',l.key,e)}}
     await step('Spanning the river',66);const bridges=buildBridges(world,opt);
