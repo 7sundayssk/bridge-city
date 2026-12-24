@@ -147,7 +147,7 @@ def head():
         for i in range(4): o.add(f'{i}', lod, r[3+i]+(V-p), r[7+i])
     o.save()
 # ---- hair: a shell close to the skull and ribbons of strands over it
-HAIR = dict(buzz=dict(n=0, vol=(.003,.002)), short=dict(n=270, len=.044, w=.019, vol=(.012,.005), lift=.22, fwd=.75, jit=.13, seg=3), fade=dict(n=230, len=.034, w=.018, vol=(.012,.0012), lift=.35, fwd=.65, topo=1, seg=3), messy=dict(n=225, len=.070, w=.022, vol=(.016,.009), lift=.24, fwd=.55, jit=.22), cowlick=dict(n=300, len=.050, w=.019, vol=(.014,.006), lift=.5, fwd=.1, jit=.2, seg=3), curls=dict(n=300, len=.036, w=.022, vol=(.032,.022), lift=1.5, fwd=0, jit=1.2, curl=1, seg=3), long=dict(n=112, len=.36, w=.044, vol=(.016,.011), lift=.02, down=1, seg=9, jit=.05), bun=dict(n=150, len=.12, w=.030, vol=(.013,.008), lift=.05, to=(0,1.772,.052), jit=.07), ponytail=dict(n=150, len=.12, w=.030, vol=(.013,.008), lift=.05, to=(0,1.752,.056), jit=.07))
+HAIR = dict(buzz=dict(n=0, vol=(.003,.002)), short=dict(n=235, len=.044, w=.019, vol=(.012,.005), lift=.22, fwd=.75, jit=.13, seg=3), fade=dict(n=230, len=.034, w=.018, vol=(.012,.0012), lift=.35, fwd=.65, topo=1, seg=3), messy=dict(n=225, len=.070, w=.022, vol=(.016,.009), lift=.24, fwd=.55, jit=.22), cowlick=dict(n=300, len=.050, w=.019, vol=(.014,.006), lift=.5, fwd=.1, jit=.2, seg=3), curls=dict(n=300, len=.036, w=.022, vol=(.032,.022), lift=1.5, fwd=0, jit=1.2, curl=1, seg=3), long=dict(n=96, len=.36, w=.044, vol=(.016,.011), lift=.02, down=1, seg=9, jit=.05), bun=dict(n=150, len=.12, w=.030, vol=(.013,.008), lift=.05, to=(0,1.772,.052), jit=.07), ponytail=dict(n=150, len=.12, w=.030, vol=(.013,.008), lift=.05, to=(0,1.752,.056), jit=.07))
 def hairline(p):
     zc = -.05; ear = np.array([1.68, 2.10]); a = abs(np.arctan2(p[:,0], -(p[:,2]-zc))); m = 0 if f else 1
     hl = np.interp(a, [0,.50,.80,1.02,1.25,1.40,1.60,1.66,2.12,2.24,2.55,3.15], [1.7830,1.7850+.004*m,1.772+.004*m,1.748,1.728,1.700-.006*m,1.700-.006*m,1.7260,1.7260,1.680,1.640,1.634]); return p[:,1]-hl
@@ -217,7 +217,7 @@ def beardf(style):
         x, y, z = p.T; ax = abs(x); a = abs(np.arctan2(x, -(z+.05))); line = np.interp(a, [0,.35,.60,.9,1.25,1.45,1.6], [L['sub']-.001,L['sub']-.001,L['lip']+.004,1.648,1.668,1.690,1.700]); lo = np.interp(a, [0,.6,1.2,1.6], [1.566,1.568,1.590,1.625]); mouth = np.hypot(ax/(L['mw']+.002), (y-(L['lip']-.001))/.0120)-1; nose = np.hypot(ax/.016, (y-L['sub']-.003)/.0055)-1
         mus = np.minimum(np.minimum((L['mw']+.007-ax), y-(L['lip']+.003)-.0*ax), (L['sub']+.001)-y-.10*ax); v = np.minimum.reduce([line-y, y-lo, mouth*.010, (1.56-a)*.08, nose*.006]); return np.minimum.reduce([mus, nose*.006, -.1625+13*x*x-z]) if style == 'moustache' else np.where(z < -.02, v, -1)
     return fn
-JOBS = {'head': head, 'hand': lambda: skinpart('hand', np.where(arm > .5, limb(P, 'arm')[0]-(UA+FA-.05), -1), 1040, 130), 'arm': lambda: skinpart('arm', np.where(arm > .3, limb(P, 'arm')[0]-.07, -1), 1300, 190), 'shin': lambda: skinpart('shin', np.where(leg > .5, np.minimum(limb(P, 'leg')[0]-.24, P[:,1]-.055), -1), 800, 110)}
+JOBS = {'head': head, 'hand': lambda: skinpart('hand', np.where(arm > .5, limb(P, 'arm')[0]-(UA+FA-.05), -1), 860, 120), 'arm': lambda: skinpart('arm', np.where(arm > .3, limb(P, 'arm')[0]-.07, -1), 1300, 190), 'shin': lambda: skinpart('shin', np.where(leg > .5, np.minimum(limb(P, 'leg')[0]-.24, P[:,1]-.055), -1), 800, 110)}
 for k, (a, c) in {**tops(), **legs()}.items(): JOBS[k] = (lambda k=k, a=a, c=c: garment(k, a, c))
 for k in HAIR: JOBS['hair_'+k] = (lambda k=k: groom(k))
 if not f:
