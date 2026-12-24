@@ -1,0 +1,21 @@
+{
+ "buildings": 7745,
+ "roads": 1891,
+ "paths": 2007,
+ "steps": 37,
+ "rails": 34,
+ "parking": 111,
+ "land": 376,
+ "fences": 31,
+ "traffic_signals": 179,
+ "crossing": 542,
+ "stop": 25,
+ "places": 166,
+ "props": 350,
+ "give_way": 2,
+ "bus_stops": 154,
+ "barrier_nodes": 53,
+ "street_lamp": 159,
+ "entrances": 140,
+ "trees": 599
+}
