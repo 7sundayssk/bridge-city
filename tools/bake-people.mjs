@@ -43,9 +43,11 @@ function finish(d,lod){const f=d.p?d.p.f:d.field.f(),h=d.p?d.p.h:d.field.h;let m
   if(sk){let s=0;v.w.forEach(([b,k],j)=>{SI[i*4+j]=b;SW[i*4+j]=Math.round(k*255);s+=SW[i*4+j]});SW[i*4]+=255-s}});
  return{h:{n:d.name,s:d.sub||'',l:lod,v:nv,t:idx.length/3,b:bb,u:ub,k:sk?1:0},bufs:[A,Nn,UV,PP,C,SI,SW,Uint16Array.from(idx)].map(a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength))}}
 const G=process.env.PEOPLE_CACHE;if(!G)throw Error('PEOPLE_CACHE: folder with the parts from tools/blend/people');const DIR=new URL('file://'+G+'/child/');
-const SIZE=[[2,3],[2,2],[2,2],[2,2],[1,4],[1,4],[1,4],[2,1]];
+const SIZE=[[2,3,16],[2,2,64],[2,2,32],[2,2,32],[1,4],[1,4],[1,4],[2,1]];
 // neighbours are alike: store steps from point to point, one byte plane at a time. parts.js undoes this
-function pack(b,[w,n]){const N=b.length/w,out=Buffer.alloc(b.length);let k=0;for(let c=0;c<n;c++){const m=N/n;let p=0;for(let i=0;i<m;i++){const o=(i*n+c)*w,v=w===2?b.readUInt16LE(o):b[o],d=(v-p)&(w===2?65535:255);p=v;out[k+i]=d&255;if(w===2)out[k+m+i]=d>>8}k+=m*w}return out}
+// a tenth of a millimetre is plenty: the last bits only cost bytes. Works for signed numbers too
+const coarse=(v,q)=>{const s=Math.round(v/q)*q;return s>65535?65536-q:s===32768&&v<32768?32768-q:s};
+function pack(b,[w,n,q]){const N=b.length/w,out=Buffer.alloc(b.length);let k=0;for(let c=0;c<n;c++){const m=N/n;let p=0;for(let i=0;i<m;i++){const o=(i*n+c)*w,v=w===2?q?coarse(b.readUInt16LE(o),q):b.readUInt16LE(o):b[o],d=(v-p)&(w===2?65535:255);p=v;out[k+i]=d&255;if(w===2)out[k+m+i]=d>>8}k+=m*w}return out}
 function bake(n){const parts=LIST[n].fn(),out=[];for(const d of parts)for(const lod of[0,1])out.push(finish(d,lod));writeFileSync(new URL(n+'-'+LIST[n].dep+'.json',DIR),JSON.stringify(out.map(o=>({h:o.h,b:o.bufs.map(b=>b.toString('base64'))}))))}
 if(!isMainThread){parentPort.on('message',n=>{if(!n)process.exit(0);const t=Date.now();bake(n);parentPort.postMessage([n,Date.now()-t])});parentPort.postMessage(null)}
 else{mkdirSync(DIR,{recursive:true});const flt=process.argv[2],todo=Object.keys(LIST).filter(n=>(flt&&n.includes(flt))||!existsSync(new URL(n+'-'+LIST[n].dep+'.json',DIR)));

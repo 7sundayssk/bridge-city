@@ -88,7 +88,7 @@ export function peopleMaterial(lod){if(M[lod])return M[lod];const hq=!lod,m=new 
   // weather
   const wet=U.wet.mul(cloth.add(isShoe).add(isHair.add(isStr).mul(.6))).mul(.55);col.mulAssign(float(1).sub(wet.mul(.42)));rough.assign(mix(rough,rough.mul(.62),wet));
   const up=normalWorldGeometry.y,sn=U.snow.mul(smoothstep(.62,.95,up).mul(cloth.add(isHair.add(isStr).mul(.5)).add(isFur)).mul(smoothstep(.45,.75,texture3D(gr,positionGeometry.mul(4.3)).r)).mul(.55).add(isShoe.mul(smoothstep(.055,.012,f0.y)).mul(.75)));col.assign(mix(col,vec3(.78,.82,.88),sn));rough.assign(mix(rough,float(.75),sn));
-  const N=hq?normalize(n0.add(t0.mul(bump.x)).add(cross(n0,t0).mul(bump.y))).toVar():n0;
+  const N=hq?normalize(n0.add(t0.mul(bump.x)).add(cross(n0,t0).mul(bump.y))).toVar():n0.toVar();N.assign(normalize(N.sub(v.mul(min(dot(N,v),0)).mul(isStr).mul(1.25)))); // seen from behind, a ribbon shades like its edge
   PM.assign(vec4(clamp(rough,.05,1),metal,skin,hairK));PN.assign(N);PS.assign(sc);PT.assign(strand);
   return vec4(col.mul(mix(shade,float(1),.25)),1).toVar()})();
  // ribbons cast no shadow, the shell under them does: thin crossing strips would black each other out

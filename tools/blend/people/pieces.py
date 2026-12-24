@@ -176,6 +176,7 @@ def groom(style, name=None, field=None):
         d = d+nn*(H['lift'])*(.5+.8*topk(p))[:,None]*(.6+.8*lay)[:,None]; d /= np.linalg.norm(d, axis=1, keepdims=True); ph = rng.random(n)*6.28
         for s_ in range(S):
             st = L/S; dirs.append(d.copy()); cur = cur+d*st[:,None]; hq, dd, (hn,) = nr.find(cur, (N,)); hn /= np.linalg.norm(hn, axis=1, keepdims=True); sd = ((cur-hq)*hn).sum(1); push = np.maximum(0, mn-sd); cur = cur+hn*push[:,None]
+            if H.get('down'): cur = cur-hn*(np.maximum(0, sd-mn*1.15)*.85*ss(1.585, 1.63, cur[:,1]))[:,None]  # lie on the head, do not stand off it
             if body_near is not None and s_ > 2: bq, bd, (bn,) = near.find(cur, (NB_,)); sd2 = ((cur-bq)*bn).sum(1); cur = cur+bn*np.maximum(0, .026+.012*lay-sd2)[:,None]*(cur[:,1] < 1.60)[:,None]
             rows.append(cur); ns.append(hn); fl = flow(cur, hn); g_ = H.get('down')
             if H.get('curl'): ph += 1.7; d = d+np.stack([np.sin(ph), np.cos(ph*1.3), np.cos(ph)], 1)*.9
@@ -207,7 +208,7 @@ def groom(style, name=None, field=None):
         for q in cols: TT.append(q[2]+k); k += len(q[0])
         V, n_, dv, tp, sd, ao, la = (np.concatenate([q[i] for q in cols]) for i in (0,1,3,4,5,6,7)); n_ = n_/np.linalg.norm(n_, axis=1, keepdims=True); dv = dv/(np.linalg.norm(dv, axis=1, keepdims=True)+1e-9); o.add('', lod, V, n_, np.concatenate(TT), dv[:,:2], dv[:,2], tp, sd, ao, la, headw(V))
     o.save()
-HAIRB = dict(short=dict(n=150, len=.012, w=.008, vol=(.0022,.0022), lift=.25, fwd=0, jit=.25, seg=2), full=dict(n=165, len=.030, w=.014, vol=(.007,.007), lift=.45, fwd=0, jit=.22, seg=3), moustache=dict(n=80, len=.017, w=.008, vol=(.004,.004), lift=.3, fwd=0, jit=.15, seg=3))
+HAIRB = dict(short=dict(n=150, len=.012, w=.008, vol=(.0022,.0022), lift=.25, fwd=0, jit=.25, seg=2), full=dict(n=165, len=.030, w=.014, vol=(.007,.007), lift=.45, fwd=0, jit=.22, seg=3), moustache=dict(n=100, len=.018, w=.010, vol=(.0085,.0085), lift=.35, fwd=0, jit=.15, seg=3))
 def beardf(style):
     L = LM[sex]
     def fn(p):
