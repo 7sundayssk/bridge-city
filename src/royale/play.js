@@ -75,6 +75,7 @@ export class Play {
     const t = this.m.squad > 1 ? this.team : -1; this.mates = []
     for (const p of this.players.values()) { const was = p.mate; p.mate = t >= 0 && p.team === t && p.id !== this.myId; if (p.mate) { p.map.color = MATES[this.mates.length % MATES.length]; p.map.friend = true; p.map.name = p.name; this.mates.push(p) } else if (was) { p.map.color = p.bot ? '#d9d9d9' : this.r.color(p.id); p.map.friend = !p.bot } }
   }
+  buddy() { return this.mates.find(p => p.alive && !p.bot) || this.mates.find(p => p.alive) } // whom to watch: a friend before a bot
   names(l = this.mates) { return l.map(p => p.name).join(' and ') }
   sides() { const s = new Set(); for (const p of this.players.values()) if (p.alive && p.team >= 0) s.add(p.team); return s.size }
   on_gone(m) { const p = this.players.get(m.id); if (p) { p.av?.dispose(); this.players.delete(m.id); if (p.mate) this.regroup() } if (this.watch === m.id) this.watch = null }
@@ -144,7 +145,7 @@ export class Play {
     this.ui.feed(how ? [{ text: who, color: tone(p) }, { text: how }, { icon: 'flake' }] : [{ text: by.name, color: tone(by) }, { w: m.w || '' }, { text: who, color: tone(p) }], m.id === this.myId ? 'bad' : by?.me ? 'good' : '')
     if (m.by === this.myId && m.id !== this.myId) { this.sound.down(); this.ui.toast(`You beat ${who}`, `${this.me.kills + (this.killT === this.t ? 0 : 1)} beaten`, 'good') }
     if (m.id === this.myId) {
-      this.me.alive = false; this.outAt = this.t; this.beatenBy = how ? (m.w === 'fall' ? 'a long fall' : 'the Blizzard') : by?.name || ''; this.beat = { by: how ? '' : by?.name || 'Somebody', w: m.w }; this.building = false; this.range = this.office = null; this.watch = up ? this.mates.find(q => q.alive).id : this.players.get(m.by)?.alive ? m.by : null; this.sound.down(true); this.backAt = m.back > 0 ? this.t + m.back : 0
+      this.me.alive = false; this.outAt = this.t; this.beatenBy = how ? (m.w === 'fall' ? 'a long fall' : 'the Blizzard') : by?.name || ''; this.beat = { by: how ? '' : by?.name || 'Somebody', w: m.w }; this.building = false; this.range = this.office = null; this.watch = up ? this.buddy().id : this.players.get(m.by)?.alive ? m.by : null; this.sound.down(true); this.backAt = m.back > 0 ? this.t + m.back : 0
       if (up) this.ui.toast(this.backAt ? `Back in ${Math.round(m.back)} seconds` : 'You are out', this.backAt ? `if ${this.names(this.mates.filter(q => q.alive))} can stay up` : 'Redeploy is closed. Your squad can still win it.', 'bad')
       else this.ui.toast(this.m.mode === 'roam' ? 'Back in a moment' : `${S ? 'Your squad' : 'You'} placed #${m.place || '?'}`, this.beatenBy ? `Beaten by ${this.beatenBy}` : '', 'bad')
     }
@@ -353,7 +354,7 @@ export class Play {
   fly() { const p = this.m.plane; if (!p) return; this.planeT = clamp((p.secs || 34) - this.m.left, 0, p.secs || 34); const a = this.planeAt(); this.duster.visible = true; this.duster.set(a.x, a.y, a.z, a.yaw); this.planeSeen = true }
   spectating() {
     if (this.me.alive !== false) { this.watchState = null; return }
-    let p = this.players.get(this.watch); if (!p?.mate && this.mates.length) p = this.mates.find(q => q.alive) || p; if (p?.alive) this.watch = p.id // my own squad first
+    let p = this.players.get(this.watch); if (this.mates.length && !(p?.mate && p.alive)) p = this.buddy() || p; if (p?.alive) this.watch = p.id // my own squad first
     if (!p?.alive || p.id === this.myId) { p = null; for (const q of this.players.values()) if (q.alive && q.id !== this.myId && (!p || !q.bot && p.bot)) p = q; this.watch = p?.id || null }
     const o = this._ws ||= { id: '', x: 0, y: 0, z: 0 }; if (p) { o.id = p.id; o.x = p.s.x; o.y = p.s.y; o.z = p.s.z } this.watchState = p ? o : null; this.watchName = p?.name || ''
   }
@@ -391,7 +392,7 @@ export class Play {
       const q = this.mates[i], a = this.r.match?.actors.get(q.id), e = o.list[i] ||= {}, s = q.s, d = Math.hypot(s.x - c.position.x, s.y + 1 - c.position.y, s.z - c.position.z)
       e.name = q.name; e.color = q.map.color; e.hp = a ? a.hp : q.hp; e.shield = a ? a.shield : q.shield; e.alive = q.alive; e.back = q.alive ? 0 : Math.max(0, q.back - this.t); e.dist = d; e.on = q.alive && !(s.flags & F.plane) && s.y > -500 && this.watchState?.id !== q.id
       if (!e.on) continue; p.set(s.x, s.y + 2.25, s.z).applyMatrix4(c.matrixWorldInverse); const back = p.z > -.1; p.applyMatrix4(c.projectionMatrix); let x = p.x, y = p.y; if (back) { x = -x; y = -y } // behind me: show it on the edge I have to turn to
-      const k = Math.max(Math.abs(x) / .94, Math.abs(y) / .86); e.edge = back || k > 1; if (e.edge) { const f = Math.max(k, 1e-3); x /= f; y /= f } e.sx = (x + 1) / 2; e.sy = (1 - y) / 2
+      const k = Math.max(Math.abs(x) / .94, y < 0 ? y / -.58 : y / .86); e.edge = back || k > 1; if (e.edge) { const f = Math.max(k, 1e-3); x /= f; y /= f } e.sx = (x + 1) / 2; e.sy = (1 - y) / 2
     }
     return o
   }
