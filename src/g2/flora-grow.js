@@ -81,7 +81,7 @@ function plant(S,v,sd,win){
   chains.sort((a,b)=>b.r-a.r);
   // where the leaves sit: along young wood only
   const thin=S.bush?.012:max(.016,TR*.075),leaves=[];let tot=0;const seg=[];for(const q of chains)for(let i=1;i<q.c.length;i++){const a=q.c[i-1],b=q.c[i];if(b[3]>thin)continue;const l=hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),w=l*(i>q.c.length-3?1.9:1);seg.push([a,b,w]);tot+=w}
-  const want=win&&!S.ever?S.cards*.66:S.cards;let acc=0;const per=tot/want;for(const[a,b,w]of seg){acc+=w;while(acc>per){acc-=per;const f=r(),p=[lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f)];leaves.push({p,d:nrm([b[0]-a[0],b[1]-a[1],b[2]-a[2]])})}}
+  const want=win&&!S.ever?S.cards*.88:S.cards;let acc=0;const per=tot/want;for(const[a,b,w]of seg){acc+=w;while(acc>per){acc-=per;const f=r(),p=[lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f)];leaves.push({p,d:nrm([b[0]-a[0],b[1]-a[1],b[2]-a[2]])})}}
   if(S.arch&&!win&&v%2){for(let i=0;i<70;i++){const y=S.b[v]*(.72+r()*.9),a=r()*TAU,q=TR*.8;let e=1e9,c=[0,0];for(const p of chains[0].c){const d=abs(p[1]-y);if(d<e){e=d;c=[p[0],p[2]]}}leaves.push({p:[c[0]+cos(a)*q,y,c[1]+sin(a)*q],d:nrm([cos(a),.35-r()*.6,sin(a)])})}}
   // sky light through the crown: a coarse volume of leaf density, marched upward
   const C=max(.3,R/8),nx=ceil2(R*2.4/C),ny=ceil2(H*1.1/C)+2,G=new Float32Array(nx*nx*ny),at=(x,y,z)=>{const i=floor(x/C+nx/2),j=floor(y/C),k=floor(z/C+nx/2);return i<0||j<0||k<0||i>=nx||k>=nx||j>=ny?-1:(j*nx+k)*nx+i};
