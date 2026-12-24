@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import {Fn,If,Loop,pass,mrt,output,context,normalView,velocity,vec2,vec3,vec4,mix,uniform,uv,screenUV,screenCoordinate,smoothstep,step,float,int,length,dot,luminance,texture,rtt,exp,log2,pow,max,min,abs,clamp,fract,sin,floor,interleavedGradientNoise,sRGBTransferOETF,time} from 'three/tsl';
 import {ao} from 'three/addons/tsl/display/GTAONode.js';import {sss} from './contact.js';import {Upscale} from './upscale.js';import {bloom} from 'three/addons/tsl/display/BloomNode.js';
-import {StreetShadow} from './shadow.js';import {mainBegin,mainEnd,mergeStatic,plainFar,WARM} from './cull.js';import {FRAME} from './pool.js';
+import {StreetShadow} from './shadow.js';import {Bounce} from './bounce.js';import {mainBegin,mainEnd,mergeStatic,plainFar,WARM} from './cull.js';import {FRAME} from './pool.js';
 // Pictures on surfaces are chosen for the size of the finished picture, not for the small one the 3D passes draw: without this, shop signs and brick stay as soft as the small picture.
 const MIP=uniform(0),GRAD=uniform(1);{const T=THREE.TextureNode.prototype,gen=T.generateSnippet;T.generateSnippet=function(b,name,at,level,bias,depth,cmp,grad,gather,...rest){const t=this.value;
   if(b.context.sharpMip&&b.shaderStage==='fragment'&&!level&&!cmp&&!gather&&this.sampler!==false&&!t.isDepthTexture&&!t.isRenderTargetTexture&&!t.isCubeTexture&&(t.generateMipmaps||t.mipmaps?.length>1)){
@@ -72,6 +72,7 @@ export class View{
     const solid=n=>Fn((_,b)=>b.material.transparent?vec4(0):vec4(n,1))();const keep=new THREE.BlendMode(THREE.NormalBlending);
     const sp=this.sp=pass(scene,camera),M=mrt(q>0?{output,normal:solid(normalView),velocity:solid(vec3(velocity,0))}:{output,velocity:solid(vec3(velocity,0))}).setBlendMode('velocity',keep);if(q>0)M.setBlendMode('normal',keep);sp.setMRT(M);
     const col=sp.getTextureNode('output'),dep=sp.getTextureNode('depth'),vel=sp.getTextureNode('velocity');
+    if(this.sun)this.e.bounce=new Bounce(this.e);
     let hold=float(0);const cx={sharpMip:true};
     if(q>0){
       // AO dims sky light only and contact shadows dim the sun only: both are read inside the materials from last frame's result, moved along with each surface

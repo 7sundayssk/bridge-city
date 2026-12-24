@@ -148,7 +148,7 @@ export class Sky{
       const seg=H=>{const a=exp(y0.div(H).negate()),c=exp(y1.div(H).negate()),dy=y1.sub(y0).div(H);return abs(dy).lessThan(.02).select(a,a.sub(c).div(dy.abs().lessThan(.02).select(float(1),dy)))};
       const od=max(D.sub(110),0).mul(g.fk).mul(seg(g.H)).add(max(D.sub(170),0).mul(g.mist).mul(seg(float(9)))).add(max(D.sub(2300),0).mul(3.2e-4)),T=exp(vec3(.86,1,1.2).mul(od).negate()).toVar(),add=b.material.blending===THREE.AdditiveBlending;
       return vec4(add?output.rgb.mul(T):output.rgb.mul(T).add(hazeCol(d,smoothstep(100,1200,D)).mul(T.oneMinus())),output.a)})();
-    this.sun=engine.sun;this.phase='idle';this.tt=0;this.t=null;this.f=0;this.mk=V3();this.pic=0;this.ai=0;
+    this.sun=engine.sun;scene.add(engine.bounce.light);engine.bounce.reset();this.phase='idle';this.tt=0;this.t=null;this.f=0;this.mk=V3();this.pic=0;this.ai=0;
   }
   // called about once a second by the clock. Small steps are eased in update(); a jump repaints everything at once
   set(hour){const first=this.hour<0;this.hour=hour;const d=Math.abs(((hour-this.h+36)%24)-12);if(first||d>.4){this.h=hour;this.compute();this.jump()}else if(this.t===null){this.h=hour;this.compute()}}
@@ -173,8 +173,8 @@ export class Sky{
     hz(g.fA,Math.PI,.92);hz(g.fS,Math.PI/2,.90);hz(g.fT,(48-26*this.gold)*RAD,.82);g.fM.value.copy(this.key).multiplyScalar(I*(byMoon?.01:.055));
     const mist=K.mist*(am&&e<16?1.7:1);g.fk.value=K.fog*1e-4;g.H.value=K.H;g.mist.value=mist*1e-4;
     // light on the ground for the sky-light picture
-    const sy=Math.max(0,L.y),al=W?[.78,.81,.87]:[.16,.16,.11],G=g.gnd.value;G.setRGB(al[0]*(I*sy*this.key.r/Math.PI*.7+avg[0]*.7),al[1]*(I*sy*this.key.g/Math.PI*.7+avg[1]*.7),al[2]*(I*sy*this.key.b/Math.PI*.7+avg[2]*.7));
-    const wl=I/Math.PI*.42;g.wall.value.setRGB(wl*this.key.r,wl*this.key.g*.86,wl*this.key.b*.72);g.shade.value.setRGB(avg[0]*.42+.012*ns,avg[1]*.38+.007*ns,avg[2]*.34+.003*ns);
+    const B=this.engine.bounce,sy=Math.max(0,L.y),al=W?[.78,.81,.87]:[.16,.16,.11],G=g.gnd.value,gs=I*sy/Math.PI*(B.on?.25:.7);G.setRGB(al[0]*(gs*this.key.r+avg[0]*.7),al[1]*(gs*this.key.g+avg[1]*.7),al[2]*(gs*this.key.b+avg[2]*.7));B.look(this.key,I,sy,W);
+    const wl=I/Math.PI*(B.on?.16:.42);g.wall.value.setRGB(wl*this.key.r,wl*this.key.g*.86,wl*this.key.b*.72);g.shade.value.setRGB(avg[0]*.42+.012*ns,avg[1]*.38+.007*ns,avg[2]*.34+.003*ns);
     g.envS.value=1-.52*ss(2,16,e);this.lumN=Math.max(lum(avg),.004);this.scene.environmentIntensity=K.env*this.lumN;
     g.aur.value=ns*(W?1:.42)*(.55+.45*Math.sin(h*2.1+1))*ss(-7,-12,e);
     // weather through the day: high feathers in the morning, fair-weather cumulus after noon, clearing at dusk
@@ -184,8 +184,8 @@ export class Sky{
     U0.uNight.value=n;this.air.at(1.45,0,z,e,o);U0.uZen.value.setRGB(o[0]+this.NZ[0]*ns,o[1]+this.NZ[1]*ns,o[2]+this.NZ[2]*ns);U0.uHor.value.copy(g.fS.value);U0.uGlow.value.copy(g.fT.value);U0.uSunC.value.setRGB(...K.tint).multiplyScalar(Math.max(0,1-n*1.4))}
   startPic(t){const cu=this.cu;cu.S.value.copy(this.lightDir);this.mk.copy(this.lightDir);cu.cover.value=this.cov;cu.alto.value=this.alt;cu.cirrus.value=this.cir;cu.W.value.copy(WIND).multiplyScalar(-t);this.tB0=t}
   jump(){const nx=16,ny=[4,12,20][this.q],t=this.tt;this.startPic(t);tile(this.r,this.pA,this.cm,nx,ny,0,nx*ny);this.tA.value=this.tE.value=this.pA.texture;this.tA0=t;this.g.mixB.value=0;this.phase='idle';this.wait=0;tile(this.r,this.ar,this.am,6,1,0,6);
-    this.g.envK.value=1/this.lumN;if(!this.light){this.light=new SkyLight(this.r,this.es,256);this.scene.environment=this.env=this.light.live.texture}else this.light.snap();this.engine.main&&(this.engine.main.adapt=0)}
-  update(p,time){if(this.hour<0)return;const dt=this.t===null?0:Math.min(.1,Math.max(0,time-this.t));this.t=time;this.tt+=dt;const g=this.g,cam=this.engine.camera;g.T.value=this.tt;U.time.value=time;this.dome.position.copy(cam?cam.position:p);
+    this.g.envK.value=1/this.lumN;if(!this.light){this.light=new SkyLight(this.r,this.es,256);this.scene.environment=this.env=this.light.live.texture}else this.light.snap();this.engine.main&&(this.engine.main.adapt=0);this.engine.bounce.jump();if(this.engine.csm)this.engine.csm.force=true}
+  update(p,time){if(this.hour<0)return;const dt=this.t===null?0:Math.min(.1,Math.max(0,time-this.t));this.t=time;this.tt+=dt;const g=this.g,cam=this.engine.camera;g.T.value=this.tt;U.time.value=time;this.dome.position.copy(cam?cam.position:p);this.engine.bounce.update(cam,this.pace(cam.position,dt));
     let d=((this.hour-this.h+36)%24)-12;if(Math.abs(d)>1e-5){this.h=(this.h+d*(1-Math.exp(-dt*1.4))+24)%24;if(this.f%3===0)this.compute()}this.f++;
     // paint the next cloud picture, fade it in, renew the sky light, rest
     const nx=16,ny=[4,12,20][this.q],n=nx*ny;
@@ -194,5 +194,7 @@ export class Sky{
     else{this.wait+=dt;if(this.wait>25||this.mk.dot(this.lightDir)<Math.cos(1.1*RAD)){this.pic=0;this.startPic(this.tt);this.phase='paint'}}
     g.oA.value.copy(WIND).multiplyScalar(this.tt-this.tA0);g.oB.value.copy(WIND).multiplyScalar(this.tt-(this.tB0??this.tt));
     if(g.aur.value>.003){if(!this.ai)this.aT.value+=Math.min(1,this.tt-(this.at??this.tt));if(!this.ai)this.at=this.tt;tile(this.r,this.ar,this.am,6,1,this.ai,this.ai+1);this.ai=(this.ai+1)%6}}
-  dispose(){const s=this.scene;s.remove(this.dome);s.fogNode=null;s.environment=null;this.light?.dispose();for(const o of this.own)o.dispose()}
+  // how fast the eye travels, metres a second
+  pace(p,dt){const o=this.eye||(this.eye=p.clone()),v=dt?o.distanceTo(p)/dt:0;o.copy(p);return v}
+  dispose(){const s=this.scene;s.remove(this.dome);this.engine.bounce.light.removeFromParent();s.fogNode=null;s.environment=null;this.light?.dispose();for(const o of this.own)o.dispose()}
 }

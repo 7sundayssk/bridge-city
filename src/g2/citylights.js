@@ -45,7 +45,7 @@ const BULBS={hlamp:[[-.4,3.62,0,.8],[.4,3.62,0,.8],[0,6.1,0,1]],plamp:[[0,4.42,0
 const GLASS={shop:1,recess:1,doors2:1,arcade:1,entry:1};
 const WARM=[[1,.64,.33],[1,.70,.42],[1,.78,.55],[1,.84,.68],[1,.60,.28]];
 export class CityLights{
-  constructor(world,scene,opt){this.w=world;this.scene=scene;this.opt=opt;this.fronts=new Map();this.queue=[];this.at=[1e9,1e9];this.ver=-1;this.sigSum=0;this.shops=[];this.k=1;this.dirty=true;scene.add(LIGHT);
+  constructor(world,scene,opt){this.w=world;this.scene=scene;this.opt=opt;this.fronts=new Map();this.queue=[];this.at=[1e9,1e9];this.ver=-1;this.sigSum=0;this.shops=[];this.k=1;this.dirty=true;scene.add(LIGHT);opt.engine.bounce.world=world;
     this.group=new THREE.Group();this.group.name='city glow';scene.add(this.group);this.buildHalos();this.buildDome()}
   // ---------- glare: a quad per bulb that faces the eye
   buildHalos(){
