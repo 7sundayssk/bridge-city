@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import * as N from 'three/tsl';
 import {NAMES} from './models.js';
 import {carPush,contact,level,walker,BODY} from './solid.js';
 
@@ -326,67 +327,33 @@ export class Vehicle {
   }
 }
 
-// One dynamic points buffer per particle family. Inactive slots have zero
-// size. No sprites, individual meshes, texture downloads or DOM dependencies.
+// Smoke and sparks are drawn by the city's effects (g2/fx.js); without them (tests, menus) they are simply not drawn.
 class Particles {
-  constructor(scene,n,sparks){
-    this.n=n;this.spark=sparks;this.next=0;this.life=new Float32Array(n);
-    this.v=new Float32Array(n*3);
-    const g=new THREE.BufferGeometry();
-    this.p=new THREE.BufferAttribute(new Float32Array(n*3),3).setUsage(THREE.DynamicDrawUsage);
-    this.a=new THREE.BufferAttribute(new Float32Array(n),1).setUsage(THREE.DynamicDrawUsage);
-    g.setAttribute('position',this.p);g.setAttribute('life',this.a);
-    const mat=new THREE.ShaderMaterial({
-      transparent:true,depthWrite:false,blending:sparks?THREE.AdditiveBlending:THREE.NormalBlending,
-      vertexShader:`attribute float life; varying float fade;
-        void main(){
-          vec4 p=modelViewMatrix*vec4(position,1.);
-          gl_Position=projectionMatrix*p; fade=life;
-          gl_PointSize=clamp(${sparks?'39.':'(590.-490.*life)'}/max(1.,-p.z),1.,124.);
-        }`,
-      fragmentShader:`varying float fade;
-        void main(){
-          float d=length(gl_PointCoord-.5);
-          gl_FragColor=vec4(${sparks?'1.,.49,.09,fade':'.52,.54,.56,.19*fade'}*(1.-smoothstep(.04,.5,d)));
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }`
-    });
-    this.mesh=new THREE.Points(g,mat);this.mesh.frustumCulled=false;scene.add(this.mesh);
-  }
-  put(x,y,z,dx,dy,dz){
-    const n=this.next++%this.n,i=n*3;
-    this.p.setXYZ(n,x,y,z);this.life[n]=1;
-    this.v[i]=dx;this.v[i+1]=dy;this.v[i+2]=dz;
-  }
-  step(dt){
-    const p=this.p.array,v=this.v;
-    let alive=false;
-    for(let n=0;n<this.n;n++)if(this.life[n]>0){
-      alive=true;
-      const i=n*3;
-      this.life[n]=Math.max(0,this.life[n]-dt*(this.spark?2.3:.81));
-      p[i]+=v[i]*dt;p[i+1]+=v[i+1]*dt;p[i+2]+=v[i+2]*dt;
-      if(this.spark)v[i+1]-=dt*G;
-      this.a.setX(n,this.life[n]);
-    }
-    this.mesh.visible=alive;
-    if(alive)this.p.needsUpdate=this.a.needsUpdate=true;
-  }
+  constructor(ctx,kind){this.ctx=ctx;this.kind=kind}
+  put(x,y,z,dx,dy,dz){this.ctx.vis?.fx?.[this.kind](x,y,z,dx,dy,dz)}
+}
+
+// rubber on the road: soft at the edges, three tread ribs, thin where the stones stand proud
+function markMaterial(){
+  const m=new THREE.MeshBasicNodeMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  const e=N.attribute('edge','vec2').x,c=N.attribute('mark','vec4'),far=N.smoothstep(26,6,N.positionWorld.sub(N.cameraPosition).length());
+  const rib=N.cos(e.mul(9.4)).mul(.5).add(.5).mul(.45).add(.55),grit=N.mx_noise_float(N.positionWorld.xz.mul(38)).mul(.5).add(.72).clamp(0,1);
+  m.colorNode=c.rgb;m.opacityNode=c.a.mul(N.smoothstep(1,.62,N.abs(e))).mul(N.mix(N.float(.8),rib.mul(grit),far));return m;
 }
 
 export class SkidFX {
   constructor(ctx){
     this.ctx=ctx;this.rand=ctx.rng||Math.random;
-    this.smoke=new Particles(ctx.scene,160,false);this.sparks=new Particles(ctx.scene,96,true);
+    this.smoke=new Particles(ctx,'tyre');this.sparks=new Particles(ctx,'spark');
     const n=1536,g=new THREE.BufferGeometry(),indices=[];
     this.next=0;this.age=new Float32Array(n);this.last=new WeakMap();
     this.positions=new THREE.BufferAttribute(new Float32Array(n*12),3).setUsage(THREE.DynamicDrawUsage);
     this.colors=new THREE.BufferAttribute(new Float32Array(n*16),4).setUsage(THREE.DynamicDrawUsage);
     for(let i=0;i<4*n;i+=4)indices.push(i,i+1,i+2,i+1,i+3,i+2);
     g.setIndex(indices);g.setAttribute('position',this.positions);g.setAttribute('color',this.colors);
-    const mat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,
-      side:THREE.DoubleSide,forceSinglePass:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+    const edge=new Float32Array(n*8);for(let i=0;i<n*4;i++){edge[i*2]=i%2?1:-1;edge[i*2+1]=i&2?1:0}g.setAttribute('edge',new THREE.BufferAttribute(edge,2));
+    g.deleteAttribute('color');g.setAttribute('mark',this.colors);
+    const mat=markMaterial();
     this.marks=new THREE.Mesh(g,mat);this.marks.frustumCulled=false;ctx.scene.add(this.marks);
     ctx.events?.on('crash',e=>{
       const a=e.vehicle;
@@ -440,6 +407,6 @@ export class SkidFX {
         this.colors.needsUpdate=true;
       }
     }
-    this.marks.visible=active;this.smoke.step(dt);this.sparks.step(dt);
+    this.marks.visible=active;this.ctx.vis?.fx?.cars(dt,list,vehicle);
   }
 }

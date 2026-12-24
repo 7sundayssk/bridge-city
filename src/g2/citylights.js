@@ -11,24 +11,26 @@ LAMPS.real=false; // scatter.js keeps its own bulbs off: the lamps are lit here
 const {hypot,min,max:mx,floor:fl,ceil,abs,PI}=Math;
 const CELL=10,N=64,SLOTS=8,CAP=512,HALOS=760,V=new THREE.Vector3(),M4=new THREE.Matrix4();
 const tex=(w,h)=>{const t=new THREE.DataTexture(new Float32Array(w*h*4),w,h,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;return t};
-const tL=tex(CAP,3),tC=tex(N,N*2),org=uniform(new THREE.Vector2(1e6,1e6)),amt=uniform(0);tC.image.data.fill(-1);
+const tC=tex(N,N*2+CAP*3/N),DL=tC.image.data.subarray(N*N*2*4),org=uniform(new THREE.Vector2(1e6,1e6)),amt=uniform(0);tC.image.data.fill(-1);
+// one texture for both (a material has room for 16): rows 0..127 the grid, below it three texels a lamp
 // lamp i at the point P: direction to it and how much of it arrives
 const lampAt=(i,P)=>{
-  const a=textureLoad(tL,ivec2(i,int(0))).toVar(),b=textureLoad(tL,ivec2(i,int(1))).toVar(),c=textureLoad(tL,ivec2(i,int(2))).toVar();
+  const k=i.mul(3),at=j=>{const q=k.add(j);return textureLoad(tC,ivec2(q.mod(N),q.div(N).add(N*2))).toVar()},a=at(0),b=at(1),c=at(2);
   const t=vec2(c.y.negate(),c.x),s=dot(P.xz.sub(a.xz),t).clamp(c.z.negate(),c.z),v=vec3(a.x.add(t.x.mul(s)),a.y,a.z.add(t.y.mul(s))).sub(P).toVar(),d2=dot(v,v).toVar(),dir=v.div(max(d2.sqrt(),.001)).toVar();
   const R2=a.w.mul(a.w),w=d2.div(R2).pow2().oneMinus().clamp(0,1);
   // c.w: 0 lantern, all round. 1 shaded, only below. 2 shopfront or signal, only out from its wall
-  const shape=select(c.w.greaterThan(1.5),smoothstep(-.06,.55,dot(dir.xz,c.xy).negate()),mix(float(1),smoothstep(.02,.42,dir.y),c.w.clamp(0,1)));
-  return{dir,col:b.rgb.mul(w.mul(w).div(d2.add(R2.mul(.011)))).mul(shape)}};
+  const shape=select(c.w.greaterThan(1.5),smoothstep(-.06,.55,dot(dir.xz,c.xy).negate()),mix(float(1),smoothstep(.10,.80,dir.y),c.w.clamp(0,1)));
+  return{dir,col:b.rgb.mul(w.mul(w).div(d2.add(R2.mul(.017)))).mul(shape)}};
 const eachLamp=(P,max_,fn)=>{const g=floor(P.xz.sub(org).div(CELL)).toVar(),ok=g.x.greaterThanEqual(0).and(g.y.greaterThanEqual(0)).and(g.x.lessThan(N)).and(g.y.lessThan(N));
   If(amt.greaterThan(.01).and(ok),()=>{Loop({start:int(0),end:int(max_),type:'int',condition:'<'},({i})=>{const q=textureLoad(tC,ivec2(int(g.x),int(g.y).add(i.div(4).mul(N)))),k=i.mod(4),id=select(k.equal(0),q.x,select(k.equal(1),q.y,select(k.equal(2),q.z,q.w))).toVar();If(id.greaterThan(-.5),()=>{fn(int(id))})})})};
 // light in the air at a world position, for snow, smoke and dust (works in the vertex stage)
-export const airLight=(P,n=4)=>{const o=vec3(0).toVar(),p=vec3(P).toVar();eachLamp(p,n,i=>{o.addAssign(lampAt(i,p).col)});return o.mul(amt)};
+export const airLight=(P,n=4)=>Fn(()=>{const o=vec3(0).toVar(),p=vec3(P).toVar();eachLamp(p,n,i=>{o.addAssign(lampAt(i,p).col)});return o.mul(amt)})();
 // the lamps near the player, for anything that wants to gather round them (moths)
 export const NEAR=[];
 class LampsNode extends THREE.AnalyticLightNode{
   static get type(){return'CityLampsNode'}
   setup(builder){
+    if(/river|water/.test(builder.material?.name||''))return; // already at the 16 texture limit
     const{lightingModel,reflectedLight,ao}=builder.context,D=vec3(0).toVar(),S=vec3(0).toVar(),P=positionWorld.toVar(),n=[3,6,SLOTS][ENV.quality]??6;
     const occ=ao?float(ao).mul(.85).add(.15).toVar():float(1);
     eachLamp(P,n,i=>{const l=lampAt(i,P);const lightColor=l.col.mul(amt).mul(occ).toVar();
@@ -52,7 +54,7 @@ export class CityLights{
     const m=new THREE.MeshBasicNodeMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});m.fog=false;const p=attribute('hp','vec4'),c=attribute('hc','vec4').toVarying('vHalo'),e=positionGeometry.xy;
     m.positionNode=Fn(()=>{const v=p.xyz.sub(cameraPosition).toVar(),d=length(v).toVar(),s=p.w.mul(d.mul(.0075).add(.9)),rt=cameraWorldMatrix.mul(vec4(1,0,0,0)).xyz,up=cameraWorldMatrix.mul(vec4(0,1,0,0)).xyz;
       return p.xyz.sub(v.div(max(d,.01)).mul(.35)).add(rt.mul(e.x.mul(s))).add(up.mul(e.y.mul(s).mul(U.snow.mul(.55).add(1))))})();
-    const d=positionWorld.sub(cameraPosition).length(),r=length(uv2(e)),glow=exp(r.mul(-6.5)).mul(.55).add(exp(r.mul(-2.6)).mul(.10)).mul(smoothstep(1,.35,r));
+    const d=positionWorld.sub(cameraPosition).length(),r=length(uv2(e)),glow=exp(r.mul(-7)).mul(.6).add(exp(r.mul(-2.8)).mul(.06)).mul(smoothstep(1,.35,r));
     m.colorNode=c.rgb.mul(glow).mul(amt).mul(smoothstep(1.2,5,d)).mul(smoothstep(900,350,d));m.opacityNode=float(1);
     const o=this.halo=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=24;o.name='lamp glare';o.castShadow=o.receiveShadow=false;this.group.add(o)}
   // ---------- the light of the city on the air above it
@@ -72,13 +74,13 @@ export class CityLights{
     const own=this.own||(this.own=[{x:-215.6,y:mx(0,w.terrain(-215,411))+2.2,z:411.6,nx:1,nz:0,half:4.2,R:13,c:[1.25,1.02,.78]}]);for(const s of own)if(abs(s.x-px)<150&&abs(s.z-pz)<150)this.shops.push(s);return miss}
   // ---------- write every lamp and the grid
   fill(px,pz){
-    const L=tL.image.data,C=tC.image.data,P=this.pools,IM=P.instanceMatrix.array,A=P.geometry.attributes.pa.array;const ox=(fl(px/CELL)-N/2)*CELL,oz=(fl(pz/CELL)-N/2)*CELL;org.value.set(ox,oz);C.fill(-1);const W=this.wt||(this.wt=new Float32Array(N*N*SLOTS));W.fill(0);let n=0;NEAR.length=0;
-    const put=(x,y,z,R,r,g,b,nx,nz,half,kind,h)=>{if(n>=CAP)return;const i=n++*4;L[i]=x;L[i+1]=y;L[i+2]=z;L[i+3]=R;const j=i+CAP*4,k=i+CAP*8;L[j]=r;L[j+1]=g;L[j+2]=b;L[k]=nx;L[k+1]=nz;L[k+2]=half;L[k+3]=kind;const I=r+g+b,q=R+half,x0=mx(0,fl((x-q-ox)/CELL)),x1=min(N-1,fl((x+q-ox)/CELL)),z0=mx(0,fl((z-q-oz)/CELL)),z1=min(N-1,fl((z+q-oz)/CELL)),id=n-1;
+    const L=DL,C=tC.image.data,P=this.pools,IM=P.instanceMatrix.array,A=P.geometry.attributes.pa.array;const ox=(fl(px/CELL)-N/2)*CELL,oz=(fl(pz/CELL)-N/2)*CELL;org.value.set(ox,oz);C.fill(-1,0,N*N*8);const W=this.wt||(this.wt=new Float32Array(N*N*SLOTS));W.fill(0);let n=0;NEAR.length=0;
+    const put=(x,y,z,R,r,g,b,nx,nz,half,kind,h)=>{if(n>=CAP)return;const i=n++*12,j=i+4,k=i+8;L[i]=x;L[i+1]=y;L[i+2]=z;L[i+3]=R;L[j]=r;L[j+1]=g;L[j+2]=b;L[k]=nx;L[k+1]=nz;L[k+2]=half;L[k+3]=kind;const I=r+g+b,q=R+half,x0=mx(0,fl((x-q-ox)/CELL)),x1=min(N-1,fl((x+q-ox)/CELL)),z0=mx(0,fl((z-q-oz)/CELL)),z1=min(N-1,fl((z+q-oz)/CELL)),id=n-1;
       for(let cz=z0;cz<=z1;cz++)for(let cx=x0;cx<=x1;cx++){const mxx=ox+cx*CELL,mz=oz+cz*CELL,dx=mx(mxx-x,0,x-mxx-CELL),dz=mx(mz-z,0,z-mz-CELL),d2=mx(0,hypot(dx,dz)-half)**2;if(d2>R*R)continue;if(kind===2&&(mxx+CELL/2-x)*nx+(mz+CELL/2-z)*nz<-CELL*.75)continue;const e=I*(1-(d2/(R*R))**2)**2/(d2+h*h*.6+4),c=(cz*N+cx)*SLOTS;let s=SLOTS-1;if(e<=W[c+s])continue;const at=k=>(k<4?cz*N+cx:(cz+N)*N+cx)*4+(k&3);while(s>0&&W[c+s-1]<e){W[c+s]=W[c+s-1];C[at(s)]=C[at(s-1)];s--}W[c+s]=e;C[at(s)]=id}};
-    for(let i=0;i<P.count;i++){const m=i*16,a=i*4,x=IM[m+12],y=IM[m+13],z=IM[m+14],h=A[a+1],R=min(27,mx(15,h*3.3)),cool=A[a+2]>.5,shade=A[a]>9.6&&h>5.5||A[a]===12?1:.25,E=(cool?4.1:4.6)*h*h*(shade>.5?1.05:1);
+    for(let i=0;i<P.count;i++){const m=i*16,a=i*4,x=IM[m+12],y=IM[m+13],z=IM[m+14],h=A[a+1],R=min(27,mx(15,h*3.3)),cool=A[a+2]>.5,shade=A[a]>9.6&&h>5.5||A[a]===12?1:.25,E=(cool?4.1:4.6)*h*h*(shade>.5?1.2:1.1);
       put(x,y+h-.1,z,R,E,E*(cool?.74:.63),E*(cool?.47:.30),0,1,0,shade,h);if(NEAR.length<10)NEAR.push([x,y+h,z])}
     for(const s of this.shops){const E=16;put(s.x,s.y,s.z,s.R,s.c[0]*E,s.c[1]*E,s.c[2]*E,s.nx,s.nz,s.half,2,2)}
-    this.base=n;this.signals(put);this.count=n;tL.needsUpdate=tC.needsUpdate=true}
+    this.base=n;this.signals(put);this.count=n;tC.needsUpdate=true}
   // signals throw a little of their colour on the road and the poles
   signals(put){const S=this.lens;if(!S)return;const I=S.instanceMatrix.array,K=S.geometry.attributes.lc.array;for(let i=0;i<S.count;i++){if(K[i*4+3]>.4)continue;const m=i*16,s=hypot(I[m+8],I[m+10])||1,nx=-I[m+8]/s,nz=-I[m+10]/s,E=20;put(I[m+12]+nx*.3,I[m+13],I[m+14]+nz*.3,14,K[i*4]*E,K[i*4+1]*E,K[i*4+2]*E*.8,nx,nz,0,2,4)}}
   sum(){const S=this.lens;if(!S)return 0;const K=S.geometry.attributes.lc.array,I=S.instanceMatrix.array;let s=S.count;for(let i=0;i<S.count;i++)if(K[i*4+3]<.4)s+=(K[i*4]*3+K[i*4+1]*7)*(i+1)+I[i*16+12]*.01;return s}
@@ -98,7 +100,7 @@ export class CityLights{
     else if((this.tick=(this.tick||0)+1)%6===0){const s=this.sum();if(s!==this.sigSum){this.sigSum=s;this.fill(p.x,p.z)}}
     this.signalHalos()}
   // among street lamps the eye stops down and moonlight all but disappears; out of town it keeps its full strength
-  moon(on){const s=this.opt.engine?.sun;if(!s)return;if(s.intensity!==this.set)this.raw=s.intensity;const t=on?1-.72*(this.lit||0)*amt.value:1;this.k+=(t-this.k)*(this.moved?.05:1);this.moved=true;s.intensity=this.set=this.raw*this.k}
+  moon(on){const s=this.opt.engine?.sun;if(!s)return;if(s.intensity!==this.set)this.raw=s.intensity;const t=on?1-.78*(this.lit||0)*amt.value:1;this.k+=(t-this.k)*(this.moved?.05:1);this.moved=true;s.intensity=this.set=this.raw*this.k}
   dispose(){LIGHT.removeFromParent();this.group.removeFromParent();for(const o of this.group.children){o.geometry.dispose();o.material.dispose()}}
 }
 function uv2(e){return e.toVarying('vHaloUv')}
