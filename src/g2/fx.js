@@ -2,7 +2,7 @@
 // tyre smoke, sparks, exhaust, dust, powder, splashes. The particle engine is Meewasin X's (mx/gfx/fx.js); this file fits it to Bridge City and its nights.
 // emit(kind,pos,vel,count,{size,spread,life,color}) with kind = smoke spark exhaust dust dirt powder splash confetti ice. Looks only: nothing here touches the game.
 import * as THREE from 'three/webgpu';
-import {Fn,If,attribute,cameraPosition,cameraViewMatrix,cameraWorldMatrix,cos,cross,float,fract,length,max,mix,normalize,positionGeometry,positionWorld,sin,smoothstep,step,uniform,uniformArray,varying,vec2,vec3,vec4,abs,faceDirection} from 'three/tsl';
+import {Fn,If,attribute,cameraPosition,cameraViewMatrix,cameraWorldMatrix,cos,cross,float,fract,length,max,mix,normalize,positionGeometry,positionPrevious,positionWorld,sin,smoothstep,step,uniform,uniformArray,varying,vec2,vec3,vec4,abs,faceDirection} from 'three/tsl';
 import {FX as Particles} from './mx/gfx/fx.js';
 import {U,ENV} from './env.js';import {airLight,NEAR} from './citylights.js';
 const R=Math.random,{hypot,sin:ms,cos:mc,max:mx,min}=Math,P=new THREE.Vector3(),W=new THREE.Vector3(),O={};
@@ -19,17 +19,17 @@ export class FX extends Particles{
   emit(kind,pos,vel,n,o){this.level(pos.y);super.emit(kind,pos,vel,n,o)}
   // ---------- leaves: a few at a time, tumbling and side-slipping, only where big trees stand
   leaves(world){
-    const n=[24,60,110][ENV.quality],g=new THREE.InstancedBufferGeometry(),a=.5,p=[0,0,-1,-a,.14,-.1,0,0,1,a,.14,-.1];g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));g.setIndex([0,1,2,0,2,3]);
+    const n=[40,120,240][ENV.quality],g=new THREE.InstancedBufferGeometry(),a=.5,p=[0,0,-1,-a,.14,-.1,0,0,1,a,.14,-.1];g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));g.setIndex([0,1,2,0,2,3]);
     const s=new Float32Array(n*4);for(let i=0;i<s.length;i++)s[i]=R();g.setAttribute('s',new THREE.InstancedBufferAttribute(s,4));g.instanceCount=n;
-    const m=new THREE.MeshStandardNodeMaterial({side:THREE.DoubleSide,roughness:.62}),q=attribute('s','vec4'),T=U.time.add(q.w.mul(90)),gy=this.gy=uniform(0),am=this.leafAmt=uniform(0),box=vec3(38,8.5,38);
+    const m=new THREE.MeshStandardNodeMaterial({side:THREE.DoubleSide,roughness:.62}),q=attribute('s','vec4'),T=U.time.add(q.w.mul(90)),gy=this.gy=uniform(0),am=this.leafAmt=uniform(0),box=vec3(26,8.5,26);
     const roll=(v,x,y)=>{const cx=cos(x),sx=sin(x),cy=cos(y),sy=sin(y),b=vec3(v.x,v.y.mul(cx).sub(v.z.mul(sx)),v.y.mul(sx).add(v.z.mul(cx)));return vec3(b.x.mul(cy).add(b.z.mul(sy)),b.y,b.z.mul(cy).sub(b.x.mul(sy)))};
     const an=T.mul(q.x.mul(1.6).add(1.1)).add(sin(T.mul(1.9)).mul(.9)),bn=T.mul(q.y.sub(.5).mul(2.4)).add(q.z.mul(6.3));
     m.positionNode=Fn(()=>{const fall=fract(q.y.sub(T.mul(q.z.mul(.05).add(.075)))),sw=sin(T.mul(1.7).add(q.x.mul(40)));
-      const drift=vec2(U.wind.x,U.wind.z).mul(T.mul(1.1)).add(vec2(sw,cos(T.mul(1.3).add(q.z.mul(30)))).mul(.55)),h=q.xz.mul(38).add(drift).sub(cameraPosition.xz).div(38).add(.5);const c=fract(h).sub(.5).mul(38).add(cameraPosition.xz);
-      const p=vec3(c.x,gy.add(fall.mul(box.y)).add(.03),c.y),d=length(p.sub(cameraPosition)),size=max(q.w.mul(.02).add(.042),d.mul(.0011)).mul(step(q.w,am)).mul(smoothstep(19,14,d)).mul(smoothstep(.5,1.2,d));
-      return p.add(roll(positionGeometry,an,bn).mul(size))})();
+      const drift=vec2(U.wind.x,U.wind.z).mul(T.mul(1.1)).add(vec2(sw,cos(T.mul(1.3).add(q.z.mul(30)))).mul(.55)),h=q.xz.mul(26).add(drift).sub(cameraPosition.xz).div(26).add(.5);const c=fract(h).sub(.5).mul(26).add(cameraPosition.xz);
+      const p=vec3(c.x,gy.add(fall.mul(box.y)).add(.03),c.y),d=length(p.sub(cameraPosition)),size=max(q.x.mul(.022).add(.058),d.mul(.0011)).mul(step(q.w,am)).mul(smoothstep(13,9.5,d)).mul(smoothstep(.5,1.2,d));
+      const P=p.add(roll(positionGeometry,an,bn).mul(size)).toVar();positionPrevious.assign(P);return P})();
     m.normalNode=normalize(cameraViewMatrix.mul(vec4(roll(vec3(positionGeometry.x.sign().mul(-.27),1,0),an,bn),0)).xyz).mul(faceDirection);
-    m.colorNode=mix(mix(vec3(.075,.13,.028),vec3(.30,.24,.045),smoothstep(.35,.8,q.x)),vec3(.23,.11,.035),smoothstep(.82,.95,q.x));m.emissiveNode=m.colorNode.mul(U.sunCol).mul(.22).mul(U.night.oneMinus());
+    m.colorNode=mix(mix(vec3(.12,.19,.035),vec3(.42,.33,.06),smoothstep(.15,.6,q.x)),vec3(.23,.11,.035),smoothstep(.82,.95,q.x));m.emissiveNode=m.colorNode.mul(U.sunCol).mul(.22).mul(U.night.oneMinus());
     const o=this.leaf=new THREE.Mesh(g,m);o.frustumCulled=false;o.name='falling leaves';o.castShadow=false;o.receiveShadow=true;this.group.add(o);
     const G=this.tg=new Map();for(const t of world.d.trees||[]){const k=Math.floor(t[0]/24)+','+Math.floor(t[1]/24);G.set(k,(G.get(k)||0)+1)}}
   // ---------- moths, or in winter a sparkle of frost, at the lamps nearest the player
@@ -47,7 +47,7 @@ export class FX extends Particles{
     if(this.leaf&&(this.scan-=dt)<0){this.scan=.7;const c=this.cam.position,i=Math.floor(c.x/24),j=Math.floor(c.z/24);let q=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)q+=this.tg.get((i+a)+','+(j+b))||0;this.trees=min(1,q/9+(ELMS.has(this.w.placeName(c.x,c.z))?.7:0));this.gyT=this.w.terrain(c.x,c.z)}
     if(this.leaf){this.leafAmt.value+=(this.trees*.75-this.leafAmt.value)*min(1,dt*.8);this.gy.value=this.gyT||0;this.leaf.visible=this.leafAmt.value>.02&&this.cam.position.y<(this.gyT||0)+30}
     this.moth.visible=n>.5&&NEAR.length>0;if(this.moth.visible)for(let i=0;i<8;i++){const l=NEAR[i];l?this.lampPos[i].set(l[0],l[1]-.1,l[2],1):this.lampPos[i].set(0,-999,0,0)}
-    super.update(dt);if(this.lightT===1)u.sunC.value.multiplyScalar(.42)} // nothing in the air casts or takes shadow, so it gets the light of a half-shaded street
+    super.update(dt);if(this.lightT===1)u.sunC.value.multiplyScalar(.6)} // nothing in the air casts or takes shadow, so it gets the light of a half-shaded street
   // ---------- called once a frame with every live car: breath of cold exhaust, dust off the road, powder, water
   cars(dt,list,own){
     const c=this.cam.position,w=ENV.season==='winter';const one=v=>{if(!v?.pos||!v.spec||v.wrecked)return;const dx=v.pos.x-c.x,dz=v.pos.z-c.z,d=dx*dx+dz*dz;if(d>3600)return;const sp=v.speed||0,s=ms(v.heading),k=mc(v.heading),L=v.spec.length*.5,a=this.acc.get(v)||[0,0,99];this.acc.set(v,a);a[2]=v===own||abs_(sp)>.3?0:a[2]+dt; /* parked cars are cold: an engine runs on for 40 s after it last moved */const bike=v.spec.track<.5;
