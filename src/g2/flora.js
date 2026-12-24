@@ -121,7 +121,7 @@ function farMaterial(T,I){
   const twig=T.win?float(1).sub(smoothstep(.02,.09,c.g.sub(c.r))).mul(smoothstep(.3,2.0,lm)):float(0);
   const cut=al.greaterThan(T.win?mix(n2.mul(.62).add(.14),n2.mul(1.75).add(.04),twig):n2.mul(.70).add(.12));
   m.maskNode=cut.and(n.greaterThanEqual(V.fade.x.oneMinus())).and(n.lessThan(V.fade.y));m.maskShadowNode=al.greaterThan(.4).and(n.greaterThanEqual(V.fade.x.oneMinus()));
-  m.colorNode=vec4(mix(c.rgb,c.rgb.mul(vec3(1.25,1.32,1.5)).add(.035),twig).mul(V.tint).mul(T.win?1:.98),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);
+  m.colorNode=vec4(mix(c.rgb,c.rgb.mul(vec3(1.25,1.32,1.5)).add(.035),twig).mul(V.tint).mul(T.win?1:.88),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);
   m.emissiveNode=c.rgb.mul(V.tint).mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(HIGH).mul(q.a.mul(.38).add(smoothstep(.0,.2,q.a).mul(.16)).add(.06)).mul(T.win?.12:1);return m}
 // ---------- the forest
 let LIB=null;
