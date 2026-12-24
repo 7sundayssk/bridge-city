@@ -57,3 +57,23 @@ rep('src/g2/flora.js',"return{pos,smp,leaf,mask,maskS,L,","return{pos,smp,leaf,m
 _p=os.path.join(T,'src/g2/flora.js');_s=open(_p).read();_n=_re.sub(r"mix\(mix\(barkC,(leafC\.mul\([\w.]+\)),leaf\),SNOW,snow\)",r"mix(mix(barkC,T.win?mix(\1,vec3(.30,.31,.35),N.air.mul(.6)):\1,leaf),SNOW,snow)",_s)
 print('ok frosted distant twigs' if _n!=_s else 'DOES NOT FIT frosted distant twigs');open(_p,'w').write(_n)
 rep('src/g2/flora.js',".add(.055)).mul(leaf).mul(T.win?.12:1);\n  return m}",".add(.055)).mul(leaf).mul(T.win?.12:1);if(T.win)m.emissiveNode=m.emissiveNode.add(vec3(.20,.25,.33).mul(U.sunCol).mul(N.air).mul(.55));\n  return m}",'frosted distant twigs, daylight')
+# my own corrections after looking at the street picture again (kept here so a researcher's rewrite cannot undo them)
+import json as _j
+def spec(f,fn):
+    p=os.path.join(T,'ref/spec/dm_'+f+'.json')
+    if not os.path.exists(p):return
+    d=_j.load(open(p));fn(d);_j.dump(d,open(p,'w'))
+def _dt(d):
+    if 'w544579702' in d:d['w544579702']=_j.loads(_j.dumps(d['w544579702']).replace('#b09a7c','#cdc3b0').replace('#9d8869','#b9ae9a').replace('"mat": "brick"','"mat": "precast"'))
+    v=d.get('w544579704')
+    if v:
+        R='#b4533a';G='#77756f';K='#5f5e5a';F='#25272a'
+        slim=lambda n:[q for _ in range(n) for q in({'type':'window','w':.55,'h':2.3,'sill':.9,'mull':1,'frame':F},{'type':'blank','w':.35})]
+        red={'w':22,'ground':{'h':4,'mat':'stucco','col':R,'bays':[{'type':'blank','w':1.2}]+slim(3)+[{'type':'blank','w':1},{'type':'doors2','w':3,'frame':F},{'type':'blank','w':.7},{'type':'door','w':1.5,'frame':F},{'type':'blank','w':.4}]+[{'type':'window','w':1.5,'h':3.1,'sill':.25,'mull':1,'frame':F},{'type':'blank','w':.35}]*3+[{'type':'blank','w':.6}]+slim(3)+[{'type':'blank','w':.8}]},
+             'upper':[{'storeys':1,'h':4,'mat':'stucco','col':R,'win':{'type':'fixed','n':12,'w':1.15,'h':2.6,'sill':.5,'frame':F,'lintel':'none','sillMat':'none'}}],
+             'signs':[{'text':'ATHABASCA BUILDING','x':.5,'w':8,'y':4.3,'h':.55,'style':'channel','font':'sans','col':'#e9e2d8','bg':None,'lit':False}],'awnings':[],'extras':[]}
+        grey={'w':21,'ground':{'h':2.2,'mat':'block','col':K,'bays':[{'type':'blank','w':2.6}]+[q for _ in range(10) for q in({'type':'window','w':.6,'h':.9,'sill':.5,'mull':1,'frame':F},{'type':'blank','w':.35})]+[{'type':'blank','w':1.4},{'type':'recess','w':4,'depth':1.6,'door':'glass','frame':F},{'type':'blank','w':3.5}]},
+             'upper':[{'storeys':1,'h':4.4,'mat':'brick','col':G,'win':{'type':'fixed','n':14,'w':.6,'h':3,'sill':.5,'frame':F,'lintel':'none','sillMat':'none'}}],'signs':[],'awnings':[],'extras':[]}
+        v['wall']={'mat':'brick','col':G};v['roof']['corniceCol']='#8a4030'
+        v['faces']=[{'dir':'E','street':'4th Avenue North','parts':[red,grey],'signs':[],'awnings':[],'extras':[]}]
+spec('dt_gaps',_dt)

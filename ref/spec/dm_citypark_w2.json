@@ -4154,5 +4154,1631 @@
    }
   ],
   "notes": "low strip with a sloping teal metal roof edge over the whole front, two pale sign boards on it, monument stones on show; the map puts a memorial shop here"
+ },
+ "w1489299121": {
+  "name": "Ardent Mills flour mill (old Robin Hood mill)",
+  "addr": "95 33rd St E",
+  "seen": true,
+  "storeys": 2,
+  "height": 9,
+  "landmark": true,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "metalcap",
+   "corniceCol": "#c9c8c2",
+   "units": [
+    "hvac",
+    "vent",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "concrete",
+   "col": "#dcdad2"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 8.6,
+     "mat": "concrete",
+     "col": "#dcdad2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 4
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "col": "#8a8a86"
+      },
+      {
+       "type": "blank",
+       "w": 15
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "Ardent Mills",
+      "x": 0.4,
+      "w": 8,
+      "y": 6.2,
+      "h": 1.6,
+      "style": "board",
+      "font": "sans",
+      "col": "#1f4e8c",
+      "bg": "#f3f3f0",
+      "lit": false
+     }
+    ],
+    "extras": []
+   },
+   {
+    "dir": "NE",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 8.6,
+     "mat": "concrete",
+     "col": "#e3e1da",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 12
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "col": "#8a8a86"
+      },
+      {
+       "type": "blank",
+       "w": 35
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "SE",
+    "street": "rail yard",
+    "ground": {
+     "h": 8.6,
+     "mat": "concrete",
+     "col": "#dcdad2",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 8
+      },
+      {
+       "type": "loading",
+       "w": 4
+      },
+      {
+       "type": "loading",
+       "w": 4
+      },
+      {
+       "type": "loading",
+       "w": 4
+      },
+      {
+       "type": "blank",
+       "w": 50
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "LANDMARK, one outline but four very different heights, see parts: only the low white warehouse by 33rd St is 9 m; the headhouse tower at the south end is about 64 m and carries the red ROBIN HOOD roof sign; the long silo row south of the tower is missing from the map",
+  "parts": [
+   {
+    "what": "warehouse along 33rd St",
+    "x": [
+     13,
+     114
+    ],
+    "z": [
+     -1527,
+     -1455
+    ],
+    "h": 9,
+    "wall": {
+     "mat": "concrete",
+     "col": "#dcdad2"
+    },
+    "note": "windowless white painted wall with shallow piers about every 6 m on the west side, flat roof"
+   },
+   {
+    "what": "mill block",
+    "x": [
+     8,
+     49
+    ],
+    "z": [
+     -1440,
+     -1399
+    ],
+    "h": 35,
+    "storeys": 7,
+    "wall": {
+     "mat": "concrete",
+     "col": "#d3d6d6"
+    },
+    "note": "white-grey block, one dark green band (#1f6b4f) about 4 m high at 26 to 30 m up on all sides with a row of windows in it, 5 small square windows a floor on the south-east side, blank north side, plant boxes on the roof"
+   },
+   {
+    "what": "lower additions between block and tower",
+    "x": [
+     -20,
+     33
+    ],
+    "z": [
+     -1400,
+     -1340
+    ],
+    "h": 18,
+    "wall": {
+     "mat": "metal",
+     "col": "#c3c7c8"
+    },
+    "note": "stepped grey-white boxes 12 to 22 m high, steel stairs, yellow rails, blue dust collectors and pipes on the south side"
+   },
+   {
+    "what": "headhouse tower",
+    "x": [
+     -9,
+     3
+    ],
+    "z": [
+     -1360,
+     -1348
+    ],
+    "h": 64,
+    "wall": {
+     "mat": "concrete",
+     "col": "#a99c86"
+    },
+    "note": "plain square bare-concrete tower about 12 x 12 m, a few tiny windows in 2 columns, one pale vertical strip on the west face, blue dust collector on its south-west side at 38 to 46 m"
+   },
+   {
+    "what": "roof sign on the tower",
+    "text": [
+     "ROBIN",
+     "HOOD"
+    ],
+    "w": 10,
+    "h": 7,
+    "y": 64,
+    "facing": "S to SW",
+    "col": "#a5302a",
+    "style": "open letters on a steel frame, two lines, small flag on top; seen from 33rd St it reads backwards"
+   },
+   {
+    "what": "silo row, NOT on the map",
+    "from": [
+     -14,
+     -1352
+    ],
+    "to": [
+     -92,
+     -1238
+    ],
+    "width": 19,
+    "h": 35,
+    "wall": {
+     "mat": "concrete",
+     "col": "#d8d3c4"
+    },
+    "note": "about 140 m of joined round concrete silos, cream-white, rounded ribs about 6 m apart, no windows, a low 2.5 m conveyor gallery along the whole top (tan, small square windows), so 37 m in all"
+   }
+  ]
+ },
+ "w1489299122": {
+  "name": "P&H mill",
+  "addr": "33rd St E, Parrish & Heimbecker site",
+  "seen": true,
+  "storeys": 1,
+  "height": 8.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.1,
+   "cornice": "metalcap",
+   "corniceCol": "#2a211c",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#8a7458"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 8.4,
+     "mat": "ribbed",
+     "col": "#8a7458",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 29.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "NE",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 8.4,
+     "mat": "ribbed",
+     "col": "#8a7458",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 35
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "SE",
+    "street": "mill yard",
+    "ground": {
+     "h": 8.4,
+     "mat": "ribbed",
+     "col": "#8a7458",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 12
+      },
+      {
+       "type": "loading",
+       "w": 4
+      },
+      {
+       "type": "blank",
+       "w": 6
+      },
+      {
+       "type": "loading",
+       "w": 4
+      },
+      {
+       "type": "blank",
+       "w": 60
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan-brown ribbed metal warehouse on a grey concrete base, dark brown corner trims and roof edge; outside my box, added because it is half of the mill view",
+  "parts": [
+   {
+    "what": "mill tower block",
+    "x": [
+     -120,
+     -88
+    ],
+    "z": [
+     -1430,
+     -1395
+    ],
+    "h": 43,
+    "wall": {
+     "mat": "concrete",
+     "col": "#d9dadb"
+    },
+    "note": "white block with small windows and plant on the roof, seen from 33rd St behind the warehouse"
+   }
+  ]
+ },
+ "w515240791": {
+  "addr": "3rd Ave N at Duchess St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.1,
+  "roof": {
+   "type": "hip",
+   "ridge": "NS",
+   "pitch": 22,
+   "mat": "shingle",
+   "col": "#3f4a45"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d5d8d8"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#d5d8d8",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "blank",
+       "w": 6,
+       "mat": "siding",
+       "col": "#3f6fa8"
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "long low former house: dark green-grey roof, pale wall on the north half, blue wall on the south half, blue sign board standing on the roof (words not readable), wood fence, two big spruces and hedges in front"
+ },
+ "w521009768": {
+  "addr": "390 Lauriston St",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 10,
+   "mat": "metal",
+   "col": "#c9ccce"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#8d989f"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 4.3,
+     "mat": "ribbed",
+     "col": "#8d989f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "garage",
+       "w": 3.4,
+       "col": "#e6e6e3"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "door",
+       "w": 1.0,
+       "col": "#e6e6e3"
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "garage",
+       "w": 3.4,
+       "col": "#e6e6e3"
+      },
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "garage",
+       "w": 3.4,
+       "col": "#e6e6e3"
+      },
+      {
+       "type": "blank",
+       "w": 6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "E",
+    "street": "yard",
+    "ground": {
+     "h": 4.3,
+     "mat": "ribbed",
+     "col": "#e2e4e3",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 12.9
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey-blue metal shop, plain white east end, white doors on the street; replaces the earlier two-storey brick guess"
+ },
+ "w521014197": {
+  "name": "Evans Restaurant Services Ltd",
+  "addr": "410 Lauriston St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "metalcap",
+   "corniceCol": "#8d8570",
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#a89f88"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 4.8,
+     "mat": "block",
+     "col": "#a89f88",
+     "bays": [
+      {
+       "type": "garage",
+       "w": 3.4,
+       "col": "#e8e7e1"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "garage",
+       "w": 4.2,
+       "col": "#e8e7e1"
+      },
+      {
+       "type": "blank",
+       "w": 4.6
+      },
+      {
+       "type": "door",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.1,
+       "sill": 1.1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "garage",
+       "w": 3.4,
+       "col": "#e8e7e1"
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [
+     {
+      "text": "EVANS RESTAURANT SERVICES LTD",
+      "x": 0.32,
+      "w": 6,
+      "y": 3.2,
+      "h": 1.3,
+      "style": "painted",
+      "font": "western",
+      "col": "#1c1c1c",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "tan block shop, name in three lines of black letters, small black sign box above the east door"
+ },
+ "w521062186": {
+  "addr": "420 Lauriston St",
+  "seen": true,
+  "storeys": 1,
+  "height": 6.4,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 12,
+   "mat": "metal",
+   "col": "#7d868d"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#6f7c88"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 4.2,
+     "mat": "ribbed",
+     "col": "#6f7c88",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "col": "#dcdcd8"
+      },
+      {
+       "type": "blank",
+       "w": 5
+      },
+      {
+       "type": "garage",
+       "w": 4.2,
+       "col": "#d9d8cf"
+      },
+      {
+       "type": "blank",
+       "w": 3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   },
+   {
+    "dir": "W",
+    "street": "yard",
+    "ground": {
+     "h": 4.2,
+     "mat": "ribbed",
+     "col": "#6f7c88",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 25
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue-grey metal gable shop, white banner sign over the front (only the last word CAN readable), chain-link fence and parked cars; map height 2.9 m is too low"
+ },
+ "w521011293": {
+  "addr": "384 Lauriston St, back yard",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.5,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 12,
+   "mat": "metal",
+   "col": "#b9bfc2"
+  },
+  "wall": {
+   "mat": "ribbed",
+   "col": "#8b9298"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Lauriston Street",
+    "ground": {
+     "h": 3,
+     "mat": "ribbed",
+     "col": "#8b9298",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "garage",
+       "w": 3,
+       "col": "#d9dad8"
+      },
+      {
+       "type": "blank",
+       "w": 3
+      },
+      {
+       "type": "garage",
+       "w": 3,
+       "col": "#d9dad8"
+      },
+      {
+       "type": "blank",
+       "w": 3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey metal shed set back behind a yard; the map height 6 m is too high"
+ },
+ "w1392830117": {
+  "addr": "33rd St E, 1st house east of Warman Rd",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.6,
+  "eave": 3,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 20,
+   "mat": "shingle",
+   "col": "#6b4a3a"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b07a50"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "brick",
+     "col": "#b07a50",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "orange-tan brick bungalow, brown roof"
+ },
+ "w1392830118": {
+  "addr": "308 33rd St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.6,
+  "eave": 3,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 20,
+   "mat": "shingle",
+   "col": "#6e5a4b"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b59a78"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "stucco",
+     "col": "#b59a78",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan bungalow with a brown roof; one storey, the map height 6.2 m is too high"
+ },
+ "w1392830119": {
+  "addr": "310 33rd St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.4,
+  "eave": 2.9,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#4c4a48"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e6e6e0"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#e6e6e0",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "small white cottage half hidden by trees"
+ },
+ "w1392830120": {
+  "addr": "312 33rd St E",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 5.6,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#5a4a3f",
+   "porch": {
+    "w": 5.5,
+    "d": 2,
+    "cover": true,
+    "posts": 3
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8f7a5e"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#8f7a5e",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#8f7a5e",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f1f0ec",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tall narrow brown-tan house, steep front gable, half-round window in the gable over a pair of windows, covered front porch with dark posts"
+ },
+ "w1392830121": {
+  "addr": "316 33rd St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#6f6d6a"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#ecebe6"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#ecebe6",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "small white cottage, front gable, grey roof"
+ },
+ "w1392830122": {
+  "addr": "320 33rd St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.4,
+  "eave": 2.9,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#7a746c"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e9e8e2"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#e9e8e2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "low white bungalow behind bushes and a fence"
+ },
+ "w1392830123": {
+  "addr": "324 33rd St E",
+  "seen": false,
+  "storeys": 1,
+  "height": 4.6,
+  "eave": 2.9,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#4f4d4b"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c9c6bd"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#c9c6bd",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "only a dark roof seen behind trees and a fence: walls are a guess"
+ },
+ "w1392830124": {
+  "addr": "404 33rd St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.6,
+  "eave": 2.9,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7a5f4c"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d9d3c2"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "stucco",
+     "col": "#d9d3c2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream cottage with a brown roof, partly behind a big elm"
+ },
+ "w1392830125": {
+  "addr": "408 33rd St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.7,
+  "eave": 3,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 22,
+   "mat": "shingle",
+   "col": "#8a5a44"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e4e4de"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#e4e4de",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white bungalow, red-brown hip roof, front steps"
+ },
+ "w1392830126": {
+  "addr": "410 33rd St E",
+  "seen": false,
+  "storeys": 1,
+  "height": 4.6,
+  "eave": 2.9,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6f6a64"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e2e2dc"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#e2e2dc",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "hidden by a hedge and tree; white picket fence along the walk; walls are a guess"
+ },
+ "w1392830127": {
+  "addr": "414 33rd St E",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.9,
+  "eave": 2.9,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#85817a"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#eeeeea"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#eeeeea",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.2
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "small white front-gable cottage, two windows, brown board fence beside it"
+ },
+ "w1392830128": {
+  "addr": "33rd St E near 5th Ave",
+  "seen": true,
+  "storeys": 2,
+  "height": 6,
+  "eave": 4.4,
+  "trim": "#f1f0ec",
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4e4f52"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d9dde0"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "33rd Street East",
+    "ground": {
+     "h": 2.8,
+     "mat": "siding",
+     "col": "#d9dde0",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale one-and-a-half storey house with a dark roof, board fence in front, big spruce on its west side"
+ },
+ "w552668713": {
+  "addr": "433 King St",
+  "seen": true,
+  "storeys": 1,
+  "height": 6,
+  "trim": "#7a1f22",
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#6e5445"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c9b594"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "King Street",
+    "ground": {
+     "h": 3.6,
+     "mat": "stucco",
+     "col": "#c9b594",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.6,
+       "sill": 1.2,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "door",
+       "w": 1.0,
+       "col": "#e6e2d8"
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "door",
+       "w": 1.0,
+       "col": "#e6e2d8"
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.6,
+       "sill": 1.2,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 1.4,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "raised bungalow duplex, brown roof, two bay windows with white frames, dark red front gable over the middle stairs, dark red picket fence along the front, small basement windows"
+ },
+ "w544642177": {
+  "addr": "26th St E at 4th Ave N, south-east corner",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.3,
+  "roof": {
+   "type": "hip",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#77736d",
+   "dormers": 1
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c8b27e"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "26th Street East",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#c8b27e",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 1,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 2
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 1,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "yellow-tan stucco house with wide eaves and a grey hip roof, low wood fence; seen at an angle through trees"
  }
 }
