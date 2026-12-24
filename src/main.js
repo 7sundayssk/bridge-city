@@ -23,7 +23,7 @@ import {Rivals,localLink} from './game/rivals.js';
 import {Duel} from './game/duel.js';
 import {showMenu} from './game/menu.js';
 import {Home} from './game/home.js'; // HOUSE
-import {Meewasin} from './game/meewasin.js';
+import {Meewasin} from './game/meewasin.js';import {Royale} from './royale/index.js'; // ROYALE
 import {Shop} from './game/shop.js';
 import {PadNav} from './game/pad-nav.js';
 import {buildBoutique} from './world/boutique.js';
@@ -88,7 +88,7 @@ async function boot(){
   ctx.audio=new AudioSys(ctx);ctx.police=new Police(ctx);ctx.hud=new HUD(ctx);ctx.missions=new Missions(ctx);ctx.shop=new Shop(ctx);ctx.padNav=new PadNav(ctx);ctx.skid=new SkidFX(ctx);ctx.net=new Net(ctx);ctx.rivals=new Rivals(ctx);ctx.duel=new Duel(ctx);if(Q.get('lobby')==='local')localLink(ctx.rivals);else ctx.rivals.borrow(ctx.net);
   ctx.ramps=new Ramps(ctx);/* RAMPS */ctx.school=new School(ctx);ctx.critters=new Critters(ctx);ctx.quests=new Quests(ctx); // BECKETT'S LIST
   ctx.home=new Home(ctx); // HOUSE
-  ctx.meewasin=new Meewasin(ctx);
+  ctx.meewasin=new Meewasin(ctx);ctx.royale=new Royale(ctx); // ROYALE
   const head=new THREE.SpotLight(0xfff0d2,0,70,.52,.55,1.1);head.target.position.set(0,0,-20);scene.add(head,head.target);
   await step('Painting your block',96);settle(ctx.player.pos.x,ctx.player.pos.z);
   // --- events
@@ -104,7 +104,8 @@ async function boot(){
     const free=ctx.free;let dt=forced||Math.min(.05,(now-last)/1000);ctx.dt=dt;const raw=(now-last)/1000;last=now;if(ctx.busy)return;ctx.realTime=(ctx.realTime||0)+dt;
     ctx.rivals.update(dt);if(ctx.duel.active){ctx.net.before(dt);ctx.duel.frame(dt);ctx.net.after(dt);ctx.audio.update(dt);return}
     if(ko){ko.t-=dt;if(!ctx.net.on)dt*=.35;if(ko.t<=0){const k=ko;ko=null;const e=world.nearestEdge(...k.place);const c=k.place;ctx.player.respawn(c[0],c[1]);ctx.critters.swarm.respawned();ctx.police.clear?.();settle(c[0],c[1])}}
-    const live=!ctx.paused&&!ctx.menuOpen;
+    const R=ctx.royale.active,live=!R&&!ctx.paused&&!ctx.menuOpen;
+    if(R){ctx.time+=dt;world.time=ctx.time;ctx.royale.tick(dt)}else{ // ROYALE
     ctx.input.update(dt);ctx.padNav.update(dt);ctx.net.before(dt);
     if(ctx.home.inside){ctx.home.tick(now,forced);ctx.net.after(dt);ctx.audio.update(dt);return} // HOUSE
     if(ctx.meewasin.inside){ctx.net.after(dt);return}
@@ -118,17 +119,19 @@ async function boot(){
       for(const q of ctx.peds.list){const o=q.char?.group||q.low?.group;if(o&&ctx.creating&&Math.hypot(q.pos.x-ctx.player.pos.x,q.pos.z-ctx.player.pos.z)<6)o.visible=false}
       if(ctx.creating){const p=ctx.player,h=p.heading;const a=h-.2+Math.sin(cine.t*.25)*.2;const w=innerWidth>innerHeight*1.1;const D=2.55;camera.fov=42;camera.updateProjectionMatrix();const cx=p.pos.x+Math.sin(a)*D,cz=p.pos.z-Math.cos(a)*D;camera.position.lerp(lookAt.set(cx,p.pos.y+1.35,cz),camera.position.distanceTo(lookAt)>40?1:1-Math.exp(-dt*5));const rx=Math.cos(a),rz=Math.sin(a);const o=w?-.55:0;lookAt.set(p.pos.x+rx*o,p.pos.y+(w?.98:.72),p.pos.z+rz*o);camera.lookAt(lookAt);p.anim.update(dt,{mode:'foot',speed:0,vy:0,grounded:true,turn:0})}
       else{const s=Math.sin(cine.t*.045-.35),wide=innerWidth>innerHeight,x=452+18*s,z=392+92*s,dx=190-x,dz=405-z,o=(wide?72:0)/Math.hypot(dx,dz);camera.fov=wide?44:60;camera.updateProjectionMatrix();camera.position.set(x,21+7*Math.cos(cine.t*.06),z);camera.lookAt(190+dz*o,wide?38:-6,405-dx*o)}}
-    ctx.net.after(dt);
+    ctx.net.after(dt)}
     if(free){camera.position.set(free[0],free[1],free[2]);camera.lookAt(free[3],free[4],free[5]);camera.fov=free[6]||55;camera.updateProjectionMatrix()}
-    const p=free?{x:free[0],y:world.terrain(free[0],free[2]),z:free[2]}:ctx.menuOpen&&!ctx.creating?camera.position:(ctx.player.vehicle?.pos||ctx.player.pos);const T=ctx.time;
+    const p=free?{x:free[0],y:world.terrain(free[0],free[2]),z:free[2]}:R?ctx.royale.focus:ctx.menuOpen&&!ctx.creating?camera.position:(ctx.player.vehicle?.pos||ctx.player.pos);const T=ctx.time;
     vis.ground.update(p.x,p.z,1);vis.buildings.stream(p.x,p.z,1);for(const f of vis.far)f[0].visible=Math.hypot(f[1]-p.x,f[2]-p.z)<4800;vis.scatter.update(p,dt,ctx.night,T);vis.water.update(T);vis.sky.update(p,T);
     const v=ctx.player.vehicle;head.intensity=v&&ctx.night>.25?260*ctx.night:0;if(head.intensity){const s=Math.sin(v.heading),c=Math.cos(v.heading);head.position.set(v.pos.x+s*2,v.pos.y+.95,v.pos.z-c*2);head.target.position.set(v.pos.x+s*24,v.pos.y-.4,v.pos.z-c*24)}v?.mesh?.userData?.setHeadlights?.(ctx.night>.25);vis.shop?.userData.update(ctx,dt,head);vis.club?.userData.update?.(ctx,dt,head);U.time.value=T;vis.lights?.update(camera,dt);vis.fx?.update(dt,camera);
-    ctx.audio.update(dt);ctx.hud.update(dt);
+    ctx.audio.update(dt);if(!R)ctx.hud.update(dt);
     vis.ground.wet(ctx.hour,ctx.night);engine.main.speedFx.value=v&&live?Math.min(1,Math.max(0,(Math.abs(v.speed)-8)/30)):0;engine.render(scene,camera,forced||Math.min(.25,raw));
     fps+=(1/Math.max(raw,.001)-fps)*.05;ctx.fps=fps;
   };
   await step('Painting the city. Only the first visit is slow.',96);
-  if(Q.has('auto')||ctx.free){ctx.player.setLook({...BECKETT,...(lk||{}),faceImage:null})}else{if(!Q.has('hour')){intro=ctx.hour;setHour(DAWN)}ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onStart:l=>{if(intro)setHour(intro);intro=0;ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}})}
+  if(Q.has('auto')||ctx.free){ctx.player.setLook({...BECKETT,...(lk||{}),faceImage:null})}else{if(!Q.has('hour')){intro=ctx.hour;setHour(DAWN)}
+    const title=()=>{ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onRoyale:l=>ctx.royale.open(l,{onExit:title}),onStart:l=>{if(intro)setHour(intro);intro=0;ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}})};title();
+    const code=Q.get('royale');if(code!==null){ctx.menu.close();ctx.royale.open(ctx.menu.look,{onExit:title,code:code.toUpperCase()})}} // ROYALE
   ctx.home.onMenu(ctx.menu);if(Q.has('hangout')){ctx.menu?.start();ctx.home.enter()} // HOUSE
   if(!Q.has('manual'))await engine.prepare(()=>loop(performance.now()),(n,all)=>$('bar').style.width=96+n/all*4+'%');
   $('load').hidden=true;if(Q.has('manual'))ctx.ready=true;else renderer.setAnimationLoop(t=>loop(t));ctx.ready=true;

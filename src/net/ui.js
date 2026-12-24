@@ -106,7 +106,7 @@ export class NetUI {
       left.append(row)
     }
     const end=el('div','row')
-    if(net.where.crew) end.append(button('Copy invite link',async e=>{const b=e.target;try {await navigator.clipboard.writeText(location.origin+'/?crew='+net.where.crew);b.textContent='Copied'} catch {b.textContent='Code: '+net.where.crew}}))
+    if(net.where.crew) end.append(button('Copy invite link',async e=>{const b=e.target;try {await navigator.clipboard.writeText('https://sevensundays.ca/bridge-city?crew='+net.where.crew);b.textContent='Copied'} catch {b.textContent='Code: '+net.where.crew}}))
     end.append(button('Leave lobby',()=>{net.leave();this.toast('You left the lobby','Playing solo')}));left.append(end)
     right.append(el('h3','','Crew quests'))
     if(Q) {

@@ -1,0 +1,6638 @@
+{
+"w557125394": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.8,
+"eave": 5.8,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#6d675e",
+"porch": {
+"w": 2.4,
+"d": 1.6,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#d3c6a2"
+},
+"trim": "#efe9d8",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#d3c6a2",
+"bays": [
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "stucco",
+"col": "#d3c6a2",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#efe9d8"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "cream two-storey box, small front porch"
+},
+"w557125393": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.8,
+"eave": 5.8,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 45,
+"mat": "shingle",
+"col": "#4c4a44",
+"porch": {
+"w": 5.5,
+"d": 1.8,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#7a7450"
+},
+"trim": "#a8632f",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#7a7450",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "stucco",
+"col": "#7a7450",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#a8632f"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "olive steep front gable, orange-brown shutters and gable trim, brick walk"
+},
+"w557125392": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 40,
+"mat": "shingle",
+"col": "#454543"
+},
+"wall": {
+"mat": "siding",
+"col": "#4f5a4c"
+},
+"trim": "#c9c7b8",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#4f5a4c",
+"bays": [
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#4f5a4c",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#c9c7b8"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "narrow dark green cottage behind a tall column cedar"
+},
+"w557125390": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 42,
+"mat": "shingle",
+"col": "#5a5348",
+"porch": {
+"w": 3,
+"d": 1.4,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#a3936a"
+},
+"trim": "#e8e0c8",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#a3936a",
+"bays": [
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "stucco",
+"col": "#a3936a",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#e8e0c8"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tan stucco front gable, window box, tall cedar on the north corner"
+},
+"w557125387": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 40,
+"mat": "shingle",
+"col": "#5b4740"
+},
+"wall": {
+"mat": "brick",
+"col": "#8a4a38"
+},
+"trim": "#efece2",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "brick",
+"col": "#8a4a38",
+"bays": [
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "brick",
+"col": "#8a4a38",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#efece2"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "red-brown brick with white trim, brown gable"
+},
+"w557125376": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 42,
+"mat": "shingle",
+"col": "#3a3a3b"
+},
+"wall": {
+"mat": "stucco",
+"col": "#d9cfa6"
+},
+"trim": "#55504a",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#d9cfa6",
+"bays": [
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.4,
+"h": 1.6,
+"sill": 0.8,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "stucco",
+"col": "#d9cfa6",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#55504a"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "cream stucco, black roof, bay window; concrete parking pad on the north side"
+},
+"w553312935": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 3,
+"height": 9.6,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "metalcap",
+"corniceCol": "#5a3b30"
+},
+"wall": {
+"mat": "brick",
+"col": "#b4512f"
+},
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3.0,
+"mat": "brick",
+"col": "#b4512f",
+"bays": [
+{
+"type": "blank",
+"w": 3
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.1,
+"sill": 1,
+"mull": 2
+},
+{
+"type": "recess",
+"w": 1.8,
+"depth": 0.6,
+"door": "glass",
+"frame": "#d8d5cc"
+},
+{
+"type": "blank",
+"w": 4
+}
+]
+},
+"upper": [
+{
+"storeys": 2,
+"h": 3.0,
+"mat": "brick",
+"col": "#b4512f",
+"win": {
+"type": "slider",
+"n": 2,
+"w": 1.6,
+"h": 1.1,
+"sill": 1,
+"frame": "#d8d5cc"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "three-storey walk-up in plain orange-red brick, flat roof, front yard is a concrete parking pad"
+},
+"w557125374": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#6a6d70",
+"porch": {
+"w": 2.6,
+"d": 1.4,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#a9c4cf"
+},
+"trim": "#f3f3ef",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#a9c4cf",
+"bays": [
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "pale blue bungalow, two offset front gables, white trim, low white fence"
+},
+"w557125373": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 26,
+"mat": "shingle",
+"col": "#4d4c48",
+"chimney": "brick"
+},
+"wall": {
+"mat": "stucco",
+"col": "#9a9478"
+},
+"trim": "#d8d3c0",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#9a9478",
+"bays": [
+{
+"type": "window",
+"w": 2.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "grey-tan stucco bungalow, dark roof, red brick chimney"
+},
+"w557125371": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.8,
+"eave": 5.8,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#4b4f50"
+},
+"wall": {
+"mat": "siding",
+"col": "#3f6a6b"
+},
+"trim": "#dfe3de",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#3f6a6b",
+"bays": [
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#3f6a6b",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#dfe3de"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tall teal two-storey"
+},
+"w557135829": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 28,
+"mat": "shingle",
+"col": "#3c3a38"
+},
+"wall": {
+"mat": "siding",
+"col": "#3b3733"
+},
+"trim": "#d9d6cd",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#3b3733",
+"bays": [
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#3b3733",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#d9d6cd"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "very dark brown, white window trim"
+},
+"w557135828": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 42,
+"mat": "shingle",
+"col": "#4a4039",
+"porch": {
+"w": 6,
+"d": 1.8,
+"cover": true,
+"posts": 4,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#4d3a2f"
+},
+"trim": "#7b6a55",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#4d3a2f",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#4d3a2f",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#7b6a55"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "dark brown front gable, full-width open porch"
+},
+"w557135827": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 34,
+"mat": "shingle",
+"col": "#6a665b"
+},
+"wall": {
+"mat": "siding",
+"col": "#5f6b4e"
+},
+"trim": "#e6e3d6",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#5f6b4e",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.5
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#5f6b4e",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#e6e3d6"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "olive green cottage with white door"
+},
+"w557135837": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.8,
+"eave": 5.8,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 24,
+"mat": "shingle",
+"col": "#6b665f"
+},
+"wall": {
+"mat": "stucco",
+"col": "#b5b0a4"
+},
+"trim": "#e9e6dd",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#b5b0a4",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "stucco",
+"col": "#b5b0a4",
+"win": {
+"type": "sash",
+"n": 3,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#e9e6dd"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "pale grey-beige two-storey, mostly behind a tree"
+},
+"w557135839": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#59595a",
+"porch": {
+"w": 1.8,
+"d": 1.4,
+"cover": false,
+"posts": 0,
+"style": "deck"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#71859a"
+},
+"trim": "#f0f0ec",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#71859a",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "blue-grey raised bungalow, small front gable, white steps"
+},
+"w557135841": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 38,
+"mat": "shingle",
+"col": "#6b5a4b",
+"porch": {
+"w": 3,
+"d": 1.6,
+"cover": false,
+"posts": 0,
+"style": "deck"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#b59a68"
+},
+"trim": "#e6dcc2",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#b59a68",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tan storybook bungalow, steep front gable over a red door, wood deck, cedar on the north corner"
+},
+"w557135842": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.8,
+"eave": 5.8,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#4a4a4c",
+"porch": {
+"w": 5.5,
+"d": 1.6,
+"cover": true,
+"posts": 3,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#2f5f82"
+},
+"trim": "#e9eef0",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#2f5f82",
+"bays": [
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#2f5f82",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#e9eef0"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "strong blue two-storey, white windows, shed roof over the front"
+},
+"w557135844": {
+"addr": "700 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 36,
+"mat": "shingle",
+"col": "#66605a"
+},
+"wall": {
+"mat": "siding",
+"col": "#8b857c"
+},
+"trim": "#d8d5cc",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#8b857c",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#8b857c",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#d8d5cc"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "grey-brown, partly behind a spruce"
+},
+"w556106291": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#5d5c57"
+},
+"wall": {
+"mat": "stucco",
+"col": "#8d8b78"
+},
+"trim": "#e2dfd2",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#8d8b78",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "grey-olive corner bungalow"
+},
+"w556106293": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 26,
+"mat": "shingle",
+"col": "#4a4a4c",
+"porch": {
+"w": 1.8,
+"d": 1.2,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#33376a"
+},
+"trim": "#f2f2ee",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#33376a",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "navy blue bungalow, white trim, small arched hood over the door"
+},
+"w556862460": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#5b5a58"
+},
+"wall": {
+"mat": "stucco",
+"col": "#a3a294"
+},
+"trim": "#f0eee6",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#a3a294",
+"bays": [
+{
+"type": "window",
+"w": 2.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "grey stucco, triple arched front window, pale door in a projecting entry"
+},
+"w557054849": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 22,
+"mat": "shingle",
+"col": "#6a4f40"
+},
+"wall": {
+"mat": "stucco",
+"col": "#9b8b76"
+},
+"trim": "#d8cfbd",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#9b8b76",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "low brown-roofed house almost hidden by cedars and a hedge"
+},
+"w557054847": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 24,
+"mat": "shingle",
+"col": "#8a8071"
+},
+"wall": {
+"mat": "stucco",
+"col": "#d3c9ac"
+},
+"trim": "#5f6f5c",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#d3c9ac",
+"bays": [
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 1.4
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "cream corner bungalow, green window trim, big spruce at the north side"
+},
+"w557054858": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#4a4a4a"
+},
+"wall": {
+"mat": "stucco",
+"col": "#dcd8cc"
+},
+"trim": "#f0eee6",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#dcd8cc",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "off-white corner bungalow, dark roof"
+},
+"w557054860": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 34,
+"mat": "shingle",
+"col": "#4f6353",
+"dormers": 1,
+"porch": {
+"w": 6,
+"d": 1.8,
+"cover": true,
+"posts": 3,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#cfc6a5"
+},
+"trim": "#f0ece0",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#cfc6a5",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "cream craftsman, green roof with a front dormer, deep porch"
+},
+"w557054862": {
+"addr": "800 blk 4th Ave N",
+"seen": false,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 28,
+"mat": "shingle",
+"col": "#5a5754"
+},
+"wall": {
+"mat": "siding",
+"col": "#48597a"
+},
+"trim": "#e4e4de",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#48597a",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.8
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "set back and hidden by two big cedars, only blue showed; shape is a guess"
+},
+"w557054864": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 32,
+"mat": "shingle",
+"col": "#5e4b42",
+"chimney": "brick",
+"porch": {
+"w": 3.5,
+"d": 1.6,
+"cover": true,
+"posts": 2,
+"style": "enclosed"
+}
+},
+"wall": {
+"mat": "brick",
+"col": "#8b4635"
+},
+"trim": "#efece4",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "brick",
+"col": "#8b4635",
+"bays": [
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "red-brown brick bungalow, white glazed porch, wood side fence"
+},
+"w557054866": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#56565a"
+},
+"wall": {
+"mat": "siding",
+"col": "#8c9097"
+},
+"trim": "#eeeeea",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#8c9097",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "small grey house"
+},
+"w556862455": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 28,
+"mat": "shingle",
+"col": "#5a5a5a"
+},
+"wall": {
+"mat": "stucco",
+"col": "#d4d2ca"
+},
+"trim": "#f1f0ea",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#d4d2ca",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "off-white bungalow behind a big elm"
+},
+"w556862454": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 26,
+"mat": "shingle",
+"col": "#4a4f47",
+"porch": {
+"w": 4,
+"d": 1.6,
+"cover": true,
+"posts": 3,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#5a5f45"
+},
+"trim": "#e5e0cb",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#5a5f45",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.3
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.3
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "dark olive bungalow, clipped front gable over the porch, cream posts and trim, wood steps"
+},
+"w556862453": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 28,
+"mat": "shingle",
+"col": "#4c4743"
+},
+"wall": {
+"mat": "siding",
+"col": "#7a6c5c"
+},
+"trim": "#f2f0ea",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#7a6c5c",
+"bays": [
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "taupe front gable, dark fascia, white picture window, concrete driveway in the front yard"
+},
+"w556862452": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#5a5c60",
+"porch": {
+"w": 2,
+"d": 1.4,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#8d99a6"
+},
+"trim": "#f0f0ec",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#8d99a6",
+"bays": [
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "blue-grey bungalow, two offset front gables, recessed porch on the south side with red steps"
+},
+"w556862451": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 28,
+"mat": "shingle",
+"col": "#5e574f",
+"porch": {
+"w": 2.2,
+"d": 1.6,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#8a8d7c"
+},
+"trim": "#efeee6",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#8a8d7c",
+"bays": [
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "sage grey bungalow, gabled porch on the north side, red steps, white rails"
+},
+"w554300483": {
+"addr": "800 blk 4th Ave N",
+"seen": true,
+"storeys": 3,
+"height": 9.8,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "metalcap",
+"corniceCol": "#4a4642"
+},
+"wall": {
+"mat": "brick",
+"col": "#8a8378"
+},
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3.0,
+"mat": "brick",
+"col": "#8a8378",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "door",
+"w": 1.2
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 2,
+"h": 3.0,
+"mat": "brick",
+"col": "#8a8378",
+"win": {
+"type": "slider",
+"n": 3,
+"w": 1.8,
+"h": 1.3,
+"sill": 0.9,
+"frame": "#3c3b3a"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "grey-tan flat-roof walk-up, seen only from the side"
+},
+"w554300484": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 3,
+"height": 9.8,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "metalcap",
+"corniceCol": "#4a4642"
+},
+"wall": {
+"mat": "brick",
+"col": "#b5753f"
+},
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3.0,
+"mat": "brick",
+"col": "#b5753f",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "door",
+"w": 1.4
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 2,
+"h": 3.0,
+"mat": "brick",
+"col": "#b5753f",
+"win": {
+"type": "slider",
+"n": 3,
+"w": 1.8,
+"h": 1.3,
+"sill": 0.9,
+"frame": "#4b4a48",
+"spandrel": {
+"h": 1.2,
+"mat": "panel",
+"col": "#6c7078"
+}
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "orange-tan brick walk-up, grey panels under the windows, flat roof"
+},
+"w554300485": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 4,
+"height": 10.6,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "metalcap",
+"corniceCol": "#4a4642"
+},
+"wall": {
+"mat": "brick",
+"col": "#77767a"
+},
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3.0,
+"mat": "brick",
+"col": "#77767a",
+"bays": [
+{
+"type": "door",
+"w": 1.4
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 3,
+"h": 3.0,
+"mat": "brick",
+"col": "#77767a",
+"win": {
+"type": "balcony",
+"n": 2,
+"w": 1.8,
+"h": 1.3,
+"sill": 0.9,
+"frame": "#d9d6cd",
+"spandrel": {
+"h": 1.2,
+"mat": "panel",
+"col": "#b98a52"
+}
+}
+}
+],
+"signs": [],
+"extras": [
+"balconies"
+]
+}
+],
+"notes": "grey 3.5-storey walk-up, tan panels under the south windows, dark balconies on the north half; map height 10.4 is about right"
+},
+"w1373775347": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 28,
+"mat": "shingle",
+"col": "#6e665a",
+"chimney": "brick"
+},
+"wall": {
+"mat": "stucco",
+"col": "#d6c48c"
+},
+"trim": "#f4f0e0",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#d6c48c",
+"bays": [
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "window",
+"w": 0.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "butter-yellow bungalow, clipped front gable, red brick chimney on the south side"
+},
+"w1373805923": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#4f6a58"
+},
+"wall": {
+"mat": "stucco",
+"col": "#a39a86"
+},
+"trim": "#e6e2d4",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#a39a86",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "green roof, front hidden by a row of tall cedars"
+},
+"w1373805924": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 24,
+"mat": "shingle",
+"col": "#8c8c8c"
+},
+"wall": {
+"mat": "siding",
+"col": "#c9cac8"
+},
+"trim": "#f2f2f0",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#c9cac8",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "low pale grey house"
+},
+"w1373820023": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 45,
+"mat": "shingle",
+"col": "#6f6f70",
+"porch": {
+"w": 7,
+"d": 2,
+"cover": true,
+"posts": 0,
+"style": "enclosed"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#dcdbd5"
+},
+"trim": "#a08a74",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#dcdbd5",
+"bays": [
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#dcdbd5",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#a08a74"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "white steep front gable, arched attic window, full-width glazed porch in tan-pink"
+},
+"w1373820022": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 36,
+"mat": "shingle",
+"col": "#4e4a3e"
+},
+"wall": {
+"mat": "stucco",
+"col": "#ddd09c"
+},
+"trim": "#4c5a42",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#ddd09c",
+"bays": [
+{
+"type": "blank",
+"w": 0.3
+},
+{
+"type": "window",
+"w": 2.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "cream cottage, two nested front gables, dark green trim, dark picket fence"
+},
+"w1373820021": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 34,
+"mat": "shingle",
+"col": "#737478"
+},
+"wall": {
+"mat": "siding",
+"col": "#c6c8ca"
+},
+"trim": "#f3f3f1",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#c6c8ca",
+"bays": [
+{
+"type": "window",
+"w": 1.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "pale grey cottage, front gable, hedge along the walk"
+},
+"w1373820020": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 45,
+"mat": "shingle",
+"col": "#55585c"
+},
+"wall": {
+"mat": "siding",
+"col": "#d5d9d9"
+},
+"trim": "#5c6b74",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#d5d9d9",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#d5d9d9",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#5c6b74"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "white steep gable, partly behind an elm"
+},
+"w1373820025": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 40,
+"mat": "shingle",
+"col": "#5b5a50",
+"porch": {
+"w": 4,
+"d": 1.6,
+"cover": true,
+"posts": 3,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#dcb93a"
+},
+"trim": "#f4f3ee",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#dcb93a",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#dcb93a",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#f4f3ee"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "bright yellow with a white porch"
+},
+"w1373820024": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.8,
+"eave": 5.8,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 42,
+"mat": "shingle",
+"col": "#5a3a30",
+"porch": {
+"w": 3.6,
+"d": 1.6,
+"cover": false,
+"posts": 0,
+"style": "deck"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#4b3b34"
+},
+"trim": "#eeece6",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#4b3b34",
+"bays": [
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#4b3b34",
+"win": {
+"type": "slider",
+"n": 1,
+"w": 2,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#eeece6"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "dark brown tall front gable, red-brown fascia, white windows, low deck"
+},
+"w1373805927": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#77726a",
+"chimney": "brick"
+},
+"wall": {
+"mat": "stucco",
+"col": "#b9ae9c"
+},
+"trim": "#eeeae0",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#b9ae9c",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.5
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "beige bungalow behind an elm and shrubs"
+},
+"w1373805926": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 30,
+"mat": "shingle",
+"col": "#8b867c",
+"dormers": 1,
+"porch": {
+"w": 7,
+"d": 2,
+"cover": true,
+"posts": 4,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "stone_rough",
+"col": "#a3947c"
+},
+"trim": "#e9e4d8",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stone_rough",
+"col": "#a3947c",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tan stone-look bungalow, low front dormer, deep full-width porch"
+},
+"w1373805925": {
+"addr": "900 blk 4th Ave N",
+"seen": false,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 26,
+"mat": "shingle",
+"col": "#5f5750"
+},
+"wall": {
+"mat": "stucco",
+"col": "#8f8271"
+},
+"trim": "#e0dacb",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#8f8271",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "corner house, only a brown shape at the edge of the view"
+},
+"w1373775349": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 3,
+"height": 9.8,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "metalcap",
+"corniceCol": "#4a4642"
+},
+"wall": {
+"mat": "brick",
+"col": "#a07a52"
+},
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3.0,
+"mat": "brick",
+"col": "#a07a52",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "door",
+"w": 1.4
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 2,
+"h": 3.0,
+"mat": "brick",
+"col": "#a07a52",
+"win": {
+"type": "slider",
+"n": 3,
+"w": 1.8,
+"h": 1.3,
+"sill": 0.9,
+"frame": "#4b4038",
+"spandrel": {
+"h": 1.1,
+"mat": "panel",
+"col": "#c06a2c"
+}
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tan-brown brick walk-up with orange panels, flat roof"
+},
+"w1373775348": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 3,
+"height": 8.6,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.7,
+"cornice": "metalcap",
+"corniceCol": "#5d6470"
+},
+"wall": {
+"mat": "brick",
+"col": "#b98a55"
+},
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 1.6,
+"mat": "brick",
+"col": "#b98a55",
+"bays": [
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 0.9,
+"sill": 0.4,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "recess",
+"w": 2.4,
+"depth": 0.6,
+"door": "glass",
+"frame": "#3b3836"
+},
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 0.9,
+"sill": 0.4,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 1
+}
+]
+},
+"upper": [
+{
+"storeys": 2,
+"h": 3.0,
+"mat": "brick",
+"col": "#b98a55",
+"win": {
+"type": "slider",
+"n": 3,
+"w": 1.8,
+"h": 1.2,
+"sill": 1,
+"frame": "#e8e6e0",
+"spandrel": {
+"h": 1.1,
+"mat": "panel",
+"col": "#6e747c"
+}
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "1970s walk-up with half-sunk ground floor, grey panel band along the roof and between the windows, grey centre bay over the door, two concrete driveways in front"
+},
+"w1373820029": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 26,
+"mat": "shingle",
+"col": "#6b5f53"
+},
+"wall": {
+"mat": "siding",
+"col": "#d6cdb8"
+},
+"trim": "#f2efe6",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#d6cdb8",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "cream bungalow with a small front gable"
+},
+"w1373820028": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 24,
+"mat": "shingle",
+"col": "#6a6c70",
+"chimney": "brick",
+"porch": {
+"w": 4.5,
+"d": 2,
+"cover": false,
+"posts": 0,
+"style": "deck"
+}
+},
+"wall": {
+"mat": "brick",
+"col": "#b9925f"
+},
+"trim": "#f0ece2",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "brick",
+"col": "#b9925f",
+"bays": [
+{
+"type": "window",
+"w": 1.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 2.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tan brick and cream bungalow, grey hip roof, wood deck and steps, awning over the north window"
+},
+"w1373820027": {
+"addr": "900 blk 4th Ave N",
+"seen": false,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 38,
+"mat": "shingle",
+"col": "#5b554d"
+},
+"wall": {
+"mat": "stucco",
+"col": "#a69b86"
+},
+"trim": "#e6e2d6",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#a69b86",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "completely hidden by two big spruces in the front yard"
+},
+"w1373820026": {
+"addr": "900 blk 4th Ave N",
+"seen": false,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#5b554d"
+},
+"wall": {
+"mat": "stucco",
+"col": "#b5a88f"
+},
+"trim": "#e6e2d6",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#b5a88f",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "hidden by spruces"
+},
+"w1373820019": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 38,
+"mat": "shingle",
+"col": "#56504a"
+},
+"wall": {
+"mat": "siding",
+"col": "#b7a78c"
+},
+"trim": "#ece7da",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#b7a78c",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#b7a78c",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#ece7da"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tan with a dark roof, only half in view"
+},
+"w1373820018": {
+"addr": "900 blk 4th Ave N",
+"seen": false,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#6b6d70"
+},
+"wall": {
+"mat": "siding",
+"col": "#a7b0b8"
+},
+"trim": "#f0f0ec",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#a7b0b8",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "only a pale blue-grey wall at the edge of the view"
+},
+"w520427332": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#6e5a48"
+},
+"wall": {
+"mat": "stucco",
+"col": "#c79f4c"
+},
+"trim": "#efe6cd",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#c79f4c",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "mustard yellow bungalow, brown roof"
+},
+"w520427330": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 34,
+"mat": "shingle",
+"col": "#4d3a30"
+},
+"wall": {
+"mat": "siding",
+"col": "#5c4739"
+},
+"trim": "#d8cdb8",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#5c4739",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "dark brown, mostly behind a large round shrub"
+},
+"w520427329": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 36,
+"mat": "shingle",
+"col": "#6d6f73"
+},
+"wall": {
+"mat": "siding",
+"col": "#8b99a8"
+},
+"trim": "#f4f4f1",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#8b99a8",
+"bays": [
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 0.9,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "window",
+"w": 0.9,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#8b99a8",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#f4f4f1"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "raised blue-grey house, two white windows high in the front gable, wood deck"
+},
+"w520425642": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 30,
+"mat": "shingle",
+"col": "#6a5546",
+"porch": {
+"w": 2.4,
+"d": 1.6,
+"cover": true,
+"posts": 2,
+"style": "enclosed"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#cbbb9b"
+},
+"trim": "#f0ebdd",
+"faces": [
+{
+"dir": "E",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#cbbb9b",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "cream bungalow, brown roof, small front gable, glazed porch"
+},
+"w1373820034": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 22,
+"mat": "shingle",
+"col": "#6d6a65"
+},
+"wall": {
+"mat": "stucco",
+"col": "#e2e0d8"
+},
+"trim": "#f4f3ee",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#e2e0d8",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "long low white corner house"
+},
+"w1373820033": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#5b5a50",
+"porch": {
+"w": 2.2,
+"d": 1.2,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#8b9278"
+},
+"trim": "#f3f2ea",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#8b9278",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "sage green bungalow, two nested front gables, wide white trim"
+},
+"w1373820032": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#55585e",
+"porch": {
+"w": 2,
+"d": 1.2,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#6f86a3"
+},
+"trim": "#f4f4f1",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#6f86a3",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.5
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "blue bungalow, two front gables, white trim, white door"
+},
+"w1373820031": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 28,
+"mat": "shingle",
+"col": "#6a5d50"
+},
+"wall": {
+"mat": "stucco",
+"col": "#d2ca9d"
+},
+"trim": "#efece0",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#d2ca9d",
+"bays": [
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "window",
+"w": 2.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.8
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "pale yellow-green stucco, wide brown front gable"
+},
+"w1373820030": {
+"addr": "900 blk 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 26,
+"mat": "shingle",
+"col": "#7a7068"
+},
+"wall": {
+"mat": "stucco",
+"col": "#c3b8a4"
+},
+"trim": "#efece2",
+"faces": [
+{
+"dir": "W",
+"street": "4th Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#c3b8a4",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "beige bungalow behind a metal fence"
+},
+"w555216290": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.8,
+"eave": 5.8,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 22,
+"mat": "shingle",
+"col": "#75706a"
+},
+"wall": {
+"mat": "stucco",
+"col": "#cfc6b3"
+},
+"trim": "#5b4336",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#cfc6b3",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 1.0
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "stucco",
+"col": "#cfc6b3",
+"win": {
+"type": "slider",
+"n": 4,
+"w": 1.4,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#5b4336"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "beige two-storey duplex, dark brown panels beside the upper windows"
+},
+"w555216291": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 26,
+"mat": "shingle",
+"col": "#5a5b5c",
+"porch": {
+"w": 4,
+"d": 1.8,
+"cover": true,
+"posts": 3,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#a5a196"
+},
+"trim": "#f2f1ec",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#a5a196",
+"bays": [
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "grey bungalow, hipped porch with white posts"
+},
+"w555216292": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 3,
+"height": 9,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "simple",
+"corniceCol": "#d9d3c0"
+},
+"wall": {
+"mat": "stucco",
+"col": "#d4ccb5"
+},
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 2.4,
+"mat": "brick",
+"col": "#a78468",
+"bays": [
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "window",
+"w": 1,
+"h": 0.8,
+"sill": 0.6,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 1.4
+},
+{
+"type": "door",
+"w": 1
+},
+{
+"type": "blank",
+"w": 1
+}
+]
+},
+"upper": [
+{
+"storeys": 2,
+"h": 3.0,
+"mat": "stucco",
+"col": "#d4ccb5",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.6,
+"sill": 0.8,
+"frame": "#4a4038"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tall cream stucco box on a brick half-basement, flat roof, stairs and decks at the back; really about 9 m high, the map says 6"
+},
+"w555216293": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 38,
+"mat": "shingle",
+"col": "#5d5e60",
+"porch": {
+"w": 4.5,
+"d": 1.8,
+"cover": true,
+"posts": 0,
+"style": "enclosed"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#e3e3de"
+},
+"trim": "#f5f5f2",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#e3e3de",
+"bays": [
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#e3e3de",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#f5f5f2"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "white cottage, glazed gabled front porch, taller gable behind"
+},
+"w555216294": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 36,
+"mat": "shingle",
+"col": "#4c4a48",
+"chimney": "brick",
+"porch": {
+"w": 5,
+"d": 1.8,
+"cover": true,
+"posts": 3,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "shake",
+"col": "#6c6a68"
+},
+"trim": "#f1f0ea",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "shake",
+"col": "#6c6a68",
+"bays": [
+{
+"type": "window",
+"w": 2.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "shake",
+"col": "#6c6a68",
+"win": {
+"type": "sash",
+"n": 1,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#f1f0ea"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "dark grey shingle walls, white windows, brick chimney, open front porch"
+},
+"w555216295": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 26,
+"mat": "shingle",
+"col": "#6b6963"
+},
+"wall": {
+"mat": "stucco",
+"col": "#d9d1bd"
+},
+"trim": "#f3f1e8",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#d9d1bd",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "cream stucco, wide front gable with a small vent, centre door with steps, two basement windows, iron rail"
+},
+"w555216296": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 36,
+"mat": "shingle",
+"col": "#6d5a4c",
+"chimney": "brick"
+},
+"wall": {
+"mat": "siding",
+"col": "#9a7a62"
+},
+"trim": "#f4f2ec",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#9a7a62",
+"bays": [
+{
+"type": "window",
+"w": 2.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "brown cottage, two nested front gables with wide white trim, big red-brown brick chimney on the south side, wood deck"
+},
+"w555216300": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 26,
+"mat": "shingle",
+"col": "#4d5a50",
+"porch": {
+"w": 2.4,
+"d": 1.5,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#8fb07f"
+},
+"trim": "#f2f3ea",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#8fb07f",
+"bays": [
+{
+"type": "window",
+"w": 2.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "light green bungalow, dark green trim, strip of white windows, side gable over the door"
+},
+"w555216302": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#5c4a42",
+"porch": {
+"w": 8,
+"d": 2.2,
+"cover": true,
+"posts": 4,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "siding",
+"col": "#d6d6d2"
+},
+"trim": "#f4f4f0",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#d6d6d2",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#d6d6d2",
+"win": {
+"type": "slider",
+"n": 2,
+"w": 1.6,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#f4f4f0"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "large pale grey house set back, deep covered porch across the front, brown fascia, wide driveway on the north side"
+},
+"w555216304": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 40,
+"mat": "shingle",
+"col": "#3f3b3a"
+},
+"wall": {
+"mat": "siding",
+"col": "#5d5049"
+},
+"trim": "#35343a",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#3f7a56",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "siding",
+"col": "#5d5049",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#35343a"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "strong green ground floor, dark brown gable above, black window frames, red door"
+},
+"w555216306": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 32,
+"mat": "shingle",
+"col": "#4b4a4d"
+},
+"wall": {
+"mat": "siding",
+"col": "#2f4a92"
+},
+"trim": "#eef0f2",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#2f4a92",
+"bays": [
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "royal blue cottage, dark grey roof, white window"
+},
+"w555216308": {
+"addr": "700 blk 3rd Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#6a5a4c",
+"porch": {
+"w": 5,
+"d": 2,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#c3b8a2"
+},
+"trim": "#7a6350",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#c3b8a2",
+"bays": [
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "stucco",
+"col": "#c3b8a2",
+"win": {
+"type": "sash",
+"n": 2,
+"w": 0.9,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#7a6350"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tan stucco, clipped brown roof, lower front porch with brown trim"
+},
+"w555216312": {
+"addr": "700 blk 3rd Ave N",
+"seen": false,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#4c4c50"
+},
+"wall": {
+"mat": "siding",
+"col": "#33436f"
+},
+"trim": "#e8e8e6",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#33436f",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "only a dark blue wall at the edge of the view"
+},
+"w548218582": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 3,
+"height": 9.0,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "metalcap",
+"corniceCol": "#4a4642"
+},
+"wall": {
+"mat": "brick",
+"col": "#b9824d"
+},
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3.0,
+"mat": "brick",
+"col": "#b9824d",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 1.2
+},
+{
+"type": "door",
+"w": 1.4
+},
+{
+"type": "blank",
+"w": 1.2
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [
+{
+"storeys": 2,
+"h": 3.0,
+"mat": "brick",
+"col": "#b9824d",
+"win": {
+"type": "slider",
+"n": 3,
+"w": 1.8,
+"h": 1.3,
+"sill": 0.9,
+"frame": "#dcd9d0"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "tan-orange brick walk-up, flat roof, pale centre strip over the door"
+},
+"w556861356": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#54463c",
+"chimney": "brick"
+},
+"wall": {
+"mat": "stucco",
+"col": "#dccf9c"
+},
+"trim": "#f1eedf",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#dccf9c",
+"bays": [
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.5
+},
+{
+"type": "window",
+"w": 2.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "pale yellow bungalow, two dark-edged front gables, brick chimney, shrubs on the north side"
+},
+"w556861359": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 32,
+"mat": "shingle",
+"col": "#6b6d70",
+"chimney": "brick"
+},
+"wall": {
+"mat": "stucco",
+"col": "#dcdcd8"
+},
+"trim": "#f6f6f3",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#dcdcd8",
+"bays": [
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "white cottage, small steep gable over the door, grey roof, red brick chimney, four small cedars"
+},
+"w556861360": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 5,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 24,
+"mat": "shingle",
+"col": "#6d5344"
+},
+"wall": {
+"mat": "stucco",
+"col": "#a39d92"
+},
+"trim": "#ecebe5",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3.2,
+"mat": "stucco",
+"col": "#a39d92",
+"bays": [
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "pier",
+"w": 0.4,
+"mat": "panel",
+"col": "#2b2b2d"
+},
+{
+"type": "door",
+"w": 1
+},
+{
+"type": "pier",
+"w": 0.6,
+"mat": "panel",
+"col": "#2b2b2d"
+},
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "pier",
+"w": 0.4,
+"mat": "panel",
+"col": "#2b2b2d"
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "grey stucco bungalow with a flat-roofed black box, about 4 m high, added across the south half of the front"
+},
+"w556861362": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#4b4649"
+},
+"wall": {
+"mat": "siding",
+"col": "#e08a3c"
+},
+"trim": "#2f3566",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#e08a3c",
+"bays": [
+{
+"type": "window",
+"w": 1.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "bright orange house used as a shop, navy trim and base, white door, orange sign board over the front (words not read), concrete parking pad"
+},
+"w556861355": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "EW",
+"pitch": 30,
+"mat": "shingle",
+"col": "#55575a"
+},
+"wall": {
+"mat": "stucco",
+"col": "#8f9899"
+},
+"trim": "#3c4a58",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#8f9899",
+"bays": [
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "blue-grey bungalow used as a shop, wide blue sign board in the front gable (words not read), navy base line, door on the north side"
+},
+"w556861353": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#6b4a3d",
+"chimney": "brick"
+},
+"wall": {
+"mat": "stucco",
+"col": "#d6d4c8"
+},
+"trim": "#f2f1ea",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#d6d4c8",
+"bays": [
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "window",
+"w": 2.2,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "off-white stucco, brown roof, tall red brick chimney on the south wall, black gate"
+},
+"w556861351": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1.5,
+"height": 6.4,
+"eave": 3.3,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 34,
+"mat": "shingle",
+"col": "#77787a",
+"chimney": "brick"
+},
+"wall": {
+"mat": "siding",
+"col": "#d3d4d1"
+},
+"trim": "#f3f3f0",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#d3d4d1",
+"bays": [
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "pale grey lap siding, grey roof, brick chimney"
+},
+"w556861350": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.8,
+"eave": 5.8,
+"roof": {
+"type": "shed",
+"ridge": "EW",
+"pitch": 8,
+"mat": "metal",
+"col": "#3b3a3a"
+},
+"wall": {
+"mat": "brick",
+"col": "#9c5f3d"
+},
+"trim": "#f2f2ee",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "brick",
+"col": "#9c5f3d",
+"bays": [
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 2.8,
+"mat": "brick",
+"col": "#9c5f3d",
+"win": {
+"type": "slider",
+"n": 1,
+"w": 2.4,
+"h": 1.3,
+"sill": 0.8,
+"frame": "#f2f2ee"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "modern two-storey box with a red-brown front and white side walls, slim dark shed roof, white one-storey part on the south side"
+},
+"w556861348": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 28,
+"mat": "shingle",
+"col": "#a9adad",
+"porch": {
+"w": 2,
+"d": 1.2,
+"cover": true,
+"posts": 2,
+"style": "open_veranda"
+}
+},
+"wall": {
+"mat": "stucco",
+"col": "#3fae8e"
+},
+"trim": "#f3f5f2",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#3fae8e",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "window",
+"w": 1.8,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "bright turquoise bungalow, light grey hip roof, white window trim, hedge across the front"
+},
+"w556861346": {
+"addr": "800 blk 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.9,
+"eave": 3.1,
+"roof": {
+"type": "hip",
+"ridge": "NS",
+"pitch": 24,
+"mat": "shingle",
+"col": "#4a4b4f"
+},
+"wall": {
+"mat": "siding",
+"col": "#d9dad8"
+},
+"trim": "#f3f3f0",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#d9dad8",
+"bays": [
+{
+"type": "window",
+"w": 2.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.8
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 0.6
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "long low white corner house, dark grey roof, wide eaves"
+},
+"w1419571268": {
+"name": "938 3rd Ave N",
+"addr": "938 3rd Ave N",
+"seen": true,
+"storeys": 2,
+"height": 10.5,
+"roof": {
+"type": "shed",
+"mat": "shingle",
+"col": "#6f665c",
+"pitch": 14,
+"parapet": 0
+},
+"wall": {
+"mat": "brick",
+"col": "#8a6249"
+},
+"trim": "#3a332e",
+"faces": [
+{
+"dir": "E",
+"street": "3rd Avenue North",
+"ground": {
+"h": 4.5,
+"mat": "brick",
+"col": "#8a6249",
+"bays": [
+{
+"type": "recess",
+"w": 3.5,
+"depth": 2.5,
+"door": "glass",
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 5
+},
+{
+"type": "shop",
+"w": 5,
+"knee": 0,
+"mull": 4,
+"transom": true,
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 3
+},
+{
+"type": "shop",
+"w": 1.8,
+"knee": 0,
+"mull": 1,
+"transom": true,
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 2.5
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 4,
+"mat": "brick",
+"col": "#8a6249",
+"win": {
+"type": "fixed",
+"n": 2,
+"w": 3,
+"h": 3.4,
+"sill": 0,
+"frame": "#3a332e"
+}
+}
+],
+"signs": [],
+"extras": []
+},
+{
+"dir": "S",
+"street": "parking lot",
+"ground": {
+"h": 4.5,
+"mat": "brick",
+"col": "#8a6249",
+"bays": [
+{
+"type": "blank",
+"w": 3
+},
+{
+"type": "shop",
+"w": 1.8,
+"knee": 0,
+"mull": 1,
+"transom": true,
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 3
+},
+{
+"type": "shop",
+"w": 3.5,
+"knee": 0,
+"mull": 3,
+"transom": true,
+"frame": "#3a332e"
+},
+{
+"type": "blank",
+"w": 5
+},
+{
+"type": "recess",
+"w": 3.5,
+"depth": 2.5,
+"door": "glass",
+"frame": "#3a332e"
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 4,
+"mat": "brick",
+"col": "#8a6249",
+"win": {
+"type": "fixed",
+"n": 2,
+"w": 1.8,
+"h": 3.4,
+"sill": 0,
+"frame": "#3a332e"
+}
+}
+],
+"signs": [],
+"extras": []
+}
+],
+"notes": "landmark shape: the roof planes fall from about 10.5 m at the far corners to about 4.5 m over the glass entry on the south-east corner; tall dark glass strips run floor to roof. Map height 18 is wrong. Picture from May 2017"
+},
+"w521003290": {
+"name": "1102 3rd Ave N",
+"addr": "1102 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 5.4,
+"roof": {
+"type": "mansard",
+"mat": "metal",
+"col": "#c0322f",
+"pitch": 35
+},
+"wall": {
+"mat": "stucco",
+"col": "#d9d7d0"
+},
+"trim": "#c0322f",
+"faces": [
+{
+"dir": "S",
+"street": "Lauriston Street",
+"ground": {
+"h": 3.6,
+"mat": "stucco",
+"col": "#d9d7d0",
+"bays": [
+{
+"type": "blank",
+"w": 1.5
+},
+{
+"type": "shop",
+"w": 4,
+"knee": 0.6,
+"mull": 3,
+"transom": false,
+"frame": "#3b3b3b"
+},
+{
+"type": "door",
+"w": 1
+},
+{
+"type": "shop",
+"w": 5,
+"knee": 0.6,
+"mull": 4,
+"transom": false,
+"frame": "#3b3b3b"
+},
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "door",
+"w": 1
+},
+{
+"type": "shop",
+"w": 5,
+"knee": 0.6,
+"mull": 4,
+"transom": false,
+"frame": "#3b3b3b"
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+},
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3.6,
+"mat": "stucco",
+"col": "#d9d7d0",
+"bays": [
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "window",
+"w": 2.4,
+"h": 2,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 1.5
+},
+{
+"type": "window",
+"w": 4,
+"h": 2,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "window",
+"w": 5,
+"h": 2,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": [
+"ramp"
+]
+}
+],
+"notes": "low strip of shops with a bright red metal roof skirt all round, big picture panels in the 3rd Ave windows, railed ramp; a billboard on a post stands at the Lauriston corner. Shop signs not read"
+},
+"w517102346": {
+"name": "939 4th Ave N",
+"addr": "939 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 4.6,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.5,
+"cornice": "metalcap",
+"corniceCol": "#3a2a2a"
+},
+"wall": {
+"mat": "stucco",
+"col": "#7c2f2f"
+},
+"trim": "#2c2b2c",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3.8,
+"mat": "stucco",
+"col": "#7c2f2f",
+"bays": [
+{
+"type": "blank",
+"w": 1.6
+},
+{
+"type": "window",
+"w": 3.6,
+"h": 1.7,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.7
+},
+{
+"type": "window",
+"w": 3.4,
+"h": 1.7,
+"sill": 0.9,
+"mull": 3
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.1
+},
+{
+"type": "pier",
+"w": 0.7,
+"mat": "panel",
+"col": "#2f5fb0"
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "dark red one-storey office, two dark window strips, door on the east end beside a tall blue sign panel (words not read)"
+},
+"w517103276": {
+"addr": "Duchess St at 4th Ave N",
+"seen": true,
+"storeys": 2,
+"height": 7.7,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "none"
+},
+"wall": {
+"mat": "stucco",
+"col": "#c9c2b2"
+},
+"trim": "#4a4a4c",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3.6,
+"mat": "stucco",
+"col": "#c9c2b2",
+"bays": [
+{
+"type": "window",
+"w": 1,
+"h": 1.8,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 2
+},
+{
+"type": "window",
+"w": 1,
+"h": 1.8,
+"sill": 0.8,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 2
+},
+{
+"type": "door",
+"w": 1.1
+}
+]
+},
+"upper": [
+{
+"storeys": 1,
+"h": 3.4,
+"mat": "stucco",
+"col": "#c9c2b2",
+"win": {
+"type": "fixed",
+"n": 3,
+"w": 1,
+"h": 1.8,
+"sill": 0.8,
+"frame": "#4a4a4c"
+}
+}
+],
+"signs": [],
+"awnings": [
+{
+"x": 0.12,
+"w": 1.3,
+"y": 6.4,
+"h": 0.6,
+"out": 0.6,
+"shape": "dome",
+"col": "#4a4a4c",
+"text": ""
+},
+{
+"x": 0.5,
+"w": 1.3,
+"y": 6.4,
+"h": 0.6,
+"out": 0.6,
+"shape": "dome",
+"col": "#4a4a4c",
+"text": ""
+},
+{
+"x": 0.86,
+"w": 1.3,
+"y": 6.4,
+"h": 0.6,
+"out": 0.6,
+"shape": "dome",
+"col": "#4a4a4c",
+"text": ""
+}
+],
+"extras": []
+}
+],
+"notes": "cream two-storey box set back behind parking, small dark rounded awnings over the front windows, three small windows on the west side wall"
+},
+"w517104617": {
+"addr": "Duchess St east of 4th Ave N",
+"seen": true,
+"storeys": 1,
+"height": 5.2,
+"roof": {
+"type": "barrel",
+"mat": "metal",
+"col": "#2f2f31",
+"parapet": 0
+},
+"wall": {
+"mat": "stucco",
+"col": "#c26a35"
+},
+"trim": "#2f2f31",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3.4,
+"mat": "stucco",
+"col": "#c26a35",
+"bays": [
+{
+"type": "shop",
+"w": 3,
+"knee": 0.6,
+"mull": 2,
+"transom": false,
+"frame": "#2f2f31"
+},
+{
+"type": "door",
+"w": 1.1
+},
+{
+"type": "blank",
+"w": 1
+},
+{
+"type": "shop",
+"w": 4,
+"knee": 0.6,
+"mull": 3,
+"transom": false,
+"frame": "#2f2f31"
+},
+{
+"type": "blank",
+"w": 1
+}
+]
+},
+"upper": [],
+"signs": [],
+"awnings": [
+{
+"x": 0.18,
+"w": 3.6,
+"y": 2.9,
+"h": 1.1,
+"out": 1.2,
+"shape": "slope",
+"col": "#7a2a2c",
+"text": ""
+}
+],
+"extras": []
+}
+],
+"notes": "orange shopfront under a low black curved front, dark red awning on the west half; sign words not read, only the west half was in view"
+},
+"w517098072": {
+"addr": "Duchess St",
+"seen": true,
+"storeys": 2,
+"height": 7.7,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.4,
+"cornice": "none"
+},
+"wall": {
+"mat": "stucco",
+"col": "#b3a57c"
+},
+"trim": "#e6e1cf",
+"faces": [],
+"notes": "only the blank tan east wall was seen, behind trees; the Duchess front is not known"
+},
+"w517099606": {
+"addr": "Duchess St",
+"seen": true,
+"storeys": 1,
+"height": 4.6,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 36,
+"mat": "shingle",
+"col": "#5a564c"
+},
+"wall": {
+"mat": "stucco",
+"col": "#a59a5c"
+},
+"trim": "#efece0",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#a59a5c",
+"bays": [
+{
+"type": "window",
+"w": 1.6,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "small olive-yellow gable cottage behind a white picket fence"
+},
+"w517100615": {
+"addr": "Duchess St",
+"seen": true,
+"storeys": 1,
+"height": 4.6,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 36,
+"mat": "shingle",
+"col": "#5a564c"
+},
+"wall": {
+"mat": "stucco",
+"col": "#b98f4e"
+},
+"trim": "#efece0",
+"faces": [
+{
+"dir": "S",
+"street": "Duchess Street",
+"ground": {
+"h": 3,
+"mat": "stucco",
+"col": "#b98f4e",
+"bays": [
+{
+"type": "window",
+"w": 1.4,
+"h": 1.4,
+"sill": 0.9,
+"mull": 1
+},
+{
+"type": "blank",
+"w": 0.4
+},
+{
+"type": "door",
+"w": 1.0
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "small tan-yellow cottage mostly behind a tree, white picket fence"
+},
+"w515240791": {
+"addr": "3rd Ave N at Lauriston St",
+"seen": false,
+"storeys": 1,
+"height": 4.8,
+"eave": 3.1,
+"roof": {
+"type": "gable",
+"ridge": "NS",
+"pitch": 22,
+"mat": "shingle",
+"col": "#7d7468"
+},
+"wall": {
+"mat": "siding",
+"col": "#cfcabd"
+},
+"trim": "#f0eee6",
+"faces": [
+{
+"dir": "W",
+"street": "3rd Avenue North",
+"ground": {
+"h": 3,
+"mat": "siding",
+"col": "#cfcabd",
+"bays": [
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+},
+{
+"type": "blank",
+"w": 3.0
+},
+{
+"type": "door",
+"w": 1.0
+},
+{
+"type": "blank",
+"w": 3.0
+},
+{
+"type": "window",
+"w": 2.0,
+"h": 1.4,
+"sill": 0.9,
+"mull": 2
+}
+]
+},
+"upper": [],
+"signs": [],
+"extras": []
+}
+],
+"notes": "a low one-storey pale house with a grey-brown gable roof stands about here behind trees; the match to this id is unsure, and the map says 7.8 m"
+},
+"w544575639": {
+"name": "StorageMart",
+"addr": "Duchess St west of 3rd Ave N",
+"seen": true,
+"storeys": 1,
+"height": 8,
+"roof": {
+"type": "flat",
+"mat": "gravel",
+"parapet": 0.3,
+"cornice": "none"
+},
+"wall": {
+"mat": "ribbed",
+"col": "#4b4d52"
+},
+"trim": "#3a3b3f",
+"faces": [],
+"notes": "only the long blank dark grey east wall was seen across the parking lot from 3rd Ave (May 2017 picture); about 8 m high, the map says 5. Other sides not known"
+}
+}

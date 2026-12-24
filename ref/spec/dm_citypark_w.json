@@ -1,0 +1,5306 @@
+{
+ "w552668986": {
+  "addr": "5th Ave N at Queen St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 14,
+   "mat": "shingle",
+   "col": "#6b5744"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b4683f"
+  },
+  "trim": "#5d5146",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#b4683f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "long low 1950s orange brick block, wide eaves, dark brown panels between the windows, red bin and gravel drive on the north side"
+ },
+ "w553318259": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#7d7468"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8a7c6b"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#8a7c6b",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "two offset front gables, the south one set back with the door beside it, cream window trim, concrete walk"
+ },
+ "w553318258": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#75787b"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d9d8d0"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#d9d8d0",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue-grey shutters and trim beside the front window, second lower gable to the south"
+ },
+ "w553318257": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 4,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 38,
+   "mat": "shingle",
+   "col": "#6a4f42",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8f8069"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#8f8069",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "stucco",
+      "col": "#8f8069",
+      "gable": true,
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.8,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f1f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "steep front gable, small gabled entry bay, white picket fence on a fieldstone wall"
+ },
+ "w553318256": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6b5a4c",
+   "porch": {
+    "w": 3.0,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#9a8a78"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#9a8a78",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "gabled porch, half hidden by a big spruce, wood steps"
+ },
+ "w553318255": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 22,
+   "mat": "shingle",
+   "col": "#5f5f60"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e6e4de"
+  },
+  "trim": "#3a3a3a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#e6e4de",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "low clipped gable with dark fascia, basement windows, wide concrete drive on the north side"
+ },
+ "w553318254": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#55504a",
+   "porch": {
+    "w": 3.2,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#6f675c"
+  },
+  "trim": "#d9cfb0",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#6f675c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "porch wrapped in vines, garden beds in the front yard"
+ },
+ "w553318253": {
+  "addr": "5th Ave N at King St",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#6d7073",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e4e3dd"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#e4e3dd",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "siding",
+      "col": "#e4e3dd",
+      "gable": true,
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f1f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white corner house, tall red brick chimney on the south side, shed dormer"
+ },
+ "w552668712": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#8a4a38"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c9b28c"
+  },
+  "trim": "#8c2f24",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#c9b28c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": [
+     "fence"
+    ]
+   }
+  ],
+  "notes": "tan bungalow, red-brown board fence and steps at the front"
+ },
+ "w552668711": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#1e1e1e"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#ece9e2"
+  },
+  "trim": "#1e1e1e",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#ece9e2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [
+     {
+      "x": 0.2,
+      "w": 2.2,
+      "y": 2.9,
+      "h": 0.8,
+      "out": 1,
+      "shape": "slope",
+      "col": "#1e1e1e",
+      "text": ""
+     },
+     {
+      "x": 0.8,
+      "w": 2.2,
+      "y": 2.9,
+      "h": 0.8,
+      "out": 1,
+      "shape": "slope",
+      "col": "#1e1e1e",
+      "text": ""
+     }
+    ],
+    "extras": []
+   }
+  ],
+  "notes": "white stucco flat-parapet bungalow, black and white striped awnings, iron rail, ball topiary, black iron fence on a low stone wall"
+ },
+ "w553317168": {
+  "addr": "600 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#7a5f4a"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#c8b48f"
+  },
+  "trim": "#6b4a34",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#c8b48f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "stucco",
+      "col": "#c8b48f",
+      "gable": true,
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1.0,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#6b4a34"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "beige stucco front-gable cottage with brown trim"
+ },
+ "w555223168": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6e7072"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#dfe0dd"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#dfe0dd",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white corner bungalow with a dark green base"
+ },
+ "w555223166": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 6,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4b4f55",
+   "dormers": 1,
+   "porch": {
+    "w": 7.0,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "enclosed",
+    "col": "#e8e6df"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b3a88d"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#b3a88d",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#b3a88d",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f1f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "glazed sun porch across the front under its own hip roof with a small gable over the door, gabled dormer, wood steps with rails"
+ },
+ "w555223164": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#6a6257",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8fa38e"
+  },
+  "trim": "#e9e4d0",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#8fa38e",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "craftsman bungalow, wide eaves, burgundy shingles in the porch gable, cream trim"
+ },
+ "w555223161": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10.2,
+  "eave": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#5b5a58",
+   "porch": {
+    "w": 7.0,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "open_veranda",
+    "col": "#ece9e0"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a79f82"
+  },
+  "trim": "#ece6d2",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#a79f82",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#a79f82",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#ece6d2"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "shake",
+      "col": "#6d2f2a",
+      "gable": true,
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.8,
+       "h": 1.0,
+       "sill": 0.8,
+       "frame": "#ece6d2"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "burgundy shingles in the attic gable, full-width veranda with pale railings and steps to the right of centre"
+ },
+ "w555223160": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 10.2,
+  "eave": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#4a4a49",
+   "porch": {
+    "w": 3.6,
+    "d": 2.0,
+    "cover": true,
+    "posts": 2,
+    "style": "enclosed",
+    "col": "#6d6a5c"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#59604f"
+  },
+  "trim": "#2f332c",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#59604f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3,
+       "frame": "#ece9e0"
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4,
+       "frame": "#ece9e0"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#59604f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#ece9e0"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "siding",
+      "col": "#59604f",
+      "gable": true,
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 0.7,
+       "h": 1.0,
+       "sill": 0.8,
+       "frame": "#ece9e0",
+       "group": 3
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark olive green, enclosed gabled sun porch at the right, three attic windows in a row, planted front yard"
+ },
+ "w555223158": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#2f5a48",
+   "porch": {
+    "w": 6.0,
+    "d": 2.0,
+    "cover": true,
+    "posts": 3,
+    "style": "open_veranda",
+    "col": "#1f5f4a"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#dcc188"
+  },
+  "trim": "#1f5f4a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#dcc188",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#dcc188",
+      "win": {
+       "type": "balcony",
+       "n": 1,
+       "w": 1.0,
+       "h": 2.0,
+       "sill": 0.8,
+       "frame": "#1f5f4a"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "yellow stucco, green trim, roof deck with green iron railing over the front porch"
+ },
+ "w557139847": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 7,
+  "eave": 3.3,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4b5566",
+   "dormers": 1,
+   "porch": {
+    "w": 7.0,
+    "d": 2.0,
+    "cover": true,
+    "posts": 4,
+    "style": "enclosed",
+    "col": "#e6e6e2"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d5d6d3"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#d5d6d3",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 3.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "glazed sun porch across the front, one front dormer; seen in a blurred view: window and door layout approximate"
+ },
+ "w554300503": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#5d5852"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b9b1a4"
+  },
+  "trim": "#2e2c2a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#b9b1a4",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "low front gable with dark trim; seen in a blurred view: window and door layout approximate"
+ },
+ "w557139849": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6b4a3e"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d8d2c2"
+  },
+  "trim": "#f1f0ec",
+  "door": "#4b3aa0",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#d8d2c2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue-violet front door; seen in a blurred view: window and door layout approximate"
+ },
+ "w557139851": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 6,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#5a4a42",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a5b45"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#8a5b45",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#8a5b45",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f1f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "two-storey brick, tall chimney; seen in a blurred view: window and door layout approximate"
+ },
+ "w555223156": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#3f4a5a",
+   "porch": {
+    "w": 6.0,
+    "d": 2.0,
+    "cover": true,
+    "posts": 3,
+    "style": "open_veranda",
+    "col": "#e0d9b8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#33425c"
+  },
+  "trim": "#e0d9b8",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#33425c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#33425c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#e0d9b8"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "navy with cream trim, big spruce in front"
+ },
+ "w554300501": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#6f6c66",
+   "porch": {
+    "w": 3.0,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#efe8d2"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b7a47e"
+  },
+  "trim": "#efe8d2",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#b7a47e",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan bungalow with low front gable and a second gable over the entry, paved front drive on the north side"
+ },
+ "w555223155": {
+  "addr": "700 blk 5th Ave N",
+  "seen": false,
+  "storeys": 1.5,
+  "height": 7,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#5c5650",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#cfcfca"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#cfcfca",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ]
+ },
+ "w554300502": {
+  "addr": "700 blk 5th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#5c5650"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d3c190"
+  },
+  "trim": "#5a3a28",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#d3c190",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream stucco, brown half-timber gable, low brick front wall"
+ },
+ "w544612683": {
+  "addr": "730 5th Ave N",
+  "seen": true,
+  "storeys": 3,
+  "height": 9.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#8a6a4c"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b07a52"
+  },
+  "trim": "#d8d2c4",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#b07a52",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 3.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "door",
+       "w": 1.6
+      },
+      {
+       "type": "blank",
+       "w": 1.5
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.0,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 3.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#b07a52",
+      "win": {
+       "type": "slider",
+       "n": 3,
+       "w": 1.5,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#d8d2c4"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "orange-brown brick walk-up, half-sunk ground floor, centre stair bay with a white panel strip and glass door, tall cedars each side of the walk"
+ },
+ "w544612682": {
+  "addr": "5th Ave N at Princess St",
+  "seen": true,
+  "storeys": 3,
+  "height": 9.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a9683f"
+  },
+  "trim": "#d9d3c5",
+  "faces": [
+   {
+    "dir": "N",
+    "street": "Princess Street",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#a9683f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1.6
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#a9683f",
+      "win": {
+       "type": "balcony",
+       "n": 3,
+       "w": 2.0,
+       "h": 2.0,
+       "sill": 0.8,
+       "frame": "#d9d3c5",
+       "spandrel": {
+        "h": 0.9,
+        "mat": "panel",
+        "col": "#d9d3c5"
+       }
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "orange brick walk-up with cream balcony strips; seen in a blurred view: window and door layout approximate"
+ },
+ "w544579690": {
+  "addr": "430 5th Ave N",
+  "name": "Park Avenue Tower",
+  "seen": true,
+  "storeys": 14,
+  "height": 42,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "none",
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "precast",
+   "col": "#b7a585"
+  },
+  "trim": "#6b4c35",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "5th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "precast",
+     "col": "#b7a585",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 4.0
+      },
+      {
+       "type": "doors2",
+       "w": 2.4
+      },
+      {
+       "type": "blank",
+       "w": 4.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 13,
+      "h": 2.8,
+      "mat": "precast",
+      "col": "#b7a585",
+      "win": {
+       "type": "balcony",
+       "n": 4,
+       "w": 3.0,
+       "h": 2.1,
+       "sill": 0.8,
+       "frame": "#6b4c35",
+       "spandrel": {
+        "h": 1.0,
+        "mat": "concrete",
+        "col": "#6b4c35"
+       }
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "tan ribbed end walls, recessed centre stack of brown-fronted balconies the full height, tan frame canopy over the entry, green chain-link fence to the south; storeys counted from a blurred view, about 14; seen in a blurred view: window and door layout approximate"
+ },
+ "w1525969985": {
+  "addr": "25th St E at 5th Ave N",
+  "name": "Baydo Towers",
+  "seen": true,
+  "storeys": 25,
+  "height": 75,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "panel",
+   "col": "#c9ced3"
+  },
+  "trim": "#3b4048",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "25th Street East",
+    "ground": {
+     "h": 4.5,
+     "mat": "panel",
+     "col": "#2f4f7c",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 5.0,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": false
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "shop",
+       "w": 5.0,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": false
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "shop",
+       "w": 5.0,
+       "knee": 0.5,
+       "mull": 3,
+       "transom": false
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 3,
+      "h": 2.8,
+      "mat": "panel",
+      "col": "#2f4f7c",
+      "win": {
+       "type": "punched",
+       "n": 6,
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#3b4048"
+      }
+     },
+     {
+      "storeys": 21,
+      "h": 2.8,
+      "mat": "panel",
+      "col": "#c9ced3",
+      "win": {
+       "type": "balcony",
+       "n": 5,
+       "w": 3.0,
+       "h": 2.2,
+       "sill": 0.8,
+       "frame": "#3b4048"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "two new glass and grey-white panel towers with dark balcony stacks on a dark blue panel podium; under construction in the pictures; storeys estimated; seen in a blurred view: window and door layout approximate"
+ },
+ "w544579698": {
+  "addr": "25th St E at 5th Ave N",
+  "seen": true,
+  "storeys": 12,
+  "height": 36,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "units": [
+    "hvac"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#c0683f"
+  },
+  "trim": "#5a3a2c",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "25th Street East",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#c0683f",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "doors2",
+       "w": 1.9
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 11,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#c0683f",
+      "win": {
+       "type": "slider",
+       "n": 5,
+       "w": 1.5,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#5a3a2c"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "orange brick slab, balcony stacks on the west part, near-blank east wall with a few small windows, planters at the corner; storeys estimated; seen in a blurred view: window and door layout approximate"
+ },
+ "w544560269": {
+  "addr": "4th Ave N at 25th St E",
+  "name": "First Baptist Church",
+  "seen": true,
+  "storeys": 2,
+  "height": 11,
+  "eave": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "cross": true,
+   "pitch": 40,
+   "mat": "shingle",
+   "col": "#6f675c"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d8cdb0"
+  },
+  "trim": "#efe9d8",
+  "faces": [
+   {
+    "dir": "SW",
+    "street": "25th Street East",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#d8cdb0",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 2.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "doors2",
+       "w": 1.9
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#d8cdb0",
+      "win": {
+       "type": "arched",
+       "n": 4,
+       "w": 1.0,
+       "h": 2.2,
+       "sill": 0.8,
+       "frame": "#efe9d8"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream church with a red-brown brick gabled bay in the middle of the south front and a tall spruce beside it; seen in a blurred view: window and door layout approximate"
+ },
+ "w544559680": {
+  "addr": "519 2nd Ave N",
+  "name": "Great West Brewing",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "metalcap",
+   "corniceCol": "#1f2024"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8e2f26"
+  },
+  "trim": "#1f2024",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "2nd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#8e2f26",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 12.0
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 4.0
+      },
+      {
+       "type": "loading",
+       "w": 3.5
+      },
+      {
+       "type": "blank",
+       "w": 12.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#8e2f26",
+      "win": {
+       "type": "none",
+       "n": 0
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "GREAT WEST",
+      "x": 0.45,
+      "w": 46,
+      "y": 4.6,
+      "h": 3.8,
+      "style": "painted",
+      "font": "slab",
+      "col": "#e9e6df",
+      "bg": "#8e2f26",
+      "lit": false
+     }
+    ],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "long windowless red painted brick wall with shallow brick piers and bricked-up arches; the name runs almost the whole wall in cream slab letters about 4 m tall with a dark outline; bus shelter on the walk; map height 4.6 is too low"
+ },
+ "w553315981": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.2,
+  "eave": 6,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4f5054"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#5d6064"
+  },
+  "trim": "#e6e6e2",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#5d6064",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#5d6064",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#e6e6e2"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark grey two-storey behind a hedge and a tall spruce"
+ },
+ "w553315980": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4a4643",
+   "porch": {
+    "w": 3.5,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#5a4a3f"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#5a4a3f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark brown, small gable porch"
+ },
+ "w553315979": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#8a8782"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e8e6df"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stone_rough",
+     "col": "#6a625a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white stucco front gable with a dark stone base band"
+ },
+ "w553315978": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6d7274"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#93a5a3"
+  },
+  "trim": "#eceeeb",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#93a5a3",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey-teal siding, projecting gabled front bay at the right with a triple window"
+ },
+ "w553315977": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#5b5049",
+   "chimney": "brick",
+   "porch": {
+    "w": 3.0,
+    "d": 2.0,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#f0efeb"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b0492f"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#b0492f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.6,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#b0492f",
+      "win": {
+       "type": "arched",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.6,
+       "sill": 0.8,
+       "frame": "#f1f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "red brick two-storey with a brick chimney on the south side; white railed balcony on top of a white side porch at the right; brown board fence along the side yard"
+ },
+ "w553315976": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#7d6e5c"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#cdbf9f"
+  },
+  "trim": "#f0ede2",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#cdbf9f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan bungalow, wide low roof with a second gable at the north end, long bands of white windows"
+ },
+ "w553319697": {
+  "addr": "600 blk 4th Ave N",
+  "seen": false,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7b7b7a",
+   "porch": {
+    "w": 2.5,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#f0efeb"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e2e2de"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#e2e2de",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ]
+ },
+ "w553319696": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#9a9a97"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e6e5e0"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#e6e5e0",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white cottage, small shed dormer; seen in a blurred view: window and door layout approximate"
+ },
+ "w553319695": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9,
+  "eave": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 48,
+   "mat": "shingle",
+   "col": "#5b5347",
+   "porch": {
+    "w": 6.5,
+    "d": 2.0,
+    "cover": true,
+    "posts": 4,
+    "style": "enclosed",
+    "col": "#e8e6dc"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8f8748"
+  },
+  "trim": "#ece9dc",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#8f8748",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#8f8748",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.0,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#ece9dc"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "siding",
+      "col": "#8f8748",
+      "gable": true,
+      "win": {
+       "type": "none",
+       "n": 0
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "steep olive-gold front gable over a white glazed sun porch, straight front walk; seen in a blurred view: window and door layout approximate"
+ },
+ "w553319694": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 6,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#4a4644",
+   "dormers": 1
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#5c4a42"
+  },
+  "trim": "#2f2b29",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#5c4a42",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#5c4a42",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#2f2b29"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark brown two-storey; seen in a blurred view: window and door layout approximate"
+ },
+ "w553319693": {
+  "addr": "600 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 3.3,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#7a6a60"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b3968a"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#b3968a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "pinkish-tan bungalow; seen in a blurred view: window and door layout approximate"
+ },
+ "w544612673": {
+  "addr": "Queen St near 5th Ave N",
+  "name": "First Mennonite Church",
+  "seen": true,
+  "storeys": 1,
+  "height": 7,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.3,
+   "cornice": "metalcap",
+   "corniceCol": "#4a3a30"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a97a4c"
+  },
+  "trim": "#4a3a30",
+  "faces": [
+   {
+    "dir": "S",
+    "street": "Queen Street",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#a97a4c",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 2.0,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 5.0
+      },
+      {
+       "type": "doors2",
+       "w": 2.0
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      },
+      {
+       "type": "blank",
+       "w": 6.0
+      },
+      {
+       "type": "doors2",
+       "w": 2.0
+      },
+      {
+       "type": "blank",
+       "w": 2.0
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.8,
+      "mat": "panel",
+      "col": "#4a3a30",
+      "win": {
+       "type": "none",
+       "n": 0
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "ramp"
+    ]
+   }
+  ],
+  "notes": "1960s orange-tan brick church: low flat-roofed wing with a dark brown metal fascia along the lane, taller low-gable sanctuary with a brick gable at the east, white double doors, brick piers with iron railing along the sidewalk, no steeple; address from the picture is approximate"
+ },
+ "w557135846": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2.5,
+  "height": 9,
+  "eave": 6.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#5a5148"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b9a988"
+  },
+  "trim": "#efe9d8",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#b9a988",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#b9a988",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#efe9d8"
+      }
+     },
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "siding",
+      "col": "#b9a988",
+      "gable": true,
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 0.8,
+       "h": 1.0,
+       "sill": 0.8,
+       "frame": "#efe9d8"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan front gable, white trim"
+ },
+ "w557135847": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "eave": 6,
+  "roof": {
+   "type": "hip",
+   "pitch": 18,
+   "mat": "shingle",
+   "col": "#4a4643",
+   "chimney": "brick",
+   "porch": {
+    "w": 3.6,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#6a4a38"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7f9483"
+  },
+  "trim": "#e9e4d6",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#7f9483",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "shake",
+      "col": "#7a4a34",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 1.0,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#e9e4d6",
+       "group": 4
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "sage-green lap siding below, red-brown shakes with a row of four square windows above, low wide roof, vine-covered porch, brown board fence"
+ },
+ "w557135848": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 3.4,
+  "roof": {
+   "type": "gambrel",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#55524e",
+   "porch": {
+    "w": 2.0,
+    "d": 1.2,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#e8e6df"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d9583a"
+  },
+  "trim": "#3a4657",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#d9583a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#d9583a",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#3a4657"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "bright orange stucco with dark blue-grey half-timber boards, clipped barn roof, white triple window, small white gabled hood over the door, tall columnar cedar at the south corner"
+ },
+ "w557135835": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "cross": true,
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#5a4c42",
+   "porch": {
+    "w": 3.4,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#6b4b3a"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a88763"
+  },
+  "trim": "#efeee9",
+  "door": "#a3282c",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#a88763",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 2.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 0.5,
+      "h": 2.2,
+      "mat": "stucco",
+      "col": "#a88763",
+      "gable": true,
+      "win": {
+       "type": "none",
+       "n": 0
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan craftsman with brown half-timber gables, dark brown porch gable, red door, dark red railing, brown stone base"
+ },
+ "w557135833": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "cross": true,
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#8d9294"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e9e8e2"
+  },
+  "trim": "#e6c83a",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#e9e8e2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white stucco with bright yellow trim and yellow window muntins, two front gables, small porch with iron rail"
+ },
+ "w557135831": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#4c5560"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#6f8b9b"
+  },
+  "trim": "#e8e8e4",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#6f8b9b",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#6f8b9b",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#e8e8e4"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "blue-grey two-storey, only partly visible"
+ },
+ "w557125386": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#5f5145",
+   "porch": {
+    "w": 4.0,
+    "d": 1.8,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#f1f0ec"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a69a80"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#a69a80",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#a69a80",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f1f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan, white porch rail and side stairs"
+ },
+ "w557125385": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "eave": 6,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#4e4a48",
+   "porch": {
+    "w": 4.6,
+    "d": 2.0,
+    "cover": true,
+    "posts": 3,
+    "style": "open_veranda",
+    "col": "#f1f0ec"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8c2f33"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#8c2f33",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#8c2f33",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 0.8,
+       "frame": "#f1f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark red siding, lower front gable with the porch in front of a taller rear gable, white railings, spruce in the yard"
+ },
+ "w557125384": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#8a5f4a",
+   "porch": {
+    "w": 3.0,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#d9cba8"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#c3b195"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#c3b195",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.1,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "beige, brown roof, projecting front gable at the left with the wood deck and steps"
+ },
+ "w557125383": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#5a5a5c"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d9c8a4"
+  },
+  "trim": "#3f6480",
+  "door": "#8a3b26",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#d9c8a4",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream stucco cottage, blue shutters and trim, small arched hood over a red-brown door, red wood steps, basement windows"
+ },
+ "w557125380": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 8,
+  "eave": 6,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#55585c",
+   "porch": {
+    "w": 7.0,
+    "d": 2.2,
+    "cover": true,
+    "posts": 4,
+    "style": "enclosed",
+    "col": "#f0f0ec"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#5f7489"
+  },
+  "trim": "#f0f0ec",
+  "door": "#79b39a",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#5f7489",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 4
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.3
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#5f7489",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#f0f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "slate blue foursquare, white glazed sun porch across the front with a mint green door, roof panels on the south slope, brown board fence on the south side"
+ },
+ "w557125379": {
+  "addr": "700 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.6,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#55565a"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d8d3c4"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#d8d3c4",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "cream, partly behind an elm"
+ },
+ "w556862461": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.6,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#6e4a3c",
+   "dormers": 1,
+   "chimney": "brick",
+   "porch": {
+    "w": 6.0,
+    "d": 2.0,
+    "cover": true,
+    "posts": 3,
+    "style": "open_veranda",
+    "col": "#8a6248"
+   }
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a5764f"
+  },
+  "trim": "#5a3c30",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#a5764f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "brown craftsman, broad side gable sweeping over the porch, shed dormer with three windows"
+ },
+ "w556862459": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#3a3b3e",
+   "porch": {
+    "w": 2.6,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#f0f0ec"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#2c3038"
+  },
+  "trim": "#f0f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#2c3038",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "near-black siding, white trim"
+ },
+ "w556862458": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#5c6166"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7fa6b3"
+  },
+  "trim": "#eef0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#7fa6b3",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "light blue cottage, wood side fence, two big spruces in front"
+ },
+ "w556862457": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.8,
+  "eave": 3.2,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#5a4238",
+   "dormers": 2,
+   "chimney": "metal"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e6dcae"
+  },
+  "trim": "#f3f1e8",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#e6dcae",
+     "bays": [
+      {
+       "type": "window",
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 0.9,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale yellow duplex, dark brown roof, one double shed dormer on each half, concrete steps to two white doors"
+ },
+ "w556862456": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 3,
+  "height": 8.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#8d8676"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#6b4f44"
+  },
+  "trim": "#ecebe6",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#6b4f44",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "doors2",
+       "w": 1.6
+      },
+      {
+       "type": "blank",
+       "w": 1.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#6b4f44",
+      "win": {
+       "type": "slider",
+       "n": 3,
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#ecebe6"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": [
+     "ac_unit"
+    ]
+   }
+  ],
+  "notes": "1960s walk-up apartment, map kind says house: dark mixed brown brick panel framed by plain grey-tan stucco ends, half-sunk ground floor, glass-block stair light above the door, window air conditioners"
+ },
+ "w557054868": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 42,
+   "mat": "shingle",
+   "col": "#55595f",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#3f5f7d"
+  },
+  "trim": "#eeeeea",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#3f5f7d",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "mid blue siding, brown board fence at the south side"
+ },
+ "w557054856": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#7d7466"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#cfd08f"
+  },
+  "trim": "#f0efe2",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#cfd08f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "pale yellow-green stucco with a wide low gable"
+ },
+ "w1373776013": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#6f7378",
+   "porch": {
+    "w": 2.2,
+    "d": 1.6,
+    "cover": true,
+    "posts": 1,
+    "style": "open_veranda",
+    "col": "#f0f0ec"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8f9aa6"
+  },
+  "trim": "#f0f0ec",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#8f9aa6",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey-blue siding, recessed corner porch at the left with concrete steps"
+ },
+ "w557054855": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#3f4144"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#d3d2cc"
+  },
+  "trim": "#2e3033",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#d3d2cc",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.4
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 1.4
+      },
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "mull": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "light grey stucco, dark roof, projecting front gable at the right, small terrace with black iron fence"
+ },
+ "w557054852": {
+  "addr": "800 blk 4th Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 24,
+   "mat": "shingle",
+   "col": "#4d5054"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#2f3947"
+  },
+  "trim": "#e4e4e0",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "4th Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#2f3947",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 1.0
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark navy bungalow, columnar cedars and a hedge"
+ },
+ "w553315217": {
+  "addr": "3rd Ave N at King St",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "cross": true,
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#7d7f80",
+   "porch": {
+    "w": 2.6,
+    "d": 1.6,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#8d8f72"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8d8f72"
+  },
+  "trim": "#eeeadb",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#8d8f72",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "olive-grey shingle siding, cream trim, wood steps"
+ },
+ "w553315216": {
+  "addr": "600 blk 3rd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.2,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6e7072"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#55544d"
+  },
+  "trim": "#d9d8cf",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#55544d",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark olive-grey stucco, pale fascia, two concrete steps"
+ },
+ "w553315215": {
+  "addr": "600 blk 3rd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 28,
+   "mat": "shingle",
+   "col": "#6a6d70"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#1f56a8"
+  },
+  "trim": "#e8e6d8",
+  "door": "#a9d0d8",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#1f56a8",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "bright blue siding, pale blue door, small wood deck, garden bed instead of lawn"
+ },
+ "w553315214": {
+  "addr": "600 blk 3rd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.6,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 32,
+   "mat": "shingle",
+   "col": "#6b5a4c"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a5c84e"
+  },
+  "trim": "#efe9c9",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#a5c84e",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "lime green side walls, cream front gable, a pair of tall junipers hiding the right half"
+ },
+ "w553315213": {
+  "addr": "600 blk 3rd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#5a4a44"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#4a3040"
+  },
+  "trim": "#e6e0d2",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#cfc3b0",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 1.8,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.5
+      },
+      {
+       "type": "door",
+       "w": 1
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "dark plum gable over a beige lower wall, partly behind junipers"
+ },
+ "w553315212": {
+  "addr": "600 blk 3rd Ave N",
+  "seen": true,
+  "storeys": 1.5,
+  "height": 6.8,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "NS",
+   "pitch": 34,
+   "mat": "shingle",
+   "col": "#6a5a48",
+   "porch": {
+    "w": 3.6,
+    "d": 2.0,
+    "cover": true,
+    "posts": 2,
+    "style": "open_veranda",
+    "col": "#e6e4dc"
+   }
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#e6e4dc"
+  },
+  "trim": "#2f6b45",
+  "faces": [
+   {
+    "dir": "W",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#e6e4dc",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.0,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white stucco below, bright green siding on the upper dormer, yellow window trim"
+ },
+ "w553315205": {
+  "addr": "600 blk 3rd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.6,
+  "eave": 6,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#55575c",
+   "chimney": "brick",
+   "porch": {
+    "w": 6.0,
+    "d": 2.0,
+    "cover": true,
+    "posts": 2,
+    "style": "enclosed",
+    "col": "#cfd2d3"
+   }
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#dcdedd"
+  },
+  "trim": "#33363c",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#dcdedd",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "mull": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.8
+      },
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "siding",
+      "col": "#dcdedd",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.8,
+       "frame": "#33363c"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "white two-storey, grey hip roof, glazed porch at the right, row of cut shrubs in front, open parking lot to the north"
+ },
+ "w553315204": {
+  "addr": "600 blk 3rd Ave N",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "eave": 3.3,
+  "roof": {
+   "type": "gable",
+   "ridge": "EW",
+   "pitch": 26,
+   "mat": "shingle",
+   "col": "#6a5a4c"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#a8977c"
+  },
+  "trim": "#ece4d2",
+  "door": "#b5622d",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#a8977c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.2,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 3
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "tan bungalow with an orange-brown door behind a very tall spruce"
+ },
+ "w553315203": {
+  "addr": "600 blk 3rd Ave N",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.4,
+  "eave": 6,
+  "roof": {
+   "type": "hip",
+   "pitch": 30,
+   "mat": "shingle",
+   "col": "#6b6660",
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#bdb9ae"
+  },
+  "trim": "#f1f0ec",
+  "faces": [
+   {
+    "dir": "E",
+    "street": "3rd Avenue North",
+    "ground": {
+     "h": 3,
+     "mat": "stucco",
+     "col": "#bdb9ae",
+     "bays": [
+      {
+       "type": "window",
+       "w": 1.6,
+       "h": 1.3,
+       "sill": 0.9,
+       "mull": 2
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      },
+      {
+       "type": "door",
+       "w": 1
+      },
+      {
+       "type": "blank",
+       "w": 0.6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.8,
+      "mat": "stucco",
+      "col": "#bdb9ae",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 0.9,
+       "h": 1.3,
+       "sill": 0.8,
+       "frame": "#f1f0ec"
+      }
+     }
+    ],
+    "signs": [],
+    "extras": []
+   }
+  ],
+  "notes": "grey stucco two-storey, tan board fence at the north side, gravel drive"
+ }
+}

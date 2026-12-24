@@ -63,7 +63,7 @@ export class Buildings{
     this.at=[x,z];const{R0,R1,R2}=this;
     if(this.job?.done&&(all||--this.job.wait<0)){this.finish(this.job);this.job=null}
     const Q=[];for(const c of this.chunks.values()){if(c.farList!==c.list){c.farList=c.list;this.far.drop(c.tile);if(c.near)c.near=this.free(c.near);if(c.far)c.far=this.free(c.far);this.show(c)} // someone took a building out
-      const D=Math.hypot(Math.max(c.x-x,0,x-c.x-CELL),Math.max(c.z-z,0,z-c.z-CELL));c.D=D;if(D<R0){if(!c.near)Q.push([D-(c.far?0:400),c,0]);else if(!c.far)Q.push([D+900,c,1])}else if(D<R1){if(!c.far&&!(all&&D>380))Q.push([D+(c.near?-50:200),c,1])}
+      const D=Math.hypot(Math.max(c.x-x,0,x-c.x-CELL),Math.max(c.z-z,0,z-c.z-CELL));c.D=D;if(D<R0){if(!c.near)Q.push([D-(c.far?0:400),c,0]);else if(!c.far)Q.push([D+900,c,1])}else if(D<R1){if(!c.far&&!(all&&D>380&&!c.near))Q.push([D+(c.near?-50:200),c,1])}
       if(c.near&&D>R0+36&&(c.far||D>R1)){c.near=this.free(c.near);this.show(c)}if(c.far&&!c.near&&D>R1+70){c.far=this.free(c.far);this.show(c)}if(!c.near&&!c.far&&c.signs&&D>R1+70&&this.job?.c!==c){c.signs.dispose();c.signs=null}}
     let ft=null,fd=1e9;for(const t of this.far.tiles.values()){const D=Math.hypot(Math.max(t.x-x,0,x-t.x-896),Math.max(t.z-z,0,z-t.z-896));if(!t.mesh&&D<R2){if(all)this.far.build(t);else if(D<fd){fd=D;ft=t}}else if(t.mesh&&D>R2+900)this.far.drop(t);if(t.mesh){const k=D>[600,2300,2800][this.q]?t.big:Infinity;t.mesh.geometry.setDrawRange(0,k);t.mesh.visible=k>0}} // past 2.8 km a house is two pixels high: only the big ones are drawn
     Q.sort((a,b)=>a[0]-b[0]);let k=0;

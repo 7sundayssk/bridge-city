@@ -120,7 +120,7 @@ function portrait(){
       }
       pixels[0]=2;pixels[(256*512+256)*4]=242;
     },
-    getImageData(){return {data:pixels};},putImageData(){}
+    getImageData(){return {data:pixels};},putImageData(){},...Object.fromEntries('save restore beginPath closePath moveTo lineTo rect arc ellipse clip fill stroke translate rotate scale setTransform clearRect quadraticCurveTo bezierCurveTo setLineDash strokeText strokeRect'.split(' ').map(k=>[k,()=>{}])),createRadialGradient:()=>({addColorStop(){}}),createLinearGradient:()=>({addColorStop(){}}),measureText:t=>({width:String(t).length*20})
   };
   const fake=new Proxy(g,{get:(o,k)=>k in o?o[k]:k==='measureText'?()=>({width:100}):()=>({addColorStop(){}})}); // whatever else the painters call
   globalThis.document={createElement:()=>({getContext:()=>fake})};

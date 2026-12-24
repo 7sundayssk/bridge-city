@@ -1,6 +1,7 @@
 // The web side of the lobbies: serves the game, lists lobbies, and hands each player's socket to its lobby.
 import { DurableObject } from 'cloudflare:workers'
 import { Room } from './lobby.js'
+import { RoyaleRoom } from './royale.js'
 import { LOBBIES, CODE } from '../shared/online.js'
 
 const names = new Map(LOBBIES)
@@ -23,6 +24,8 @@ export class Lobby extends DurableObject {
     return new Response(null, { status: 101, webSocket: client })
   }
 }
+// A crew in Bridge City Royale: the same socket handling with another room behind it.
+export class Royale extends Lobby { room = new RoyaleRoom() }
 const lobby = (env, id) => env.LOBBY.get(env.LOBBY.idFromName(id))
 const count = async (env, id) => (await (await lobby(env, id).fetch('https://lobby/')).json()).count
 
@@ -35,6 +38,8 @@ export default {
       // Only our own page may open a socket.
       let from; try { from = new URL(req.headers.get('Origin')).host } catch { }
       if (from !== url.host) return new Response('Forbidden', { status: 403 })
+      const royale = url.searchParams.get('royale')?.toUpperCase()
+      if (royale !== undefined) return CODE.test(royale) ? env.ROYALE.get(env.ROYALE.idFromName(royale)).fetch(new Request('https://royale/?name=' + royale, req)) : new Response('No such crew', { status: 404 })
       const id = url.searchParams.get('lobby'), code = url.searchParams.get('crew')?.toUpperCase()
       if (!names.has(id) && !CODE.test(code ?? '')) return new Response('No such lobby', { status: 404 })
       return lobby(env, code ? 'crew:' + code : id).fetch(new Request('https://lobby/?name=' + encodeURIComponent(code ? 'Crew ' + code : names.get(id)), req))

@@ -15,11 +15,11 @@ const STYLES={suv:['suv','crossover','crossover'],van:['van','minivan','minivan'
 export function carModel(type,color){if(color==null)return type==='police'?cops++%2?'policesuv':'police':BUILD[type]?type:'sedan';const l=STYLES[type];if(!l)return BUILD[type]?type:'sedan';const h=typeof color==='number'?color:_h.set(color).getHex();return l[STREET.get(h)??(known.has(h&~3)?h&3:0)]||l[0]}
 
 // ---- geometry: baked files when they are there, built on the spot when not
-const packs=new Map(),geos=new Map(),pending=new Map();let base='assets/cars/';
+const packs=new Map(),geos=new Map(),pending=new Map();let base='assets/cars/';const EXT='.bin'; // '.json' in public builds: a claude.ai page does not hand .bin files to public visitors
 const KEYS=[['position',Float32Array,3],['normal',Int16Array,4],['uv',Uint16Array,2],['col',Uint8Array,4],['pbr',Uint8Array,4]];
-async function unpack(url){const r=await fetch(url);if(!r.ok)throw Error(r.status+' '+url);let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());for(const[k,v]of Object.entries(decode(b)))packs.set(k,v)}
+async function unpack(url){const r=await fetch(url);if(!r.ok)throw Error(r.status+' '+url);let b=EXT==='.json'?Uint8Array.from(atob(await r.json()),c=>c.charCodeAt(0)):new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());for(const[k,v]of Object.entries(decode(b)))packs.set(k,v)}
 // Call once before the first car: reads the simple versions of everything. Without it (or without the files) cars are still built, only slower.
-export async function loadCars(dir=base){base=dir;try{await unpack(base+'simple.bin');baked=true}catch(e){console.info('cars: no baked files, building here')}}
+export async function loadCars(dir=base){base=dir;try{await unpack(base+'simple'+EXT);baked=true}catch(e){console.info('cars: no baked files, building here')}}
 let baked=false;
 const pack=(t,l)=>{const k=t+l;if(!packs.has(k))packs.set(k,makeCar(t,l));return packs.get(k)};
 const geo=p=>{const g=new THREE.BufferGeometry();for(const[k,,s]of KEYS)g.setAttribute(k,new THREE.BufferAttribute(p[k],s,k!=='position'));g.setIndex(new THREE.BufferAttribute(p.index,1));g.computeBoundingSphere();return g};
@@ -27,7 +27,7 @@ const full=v=>!v?v:v.index?geo(v):Array.isArray(v)?v.map(full):v;
 // {D, parts:{paint,misc,glass}, wheels, driver} as BufferGeometry, or null while a baked file is on its way
 export function carGeo(type,lod,wait=false){
   const k=type+lod;if(geos.has(k))return geos.get(k);
-  if(!packs.has(k)&&baked&&lod===0&&!wait){if(!pending.has(k))pending.set(k,unpack(base+type+'.bin').catch(()=>{pack(type,0)}));return null}
+  if(!packs.has(k)&&baked&&lod===0&&!wait){if(!pending.has(k))pending.set(k,unpack(base+type+EXT).catch(()=>{pack(type,0)}));return null}
   const p=pack(type,lod),g={D:p.D,parts:{},wheels:p.wheels?.map(w=>({spin:full(w.spin),hub:full(w.hub)})),driver:full(p.driver),extra:p.extra&&Object.fromEntries(Object.entries(p.extra).map(([n,v])=>[n,full(v)]))};
   for(const n in p.parts)g.parts[n]=full(p.parts[n]);packs.delete(k);geos.set(k,g);return g}
 const liveries=new Map();

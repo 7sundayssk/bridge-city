@@ -1,0 +1,5 @@
+// DigiMini: footprint of a building in the axes of one of its walls (for "steps"). node tools/dm-ring.mjs <id> <wall index|long> [x,z ...]
+import {gunzipSync} from 'zlib';import {readFileSync} from 'fs';import {decodeFile} from '../src/core/data.js';import {wallsOf,areaOf} from '../src/g2/arch/walls.js';
+const d=decodeFile(new Uint8Array(gunzipSync(readFileSync(new URL('../data/city.bin.gz',import.meta.url))))),[id,wi,...P]=process.argv.slice(2),b=d.bld.find(b=>b.id===id),R=areaOf(b.ring)<0?[...b.ring].reverse():b.ring,W=wallsOf(R);
+let k=+wi;if(wi==='long')k=W.reduce((a,w,i)=>(w.L??w.l)>(W[a].L??W[a].l)?i:a,0);const w=W[k];console.log('walls',W.length,'using',k,'L',(w.L??w.l).toFixed(1),'n',w.nx.toFixed(2),w.nz.toFixed(2),'r',w.rx.toFixed(3),w.rz.toFixed(3),'o',w.ox.toFixed(1),w.oz.toFixed(1));
+const f=p=>[((p[0]-w.ox)*w.rx+(p[1]-w.oz)*w.rz).toFixed(0),(-(p[0]-w.ox)*w.nx-(p[1]-w.oz)*w.nz).toFixed(0)].join(',');console.log('ring s,d:',R.map(f).join(' '));for(const p of P)console.log(p,'->',f(p.split(',').map(Number)));

@@ -1,0 +1,3992 @@
+{
+ "w552422644": {
+  "name": "Broadway and 12th corner block",
+  "seen": true,
+  "storeys": 3,
+  "height": 10.3,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "metalcap",
+   "corniceCol": "#3b3f42",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#dcdcd8"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3.9,
+     "mat": "stucco",
+     "col": "#dcdcd8",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stucco",
+       "col": "#dcdcd8"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "recess",
+       "w": 1.4,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.1,
+      "mat": "stucco",
+      "col": "#dcdcd8",
+      "win": {
+       "type": "ribbon",
+       "n": 1,
+       "w": 6,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#2b2a29",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   },
+   {
+    "dir": "N",
+    "street": "12 Street East",
+    "ground": {
+     "h": 3.9,
+     "mat": "stucco",
+     "col": "#dcdcd8",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "blank",
+       "w": 10
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 8,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "blank",
+       "w": 10
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.1,
+      "mat": "stucco",
+      "col": "#dcdcd8",
+      "win": {
+       "type": "ribbon",
+       "n": 3,
+       "w": 9,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#2b2a29",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "Map h 4.6 is wrong: 3 storeys. Tan stucco in 2021, painted near white by May 2026. Map tenants: Oakberry, Gangsters Italian Sandwich; signs not read."
+ },
+ "w552422645": {
+  "name": "Outter Limits",
+  "addr": "628 Broadway Ave",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.8,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "simple",
+   "corniceCol": "#4a3f36",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#7d5140"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 4,
+     "mat": "brick",
+     "col": "#7d5140",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 2.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "recess",
+       "w": 1.4,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 1.8,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.9,
+       "mat": "brick",
+       "col": "#7d5140"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#7d5140"
+      },
+      {
+       "type": "door",
+       "w": 1.4,
+       "door": "glass",
+       "frame": "#2b2a29"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.8,
+      "mat": "stucco",
+      "col": "#b57f45",
+      "win": {
+       "type": "fixed",
+       "n": 6,
+       "w": 0.8,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#26241f",
+       "lintel": "none",
+       "sillMat": "none",
+       "group": 3
+      },
+      "bands": [],
+      "piers": {
+       "w": 0.9,
+       "mat": "brick",
+       "col": "#7d5140"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "OUTTER LIMITS",
+      "x": 0.22,
+      "w": 5.4,
+      "y": 3.6,
+      "h": 0.9,
+      "style": "board",
+      "font": "sans",
+      "col": "#eeeae0",
+      "bg": "#453f3a",
+      "lit": false
+     },
+     {
+      "text": "OUTTER LIMITS",
+      "x": 0.66,
+      "w": 5,
+      "y": 3.6,
+      "h": 0.9,
+      "style": "board",
+      "font": "sans",
+      "col": "#eeeae0",
+      "bg": "#453f3a",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "gooseneck_lamps"
+    ]
+   }
+  ],
+  "notes": "Two ochre stucco panels with a shallow arched top between three red-brown brick piers."
+ },
+ "w552425979": {
+  "name": "Hats & That and Dharma",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3027",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#6a4a3a"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#6a4a3a",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "brick",
+       "col": "#6a4a3a"
+      },
+      {
+       "type": "shop",
+       "w": 4,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "recess",
+       "w": 1.8,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#6a4a3a"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "recess",
+       "w": 1.6,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 0.8,
+      "mat": "panel",
+      "col": "#3b3632",
+      "win": {
+       "type": "none",
+       "n": 0,
+       "w": 0,
+       "h": 0,
+       "sill": 0.9,
+       "frame": "#2b2a29",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "Hats & That",
+      "x": 0.27,
+      "w": 3.8,
+      "y": 4,
+      "h": 0.8,
+      "style": "board",
+      "font": "script",
+      "col": "#f2efe8",
+      "bg": "#1b1a19",
+      "lit": false
+     },
+     {
+      "text": "dharma",
+      "x": 0.75,
+      "w": 3.4,
+      "y": 4,
+      "h": 0.6,
+      "style": "board",
+      "font": "sans",
+      "col": "#f2efe8",
+      "bg": "#3a3835",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ]
+ },
+ "w552425978": {
+  "name": "Broadway Shoe Repair",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.4,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#222",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#6f5240"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3.1,
+     "mat": "brick",
+     "col": "#6f5240",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "stone_rough",
+       "col": "#8a7058"
+      },
+      {
+       "type": "shop",
+       "w": 2.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "recess",
+       "w": 1.3,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "shop",
+       "w": 2.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#b9bcbd"
+      },
+      {
+       "type": "pier",
+       "w": 0.4,
+       "mat": "stone_rough",
+       "col": "#8a7058"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.2,
+      "mat": "ribbed",
+      "col": "#2d2b2a",
+      "win": {
+       "type": "none",
+       "n": 0,
+       "w": 0,
+       "h": 0,
+       "sill": 0.9,
+       "frame": "#2b2a29",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "BROADWAY SHOE REPAIR",
+      "x": 0.27,
+      "w": 2.6,
+      "y": 3.5,
+      "h": 0.7,
+      "style": "board",
+      "font": "sans",
+      "col": "#2a2320",
+      "bg": "#d8a25c",
+      "lit": false
+     },
+     {
+      "text": "BROADWAY SHOE REPAIR",
+      "x": 0.73,
+      "w": 2.6,
+      "y": 3.5,
+      "h": 0.7,
+      "style": "board",
+      "font": "sans",
+      "col": "#2a2320",
+      "bg": "#d8a25c",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ]
+ },
+ "w552425976": {
+  "name": "St. John's Music block",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.7,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.7,
+   "cornice": "stepped",
+   "corniceCol": "#b7a68a",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b8a588"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3.7,
+     "mat": "brick",
+     "col": "#b8a588",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "brick",
+       "col": "#b8a588"
+      },
+      {
+       "type": "shop",
+       "w": 3.8,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#4a4642"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "brick",
+       "col": "#b8a588"
+      },
+      {
+       "type": "recess",
+       "w": 3.4,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#4a4642"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "brick",
+       "col": "#b8a588"
+      },
+      {
+       "type": "shop",
+       "w": 2.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#4a4642"
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "door": "glass",
+       "frame": "#4a4642"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "brick",
+       "col": "#b8a588"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.3,
+      "mat": "brick",
+      "col": "#b8a588",
+      "win": {
+       "type": "arched",
+       "n": 3,
+       "w": 3.3,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#4a4642",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": {
+       "w": 0.7,
+       "mat": "brick",
+       "col": "#b8a588"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "biktrix",
+      "x": 0.2,
+      "w": 3.6,
+      "y": 3.2,
+      "h": 0.7,
+      "style": "board",
+      "font": "sans",
+      "col": "#f0f0f0",
+      "bg": "#2a2626",
+      "lit": false
+     },
+     {
+      "text": "St. John's Music",
+      "x": 0.52,
+      "w": 2.2,
+      "y": 4,
+      "h": 1.2,
+      "style": "blade",
+      "font": "sans",
+      "col": "#ffffff",
+      "bg": "#1d3f8c",
+      "lit": false
+     },
+     {
+      "text": "St. John's Music",
+      "x": 0.8,
+      "w": 3.4,
+      "y": 3.3,
+      "h": 0.6,
+      "style": "board",
+      "font": "sans",
+      "col": "#ffffff",
+      "bg": "#1d3f8c",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Buff brick, 4 piers rise past the parapet, each with a slim dark blue vertical inset."
+ },
+ "w552425974": {
+  "name": "Prairie Proud",
+  "addr": "642 Broadway Ave",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "stonecap",
+   "corniceCol": "#c9bfae",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8c4634"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3.5,
+     "mat": "brick",
+     "col": "#8c4634",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1,
+       "mat": "brick",
+       "col": "#8c4634"
+      },
+      {
+       "type": "shop",
+       "w": 2.2,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "door",
+       "w": 1.3,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 2.2,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 1,
+       "mat": "brick",
+       "col": "#8c4634"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.6,
+      "mat": "brick",
+      "col": "#8c4634",
+      "win": {
+       "type": "none",
+       "n": 0,
+       "w": 0,
+       "h": 0,
+       "sill": 0.9,
+       "frame": "#2b2a29",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "PRAIRIE PROUD",
+      "x": 0.5,
+      "w": 5.4,
+      "y": 3.4,
+      "h": 0.7,
+      "style": "board",
+      "font": "sans",
+      "col": "#f2efe8",
+      "bg": "#1e1d1c",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "gooseneck_lamps"
+    ]
+   }
+  ],
+  "notes": "Red brick with a low stepped gable parapet, tan stone at the pier feet."
+ },
+ "w552425972": {
+  "name": "The Clothes Cafe",
+  "seen": true,
+  "storeys": 2,
+  "height": 8.3,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.7,
+   "cornice": "simple",
+   "corniceCol": "#2f2d2c",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#77716a"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 4.4,
+     "mat": "brick",
+     "col": "#77716a",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "brick",
+       "col": "#77716a"
+      },
+      {
+       "type": "recess",
+       "w": 1.2,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 4.4,
+       "knee": 0.7,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.5,
+       "mat": "brick",
+       "col": "#77716a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.4,
+      "mat": "brick",
+      "col": "#77716a",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#e6e3dc",
+       "lintel": "stone",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.7,
+        "out": 0.25,
+        "mat": "stone",
+        "col": "#dcd8cf"
+       }
+      ]
+     }
+    ],
+    "signs": [
+     {
+      "text": "The Clothes Cafe",
+      "x": 0.5,
+      "w": 5.6,
+      "y": 3.6,
+      "h": 0.8,
+      "style": "board",
+      "font": "script",
+      "col": "#f0ede6",
+      "bg": "#26272a",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Map h 4.5 is wrong: 2 storeys. Grey painted brick, white dentil cornice over the shopfront."
+ },
+ "w1156494703": {
+  "name": "Prairie Sun Brewery",
+  "seen": true,
+  "storeys": 1,
+  "height": 7,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#2b2a29",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#4f3b33"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 5,
+     "mat": "brick",
+     "col": "#4f3b33",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "brick",
+       "col": "#4f3b33"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "brick",
+       "col": "#4f3b33"
+      },
+      {
+       "type": "shop",
+       "w": 3.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "recess",
+       "w": 2.2,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 2.4,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c9c2b4"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.5,
+      "mat": "panel",
+      "col": "#33383b",
+      "win": {
+       "type": "none",
+       "n": 0,
+       "w": 0,
+       "h": 0,
+       "sill": 0.9,
+       "frame": "#2b2a29",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": -0.6,
+        "h": 0.35,
+        "out": 0.15,
+        "mat": "stone",
+        "col": "#cfc6b4"
+       }
+      ]
+     }
+    ],
+    "signs": [
+     {
+      "text": "Prairie Sun Brewery",
+      "x": 0.4,
+      "w": 8,
+      "y": 5.9,
+      "h": 0.9,
+      "style": "channel",
+      "font": "script",
+      "col": "#f0ede6",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "South wall on 11th Street not seen; same brick assumed."
+ },
+ "w552425561": {
+  "name": "Broadway and 11th corner shop",
+  "seen": true,
+  "storeys": 1,
+  "height": 5.3,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#3a3a3a",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "block",
+   "col": "#5b5c60"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3.6,
+     "mat": "tile",
+     "col": "#5b5c60",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 2.4
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 1.2,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 1.4,
+      "mat": "stucco",
+      "col": "#66676b",
+      "win": {
+       "type": "none",
+       "n": 0,
+       "w": 0,
+       "h": 0,
+       "sill": 0.9,
+       "frame": "#2b2a29",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "SUPER DONAIR",
+      "x": 0.7,
+      "w": 3.6,
+      "y": 3.4,
+      "h": 0.7,
+      "style": "box",
+      "font": "bold",
+      "col": "#ffffff",
+      "bg": "#c0302b",
+      "lit": true
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Tenant name from the map; in 2021 the sign read Koriz. Sign style kept, wording not seen."
+ },
+ "w552425560": {
+  "name": "Nica's",
+  "seen": true,
+  "storeys": 2,
+  "height": 7.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#2b2b2d",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#4b4c50"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 4,
+     "mat": "stucco",
+     "col": "#4b4c50",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "stucco",
+       "col": "#4b4c50"
+      },
+      {
+       "type": "shop",
+       "w": 1.8,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "recess",
+       "w": 1.2,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.7,
+       "mat": "stucco",
+       "col": "#4b4c50"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.4,
+      "mat": "panel",
+      "col": "#3a4046",
+      "win": {
+       "type": "slider",
+       "n": 2,
+       "w": 2.5,
+       "h": 1.2,
+       "sill": 0.9,
+       "frame": "#2b2a29",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "NICA'S",
+      "x": 0.5,
+      "w": 2.6,
+      "y": 3.7,
+      "h": 0.7,
+      "style": "channel",
+      "font": "serif",
+      "col": "#f0eeea",
+      "bg": null,
+      "lit": false
+     },
+     {
+      "text": "summit SPORTS + HEALTH",
+      "x": 0.3,
+      "w": 3.2,
+      "y": 6.4,
+      "h": 0.7,
+      "style": "board",
+      "font": "sans",
+      "col": "#ffffff",
+      "bg": "#2c4048",
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   }
+  ]
+ },
+ "w552425559": {
+  "name": "Spectrum Hair Studio",
+  "seen": true,
+  "storeys": 2,
+  "height": 6.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "simple",
+   "corniceCol": "#e4e4e2",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#8b9097"
+  },
+  "faces": [
+   {
+    "dir": "E",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3.2,
+     "mat": "stucco",
+     "col": "#8b9097",
+     "bays": [
+      {
+       "type": "door",
+       "w": 1.1,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "knee": 0.9,
+       "frame": "#f0f0ee"
+      },
+      {
+       "type": "door",
+       "w": 1.1,
+       "door": "glass",
+       "frame": "#c8794f"
+      },
+      {
+       "type": "shop",
+       "w": 2.8,
+       "knee": 0.7,
+       "mull": 3,
+       "transom": true,
+       "frame": "#f0f0ee"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#8b9097",
+      "win": {
+       "type": "slider",
+       "n": 2,
+       "w": 2.2,
+       "h": 1.2,
+       "sill": 0.9,
+       "frame": "#f0f0ee",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": {
+       "w": 0.5,
+       "mat": "stone",
+       "col": "#e6e6e3"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "White painted quoins at both ends. Map h 4.6 is low: 2 storeys."
+ },
+ "w551755576": {
+  "name": "Una Pizza + Wine building",
+  "seen": true,
+  "storeys": 3,
+  "height": 13.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#4a4f55",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#5d4d45"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 4.6,
+     "mat": "brick",
+     "col": "#5d4d45",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 4.6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#5d4d45"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "recess",
+       "w": 1.8,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "stone",
+       "col": "#a8a196"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.9,
+      "mat": "tile",
+      "col": "#b0684a",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 3.4,
+       "h": 2.2,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.3,
+        "out": 0.08,
+        "mat": "metal",
+        "col": "#3b3f44"
+       }
+      ],
+      "piers": {
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#5d4d45"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   },
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 4.6,
+     "mat": "brick",
+     "col": "#5d4d45",
+     "bays": [
+      {
+       "type": "pier",
+       "w": 1.4,
+       "mat": "stone",
+       "col": "#a8a196"
+      },
+      {
+       "type": "shop",
+       "w": 6,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#5d4d45"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "recess",
+       "w": 1.8,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.9,
+      "mat": "tile",
+      "col": "#b0684a",
+      "win": {
+       "type": "fixed",
+       "n": 4,
+       "w": 3.4,
+       "h": 2.2,
+       "sill": 0.9,
+       "frame": "#26262a",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.3,
+        "out": 0.08,
+        "mat": "metal",
+        "col": "#3b3f44"
+       }
+      ],
+      "piers": {
+       "w": 0.6,
+       "mat": "brick",
+       "col": "#5d4d45"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "planter"
+    ]
+   }
+  ],
+  "notes": "Map h 5.4 is wrong: 3 tall storeys. NW corner: grey stone pier between two black-framed glass bays 7 m wide and 2 storeys tall, roof slab juts out over it."
+ },
+ "w23342269": {
+  "name": "Ecole Victoria School",
+  "seen": true,
+  "storeys": 3,
+  "height": 11,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.8,
+   "cornice": "simple",
+   "corniceCol": "#cbbd9f",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b0885c"
+  },
+  "faces": [
+   {
+    "dir": "W",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 2.6,
+     "mat": "brick",
+     "col": "#a68058",
+     "bays": [
+      {
+       "type": "window",
+       "w": 10,
+       "knee": 1.2,
+       "frame": "#6d6a64"
+      },
+      {
+       "type": "doors2",
+       "w": 2.4,
+       "frame": "#4a4642"
+      },
+      {
+       "type": "window",
+       "w": 12,
+       "knee": 1.2,
+       "frame": "#6d6a64"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3.8,
+      "mat": "brick",
+      "col": "#b0885c",
+      "win": {
+       "type": "sash",
+       "n": 14,
+       "w": 1.2,
+       "h": 2.2,
+       "sill": 0.9,
+       "frame": "#4d4a45",
+       "lintel": "none",
+       "sillMat": "stone",
+       "group": 5
+      },
+      "bands": [
+       {
+        "y": 0,
+        "h": 0.3,
+        "out": 0.08,
+        "mat": "stone",
+        "col": "#d3c7ab"
+       }
+      ]
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "flagpole",
+     "ramp"
+    ]
+   }
+  ],
+  "notes": "Tan brick: low basement plus 2 storeys. Set 20 m back behind lawn and very tall spruces; flagpole on the lawn."
+ },
+ "w1375952164": {
+  "name": "The Broadway",
+  "seen": true,
+  "storeys": 12,
+  "height": 40.2,
+  "roof": {
+   "type": "mansard",
+   "mat": "metal",
+   "parapet": 0,
+   "cornice": "simple",
+   "corniceCol": "#3a4048",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a9947a"
+  },
+  "faces": [
+   {
+    "dir": "SW",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 4.4,
+     "mat": "brick",
+     "col": "#96583f",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#96583f"
+      },
+      {
+       "type": "recess",
+       "w": 3,
+       "depth": 1,
+       "soffit": "panel",
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#96583f"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#96583f"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "pier",
+       "w": 0.8,
+       "mat": "brick",
+       "col": "#96583f"
+      },
+      {
+       "type": "shop",
+       "w": 5,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 9,
+      "h": 3.05,
+      "mat": "brick",
+      "col": "#a9947a",
+      "win": {
+       "type": "balcony",
+       "n": 6,
+       "w": 2.6,
+       "h": 2,
+       "sill": 0.9,
+       "frame": "#4a3f38",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   },
+   {
+    "dir": "NW",
+    "street": "",
+    "ground": {
+     "h": 4.4,
+     "mat": "brick",
+     "col": "#96583f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 4,
+       "frame": "#3a3836"
+      },
+      {
+       "type": "blank",
+       "w": 12
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 9,
+      "h": 3.05,
+      "mat": "brick",
+      "col": "#a9947a",
+      "win": {
+       "type": "casement",
+       "n": 4,
+       "w": 0.9,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#4a3f38",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "About 12 storeys counted loosely: red brick base, tan brick middle, dark blue-grey mansard top with dormers. Canted brown-railed balconies stacked on every corner."
+ },
+ "w552422643": {
+  "name": "Five Corners Cafe",
+  "seen": true,
+  "storeys": 1,
+  "height": 5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#2c2d30",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#4a4c50"
+  },
+  "faces": [
+   {
+    "dir": "NE",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3.8,
+     "mat": "stucco",
+     "col": "#4a4c50",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "shop",
+       "w": 3,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#2b2a29"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "NW",
+    "street": "",
+    "ground": {
+     "h": 4.4,
+     "mat": "stucco",
+     "col": "#4a4c50",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 27
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "mural"
+    ]
+   }
+  ],
+  "notes": "Dark grey low building, bright many-coloured mural along the whole NW side wall. Name from the map; sign not readable."
+ },
+ "w1375911376": {
+  "name": "River Walk",
+  "seen": true,
+  "storeys": 4,
+  "height": 14.2,
+  "roof": {
+   "type": "mansard",
+   "mat": "metal",
+   "col": "#6f8a72",
+   "parapet": 0,
+   "cornice": "simple",
+   "corniceCol": "#5f7a63",
+   "dormers": 6,
+   "units": [
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#a08a6c"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3.2,
+     "mat": "brick",
+     "col": "#a08a6c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 5,
+       "frame": "#4c6a58"
+      },
+      {
+       "type": "doors2",
+       "w": 2.4,
+       "frame": "#4c6a58"
+      },
+      {
+       "type": "window",
+       "w": 5,
+       "frame": "#4c6a58"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 3,
+      "mat": "brick",
+      "col": "#a08a6c",
+      "win": {
+       "type": "balcony",
+       "n": 8,
+       "w": 2.8,
+       "h": 2,
+       "sill": 0.9,
+       "frame": "#4c6a58",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "Seen from the south and east only: long terraces, pale green metal mansard with a row of gabled dormers, green railings. River side guessed to match."
+ },
+ "w1375911375": {
+  "name": "The Bridgewater",
+  "seen": true,
+  "storeys": 8,
+  "height": 27.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.9,
+   "cornice": "simple",
+   "corniceCol": "#c9bca5",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "precast",
+   "col": "#c4b59b"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "12 Street East",
+    "ground": {
+     "h": 3.6,
+     "mat": "precast",
+     "col": "#b5a68d",
+     "bays": [
+      {
+       "type": "arcade",
+       "w": 4
+      },
+      {
+       "type": "blank",
+       "w": 6
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "frame": "#4a5a6a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 7,
+      "h": 3.1,
+      "mat": "precast",
+      "col": "#c4b59b",
+      "win": {
+       "type": "curtain",
+       "n": 1,
+       "w": 3,
+       "h": 2.8,
+       "sill": 0.9,
+       "frame": "#3d5a7c",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "E",
+    "street": "12 Street East",
+    "ground": {
+     "h": 3.6,
+     "mat": "precast",
+     "col": "#b5a68d",
+     "bays": [
+      {
+       "type": "window",
+       "w": 4,
+       "frame": "#4a5a6a"
+      },
+      {
+       "type": "blank",
+       "w": 5
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 7,
+      "h": 3.1,
+      "mat": "precast",
+      "col": "#c4b59b",
+      "win": {
+       "type": "balcony",
+       "n": 4,
+       "w": 2.6,
+       "h": 2.2,
+       "sill": 0.9,
+       "frame": "#6d7f8c",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "Broad blank buff end walls cut by full-height strips of blue mirror glass; stacked balconies with glass rails."
+ },
+ "w552422647": {
+  "name": "3 Hall Public House (old Fire Hall No. 3)",
+  "seen": true,
+  "storeys": 2,
+  "height": 9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "bracket",
+   "corniceCol": "#7a2f2a",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#b79a63"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 4.3,
+     "mat": "brick",
+     "col": "#b79a63",
+     "bays": [
+      {
+       "type": "garage",
+       "w": 3,
+       "col": "#9b2f28",
+       "frame": "#9b2f28"
+      },
+      {
+       "type": "door",
+       "w": 1.3,
+       "frame": "#9b2f28"
+      },
+      {
+       "type": "garage",
+       "w": 3,
+       "col": "#9b2f28",
+       "frame": "#9b2f28"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.7,
+      "mat": "brick",
+      "col": "#b79a63",
+      "win": {
+       "type": "sash",
+       "n": 4,
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#9b2f28",
+       "lintel": "none",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [
+     {
+      "text": "FIRE HALL",
+      "x": 0.5,
+      "w": 7,
+      "y": 4.5,
+      "h": 0.5,
+      "style": "channel",
+      "font": "bold",
+      "col": "#4a2a22",
+      "bg": null,
+      "lit": false
+     }
+    ],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "E",
+    "street": "",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#b79a63",
+     "bays": [
+      {
+       "type": "window",
+       "w": 3,
+       "frame": "#9b2f28"
+      },
+      {
+       "type": "blank",
+       "w": 6
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.7,
+      "mat": "brick",
+      "col": "#b79a63",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.2,
+       "h": 1.5,
+       "sill": 0.9,
+       "frame": "#9b2f28",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Map h 5 is wrong: 2 storeys. Yellow-buff brick, deep dark red wooden cornice, glazed red fire-truck doors; low red patio annex on the east side. Pub name from the map."
+ },
+ "w1456040615": {
+  "name": "Cosmopolitan Seniors Centre",
+  "seen": true,
+  "storeys": 1,
+  "height": 4.8,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#6a5b4e",
+   "ridge": "NS",
+   "pitch": 15,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#9a7650"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#9a7650",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 6
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "frame": "#6a4a34"
+      },
+      {
+       "type": "blank",
+       "w": 4
+      },
+      {
+       "type": "door",
+       "w": 1.6,
+       "frame": "#6a4a34"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "ramp"
+    ]
+   }
+  ],
+  "notes": "Low wide gable faces the street, brown trim; small blue sign not readable."
+ },
+ "w1041525305": {
+  "name": "Arrand Block",
+  "seen": true,
+  "storeys": 2,
+  "height": 9.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "dentil",
+   "corniceCol": "#e8e4da",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a4a38"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.6,
+     "mat": "brick",
+     "col": "#8a4a38",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "frame": "#efece4"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "door": "glass",
+       "frame": "#efece4"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "frame": "#efece4"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "door": "glass",
+       "frame": "#efece4"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "frame": "#efece4"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "door": "glass",
+       "frame": "#efece4"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 3.5,
+      "mat": "brick",
+      "col": "#8a4a38",
+      "win": {
+       "type": "sash",
+       "n": 6,
+       "w": 1.1,
+       "h": 1.7,
+       "sill": 0.9,
+       "frame": "#efece4",
+       "lintel": "none",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "Seen partly through trees: red brick terrace, white cornice, porches on fat white columns with steps up. Window count estimated."
+ },
+ "w1456026897": {
+  "seen": true,
+  "name": "Blue gabled house",
+  "storeys": 2,
+  "height": 6.5,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#8a8d8c",
+   "ridge": "NS",
+   "pitch": 45,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7f9ba6"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "11th Street East",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#7f9ba6",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#f0f0ec"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#f0f0ec"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#f0f0ec"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "shake",
+      "col": "#7f9ba6",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#f0f0ec",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 3,
+   "d": 1.6,
+   "cover": true,
+   "posts": 2
+  }
+ },
+ "w1455919963": {
+  "seen": true,
+  "name": "Tan gabled house",
+  "storeys": 2,
+  "height": 6.6,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#6a5140",
+   "ridge": "EW",
+   "pitch": 40,
+   "parapet": 0,
+   "cornice": "none",
+   "units": [],
+   "dormers": 1,
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#b48f5f"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "11th Street East",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#b48f5f",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#3b322c"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#3b322c"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#3b322c"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#b48f5f",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#3b322c",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 5,
+   "d": 1.8,
+   "cover": true,
+   "posts": 3
+  },
+  "notes": "Map h 3.6 is low. Dark framed glazed front porch."
+ },
+ "w1455919962": {
+  "seen": true,
+  "name": "Small beige house",
+  "storeys": 1,
+  "height": 4.2,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.2,
+   "cornice": "none",
+   "corniceCol": "#8a8378",
+   "units": []
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b3a48e"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "11th Street East",
+    "ground": {
+     "h": 3.2,
+     "mat": "stucco",
+     "col": "#b3a48e",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#f0ece4"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#f0ece4"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#f0ece4"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Map h 6.6 is high: one storey, nearly flat roof, hedge in front."
+ },
+ "w1455919970": {
+  "seen": true,
+  "name": "White house",
+  "storeys": 2,
+  "height": 7,
+  "roof": {
+   "type": "hip",
+   "mat": "shingle",
+   "col": "#7d766c",
+   "ridge": "NS",
+   "pitch": 35,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#e2dfd6"
+  },
+  "faces": [
+   {
+    "dir": "S",
+    "street": "11th Street East",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#e2dfd6",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#55504a"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#55504a"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#55504a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#e2dfd6",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#55504a",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Map h 3.4 is low. Seen at the picture edge."
+ },
+ "w1455919964": {
+  "seen": true,
+  "name": "Red brick walk-up",
+  "storeys": 3,
+  "height": 9,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "simple",
+   "corniceCol": "#6b4438",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#85483a"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "12 Street East",
+    "ground": {
+     "h": 3,
+     "mat": "brick",
+     "col": "#85483a",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "frame": "#e8e4da"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "frame": "#e8e4da"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.9,
+      "mat": "brick",
+      "col": "#85483a",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1.1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#e8e4da",
+       "lintel": "none",
+       "sillMat": "stone"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Map h 3.4 is wrong. West side wall seen; street front guessed. Matched to the map by viewing angle."
+ },
+ "w1455919958": {
+  "seen": true,
+  "name": "Cream house",
+  "storeys": 2,
+  "height": 6.6,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#6e6a64",
+   "ridge": "NS",
+   "pitch": 40,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#cfc5ad"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "12 Street East",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#cfc5ad",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#f0ede6"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#f0ede6"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#f0ede6"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#cfc5ad",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#f0ede6",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Mostly behind a tree."
+ },
+ "w1455919968": {
+  "seen": true,
+  "name": "White house with glazed porch",
+  "storeys": 2,
+  "height": 7,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#55514c",
+   "ridge": "NS",
+   "pitch": 40,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d9d8d2"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "12 Street East",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#d9d8d2",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#2f3431"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#2f3431"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#2f3431"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "shake",
+      "col": "#4a4f4c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#e8e6e0",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 7,
+   "d": 2,
+   "cover": true,
+   "posts": 4
+  }
+ },
+ "w1449279598": {
+  "seen": true,
+  "name": "Low red brick building",
+  "storeys": 1,
+  "height": 5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#5b4a42",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a4f3e"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "12 Street East",
+    "ground": {
+     "h": 3.4,
+     "mat": "brick",
+     "col": "#8a4f3e",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "frame": "#d8d4ca"
+      },
+      {
+       "type": "door",
+       "w": 1.2,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "frame": "#d8d4ca"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Mostly behind trees."
+ },
+ "w552635639": {
+  "seen": true,
+  "name": "Elks Lodge",
+  "storeys": 1,
+  "height": 4.6,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.4,
+   "cornice": "metalcap",
+   "corniceCol": "#8b9096",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#aeb2b6"
+  },
+  "faces": [
+   {
+    "dir": "N",
+    "street": "12 Street East",
+    "ground": {
+     "h": 3.6,
+     "mat": "stucco",
+     "col": "#aeb2b6",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 5
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "frame": "#3a3d40"
+      },
+      {
+       "type": "door",
+       "w": 1.4,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "window",
+       "w": 1.4,
+       "frame": "#3a3d40"
+      },
+      {
+       "type": "blank",
+       "w": 3
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Seen at the picture edge: pale grey, flat roof."
+ },
+ "w1456294521": {
+  "seen": true,
+  "name": "Yellow gabled house",
+  "storeys": 3,
+  "height": 8.5,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#7c7f80",
+   "ridge": "NW-SE",
+   "pitch": 50,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d9c98c"
+  },
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#d9c98c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#f0eee6"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#f0eee6"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#f0eee6"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#d9c98c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1.2,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#6e6a60",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     },
+     {
+      "storeys": 1,
+      "h": 2.5,
+      "mat": "shake",
+      "col": "#8f9aa3",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.1,
+       "sill": 0.9,
+       "frame": "#d9c98c",
+       "lintel": "none",
+       "sillMat": "none",
+       "group": 2
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Tall front gable, attic face in blue-grey shakes, wooden front deck."
+ },
+ "w1456294514": {
+  "seen": true,
+  "name": "Grey-green house with teal trim",
+  "storeys": 3,
+  "height": 8.2,
+  "roof": {
+   "type": "hip",
+   "mat": "shingle",
+   "col": "#5e605e",
+   "ridge": "NW-SE",
+   "pitch": 40,
+   "parapet": 0,
+   "cornice": "none",
+   "units": [],
+   "dormers": 1
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#747f7c"
+  },
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#747f7c",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#2f7f7a"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#2f7f7a"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#2f7f7a"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#747f7c",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#2f7f7a",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 6,
+   "d": 2,
+   "cover": true,
+   "posts": 4
+  }
+ },
+ "w1456294518": {
+  "seen": true,
+  "name": "Pale blue cottage",
+  "storeys": 2,
+  "height": 6,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#8d8b86",
+   "ridge": "NW-SE",
+   "pitch": 35,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#a9c6c6"
+  },
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#a9c6c6",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#efeee8"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#efeee8"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "shake",
+      "col": "#a9c6c6",
+      "win": {
+       "type": "sash",
+       "n": 1,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#efeee8",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 7,
+   "d": 2,
+   "cover": true,
+   "posts": 3
+  }
+ },
+ "w1456294516": {
+  "seen": true,
+  "name": "Tan stucco bungalow",
+  "storeys": 2,
+  "height": 6.2,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#6b625a",
+   "ridge": "NE-SW",
+   "pitch": 35,
+   "parapet": 0,
+   "cornice": "none",
+   "units": [],
+   "dormers": 1,
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "stucco",
+   "col": "#b7a684"
+  },
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "stucco",
+     "col": "#b7a684",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#5b4c40"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#5b4c40"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#5b4c40"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "stucco",
+      "col": "#b7a684",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#5b4c40",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 2.4,
+   "d": 1.4,
+   "cover": true,
+   "posts": 2
+  },
+  "notes": "Small arched porch in front of the door."
+ },
+ "w1456294524": {
+  "seen": true,
+  "name": "Pale grey hip-roof house",
+  "storeys": 2,
+  "height": 6.6,
+  "roof": {
+   "type": "hip",
+   "mat": "shingle",
+   "col": "#8b8c8b",
+   "ridge": "NE-SW",
+   "pitch": 30,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d3d2cc"
+  },
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#d3d2cc",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#6b6a66"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#6b6a66"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#6b6a66"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#d3d2cc",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#6b6a66",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 5,
+   "d": 1.8,
+   "cover": true,
+   "posts": 3
+  },
+  "notes": "White board fence beside it."
+ },
+ "w1456297692": {
+  "seen": true,
+  "name": "Red brick house with white porch",
+  "storeys": 3,
+  "height": 9,
+  "roof": {
+   "type": "hip",
+   "mat": "shingle",
+   "col": "#5d5550",
+   "ridge": "NW-SE",
+   "pitch": 40,
+   "parapet": 0,
+   "cornice": "none",
+   "units": [],
+   "dormers": 1,
+   "chimney": "brick"
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#9c5a41"
+  },
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "brick",
+     "col": "#9c5a41",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#efece4"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#efece4"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#efece4"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "brick",
+      "col": "#9c5a41",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#efece4",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 8.5,
+   "d": 2.2,
+   "cover": true,
+   "posts": 5
+  },
+  "notes": "Glazed white porch over the whole front, big white gabled dormer."
+ },
+ "w1456297685": {
+  "seen": true,
+  "name": "Dark brick apartment",
+  "storeys": 3,
+  "height": 8.5,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.5,
+   "cornice": "metalcap",
+   "corniceCol": "#2f2f30",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#5c4238"
+  },
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.8,
+     "mat": "brick",
+     "col": "#5c4238",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2.4,
+       "frame": "#2f2f30"
+      },
+      {
+       "type": "door",
+       "w": 1.4,
+       "door": "glass",
+       "frame": "#2b2a29"
+      },
+      {
+       "type": "window",
+       "w": 2.4,
+       "frame": "#2f2f30"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 2,
+      "h": 2.8,
+      "mat": "brick",
+      "col": "#5c4238",
+      "win": {
+       "type": "balcony",
+       "n": 2,
+       "w": 3,
+       "h": 2.1,
+       "sill": 0.9,
+       "frame": "#2f2f30",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies"
+    ]
+   }
+  ],
+  "notes": "Black slatted panels between the balconies. Map h 6.2 is low."
+ },
+ "w1456297696": {
+  "seen": true,
+  "name": "Taupe house",
+  "storeys": 2,
+  "height": 7,
+  "roof": {
+   "type": "hip",
+   "mat": "shingle",
+   "col": "#57524d",
+   "ridge": "NW-SE",
+   "pitch": 30,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#8b857d"
+  },
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#8b857d",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#eceae4"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#eceae4"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#eceae4"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#8b857d",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#eceae4",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ]
+ },
+ "w1456297693": {
+  "seen": true,
+  "name": "Brown house",
+  "storeys": 2,
+  "height": 7,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#5f554c",
+   "ridge": "NW-SE",
+   "pitch": 40,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#7d6a58"
+  },
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "siding",
+     "col": "#7d6a58",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#dedad0"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#dedad0"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#dedad0"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#7d6a58",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#dedad0",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 5,
+   "d": 1.8,
+   "cover": true,
+   "posts": 3
+  },
+  "notes": "Seen at an angle behind a tree."
+ },
+ "w1456297690": {
+  "seen": true,
+  "name": "Brown gabled bungalow",
+  "storeys": 1,
+  "height": 5.6,
+  "roof": {
+   "type": "gable",
+   "mat": "shingle",
+   "col": "#5b5048",
+   "ridge": "NW-SE",
+   "pitch": 40,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "brick",
+   "col": "#8a6a52"
+  },
+  "faces": [
+   {
+    "dir": "NW",
+    "street": "University Drive",
+    "ground": {
+     "h": 2.9,
+     "mat": "brick",
+     "col": "#8a6a52",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#3f3a35"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#3f3a35"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#3f3a35"
+      }
+     ]
+    },
+    "upper": [],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "Seen at an angle behind a tree."
+ },
+ "w1456294511": {
+  "seen": true,
+  "name": "Cream corner house",
+  "storeys": 2,
+  "height": 7.2,
+  "roof": {
+   "type": "hip",
+   "mat": "shingle",
+   "col": "#77736c",
+   "ridge": "NW-SE",
+   "pitch": 25,
+   "parapet": 0,
+   "cornice": "none",
+   "units": []
+  },
+  "wall": {
+   "mat": "siding",
+   "col": "#d8cdb4"
+  },
+  "faces": [
+   {
+    "dir": "SW",
+    "street": "Broadway Avenue",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#d8cdb4",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#efece4"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#efece4"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#efece4"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#d8cdb4",
+      "win": {
+       "type": "sash",
+       "n": 3,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#efece4",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   },
+   {
+    "dir": "NW",
+    "street": "Saskatchewan Crescent East",
+    "ground": {
+     "h": 3,
+     "mat": "siding",
+     "col": "#d8cdb4",
+     "bays": [
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#efece4"
+      },
+      {
+       "type": "door",
+       "w": 1,
+       "frame": "#efece4"
+      },
+      {
+       "type": "window",
+       "w": 2,
+       "knee": 0.9,
+       "frame": "#efece4"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 1,
+      "h": 2.7,
+      "mat": "siding",
+      "col": "#d8cdb4",
+      "win": {
+       "type": "sash",
+       "n": 2,
+       "w": 1,
+       "h": 1.4,
+       "sill": 0.9,
+       "frame": "#efece4",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "porch": {
+   "w": 9,
+   "d": 2.6,
+   "cover": true,
+   "posts": 5
+  },
+  "notes": "Map h 3.4 is wrong. Wrap-around porch on grey columns with a white railed deck on top; boulder garden at the corner, brown board fence to the south."
+ },
+ "w732395073": {
+  "name": "University Drive condominium",
+  "seen": true,
+  "storeys": 6,
+  "height": 20,
+  "roof": {
+   "type": "flat",
+   "mat": "gravel",
+   "parapet": 0.6,
+   "cornice": "metalcap",
+   "corniceCol": "#8a8f90",
+   "units": [
+    "hvac",
+    "vent"
+   ]
+  },
+  "wall": {
+   "mat": "stone",
+   "col": "#c9c5ba"
+  },
+  "faces": [
+   {
+    "dir": "SE",
+    "street": "University Drive",
+    "ground": {
+     "h": 5.4,
+     "mat": "stone",
+     "col": "#c9c5ba",
+     "bays": [
+      {
+       "type": "shop",
+       "w": 7,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#4a5356"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "stone",
+       "col": "#c9c5ba"
+      },
+      {
+       "type": "door",
+       "w": 1.6,
+       "door": "glass",
+       "frame": "#4a5356"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "stone",
+       "col": "#c9c5ba"
+      },
+      {
+       "type": "shop",
+       "w": 7,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#4a5356"
+      },
+      {
+       "type": "pier",
+       "w": 1.2,
+       "mat": "stone",
+       "col": "#c9c5ba"
+      },
+      {
+       "type": "shop",
+       "w": 7,
+       "knee": 0.4,
+       "mull": 3,
+       "transom": true,
+       "frame": "#4a5356"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.1,
+      "mat": "glass",
+      "col": "#8fa9ad",
+      "win": {
+       "type": "curtain",
+       "n": 5,
+       "w": 5,
+       "h": 2.8,
+       "sill": 0.9,
+       "frame": "#8d9a9c",
+       "lintel": "none",
+       "sillMat": "none"
+      },
+      "piers": {
+       "w": 0.8,
+       "mat": "stone",
+       "col": "#c9c5ba"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": [
+     "balconies",
+     "planter"
+    ]
+   },
+   {
+    "dir": "SW",
+    "street": "",
+    "ground": {
+     "h": 5.4,
+     "mat": "stone",
+     "col": "#c9c5ba",
+     "bays": [
+      {
+       "type": "blank",
+       "w": 8
+      },
+      {
+       "type": "window",
+       "w": 3,
+       "frame": "#4a5356"
+      }
+     ]
+    },
+    "upper": [
+     {
+      "storeys": 4,
+      "h": 3.1,
+      "mat": "panel",
+      "col": "#8c9190",
+      "win": {
+       "type": "fixed",
+       "n": 2,
+       "w": 1.6,
+       "h": 1.8,
+       "sill": 0.9,
+       "frame": "#4a5356",
+       "lintel": "none",
+       "sillMat": "none"
+      }
+     }
+    ],
+    "signs": [],
+    "awnings": [],
+    "extras": []
+   }
+  ],
+  "notes": "The map says Faith Alive Family Church, 10 m; that is gone. Now a glass and pale stone block, rounded balconies at the south-west corner. About 6 storeys, height estimated."
+ }
+}

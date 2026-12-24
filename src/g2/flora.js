@@ -49,14 +49,14 @@ function modelNodes(T,sheet,W,lod){
   const gn=normalize(cross(dFdx(positionView),dFdy(positionView))),edge=smoothstep(.03,.46,abs(dot(gn,positionViewDirection)));
   const lm=max(log2(max(dot(dFdx(V.uv),dFdx(V.uv)),dot(dFdy(V.uv),dFdy(V.uv))).mul(T.n*T.n).add(1e-9)).mul(.5),0),alpha=max(smp.a.mul(lm.mul(.06).add(1)).mul(edge.mul(.62).add(.38)),max(solid,leaf.oneMinus()));
   // once leaves are smaller than a pixel the cut-out follows real coverage, so a spray stays airy instead of closing into a plate
-  const n=dither(),ux=dFdx(V.uv),uy=dFdy(V.uv),lt=max(log2(abs(ux.x.mul(uy.y).sub(ux.y.mul(uy.x))).mul(T.n*T.n).add(1e-9)).mul(.5),0),soft=lt.sub(.6).mul(.55).clamp(),cut=float(.42).add(fract(n.mul(11.3).add(.21)).sub(.42).mul(soft).mul(.86));const mask=alpha.greaterThan(cut).and(n.greaterThanEqual(V.fade.x)).and(n.lessThan(V.fade.y));
+  const n=dither(),ux=dFdx(V.uv),uy=dFdy(V.uv),lt=max(log2(abs(ux.x.mul(uy.y).sub(ux.y.mul(uy.x))).mul(T.n*T.n).add(1e-9)).mul(.5),0),soft=lt.sub(.6).mul(.55).clamp(),cut=float(.42).add(fract(n.mul(11.3).add(.21)).sub(.42).mul(soft).mul(T.win?soft.mul(.58).add(.28):.86));const mask=alpha.greaterThan(cut).and(n.greaterThanEqual(V.fade.x)).and(n.lessThan(V.fade.y));
   
   // past the distance where single leaves survive filtering, keep their glitter: each leaf-sized cell of a spray has its own tilt and tone
   const cu=vec2(V.uv.x.mul(19).add(V.uv.y.mul(9)),V.uv.y.mul(20).sub(V.uv.x.mul(8))).floor().add(V.k.z.mul(211).floor()),h1=fract(sin(dot(cu,vec2(12.9898,78.233))).mul(43758.5453)),h2=fract(h1.mul(57.31)),h3=fract(h1.mul(131.7));
   const gl=leaf.mul(lt.sub(.8).mul(.6).clamp()).mul(float(1).sub(smoothstep(4.4,6,lm))).mul(edge).mul(T.win?.35:1);
   // light finds its way between leaves: the shadow is cast by fewer of them, so it lands in flecks
   const maskS=max(smp.a.mul(step(h1,T.win?.9:.42)),max(solid,leaf.oneMinus())).greaterThan(T.win?.44:.58).and(n.lessThan(V.fade.y));
-  return{pos,smp,leaf,mask,maskS,L,tone:h1.sub(.46).mul(gl).mul(.75).add(1),fleck:step(.72,h2),tilt:vec2(h2,h3).sub(.5).mul(gl).mul(1.5)}
+  return{pos,smp,leaf,mask,maskS,L,air:T.win?soft.mul(leaf).mul(float(1).sub(smoothstep(.0,.035,smp.g.sub(smp.r)))):float(0),tone:h1.sub(.46).mul(gl).mul(.75).add(1),fleck:step(.72,h2),tilt:vec2(h2,h3).sub(.5).mul(gl).mul(1.5)}
 }
 export const viewN=n=>normalize(cameraViewMatrix.mul(vec4(n,0)).xyz);
 // tilt a normal by a map without stored tangents
@@ -74,11 +74,11 @@ function treeMaterial(T,sheet,W,lod){
   const leafC=N.smp.rgb.mul(mix(vec3(.84,.93,.92),vec3(1.20,1.09,.96),hue)).mul(V.tint).mul(ao.mul(.45).add(.55)).mul(nm.b.mul(.5).add(.55)).mul(N.tone).mul(T.win?V.k.x.greaterThan(Y.dogwood+.5).select(float(1),float(.62)):1);
   const tip=mix(vec3(1.18),vec3(1.52,1.40,1.12),smoothstep(.4,.95,ao).mul(up.mul(.5).add(.5)).mul(T.win?.3:1)); // the outer, upper leaves are the young, light ones
   const barkC=N.smp.rgb.mul(mix(vec3(1),vec3(1.25,.34,.26),red)).mul(ao.mul(.6).add(.4)).mul(nm.b.mul(.75).add(.25)).mul(U.wet.mul(-.35).add(1));
-  m.colorNode=vec4(mix(mix(barkC,leafC.mul(tip),leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.66),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.b,float(1),leaf));
+  m.colorNode=vec4(mix(mix(barkC,T.win?mix(leafC.mul(tip),vec3(.30,.31,.35),N.air.mul(.6)):leafC.mul(tip),leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.66),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.b,float(1),leaf));
   m.normalNode=facing(bend(viewN(nw),nxy.mul(snow.oneMinus()).add(N.tilt),V.uv,mix(float(1.05),float(1.0),leaf)),leaf);m.leaf=leaf;m.trans=leaf.mul(max(V.k.w,0)).mul(nm.b).mul(T.win?.25:1);
   // sunlight that came down through the leaves above: a crown seen from below glows, most of all toward the sun, and one leaf in four catches a fleck
   const sd=normalize(cameraViewMatrix.mul(vec4(U.sunDir,0)).xyz),into=positionViewDirection.dot(sd).negate().clamp().pow(3),thin=max(V.k.w,0);
-  m.emissiveNode=leafC.mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(HIGH).mul(ao.mul(.26).add(thin.mul(.50)).add(into.mul(thin.mul(1.0).add(.2))).add(smoothstep(.02,.4,thin).mul(N.fleck.mul(.50).add(.30))).add(.055)).mul(leaf).mul(T.win?.12:1);
+  m.emissiveNode=leafC.mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(HIGH).mul(ao.mul(.26).add(thin.mul(.50)).add(into.mul(thin.mul(1.0).add(.2))).add(smoothstep(.02,.4,thin).mul(N.fleck.mul(.50).add(.30))).add(.055)).mul(leaf).mul(T.win?.12:1);if(T.win)m.emissiveNode=m.emissiveNode.add(vec3(.20,.25,.33).mul(U.sunCol).mul(N.air).mul(.55));
   return m}
 // ---------- far portraits, rasterised here from the street-distance models
 function portraits(set,T,TW,TH,VW){
