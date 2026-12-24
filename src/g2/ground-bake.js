@@ -1,12 +1,15 @@
 // What lies where: the GPU draws the map (walks, lanes, lots, grass, paint, tar seals) into a few distance-field textures around the player.
 // A texel holds "metres inside the edge", so an edge stays razor sharp at any distance. Bytes: 0.5 = on the edge, range +-R metres.
-//   N  sets A,B,C,D (2x2) at 0.125 m a texel, 128 m wide.   F  the same at 0.36 m, 550 m wide.   W  whole city at 5 m: sets A,B,D stacked.   P  paint: 5 cm and 15 cm side by side.
+//   N  sets A,B,C,D (2x2) at 0.125 m a texel, 128 m wide.   M  one picture with six layers, so that the ground needs few texture slots (16 is the limit):
+//   0, 1 = P, paint at 5 cm and 15 cm.   2 = F, the sets of N at 0.54 m, 550 m wide.   3, 4, 5 = W, the whole city at 5 m: sets A, B, D.
+//   W  set D once more, small, in the lowest third: the grass (flora-grass.js) reads it there
 //   A: road, lot asphalt, gravel lane, open concrete   B: park path, bare dirt, walks and driveways, building   C: unit pavers, rink/pool, mulch bed, rail ballast   D: park, woods, field, pitch
-//   P: white, yellow, slab joint sawtooth, tar seal
+//   P: white, yellow, slab joint sawtooth (walks) or marks of use (roads and lots), tar seal
+//   marks of use: up to .3 = polished by turning tyres, .36 to .49 = rubber, oil or the tar rim of a repair, .5 and more = inside a repair (metres in from its edge +.5)
 import * as THREE from 'three/webgpu';
 import {attribute,vec2,vec4,float,uniform,varying,texture,clamp,min,max,abs,dot,length,step,mix,fract,floor,select,sqrt} from 'three/tsl';
 import {hash,mulberry,inRing} from '../core/data.js';
-import {inCore,MID} from './ground-geo.js';
+import {inCore,irons,MID} from './ground-geo.js';
 const hyp=Math.hypot;
 export const RNG={near:3,mid:3,city:16,paint:.5};
 class List{constructor(n=1024){this.d=new Float32Array(n*8);this.n=0}reset(){this.n=0}
@@ -34,10 +37,10 @@ const q0=(s,b,sg)=>sg*(s.half-b.d+.22+(b.d+.75)/2);
 // gravel lots the map does not know: south of the Flint, west of the Bessborough, by the red tower
 const GRAVEL=[[-229.5,452,-262,442.5,15],[104,452,146,464,17],[122,443,150,451,16]];
 export class Fields{
-  constructor(w,r,q){this.w=w;this.r=r;this.q=q;const S1=this.S1=q?1536:768,S0=this.S0=q?1024:512,SP=this.SP=q?2048:1024;this.t1=.36*1536/S1;this.t0=.125*1024/S0;
-    const mk=(a,b)=>{const t=new THREE.RenderTarget(a,b,{depthBuffer:false,format:THREE.RGBAFormat,type:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});t.texture.colorSpace=THREE.NoColorSpace;return t};
-    const b=w.bounds,cw=b.maxX-b.minX,ch=b.maxZ-b.minZ;this.cw=q?2112:1056;this.ch=Math.ceil(this.cw*ch/cw);
-    this.F=mk(S1*2,S1*2);this.N=mk(S0*2,S0*2);this.W=mk(this.cw,this.ch*3);this.P=mk(SP*2,SP);this.E=mk(S1,Math.max(S1,this.ch));this.I=mk(S1,Math.max(S1,this.ch));this.E2=null;
+  constructor(w,r,q){this.w=w;this.r=r;this.q=q;const SP=this.SP=q?2048:1024,S1=this.S1=SP/2,S0=this.S0=q?1024:512;this.t1=q?.54:.8;this.t0=.125*1024/S0;
+    const mk=(a,b,depth=1)=>{const t=new THREE.RenderTarget(a,b,{depth,depthBuffer:false,format:THREE.RGBAFormat,type:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});t.texture.colorSpace=THREE.NoColorSpace;return t};
+    const b=w.bounds,cw=b.maxX-b.minX,ch=b.maxZ-b.minZ;
+    this.N=mk(S0*2,S0*2);this.M=mk(SP,SP,6);this.W=mk(SP*3/8,SP*27/32);this.E=mk(S1,S1);this.I=mk(S1,S1);
     this.c0=uniform(new THREE.Vector2(1e6,1e6));this.c1=uniform(new THREE.Vector2(1e6,1e6));this.p0=uniform(new THREE.Vector2(1e6,1e6));this.p1=uniform(new THREE.Vector2(1e6,1e6));this.org=new THREE.Vector2(b.minX,b.minZ);this.ext=new THREE.Vector2(cw,ch);
     this.sp0=.05*2048/SP;this.sp1=.15*2048/SP;
     this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.uH=uniform(new THREE.Vector2(1,1));this.uR=uniform(3);this.uS=uniform(new THREE.Vector2(1,1));
@@ -48,7 +51,7 @@ export class Fields{
     const stroke=()=>{const A=attribute('iA','vec4'),B=attribute('iB','vec4'),k=attribute('position','vec3');const d=A.zw.sub(A.xy),l=max(length(d),1e-4),u=select(l.greaterThan(2e-4),d.div(l),vec2(1,0)),e=B.x.add(this.uR);const p=mix(A.xy.sub(u.mul(e)),A.zw.add(u.mul(e)),k.x).add(vec2(u.y.negate(),u.x).mul(e.mul(k.y)));
       const m=blend(new THREE.NodeMaterial());m.vertexNode=vec4(p.x.div(this.uH.x),p.y.div(this.uH.y).negate(),0,1);const vp=varying(p.sub(A.xy)),vu=varying(u),vl=varying(l),vb=varying(B);
       const t=dot(vp,vu),n=abs(vp.y.mul(vu.x).sub(vp.x.mul(vu.y))),c=clamp(t,0,vl),rnd=vb.x.sub(length(vec2(t.sub(c),n))),box=min(vb.x.sub(n),min(t,vl.sub(t)));
-      const sd=select(vb.z.greaterThan(.5),box,rnd),v=clamp(sd.div(this.uR.mul(2)).add(.5),0,1);
+      const sd=select(vb.z.greaterThan(.5),box,rnd),v=clamp(sd.div(this.uR.mul(2)).add(.5),0,1).mul(select(vb.w.greaterThan(0),step(vb.w.negate(),sd),float(1))); // w > 0: nothing further out than w
       const at=t.add(vb.w).div(1.5),inS=step(n,vb.x.add(.12)).mul(step(-.02,t)).mul(step(t,vl.add(.02))),saw=abs(fract(at).sub(.5)).mul(1.9).add(.03).mul(inS),slab=fract(floor(at).mul(.6180339)).mul(.40).add(.03).mul(inS); // walks: 1 at a joint to 0 at the middle of a slab, and a tone for each slab in the white channel
       m.fragmentNode=select(vb.z.greaterThan(1.5),vec4(slab,0,saw,0),mask(vb.y).mul(v));return m};
     const quad=(attr)=>{const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([0,-1,0,1,-1,0,1,1,0,0,1,0],3));g.setIndex([0,1,2,0,2,3]);return g};
@@ -64,10 +67,10 @@ export class Fields{
   load(m,l){m.visible=l.n>0;if(!l.n)return;if(m.userData.cap<l.n){const c=m.userData.cap=Math.ceil(l.n*1.5/256)*256,g=m.geometry.clone();m.geometry.dispose();m.geometry=g;const ib=new THREE.InstancedInterleavedBuffer(new Float32Array(c*8),8,1);ib.setUsage(THREE.DynamicDrawUsage);m.userData.ib=ib;g.setAttribute('iA',new THREE.InterleavedBufferAttribute(ib,4,0));g.setAttribute('iB',new THREE.InterleavedBufferAttribute(ib,4,4))}
     const ib=m.userData.ib;ib.array.set(l.d.subarray(0,l.n*8));ib.needsUpdate=true;m.geometry.instanceCount=l.n}
   loadT(m,l){m.visible=l.n>0;if(!l.n)return;if(m.userData.cap<l.n){const c=m.userData.cap=Math.ceil(l.n*1.5/999)*999;const g=new THREE.BufferGeometry();m.geometry.dispose();m.geometry=g;const a=new THREE.BufferAttribute(new Float32Array(c*3),3);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('position',a)}const a=m.geometry.attributes.position;a.array.set(l.d.subarray(0,l.n*3));a.needsUpdate=true;m.geometry.setDrawRange(0,l.n)}
-  draw(scene,rt,x,y,w,h,clear){const r=this.r,o=r.getRenderTarget(),ac=r.autoClear,mrt=r.getMRT(),cc=r.getClearColor(this._cc||(this._cc=new THREE.Color())).getHex(),ca=r.getClearAlpha();r.setMRT(null);r.setClearColor(0,0);rt.viewport.set(x,y,w,h);rt.scissor.set(x,y,w,h);rt.scissorTest=!clear;r.setRenderTarget(rt);r.autoClear=clear;r.render(scene,this.cam);r.setRenderTarget(o);r.autoClear=ac;r.setMRT(mrt);r.setClearColor(cc,ca)}
+  draw(scene,rt,x,y,w,h,clear,layer=0){const r=this.r,o=r.getRenderTarget(),ac=r.autoClear,mrt=r.getMRT(),cc=r.getClearColor(this._cc||(this._cc=new THREE.Color())).getHex(),ca=r.getClearAlpha();r.setMRT(null);r.setClearColor(0,0);rt.viewport.set(x,y,w,h);rt.scissor.set(x,y,w,h);rt.scissorTest=!clear;r.setRenderTarget(rt,layer);r.autoClear=clear;r.render(scene,this.cam);r.setRenderTarget(o);r.autoClear=ac;r.setMRT(mrt);r.setClearColor(cc,ca)}
   // one set of four channels into its place
-  set(k,rt,x,y,w,h,cx,cz,hx,hz,R,res){this.uH.value.set(hx,hz);this.uR.value=R;this.uS.value.set(w/this.E.width,h/this.E.height);const L=this.L,X=this.X,T=this.T;L.reset();X.reset();T.reset();this.gather(k,cx,cz,hx+R,hz+R,res);
-    this.load(this.ms,L);this.load(this.me,X);this.loadT(this.mf,T);this.draw(this.sE,this.E,0,0,w,h,true);this.draw(this.sI,this.I,0,0,w,h,true);this.draw(this.sR,rt,x,y,w,h,false)}
+  set(k,rt,x,y,w,h,cx,cz,hx,hz,R,res,layer=0){this.uH.value.set(hx,hz);this.uR.value=R;this.uS.value.set(w/this.E.width,h/this.E.height);const L=this.L,X=this.X,T=this.T;L.reset();X.reset();T.reset();this.gather(k,cx,cz,hx+R,hz+R,res);
+    this.load(this.ms,L);this.load(this.me,X);this.loadT(this.mf,T);this.draw(this.sE,this.E,0,0,w,h,true);this.draw(this.sI,this.I,0,0,w,h,true);this.draw(this.sR,rt,x,y,w,h,false,layer)}
   tris(o){if(o._t)return o._t;const c=o.ring.map(p=>new THREE.Vector2(p[0],p[1]));let f=[];try{f=THREE.ShapeUtils.triangulateShape(c,[])}catch{}return o._t=f}
   poly(o,ch,cx,cz){const r=o.ring,n=r.length;for(let i=0;i<n;i++){const a=r[i],b=r[(i+1)%n];this.X.add(a[0]-cx,a[1]-cz,b[0]-cx,b[1]-cz,0,ch)}for(const t of this.tris(o))for(const i of t)this.T.add(r[i][0]-cx,r[i][1]-cz,ch)}
   ring(o,h,ch,cx,cz){const r=o.ring,n=r.length;for(let i=0;i<n;i++){const a=r[i],b=r[(i+1)%n];this.L.add(a[0]-cx,a[1]-cz,b[0]-cx,b[1]-cz,h,ch)}}
@@ -91,13 +94,16 @@ export class Fields{
   bands(cx,cz,hx,hz){const w=this.w,o=[];for(const i of w.gS.box(cx-hx,cx+hx,cz-hz,cz+hz)){const s=w.streets[i];if(s.ys||!s.core)continue;const b=s.bulb;for(const sg of[-1,1]){if(sg<0&&s.oneway&&s.tw)continue;if(b){const h=(b.d+.75)/2,q=sg*(s.half-b.d+.22+h);for(const e of[0,1]){const T=e?b.B:b.A;if(!T)continue;const tr=e?s.tB:s.tA;e?along(s.pts,q,s.len-T,tr*.5,null,(a,c,d,f)=>o.push([a,c,d,f,h])):along(s.pts,q,tr*.5,s.len-T,null,(a,c,d,f)=>o.push([a,c,d,f,h]))}}
         if(b?.M)for(const m of b.M)along(s.pts,q0(s,b,sg),m-MID+.35,s.len-m-MID+.35,null,(a,c,d,f)=>o.push([a,c,d,f,(b.d+.75)/2]));
         if(s.pave&&s.pave<3){const h=[0,.9,1][s.pave];along(s.pts,sg*(s.half+.19+h),(s.tA||0)*.6,(s.tB||0)*.6,null,(a,c,d,f)=>o.push([a,c,d,f,h]))}else if(s.pave===3&&sg===s.river)along(s.pts,sg*(s.half+2.7),2,2,null,(a,c,d,f)=>o.push([a,c,d,f,2.5]))}}return o}
-  city(){const b=this.w.bounds,W=this.cw,H=this.ch,hx=(b.maxX-b.minX)/2,hz=(b.maxZ-b.minZ)/2,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;if(W>this.E.width){this.E.setSize(W,this.E.height);this.I.setSize(W,this.I.height)}['A','B','D'].forEach((k,i)=>this.set(k,this.W,0,H*i,W,H,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/W))}
+  city(){const b=this.w.bounds,S=this.SP,S1=this.S1,hx=(b.maxX-b.minX)/2,hz=(b.maxZ-b.minZ)/2,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;['A','B','D'].forEach((k,i)=>{for(let j=0;j<4;j++)this.set(k,this.M,(j&1)*S1,(j>>1)*S1,S1,S1,cx+((j&1)-.5)*hx,cz+((j>>1)-.5)*hz,hx/2,hz/2,RNG.city,(b.maxX-b.minX)/S,3+i)});const g=this.W.width,k=this.W.height/3;this.set('D',this.W,0,k*2,g,k,cx,cz,hx,hz,RNG.city,(b.maxX-b.minX)/g)}
   update(x,z,force){const S1=this.S1,S0=this.S0,snap=(v,t)=>Math.round(v/(t*8))*t*8;let n=0;const go=(c,tex,S,slack,f)=>{const h=tex*S/2;if(!force&&Math.max(Math.abs(x-c.value.x),Math.abs(z-c.value.y))<slack||n&&!force)return;n++;const cx=snap(x,tex),cz=snap(z,tex);c.value.set(cx,cz);f(cx,cz,h)};
     go(this.p0,this.sp0,this.SP,9,(a,b,h)=>this.paint(0,a,b,h,this.sp0));
     go(this.c0,this.t0,S0,14,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.N,(i&1)*S0,(i>>1)*S0,S0,S0,a,b,h,h,RNG.near,this.t0)));
     go(this.p1,this.sp1,this.SP,34,(a,b,h)=>this.paint(1,a,b,h,this.sp1));
-    go(this.c1,this.t1,S1,60,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.F,(i&1)*S1,(i>>1)*S1,S1,S1,a,b,h,h,RNG.mid,this.t1)));return n}
-  paint(lv,cx,cz,h,res){const L=this.L;L.reset();const R=RNG.paint;this.uH.value.set(h,h);this.uR.value=R;const wd=v=>Math.max(v/2,res*.62),P=(ax,az,bx,bz,hw,ch,t=1,k=0)=>L.add(ax-cx,az-cz,bx-cx,bz-cz,hw,ch,t,k);const w=this.w,d=w.d,nd=w.graph.nodes;const B=[cx-h-1,cx+h+1,cz-h-1,cz+h+1];const hit=(a,b,c,e)=>!(Math.max(a,c)<B[0]||Math.min(a,c)>B[1]||Math.max(b,e)<B[2]||Math.min(b,e)>B[3]);
+    go(this.c1,this.t1,S1,60,(a,b,h)=>['A','B','C','D'].forEach((k,i)=>this.set(k,this.M,(i&1)*S1,(i>>1)*S1,S1,S1,a,b,h,h,RNG.mid,this.t1,2)));return n}
+  paint(lv,cx,cz,h,res){const L=this.L;L.reset();const R=RNG.paint;this.uH.value.set(h,h);this.uR.value=R;const wd=v=>v<0?v/2:Math.max(v/2,res*.62),P=(ax,az,bx,bz,hw,ch,t=1,k=0)=>L.add(ax-cx,az-cz,bx-cx,bz-cz,hw,ch,t,k);const w=this.w,d=w.d,nd=w.graph.nodes;const B=[cx-h-1,cx+h+1,cz-h-1,cz+h+1];const hit=(a,b,c,e)=>!(Math.max(a,c)<B[0]||Math.min(a,c)>B[1]||Math.max(b,e)<B[2]||Math.min(b,e)>B[3]);
+    const mark=(ax,az,bx,bz,hw,t=0,k=0)=>{if(hit(ax,az,bx,bz))P(ax,az,bx,bz,hw,2,t,k)},clip=res*1.6;
+    // what drips from a parked car: a few spots under the engine
+    const drip=(x,z,dx,dz,id)=>{const h=hash(id*1.31);if(h<.35)return;for(let k=0;k<1+h*2.6;k++){const a=(hash(id+k*7.7)-.5)*1.1,b=(hash(id+k*3.1)-.5)*.6;mark(x+dx*b-dz*a,z+dz*b+dx*a,x+dx*b-dz*a+.02,z+dz*b+dx*a,-.09+.06*hash(id+k*5.3))}};
     const ln=(s,o,a,b,wdt,ch,dash)=>along(s.pts,o,a,b,dash,(x0,z0,x1,z1)=>{if(hit(x0,z0,x1,z1))P(x0,z0,x1,z1,wd(wdt),ch)});
     for(const i of w.gS.box(...B)){const s=w.streets[i];if(s.ys)continue;const T=s.tA?s.tA+3.4:0,U=s.tB?s.tB+3.4:0,ang=s.angle;
       if(s.cls>=4||ang){
@@ -106,19 +112,50 @@ export class Fields{
         else{for(let k=1;k<s.lanes;k++)ln(s,(k-s.lanes/2)*3.5,T,U,.11,0,[3,6]);if(s.cls>=8){ln(s,s.half-.7,0,0,.12,0);ln(s,-s.half+.7,0,0,.12,1)}else if(s.tw){const m=s.tw/2;ln(s,m<s.half-.7?-m+(ang?.75:.15):-s.half+.45,T,U,.12,1)}}}
       // stalls: nose-in at 60 degrees on the shopping streets, ticks for the parallel ones
       if(s.core&&s.half>5.2&&s.cls<8)for(const sg of[-1,1]){if(sg<0&&s.oneway&&s.tw)continue;const a=Math.max(T+3.4,s.bulb?.A?s.bulb.A+.6:0),b=Math.max(U+3.4,s.bulb?.B?s.bulb.B+.6:0);
-        if(ang){const dg=(/^21st/.test(s.name)?ANGLE.deg21:ANGLE.deg)*Math.PI/180,c=Math.cos(dg),q=Math.sin(dg),D=ANGLE.depth,D0=D;for(let t=a;t<s.len-b;t+=ANGLE.pitch/q){if(s.bulb?.M?.some(m=>Math.abs(t-m)<MID+1.5||Math.abs(t+(sg>0?-1:1)*D0/q*c-m)<MID+1))continue;const g=at(s.pts,t);if(!g)break;const[x,z,dx,dz]=g,nx=-dz*sg,nz=dx*sg,f=sg>0?-1:1;const x0=x+nx*(s.half-.5),z0=z+nz*(s.half-.5),x1=x0-nx*D+dx*f*D*c/q,z1=z0-nz*D+dz*f*D*c/q;if(hit(x0,z0,x1,z1))P(x0,z0,x1,z1,wd(.1),0)}}
-        else for(let t=a+1;t<s.len-b;t+=6.52){const g=at(s.pts,t);if(!g)break;const[x,z,dx,dz]=g,nx=-dz*sg,nz=dx*sg,x0=x+nx*(s.half-.45),z0=z+nz*(s.half-.45),x1=x+nx*(s.half-2.35),z1=z+nz*(s.half-2.35);if(hit(x0,z0,x1,z1))P(x0,z0,x1,z1,wd(.1),0)}}
+        if(ang){const dg=(/^21st/.test(s.name)?ANGLE.deg21:ANGLE.deg)*Math.PI/180,c=Math.cos(dg),q=Math.sin(dg),D=ANGLE.depth,D0=D;for(let t=a;t<s.len-b;t+=ANGLE.pitch/q){if(s.bulb?.M?.some(m=>Math.abs(t-m)<MID+1.5||Math.abs(t+(sg>0?-1:1)*D0/q*c-m)<MID+1))continue;const g=at(s.pts,t);if(!g)break;const[x,z,dx,dz]=g,nx=-dz*sg,nz=dx*sg,f=sg>0?-1:1;const x0=x+nx*(s.half-.5),z0=z+nz*(s.half-.5),x1=x0-nx*D+dx*f*D*c/q,z1=z0-nz*D+dz*f*D*c/q;if(hit(x0,z0,x1,z1)){P(x0,z0,x1,z1,wd(.1),0);const H=hash(t*3.7+s.id*sg);if(!lv&&H>.55){const o=(H-.75)*.8;P(x0+dx*o,z0+dz*o,x1+dx*o,z1+dz*o,-.03,0)}drip(x0-nx*(1+H)-dx*f*ANGLE.pitch/2/q,z0-nz*(1+H)-dz*f*ANGLE.pitch/2/q,dx,dz,t+s.id*sg)}}}
+        else for(let t=a+1;t<s.len-b;t+=6.52){const g=at(s.pts,t);if(!g)break;const[x,z,dx,dz]=g,nx=-dz*sg,nz=dx*sg,x0=x+nx*(s.half-.45),z0=z+nz*(s.half-.45),x1=x+nx*(s.half-2.35),z1=z+nz*(s.half-2.35);if(hit(x0,z0,x1,z1)){P(x0,z0,x1,z1,wd(.1),0);drip(x0-nx*.9+dx*sg*2,z0-nz*.9+dz*sg*2,dx,dz,t+s.id*sg)}}}
+      // a line painted a hand beside the old one, which never quite went away
+      if(!lv&&s.cls>=4&&!ang&&hash(s.id*23)>.45){const o=(hash(s.id*29)<.5?-1:1)*(.17+.08*hash(s.id*37));if(!s.oneway)ln(s,o+(s.cls>4?.12*Math.sign(o):0),T,U,-.06,1);else for(let k=1;k<s.lanes;k++)ln(s,(k-s.lanes/2)*3.5+o,T+1.3,U,-.06,0,[3,6])}
+      this.repairs(s,mark,clip);
       // stop bars
       const bar=(n,A)=>{if(!(n.signal||n.stop||n.bar))return;const tr=A?s.tA:s.tB;if(!tr||s.oneway&&A)return;const m=tr+3.1+(n.bar||0);if(s.len<m+4)return;const g=at(s.pts,A?m:s.len-m);if(!g)return;const k=A?-1:1,rx=-g[3]*k,rz=g[2]*k,H=Math.min(s.half-(s.bulb?s.bulb.d+.3:.4),ang?5.6:s.lanes*1.75+.2),l0=s.oneway?-H:.2;P(g[0]+rx*l0,g[1]+rz*l0,g[0]+rx*H,g[1]+rz*H,Math.max(.25,res*.5),0)};bar(nd[s.a],true);bar(nd[s.b],false);
       // sealed cracks: across the lanes every few metres, a wandering seam along some of them
       const lim=s.half-.12;let t=(s.tA||0)*.4+2+hash(s.id*3.3)*8;const wob=(k,q)=>hash(s.id*7+k*13+q*1.7)-.5;
       for(let k=0;t<s.len-1&&k<200;k++){const h0=hash(s.id*17+k*31),g=at(s.pts,t);if(g&&Math.max(Math.abs(g[0]-cx),Math.abs(g[1]-cz))<h+s.half+2){const l0=h0<.6?-lim:-lim*h0*.5,l1=h0>.25?lim:lim*(.2+h0),n=Math.ceil((l1-l0)/.7);let e=0,px,pz;for(let q=0;q<=n;q++){const u=l0+(l1-l0)*q/n;e+=wob(k,q)*.42;const x=g[0]+g[2]*e-g[3]*u,z=g[1]+g[3]*e+g[2]*u;if(q)P(px,pz,x,z,Math.max(.018+h0*.03,res*.45),3,0);px=x;pz=z}}t+=5+hash(s.id*5+k)*15}
       if(hash(s.id*11)>.35){const o0=(hash(s.id*13)<.5?-1:1)*(s.half*.5+(hash(s.id*19)-.5));let e=0,px,pz,q=0;for(let v=(s.tA||0)*.5;v<s.len-(s.tB||0)*.5;v+=1.1,q++){e=e*.94+wob(977,q)*.2;const g=at(s.pts,v);if(!g)break;const x=g[0]-g[3]*(o0+e),z=g[1]+g[2]*(o0+e);if(q&&hash(s.id+(v/14|0)*7)>.3&&hit(px,pz,x,z))P(px,pz,x,z,Math.max(.022,res*.45),3,0);px=x;pz=z}}}
-    for(const i of w.gC.box(...B)){const c=d.cross[i],p=c.pts;if(p.length<2)continue;const core=inCore(p[0][0],p[0][1]);if(c.zebra&&!core){along(p,0,.2,.2,[.5,1.12],(a,b,e,f)=>{const mx=(a+e)/2,mz=(b+f)/2,l=hyp(e-a,f-b)||1,nx=-(f-b)/l*1.35,nz=(e-a)/l*1.35;P(mx-nx,mz-nz,mx+nx,mz+nz,l/2,0)})}else if(core)for(const o of[-1.55,1.55])along(p,o,.25,.25,null,(a,b,e,f)=>P(a,b,e,f,wd(.24),0))}
-    for(const i of w.gV.box(...B)){const s=d.svc[i];if(s.alley||s.half!==2.9)continue;for(const o of[-1,1])for(let t=4,L=slen(s);t<L-4;t+=2.76){const g=at(s.pts,t);if(!g)break;const nx=-g[3]*o,nz=g[2]*o;P(g[0]+nx*3,g[1]+nz*3,g[0]+nx*8,g[1]+nz*8,wd(.1),0)}}
+    for(const n of this.ends(w.gS.box(...B)))for(const m of this.turns(n))mark(m[0],m[1],m[2],m[3],m[4]);
+    for(const i of w.gC.box(...B)){const c=d.cross[i],p=c.pts;if(p.length<2)continue;const core=inCore(p[0][0],p[0][1]);if(c.zebra&&!core){along(p,0,.2,.2,[.5,1.12],(a,b,e,f)=>{const mx=(a+e)/2,mz=(b+f)/2,l=hyp(e-a,f-b)||1,nx=-(f-b)/l*1.35,nz=(e-a)/l*1.35;P(mx-nx,mz-nz,mx+nx,mz+nz,l/2,0)})}else if(core)for(const o of[-1.55,1.55]){along(p,o,.25,.25,null,(a,b,e,f)=>P(a,b,e,f,wd(.24),0));if(!lv&&i%3)along(p,o+(i%2?.3:-.3),.25,.25,null,(a,b,e,f)=>P(a,b,e,f,.03,0,1,0))}}
+    for(const i of w.gV.box(...B)){const s=d.svc[i];if(s.alley||s.half!==2.9)continue;for(const o of[-1,1])for(let t=4,L=slen(s);t<L-4;t+=2.76){const g=at(s.pts,t);if(!g)break;const nx=-g[3]*o,nz=g[2]*o;P(g[0]+nx*3,g[1]+nz*3,g[0]+nx*8,g[1]+nz*8,wd(.1),0);drip(g[0]+nx*6.7+g[2]*1.38,g[1]+nz*6.7+g[3]*1.38,g[2],g[3],t+i*o)}}
     for(const i of w.gL.box(...B)){const l=d.land[i];if(l.k===2)for(const[a,b,c,e,q]of field(l).lines)if(hit(a,b,c,e))P(a,b,c,e,wd(q),0)}
     if(!lv)for(const i of w.gP.box(...B)){const s=d.paths[i];if(s.k)continue;let v=0;for(let j=1;j<s.pts.length;j++){const a=s.pts[j-1],b=s.pts[j],l=hyp(b[0]-a[0],b[1]-a[1]);if(l>.02&&hit(a[0],a[1],b[0],b[1])&&!inCore((a[0]+b[0])/2,(a[1]+b[1])/2))P(a[0],a[1],b[0],b[1],s.half,2,2,v+1.5*(i*37%701));v+=l}}
-    this.load(this.mp,L);this.draw(this.sP,this.P,lv*this.SP,0,this.SP,this.SP,false)}
-  dispose(){for(const t of[this.F,this.N,this.W,this.P,this.E,this.I])t.dispose();for(const m of[this.ms,this.me,this.mf,this.mp,this.mr,this.mb]){m.geometry.dispose();m.material.dispose()}}
+    this.load(this.mp,L);this.draw(this.sP,this.M,0,0,this.SP,this.SP,false,lv)}
+  // ---- forty winters of digging: trenches from the curb, strips along a pipe, a ring round every manhole, cold patch in the holes
+  repairs(s,mark,clip){const L=s.mk||(s.mk=this.dig(s));for(const m of L)mark(m[0],m[1],m[2],m[3],m[4],m[5]===1?1:0,m[5]===2?0:clip)}
+  dig(s){const o=[],I=irons(s),h=k=>hash(s.id*1.73+k*9.17),lim=s.half,box=(ax,az,bx,bz,w)=>o.push([ax,az,bx,bz,w,1]);
+    for(const[t,q]of I.holes){const g=at(s.pts,t);if(!g)continue;const x=g[0]-g[3]*q,z=g[1]+g[2]*q,r=h(t);if(r<.42)o.push([x,z,x+.02,z,.74+r*.3,0]);else{const w=.72+r*.25;box(x-g[2]*w,z-g[3]*w,x+g[2]*w,z+g[3]*w,w)}}
+    for(const[t,q]of I.drains){const g=at(s.pts,t);if(!g)continue;const e=q-Math.sign(q)*.12,x=g[0]-g[3]*e,z=g[1]+g[2]*e;box(x-g[2]*.72,z-g[3]*.72,x+g[2]*.72,z+g[3]*.72,.52)}
+    if(s.cls>=8||s.len<24)return o;const a=(s.tA||0)+3,b=s.len-(s.tB||0)-3;
+    for(let k=0,t=a+h(1)*26;t<b-3;k++,t+=16+h(k+2)*52){const r=h(k+40),g=at(s.pts,t),sg=r<.5?-1:1;if(!g)break;const[x,z,dx,dz]=g,P2=(v,u)=>[x+dx*v-dz*u,z+dz*v+dx*u];
+      if(r<.36){const w=.42+h(k+60)*.45,u=(h(k+80)-.35)*lim*1.3,A=P2(0,sg*(lim-.02)),B=P2((h(k+90)-.5)*.8,sg*-u);box(...A,...B,w)} // service trench from the curb
+      else if(r<.62){const w=.38+h(k+61)*.55,l=5+h(k+81)*17,u=sg*(1.2+h(k+91)*(lim-2.6)),g2=at(s.pts,Math.min(b,t+l));if(g2){const A=P2(0,u);box(...A,g2[0]-g2[3]*u,g2[1]+g2[2]*u,w)}} // along a pipe
+      else{const u=sg*h(k+92)*(lim-1);for(let q=0,n=2+(h(k+62)*3|0);q<n;q++){const A=P2(hash(q+k*5+s.id)*1.5,u+hash(q*3+k+s.id)*.9),l=hash(q*7+k+s.id)*.7;o.push([...A,A[0]+dx*l,A[1]+dz*l,.16+.24*hash(q*9+k+s.id),0])}}} // cold patch, thrown in and rolled flat
+    // brakes: two black lines, sometimes a little curved
+    if(h(200)<.3+(s.cls>=4?.25:0)){const t=a+h(201)*(b-a-16),u=(h(202)<.5?-1:1)*(s.oneway?0:1.7),l=5+h(203)*11,c=(h(204)-.5)*.02;if(t>a)for(const q of[-.78,.78]){let p=null;for(let v=0;v<=l;v+=l/4){const g=at(s.pts,t+v),e=u+q+c*v*v;if(!g)break;const n=[g[0]-g[3]*e,g[1]+g[2]*e];if(p)o.push([...p,...n,-.05,2]);p=n}}}
+    return o}
+  // ---- crossings: the way tyres go through, straight on and round the corners, and rubber behind the stop lines
+  ends(l){const o=new Set();for(const i of l){const s=this.w.streets[i];if(s.ys)continue;if(s.tA)o.add(s.a);if(s.tB)o.add(s.b)}return o}
+  turns(n){const C=this.tc||(this.tc=new Map());let o=C.get(n);if(o)return o;C.set(n,o=[]);if(!this.at){this.at=new Map();for(const s of this.w.streets){if(s.ys||s.cls>=8)continue;for(const[k,A]of[[s.a,1],[s.b,0]]){let l=this.at.get(k);if(!l)this.at.set(k,l=[]);l.push([s,A])}}}
+    const N=this.w.graph.nodes[n],In=[],Out=[];for(const[s,A]of this.at.get(n)||[]){const tr=(A?s.tA:s.tB)+2.2;if(s.len<tr+3)continue;const g=at(s.pts,A?tr:s.len-tr);if(!g)continue;const k=A?1:-1,ox=g[2]*k,oz=g[3]*k,m=s.oneway?(s.lanes%2?[0]:[-1.7,1.7]):s.lanes>3?[1.7,5.1]:[1.7];
+      // f = the way traffic goes, right of it = (-fz, fx)
+      const put=(l,fx,fz)=>l.push({s,A,fx,fz,ox,oz,c:Math.max(s.cls,s.core?4:0),p:m.map(q=>[g[0]-fz*q,g[1]+fx*q])});if(!s.oneway||!A)put(In,-ox,-oz);if(!s.oneway||A)put(Out,ox,oz)}
+    const two=(P,hw)=>{let p=null;for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],l=hyp(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l*.78,nz=(b[0]-a[0])/l*.78,q=[P[i][0]+nx,P[i][1]+nz,P[i][0]-nx,P[i][1]-nz];if(p){o.push([p[0],p[1],q[0],q[1],hw],[p[2],p[3],q[2],q[3],hw])}p=q}};
+    In.forEach((i,I)=>{const H=k=>hash(n*3.1+I*17+k*5.9);
+      Out.forEach((j,J)=>{const dot=i.fx*j.fx+i.fz*j.fz,cr=i.fx*j.fz-i.fz*j.fx;if(dot<-.6)return;
+        if(Math.abs(cr)<.35){if(j.c+i.c>5)i.p.forEach((a,k)=>{const b=j.p[Math.min(k,j.p.length-1)];two([[a[0]-i.fx*2,a[1]-i.fz*2],a,b,[b[0]+j.fx*2,b[1]+j.fz*2]],-.2)});return}
+        const a=cr>0?i.p[i.p.length-1]:i.p[0],b=cr>0?j.p[j.p.length-1]:j.p[0],X=b[0]-a[0],Z=b[1]-a[1],u=(X*j.fz-Z*j.fx)/cr;if(u<.5)return;const c=[a[0]+i.fx*u,a[1]+i.fz*u],P=[];for(let k=0;k<=6;k++){const t=k/6,q=1-t;P.push([a[0]*q*q+2*c[0]*q*t+b[0]*t*t,a[1]*q*q+2*c[1]*q*t+b[1]*t*t])}
+        if(i.c+j.c>5||cr>0)two(P,i.c+j.c>7?-.2:-.28);if(H(J+2)<.09)two(P.slice(0,4),-.07)});
+      if(N.signal||N.stop)for(const p of i.p)if(H(p[0]|0)<.42){const l=3+H(9)*9,x=p[0]-i.fx*(1+H(8)*3),z=p[1]-i.fz*(1+H(8)*3);two([[x-i.fx*l,z-i.fz*l],[x,z]],-.055)}});
+    return o}
+  dispose(){for(const t of[this.N,this.M,this.W,this.E,this.I])t.dispose();for(const m of[this.ms,this.me,this.mf,this.mp,this.mr,this.mb]){m.geometry.dispose();m.material.dispose()}}
 }
 const slen=s=>{if(s.L)return s.L;let L=0;for(let i=1;i<s.pts.length;i++)L+=hyp(s.pts[i][0]-s.pts[i-1][0],s.pts[i][1]-s.pts[i-1][1]);return s.L=L};

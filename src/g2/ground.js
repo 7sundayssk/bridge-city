@@ -21,7 +21,7 @@ export class Ground{
     const s=world.streets.find(s=>s.name==='21st Street East')||world.streets[0];this.angle=Math.atan2(s.pts[1][1]-s.pts[0][1],s.pts[1][0]-s.pts[0][0]);
     const h=world.d.bld.find(b=>b.id==='w467673365');let pebble=null; // the Dominion Building: its north half is Seven Sundays, with an exposed-pebble strip along the shop front
     if(h){const[a,b]=h.ring,l=Math.hypot(b[0]-a[0],b[1]-a[1]);pebble=[a[0],a[1],(b[0]-a[0])/l,(b[1]-a[1])/l,l*.56]}
-    this.mat=groundMaterial(this.fields,{q:this.q,winter:this.winter,angle:this.angle,pebble});
+    this.mat=groundMaterial(this.fields,{q:this.q,winter:this.winter,angle:this.angle,pebble,engine:opt.engine});
     this.paving();unitRoad(this.mat);plaza(this.mat);this.front=riverFront(world);this.group.add(this.front);
     this.K=[.27,.39,.58][this.q];this.live=new Map();this.tick=0;this.roots=[];const b=world.bounds;for(let z=b.minZ;z<b.maxZ;z+=ROOT)for(let x=b.minX;x<b.maxX;x+=ROOT)this.roots.push(this.node(x,z,ROOT));
     for(const n of this.roots)this.make(n);this.show=new Set()}
@@ -38,7 +38,7 @@ export class Ground{
     const B0=F.bands;F.bands=function(...a){const o=[];for(const q of B0.apply(this,a)){const[ax,az,bx,bz,h]=q,dx=bx-ax,dz=bz-az,A=dx*dx+dz*dz||1,m=((CLUB[0]-ax)*dx+(CLUB[1]-az)*dz)/A,k=CLUB[2]**2-(ax+dx*m-CLUB[0])**2-(az+dz*m-CLUB[1])**2;if(k<=0){o.push(q);continue}const w=Math.sqrt(k/A);if(m-w>.02)o.push([ax,az,ax+dx*Math.min(1,m-w),az+dz*Math.min(1,m-w),h]);if(m+w<.98)o.push([ax+dx*Math.max(0,m+w),az+dz*Math.max(0,m+w),bx,bz,h])}return o};
     const g=F.gather;F.gather=function(k,cx,cz,hx,hz,res){g.call(this,k,cx,cz,hx,hz,res);const l=k==='A'?A:k==='C'?C:null;if(l)for(const q of l){if(Math.min(q[0],q[2])-q[4]>cx+hx||Math.max(q[0],q[2])+q[4]<cx-hx||Math.min(q[1],q[3])-q[4]>cz+hz||Math.max(q[1],q[3])+q[4]<cz-hz)continue;this.L.add(q[0]-cx,q[1]-cz,q[2]-cx,q[3]-cz,q[4],k==='A'?3:0,0,0)}};F.city()}
   // mark the paver streets in a finished tile: a negative parking width (ex.y) says unit pavers; walks around them get the tan stones
-  mark(g,n){const X=g.X,R=g.R,P=g.P,w=this.w;for(let i=0;i<P.length/3;i++){if(X[i*4])continue;const x=P[i*3]+n.x,z=P[i*3+2]+n.z;if(!landing(x,x,z,z))continue;const e=R[i*4],twin=e===0&&i&&!X[i*4-4]&&R[i*4-4]===0&&P[i*3]===P[i*3-3]&&P[i*3+2]===P[i*3-1];
+  mark(g,n){const X=g.X,R=g.R,P=g.P,w=this.w;for(let i=0;i<P.length/3;i++){if(X[i*4])continue;const x=P[i*3]+n.x,z=P[i*3+2]+n.z;if(!landing(x,x,z,z))continue;const e=R[i*3],twin=e===0&&i&&!X[i*4-4]&&R[i*3-3]===0&&P[i*3]===P[i*3-3]&&P[i*3+2]===P[i*3-1];
       if(e>0||twin){this.road.e(x,z);const q=this.road.o.s;if(q&&UNIT.has(w.streets[q.k].id))X[i*4+1]=128-Math.max(6,X[i*4+1]-128)}else if(X[i*4+3]<128)X[i*4+1]=160}}
   // which streets are where, how wide the crossing is at each end, which ones have corner bulbs and nose-in stalls (scatter and signals read these too)
   index(){const w=this.w,d=w.d;for(const n of w.graph.nodes){const s=new Set([...n.out,...n.inc].map(i=>w.graph.edges[i].name));if(s.has('21st Street East')&&s.has('3rd Avenue South'))n.bar=4.3} // stop lines and traffic lights the map leaves out
@@ -53,7 +53,7 @@ export class Ground{
     for(const s of w.streets){if(!s.angle||s.len<60)continue;const M=[];for(const i of w.gC.box(...s.box)){const p=d.cross[i].pts;for(let k=1;k<p.length;k++){let v=0;for(let j=1;j<s.pts.length;j++){const a=s.pts[j-1],b=s.pts[j],c=p[k-1],e=p[k],X=b[0]-a[0],Z=b[1]-a[1],x=e[0]-c[0],z=e[1]-c[1],D=X*z-Z*x,l=Math.hypot(X,Z);if(Math.abs(D)>1e-6){const t=((c[0]-a[0])*z-(c[1]-a[1])*x)/D,u=((c[0]-a[0])*Z-(c[1]-a[1])*X)/D;if(t>=0&&t<1&&u>=0&&u<=1){const m=v+t*l;if(m>(s.tA||0)+26&&m<s.len-(s.tB||0)-26)M.push(m)}}v+=l}}}
       if(M.length){s.bulb=s.bulb||{A:0,B:0,d:4.1};s.bulb.M=M}}}
   node(x,z,s){return{x,z,s,mesh:null,kids:null,split:false,used:0}}
-  make(n){if(n.mesh)return;const g=buildTile(this.road,n.s,n.x,n.z,this.winter,this.q?64:32),b=new THREE.BufferGeometry();if(n.s<=256&&landing(n.x,n.x+n.s,n.z,n.z+n.s))this.mark(g,n);b.setAttribute('position',new THREE.BufferAttribute(g.P,3));b.setAttribute('normal',new THREE.BufferAttribute(g.N,3));b.setAttribute('rd',new THREE.BufferAttribute(g.R,4));b.setAttribute('ex',new THREE.BufferAttribute(g.X,4,true));b.setIndex(new THREE.BufferAttribute(g.I,1));b.computeBoundingBox();b.computeBoundingSphere();
+  make(n){if(n.mesh)return;const g=buildTile(this.road,n.s,n.x,n.z,this.winter,this.q?64:32),b=new THREE.BufferGeometry();if(n.s<=256&&landing(n.x,n.x+n.s,n.z,n.z+n.s))this.mark(g,n);b.setAttribute('position',new THREE.BufferAttribute(g.P,3));b.setAttribute('normal',new THREE.BufferAttribute(g.N,3));b.setAttribute('rd',new THREE.BufferAttribute(g.R,3));b.setAttribute('st',new THREE.BufferAttribute(g.S,4,true));b.setAttribute('ex',new THREE.BufferAttribute(g.X,4,true));b.setIndex(new THREE.BufferAttribute(g.I,1));b.computeBoundingBox();b.computeBoundingSphere();
     const m=n.mesh=new THREE.Mesh(b,this.mat);m.position.set(n.x,0,n.z);m.receiveShadow=true;m.matrixAutoUpdate=false;m.updateMatrix();m.visible=false;m.name='ground '+n.s;this.group.add(m);this.live.set(m,n)}
   drop(n){if(!n.mesh)return;this.group.remove(n.mesh);n.mesh.geometry.dispose();this.live.delete(n.mesh);n.mesh=null}
   dist(n,x,z){return Math.hypot(Math.max(n.x-x,0,x-n.x-n.s),Math.max(n.z-z,0,z-n.z-n.s))}
@@ -81,7 +81,7 @@ export class Ground{
 }
 const CLUB=[-46.5,361.5,11];
 // the patch behind the chains at the Clubhouse: charcoal pavers with terracotta diamonds, a concrete edge along the curb
-function plaza(m){const base=m.colorNode;m.colorNode=Fn(()=>{const c=base.toVar(),q=positionWorld.xz.sub(vec2(-47.1,358.6)).toVar(),e=attribute('rd','vec4').x;
+function plaza(m){const base=m.colorNode;m.colorNode=Fn(()=>{const c=base.toVar(),q=positionWorld.xz.sub(vec2(-47.1,358.6)).toVar(),e=attribute('rd','vec3').x;
     If(abs(q.x).add(abs(q.y)).lessThan(11),()=>{const p=vec2(q.x.mul(-.842).add(q.y.mul(.539)),q.x.mul(.539).add(q.y.mul(.842))).toVar(),px=max(fwidth(p.x),fwidth(p.y)).toVar(),near=smoothstep(.09,.02,px).toVar();
       const side=min(min(p.x.add(4.3).sub(p.y.max(0).mul(.35)),float(4.9).sub(p.x).sub(p.y.max(0).mul(.55))),float(2.9).sub(p.y)),k=smoothstep(0,px.add(.01),min(side,e.negate().sub(.62))).toVar();
       const t=p.div(.2).toVar(),i=floor(t).toVar(),f=fract(t).toVar(),b=i.x.mod(4).add(4).mod(4),r=i.y.mod(4).add(4).mod(4),red=max(step(b,.5).mul(step(r,.5)),step(abs(b.sub(2)),.5).mul(step(abs(r.sub(2)),.5))).toVar();
@@ -90,7 +90,7 @@ function plaza(m){const base=m.colorNode;m.colorNode=Fn(()=>{const c=base.toVar(
       const grey=mix(vec3(.094,.090,.088),vec3(.150,.143,.138),h),brick=vec3(.330,.150,.082).mul(h.mul(.3).add(.85)),s=mix(mix(vec3(.150,.124,.112),mix(grey,brick,red),smoothstep(.30,.08,px)),vec3(.06,.055,.05),joint.mul(.6));
       const l=clamp(dot(c.rgb,vec3(.2126,.7152,.0722)).div(.27),.8,1.15);c.assign(vec4(mix(c.rgb,s.mul(l),k),c.a))});return c})()}
 // herringbone pavers over the finished street colour: water, dust and paint of the street stay, its cracks and tar almost go
-function unitRoad(m){const base=m.colorNode;m.colorNode=Fn(()=>{const c=base.toVar(),rd=attribute('rd','vec4'),ex=attribute('ex','vec4'),w=step(ex.x,.01).mul(step(0,rd.x)).mul(step(rd.x,50)).mul(smoothstep(.499,.485,ex.y)).toVar();
+function unitRoad(m){const base=m.colorNode;m.colorNode=Fn(()=>{const c=base.toVar(),rd=attribute('rd','vec3'),ex=attribute('ex','vec4'),w=step(ex.x,.01).mul(step(0,rd.x)).mul(step(rd.x,50)).mul(smoothstep(.499,.485,ex.y)).toVar();
     const p=positionWorld.xz.div(.115).toVar(),px=max(fwidth(p.x),fwidth(p.y)).toVar(),i=floor(p).toVar(),f=fract(p).toVar(),k=i.x.sub(i.y).mod(4).toVar(),hz=step(k,1.5),b=mix(step(k,2.5),step(.5,k),hz).toVar();
     const u=mix(f.y,f.x,hz).add(b),v=mix(f.x,f.y,hz),id=i.sub(mix(vec2(0,1),vec2(1,0),hz).mul(b)).toVar(),e=min(min(u,float(2).sub(u)),min(v,v.oneMinus())),h=fract(sin(dot(id.mod(512),vec2(12.9898,78.233))).mul(43758.5453)).toVar();
     const near=smoothstep(.9,.25,px),joint=smoothstep(px.add(.055),.02,e).mul(near),edge=smoothstep(.55,.35,rd.x);

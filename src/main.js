@@ -33,7 +33,7 @@ import {School} from './world/school.js';
 import {Critters} from './game/critters.js';import {Quests} from './game/quests.js';
 // graphics 2
 import {Engine} from './g2/engine.js';import {U,ENV} from './g2/env.js';
-import * as gTex from './g2/tex.js';import * as gMat from './g2/mat.js';import * as gSky from './g2/sky.js';import * as gGround from './g2/ground.js';import * as gArch from './g2/arch/index.js';import * as gScatter from './g2/scatter.js';import * as gWater from './g2/water.js';import * as gLights from './g2/citylights.js';import * as gFx from './g2/fx.js';import * as gClub from './g2/stores/clubhouse.js';
+import * as gTex from './g2/tex.js';import * as gMat from './g2/mat.js';import * as gSky from './g2/sky.js';import * as gGround from './g2/ground.js';import * as gArch from './g2/arch/index.js';import * as gScatter from './g2/scatter.js';import * as gWater from './g2/water.js';import * as gLights from './g2/citylights.js';import * as gFx from './g2/fx.js';import * as gClub from './g2/stores/clubhouse.js';import {updateProbe} from './g2/probe.js';
 const Q=new URLSearchParams(location.search);const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const HOME={x:-207,z:398,h:-.5},DAWN=5.7; // hour of the title picture: low sun across the river
@@ -123,7 +123,7 @@ async function boot(){
     if(free){camera.position.set(free[0],free[1],free[2]);camera.lookAt(free[3],free[4],free[5]);camera.fov=free[6]||55;camera.updateProjectionMatrix()}
     const p=free?{x:free[0],y:world.terrain(free[0],free[2]),z:free[2]}:R?ctx.royale.focus:ctx.menuOpen&&!ctx.creating?camera.position:(ctx.player.vehicle?.pos||ctx.player.pos);const T=ctx.time;
     vis.ground.update(p.x,p.z,1);vis.buildings.stream(p.x,p.z,1);for(const f of vis.far)f[0].visible=Math.hypot(f[1]-p.x,f[2]-p.z)<4800;vis.scatter.update(p,dt,ctx.night,T);vis.water.update(T);vis.sky.update(p,T);
-    const v=ctx.player.vehicle;head.intensity=v&&ctx.night>.25?260*ctx.night:0;if(head.intensity){const s=Math.sin(v.heading),c=Math.cos(v.heading);head.position.set(v.pos.x+s*2,v.pos.y+.95,v.pos.z-c*2);head.target.position.set(v.pos.x+s*24,v.pos.y-.4,v.pos.z-c*24)}v?.mesh?.userData?.setHeadlights?.(ctx.night>.25);vis.shop?.userData.update(ctx,dt,head);vis.club?.userData.update?.(ctx,dt,head);U.time.value=T;vis.lights?.update(camera,dt);vis.fx?.update(dt,camera);
+    const v=ctx.player.vehicle;head.intensity=v&&ctx.night>.25?260*ctx.night:0;if(head.intensity){const s=Math.sin(v.heading),c=Math.cos(v.heading);head.position.set(v.pos.x+s*2,v.pos.y+.95,v.pos.z-c*2);head.target.position.set(v.pos.x+s*24,v.pos.y-.4,v.pos.z-c*24)}v?.mesh?.userData?.setHeadlights?.(ctx.night>.25);vis.shop?.userData.update(ctx,dt,head);vis.club?.userData.update?.(ctx,dt,head);U.time.value=T;vis.lights?.update(camera,dt);vis.fx?.update(dt,camera);updateProbe(ctx,p,dt);
     ctx.audio.update(dt);if(!R)ctx.hud.update(dt);
     vis.ground.wet(ctx.hour,ctx.night);engine.main.speedFx.value=v&&live?Math.min(1,Math.max(0,(Math.abs(v.speed)-8)/30)):0;engine.render(scene,camera,forced||Math.min(.25,raw));
     fps+=(1/Math.max(raw,.001)-fps)*.05;ctx.fps=fps;
