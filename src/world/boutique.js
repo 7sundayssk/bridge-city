@@ -1,28 +1,15 @@
 import * as THREE from 'three';
+import SPEC from '../../data/spec.json';
 import {fitOut} from './store.js';
-// Seven Sundays, 249 2nd Ave S: two storeys of charcoal panel, tall glass, white lettering. Sits on the real OSM wall.
+import {buildFront,spill} from '../g2/stores/seven.js';
+// Seven Sundays, 249 2nd Ave S: the middle of the Dominion Building. The city builds the rest of that building from its spec; this puts the real shop front into the opening it leaves.
 export function buildBoutique(world){
   const b=world.d.bld.find(b=>b.id==='w467673365');if(!b)return null;const a=[-220.3,411],r=b.ring;let i=0,bd=1e9;r.forEach((p,k)=>{const q=r[(k+1)%r.length],d=Math.min(Math.hypot(p[0]-a[0],p[1]-a[1]),Math.hypot(q[0]-a[0],q[1]-a[1]));const nx=q[1]-p[1];if(nx>6&&d<bd){bd=d;i=k}});
-  const p=r[i],q=r[(i+1)%r.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]),tx=(q[0]-p[0])/L,tz=(q[1]-p[1])/L,nx=tz,nz=-tx;const W=9.4,H=Math.max(6.6,b.h+.12),near=Math.hypot(p[0]-a[0],p[1]-a[1])<Math.hypot(q[0]-a[0],q[1]-a[1]);const c=near?W/2+.1:L-W/2-.1;
-  const G=new THREE.Group();G.name='boutique';G.position.set(p[0]+tx*c+nx*.06,b.y0,p[1]+tz*c+nz*.06);G.rotation.y=Math.atan2(nx,nz);
-  const pan=new THREE.MeshStandardMaterial({color:0x34363a,roughness:.46,metalness:.25}),band=new THREE.MeshStandardMaterial({color:0x17181a,roughness:.5,metalness:.2}),dark=new THREE.MeshStandardMaterial({color:0x101113,roughness:.5}),white=new THREE.MeshStandardMaterial({color:0xf2f1ec,roughness:.5}),gls=new THREE.MeshPhysicalMaterial({color:0x9fb2bb,roughness:.05,metalness:0,transparent:true,opacity:.2,depthWrite:false,envMapIntensity:1.6});
-  const box=(x,y,z,w,h,d,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;G.add(o);return o};
-  // ground floor: charcoal piers, black sills, white-framed double door in the middle
-  for(const x of[-W/2+.17,-1.35,1.35,W/2-.17])box(x,1.0,.2,.34,4.6,.42,pan);box(0,3.62,.24,W,.92,.5,band);box(0,4.1,.27,W+.04,.06,.58,dark);
-  for(const sg of[-1,1]){const x=sg*(1.52+(W/2-.34-1.52)/2),w=W/2-.34-1.52;box(x,.16,.2,w,.9,.32,dark);box(x,3.12,.24,w,.08,.12,dark);for(const u of[-.5,0,.5])box(x+u*w*.98,1.86,.24,.055,2.5,.12,dark);const g=new THREE.Mesh(new THREE.PlaneGeometry(w,2.55),gls);g.position.set(x,1.88,.26);G.add(g)}
-  const leaf=[-1,1].map(sg=>{const l=new THREE.Group();l.position.set(sg*1.18,0,.2);G.add(l);const put=(x,...a)=>{const o=box(x-sg*1.18,...a);o.position.z-=.2;l.add(o)};put(sg*.62,.06,.2,1.04,.12,.09,white);put(sg*.62,2.43,.2,1.04,.11,.09,white);for(const u of[.1,1.13])put(sg*u,1.24,.2,.1,2.48,.09,white);put(sg*.2,1.12,.27,.035,.62,.035,dark);const g=new THREE.Mesh(new THREE.PlaneGeometry(1,2.3),gls);g.position.set(-sg*.56,1.24,0);l.add(g);return l});box(0,2.86,.18,2.4,.72,.08,dark);
-  // upper storey: joined panels, two wide windows
-  const up=H-4.13,y0=4.13,wy=y0+up*.5,wh=Math.min(1.75,up*.52);for(const[y,h]of[[y0+(wy-wh/2-y0)/2,wy-wh/2-y0],[(wy+wh/2+H)/2,H-wy-wh/2]]){const n=6;for(let k=0;k<n;k++)box((k-(n-1)/2)*W/n,y,.17,W/n-.022,h-.022,.36,pan)}
-  for(const x of[-W/2+.45,0,W/2-.45])box(x,wy,.17,.86,wh,.36,pan);for(const sg of[-1,1]){const x=sg*(W/4-.01),w=W/2-1.3;box(x,wy,.02,w,wh,.05,dark);const g=new THREE.Mesh(new THREE.PlaneGeometry(w,wh),new THREE.MeshStandardMaterial({color:0x26323a,roughness:.07,metalness:.55,envMapIntensity:1.5}));g.position.set(x,wy,.06);G.add(g);for(const u of[-.33,0,.33])box(x+u*w,wy,.1,.05,wh,.08,dark)}
-  box(0,H+.05,.18,W+.08,.12,.48,dark);
-  // window displays: painted interior behind glass
-  const cv=document.createElement('canvas');cv.width=1320;cv.height=700;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,700);gr.addColorStop(0,'#fff1d8');gr.addColorStop(.7,'#e4cda6');gr.addColorStop(1,'#a98a62');g.fillStyle=gr;g.fillRect(0,0,1320,700);
-  const hood=(x,y,k,col,t)=>{g.save();g.translate(x,y);g.scale(k,k);g.fillStyle=col;g.beginPath();g.moveTo(-34,-60);g.quadraticCurveTo(0,-86,34,-60);g.lineTo(66,-34);g.lineTo(78,66);g.lineTo(54,70);g.lineTo(46,-2);g.lineTo(46,92);g.lineTo(-46,92);g.lineTo(-46,-2);g.lineTo(-54,70);g.lineTo(-78,66);g.lineTo(-66,-34);g.closePath();g.fill();g.fillStyle='rgba(0,0,0,.12)';g.fillRect(-26,38,52,34);g.fillStyle=t;g.font='800 13px Arial';g.textAlign='center';g.fillText('SEVEN',0,0);g.fillText('SUNDAYS',0,15);g.restore()};
-  [[150,360,'#efe9dc','#222'],[330,370,'#2c3a4f','#f3ead8'],[1010,360,'#8c3b33','#fff'],[1180,372,'#3f5a49','#f3ead8']].forEach(h=>hood(h[0],h[1],1.25,h[2],h[3]));g.fillStyle='#6d5339';g.fillRect(70,560,360,16);g.fillRect(900,560,360,16);for(let k=0;k<6;k++){g.fillStyle=['#d9d2c3','#38485c','#a4574a'][k%3];g.fillRect(90+k*54,534-(k%2)*18,44,26+(k%2)*18);g.fillRect(920+k*54,534-(k%2)*18,44,26+(k%2)*18)}
-  g.fillStyle='#4b3a2c';g.fillRect(556,120,208,580);g.fillStyle='#d8c39d';g.fillRect(572,136,176,470);g.fillStyle='#caa96a';g.fillRect(726,400,10,70);for(let k=0;k<9;k++){const y=g.createRadialGradient(80+k*145,66,2,80+k*145,66,60);y.addColorStop(0,'rgba(255,250,225,1)');y.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=y;g.fillRect(k*145,0,180,140)}
-  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const inside=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.18,roughness:.25});const pane=new THREE.Mesh(new THREE.PlaneGeometry(W-.3,3.1),inside);pane.position.set(0,1.6,.04);G.add(pane);
-  // lettering
-  const lc=document.createElement('canvas');lc.width=1024;lc.height=128;const l=lc.getContext('2d');l.fillStyle='#f7f6f2';l.font='600 78px "Helvetica Neue",Arial,sans-serif';l.textAlign='center';l.textBaseline='middle';try{l.letterSpacing='16px'}catch{}l.fillText('SEVEN SUNDAYS',512,68);const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=8;const sign=new THREE.Mesh(new THREE.PlaneGeometry(5.8,.725),new THREE.MeshStandardMaterial({map:lt,emissiveMap:lt,emissive:0xffffff,emissiveIntensity:.12,transparent:true,roughness:.6}));sign.position.set(0,3.64,.505);G.add(sign);
-  // the wall behind the shopfront is left out of the building mesh, so the room shows through the glass
-  b.gap=[i,c-W/2,c+W/2,3.9];G.userData.pane=pane;G.userData.leaf=leaf;fitOut(G,world,b);
-  G.userData.night=n=>{inside.emissiveIntensity=.24+n*.95;sign.material.emissiveIntensity=.12+n*1.3};G.userData.door=[G.position.x+nx*2.2,G.position.z+nz*2.2,Math.atan2(nx,-nz)];return G}
+  const p=r[i],q=r[(i+1)%r.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]),tx=(q[0]-p[0])/L,tz=(q[1]-p[1])/L,nx=tz,nz=-tx;
+  // the spec measures the front in bays from the south end; the door stands 3.2 m from the north end
+  const face=SPEC[b.id]?.faces?.find(f=>f.dir==='E'),bays=face?.ground?.bays||[],W=bays.reduce((s,q)=>s+q.w,0)||15.2,k=L/W,at=n=>bays.slice(0,n).reduce((s,q)=>s+q.w,0)*k,c=3.2,xa=(bays.length?at(7):7.1*k)-L+c,xb=(bays.length?at(10):14.7*k)-L+c;
+  if(face)face.signs=face.signs.filter(s=>s.text!=='SEVEN SUNDAYS'); // drawn here, in the shop's own letters
+  const G=new THREE.Group();G.name='boutique';G.position.set(p[0]+tx*c,b.y0,p[1]+tz*c);G.rotation.y=Math.atan2(nx,nz);
+  const F=buildFront(xa,xb);G.add(F.group,spill());b.gap=[i,c-xb,c-xa,face?.ground?.h||2.8];
+  G.userData.pane=F.pane;G.userData.leaf=F.leaf;fitOut(G,world,b);
+  G.userData.door=[G.position.x+nx*2.2,G.position.z+nz*2.2,Math.atan2(nx,-nz)];return G}
