@@ -7,6 +7,7 @@ import {T as GT,G} from './tex.js';
 import {F,PlantMaterial,windAt,viewN,facing,dither,library,VIEW} from './flora.js';
 import {Y,rnd} from './flora-tex.js';
 import {inRing} from '../core/data.js';
+import {leafy} from './ground-geo.js';
 const {hypot}=Math,N=96,TAU=Math.PI*2;
 const h2=p=>fract(sin(dot(p,vec2(12.9898,78.233))).mul(43758.5453));
 const V={n:varyingProperty('vec3','gGN'),c:varyingProperty('vec3','gGC'),k:varyingProperty('vec3','gGK'),uv:varyingProperty('vec3','gGU')};
@@ -73,7 +74,7 @@ export class Grass{
     m.maskNode=smp.a.mul(lm.mul(.08).add(1)).greaterThan(float(.42).add(n.sub(.45).mul(lm.sub(.5).mul(.5).clamp()).mul(.7)));m.colorNode=vec4(smp.rgb.mul(V.c).mul(V.k.x.mul(.7).add(.42)),1);m.normalNode=facing(viewN(normalize(V.n)),float(1));m.aoNode=V.k.y;m.roughnessNode=float(.85);m.trans=V.k.x.mul(.8);m.leaf=float(1);return m}
   corner(i,j){const a=((i%N)+N)%N,b=((j%N)+N)%N,k=b*N+a;if(this.key[k*2]===i&&this.key[k*2+1]===j)return k;this.key[k*2]=i;this.key[k*2+1]=j;const w=this.w,y=w.terrain(i,j);this.Yc[k]=y;this.Ec[k]=this.road?this.road.e(i,j):w.surfaceAt(i,j)==='grass'?-3:3;
     const sl=hypot(w.terrain(i+2.5,j)-w.terrain(i-2.5,j),w.terrain(i,j+2.5)-w.terrain(i,j-2.5))/5;let v=y<17&&y>.3?Math.min(1,Math.max(0,(sl-.15)*9)):0;if(y<2.4&&y>.3)v=Math.max(v,.5);for(const q of w.lgrid.at(i,j)){const l=w.d.land[q];if((l.k===7||l.k===10)&&inRing(i,j,l.ring))v=Math.max(v,l.k===7?.75:.9);else if(l.k===1&&sl<.24&&inRing(i,j,l.ring))v=0;else if(l.k===2)v=0}this.Wc[k]=v;return k}
-  look(i,j){const a=((i%N)+N)%N,b=((j%N)+N)%N,k=b*N+a;if(this.fkey[k*2]===i&&this.fkey[k*2+1]===j)return this.flag[k];this.fkey[k*2]=i;this.fkey[k*2+1]=j;const w=this.w;let g=0;for(const[u,v]of SPOTS)if(w.surfaceAt(i+u,j+v)==='grass'){g=1;break}return this.flag[k]=g}
+  look(i,j){const a=((i%N)+N)%N,b=((j%N)+N)%N,k=b*N+a;if(this.fkey[k*2]===i&&this.fkey[k*2+1]===j)return this.flag[k];this.fkey[k*2]=i;this.fkey[k*2+1]=j;const w=this.w;let g=0;for(const[u,v]of SPOTS)if(w.surfaceAt(i+u,j+v)==='grass'||leafy(i+u,j+v)){g=1;break}return this.flag[k]=g}
   // x,z = where the player is. p (optional) = feet, so grass gives way underfoot
   update(x,z,dt,p){if(!this.made){const g=this.opt.ground||this.w.ground||globalThis.__game?.vis?.ground;if(!g?.fields&&!this.opt.alone&&(this.tries=(this.tries||0)+1)<3)return;this.build(g?.fields?g:null)}
     if(p?.y!==undefined)this.foot.value.set(p.x,p.y,p.z);const e=F.eye.value,ex=e.x,ez=e.z,all=[...this.rings,this.weeds,this.tall];const gy=this.w.terrain(ex,ez);if(e.y-gy>45||!ex&&!ez){for(const m of all)if(m)m.visible=false;return}
