@@ -208,7 +208,11 @@ position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden;color:var(
 .rg .squad{top:90px;width:170px}
 .rg button,.rg input[type=text]{min-height:44px}.rg .taps{display:flex}.rg .foot button{min-height:44px!important}.rg .slot{pointer-events:auto;min-height:0}.rg .radar{pointer-events:auto}.rg .keysonly{display:none!important}
 }
-@media(pointer:coarse) and (max-width:1100px),(max-width:700px){
+@media(min-width:741px) and (max-width:1250px){
+/* a small window: there is no room for licence and health side by side left of the slots, so health goes on top of the licence */
+.rg .me{flex-direction:column;align-items:start;gap:calc(11*var(--k))}.rg .vit{width:clamp(128px,calc(50vw - 245px),calc(290*var(--k)))}
+}
+@media(pointer:coarse) and (max-width:1100px),(max-width:740px){
 .rg{--k:.84px;--gap:10px}.rg .bl{left:50%;bottom:calc(10px + env(safe-area-inset-bottom) + 72px);transform:translateX(-50%);width:324px;gap:6px}.rg .me{width:100%}.rg .vit{width:100%;grid-template-columns:1fr 1fr;gap:9px}.rg .vit div,.rg .vit .h{height:20px;order:1}.rg .vit .s{order:2}.rg .vit b{font-size:16px!important}
 .rg .bl .card{display:none}.rg .mid{bottom:calc(10px + env(safe-area-inset-bottom));gap:44px}.rg .hot{gap:6px}.rg .slot{width:49px;height:52px}.rg .slot .k{display:none}.rg .slot .g{top:16%!important}.rg .slot .n{bottom:7px;right:4px}.rg .slot .no{height:17px;letter-spacing:.01em}.rg .slot .no span{display:none}.rg .slot .no em{display:inline}.rg .slot .pad{width:15px;height:16px;right:3px;top:3px}.rg .slot.sel{transform:translateY(-4px)}
 .rg .br{right:50%;transform:translateX(50%);bottom:calc(10px + env(safe-area-inset-bottom) + 104px);width:324px;display:flex;justify-content:space-between;align-items:end}.rg .mats{gap:4px}.rg .mats div{display:flex;align-items:center;gap:4px;width:auto;height:30px;padding:0 6px;font-size:16px}.rg .mats .ic{width:19px;height:15px}.rg .shots{display:flex;align-items:baseline;gap:8px;order:2}.rg .ammo{font-size:38px}.rg .ammo small{font-size:20px}.rg .kind{display:none}
