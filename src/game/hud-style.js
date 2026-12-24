@@ -35,7 +35,7 @@ color:var(--paper);font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Te
 
 .bc .stats{position:absolute;right:var(--gap);top:var(--gap);display:grid;justify-items:end;gap:5px;text-shadow:0 1px 2px #000a,0 2px 14px #0009}
 .bc .stats .cash{font:900 clamp(30px,2.9vw,44px)/.9 var(--disp);letter-spacing:.005em}
-.bc .stats .clock{font:700 19px/1 var(--lab);letter-spacing:.07em}.bc .stats:before{content:"";position:absolute;z-index:-1;inset:-70px -70px -40px -130px;background:radial-gradient(closest-side at 62% 44%,#07100c8c,#07100c00)}
+.bc .stats .clock{font:700 19px/1 var(--lab);letter-spacing:.07em}.bc .stats:before{content:"";position:absolute;z-index:-1;inset:-70px -70px -40px -130px;background:radial-gradient(closest-side at 62% 44%,#07100c5c,#07100c2e 50%,#07100c00)}
 .bc .stars{display:flex;gap:4px;align-items:center;margin-top:5px;transition:opacity .4s,transform .4s var(--ease);filter:drop-shadow(0 1px 4px #000a)}
 .bc .stars.calm{opacity:0;transform:translateX(14px)}
 .bc .stars span{font:700 13px/1 var(--lab);letter-spacing:.13em;text-transform:uppercase;margin-right:6px}
@@ -76,7 +76,7 @@ color:var(--paper);font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Te
 @keyframes bcRise{from{opacity:0;transform:translate(-50%,10px)}}
 .bc .toast{top:17%;padding:12px 30px 13px;max-width:62vw;min-width:240px;background:linear-gradient(90deg,#0b161200,#0b1612e8 18% 82%,#0b161200);box-shadow:none;border-radius:0;animation:bcDrop .4s var(--ease)}
 .bc .toast:after{content:"";display:block;width:52px;height:3px;background:var(--gold);margin:8px auto 0}
-.bc .toast .tag{display:block}.bc .toast strong{display:block;font:900 clamp(24px,2.3vw,36px)/1.02 var(--disp);text-transform:uppercase;margin-top:3px}
+.bc .play:has(.pass:not([hidden])) .toast{opacity:0}.bc .toast .tag{display:block}.bc .toast strong{display:block;font:900 clamp(24px,2.3vw,36px)/1.02 var(--disp);text-transform:uppercase;margin-top:3px}
 .bc .pass{top:25%;width:100%;padding:26px 20px 28px;background:linear-gradient(90deg,#0b161200,#0b1612e6 24% 76%,#0b161200);animation:bcDrop .5s var(--ease)}
 .bc .pass .tag{font-size:clamp(14px,1.4vw,20px)}
 .bc .pass strong{display:block;font:900 clamp(40px,7.4vw,112px)/.9 var(--disp);text-transform:uppercase;margin:6px 0 10px}
@@ -130,7 +130,7 @@ color:var(--paper);font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Te
 .bc .maptitle{max-width:60vw;padding:10px 13px}.bc .tag{font-size:12px}.bc .mapkeys{font-size:13px;padding:10px 13px}
 .bc .street{font-size:24px}
 }
-@media(any-pointer:coarse) and (max-width:680px){.bc .prompt{bottom:352px;max-width:88vw}.bc .say{bottom:414px}.bc .speed{bottom:238px}}
+@media(any-pointer:coarse) and (max-width:680px){.bc .prompt{bottom:352px;max-width:88vw}.bc .say{bottom:414px}.bc .speed{bottom:238px}.bc .street{font-size:21px;white-space:nowrap}}
 @media(max-width:760px){.bc .panel.paused{display:block;padding:18px}.bc .paused .controls{margin-top:16px}.bc .paused .actions{position:sticky;bottom:-18px;padding:12px 0 14px;margin-top:8px;background:linear-gradient(#0b151100,#0b1511 30%)}.bc .paused .actions button{flex:1;padding:14px 10px;font-size:18px}}
 @media(any-pointer:coarse) and (max-height:520px){
 .bc .nav{width:132px;bottom:152px}.bc .place{display:none}.bc .speed{bottom:142px;right:12px;width:92px}.bc .speed b{font-size:32px}

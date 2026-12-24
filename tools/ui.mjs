@@ -11,6 +11,6 @@ const er=new Map(),E=t=>er.set(t.slice(0,400),(er.get(t.slice(0,400))||0)+1);p.o
 const shot=async n=>{const f=`shots/ui-${name}${n}.jpg`;await p.screenshot({path:f,type:'jpeg',quality:88});console.log(f,T())};
 await p.goto(`http://127.0.0.1:${srv.address().port}/?${o.q}`);
 if(o.load){await p.waitForFunction(v=>parseFloat(document.getElementById('bar').style.width)>=v,o.load,{timeout:60000});await shot('-load')}
-await p.waitForFunction('window.__game&&__game.ready',null,{timeout:90000}).catch(()=>E('not ready'));console.log('ready',T());
+for(let i=0;i<34;i++){const m=await Promise.race([p.evaluate(()=>window.__game?.ready?1:document.getElementById('msg').textContent),new Promise(r=>setTimeout(r,2900,'(busy)'))]).catch(e=>e.message);if(m===1)break;if(i%4===3)console.log(T(),m);await p.waitForTimeout(500)}console.log('ready',T());
 let i=0;for(const l of lines){const [js,w]=l.split(' @');const r=await p.evaluate(js).catch(e=>'ERR '+e.message.slice(0,300));if(r!=null)console.log(i,JSON.stringify(r));await p.waitForTimeout(+(w||1500));await shot(i++)}
 for(const[k,n]of er)console.log('ERR x'+n,k);await b.close();srv.close();clearTimeout(kill);process.exit(0);
