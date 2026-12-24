@@ -7602,140 +7602,158 @@
   "notes": "green glass block windows"
  },
  "w545323241": {
-  "name": "CTV",
-  "addr": "216 1st Ave N",
-  "seen": true,
-  "storeys": 2,
-  "height": 9.4,
-  "roof": {
-   "type": "flat",
-   "mat": "gravel",
-   "parapet": 0.5,
-   "cornice": "metalcap",
-   "corniceCol": "#26282c",
-   "units": [
-    "hvac",
-    "hvac",
-    "tank",
-    "vent"
-   ]
-  },
-  "wall": {
-   "mat": "stucco",
-   "col": "#cbc3b2"
-  },
-  "faces": [
-   {
-    "signs": [
-     {
-      "text": "CTV",
-      "x": 0.72,
-      "w": 4.2,
-      "y": 4.75,
-      "h": 1.35,
-      "style": "box",
-      "font": "bold",
-      "col": "#c8352c",
-      "bg": "#e9e9e6",
-      "lit": true
-     }
-    ],
-    "awnings": [],
-    "extras": [],
-    "dir": "W",
-    "street": "1st Avenue North",
-    "ground": {
-     "h": 3.6,
-     "head": 3.3,
-     "mat": "precast",
-     "col": "#a9997d",
-     "bays": [
-      {
-       "type": "shop",
-       "w": 6.2,
-       "knee": 0.3,
-       "mull": 3,
-       "frame": "#1f2023"
-      },
-      {
-       "type": "pier",
-       "w": 1.1
-      },
-      {
-       "type": "recess",
-       "w": 1.5,
-       "depth": 1.4,
-       "door": "glass",
-       "frame": "#26262a"
-      },
-      {
-       "type": "pier",
-       "w": 0.8
-      },
-      {
-       "type": "recess",
-       "w": 1.9,
-       "depth": 1.4,
-       "door": "glass",
-       "frame": "#26262a"
-      },
-      {
-       "type": "pier",
-       "w": 2
-      }
+ "name": "CTV",
+ "addr": "216 1st Ave N",
+ "seen": true,
+ "storeys": 2,
+ "height": 9.4,
+ "roof": {
+  "type": "flat",
+  "mat": "gravel",
+  "parapet": 0.5,
+  "cornice": "metalcap",
+  "corniceCol": "#26282c",
+  "units": [
+   "hvac",
+   "hvac",
+   "tank",
+   "vent"
+  ]
+ },
+ "wall": {
+  "mat": "stucco",
+  "col": "#cbc3b2"
+ },
+ "faces": [
+  {
+   "signs": [
+    {
+     "text": "",
+     "x": 0.72,
+     "w": 4.2,
+     "y": 4.75,
+     "h": 1.35,
+     "style": "box",
+     "bg": "#efefec",
+     "lit": true,
+     "shapes": [
+      [
+       "disc",
+       -0.62,
+       "#d8323c",
+       "C"
+      ],
+      [
+       "square",
+       0,
+       "#2f64b8",
+       "T"
+      ],
+      [
+       "tri",
+       0.62,
+       "#2f9e4f",
+       "V"
+      ]
      ]
-    },
-    "upper": [
+    }
+   ],
+   "awnings": [],
+   "extras": [],
+   "dir": "W",
+   "street": "1st Avenue North",
+   "ground": {
+    "h": 3.6,
+    "head": 3.3,
+    "mat": "precast",
+    "col": "#a9997d",
+    "bays": [
      {
-      "storeys": 1,
-      "h": 3.6,
-      "mat": "precast",
-      "col": "#a9997d",
-      "win": {
-       "type": "fixed",
-       "n": 1,
-       "at": [
-        [
-         0.2,
-         6
-        ]
-       ],
-       "w": 6,
-       "h": 3.1,
-       "sill": 0.05,
-       "cols": 3,
-       "rows": 2,
-       "frame": "#1f2023",
-       "lintel": "none",
-       "sillMat": "none"
-      },
-      "bands": [],
-      "piers": null
+      "type": "shop",
+      "w": 6.2,
+      "knee": 0.3,
+      "mull": 3,
+      "frame": "#1f2023"
      },
      {
-      "storeys": 1,
-      "h": 2.2,
-      "mat": "standing_seam",
-      "col": "#34373c",
-      "win": {
-       "type": "none"
-      },
-      "bands": [
-       {
-        "y": 0,
-        "h": 0.2,
-        "out": 0.3,
-        "mat": "metal",
-        "col": "#34373c"
-       }
-      ],
-      "piers": null
+      "type": "pier",
+      "w": 1.1
+     },
+     {
+      "type": "recess",
+      "w": 1.5,
+      "depth": 1.4,
+      "door": "glass",
+      "frame": "#26262a"
+     },
+     {
+      "type": "pier",
+      "w": 0.8
+     },
+     {
+      "type": "recess",
+      "w": 1.9,
+      "depth": 1.4,
+      "door": "glass",
+      "frame": "#26262a"
+     },
+     {
+      "type": "pier",
+      "w": 2
      }
     ]
-   }
-  ],
-  "notes": "sloped dark metal roof edge at the top; satellite dishes and a steel mast on the roof; old painted brick on the south wall"
- },
+   },
+   "upper": [
+    {
+     "storeys": 1,
+     "h": 3.6,
+     "mat": "precast",
+     "col": "#a9997d",
+     "win": {
+      "type": "fixed",
+      "n": 1,
+      "at": [
+       [
+        0.2,
+        6
+       ]
+      ],
+      "w": 6,
+      "h": 3.1,
+      "sill": 0.05,
+      "cols": 3,
+      "rows": 2,
+      "frame": "#1f2023",
+      "lintel": "none",
+      "sillMat": "none"
+     },
+     "bands": [],
+     "piers": null
+    },
+    {
+     "storeys": 1,
+     "h": 2.2,
+     "mat": "standing_seam",
+     "col": "#34373c",
+     "win": {
+      "type": "none"
+     },
+     "bands": [
+      {
+       "y": 0,
+       "h": 0.2,
+       "out": 0.3,
+       "mat": "metal",
+       "col": "#34373c"
+      }
+     ],
+     "piers": null
+    }
+   ]
+  }
+ ],
+ "notes": "sloped dark metal roof edge at the top; satellite dishes and a steel mast on the roof; old painted brick on the south wall"
+},
  "w545323243": {
   "name": "CTV north part",
   "addr": "225 1st Ave N",
@@ -8634,7 +8652,7 @@
   ],
   "notes": "paint flaking off the green band"
  },
- "w427482005": {
+ "w427482005": {"steps":[{"h":5.8,"roof":{"units":["hvac","hvac","hvac","vent","vent"]}},{"wi":0,"d":[0,9],"y":5.7,"h":6.9,"wall":{"mat":"panel","col":"#3b3d42"},"faces":[{"dir":"S","ground":{"h":0.4,"low":true,"mat":"panel","col":"#3b3d42","bays":[{"type":"blank","w":10}]},"upper":[],"signs":[]}]},{"wi":5,"s":[19,36],"d":[7,30.7],"y":5.7,"h":39.2,"side":{"mat":"stucco","col":"#7d6a55"},"roof":{"parapet":0.8,"corniceCol":"#3b3d42","units":["penthouse","hvac","vent"]},"faces":[{"dir":"S","ground":{"h":0.4,"low":true,"mat":"panel","col":"#d6d9da","bays":[{"type":"blank","w":10}]},"upper":[{"storeys":10,"h":3.05,"mat":"panel","col":"#d6d9da","win":{"type":"slider","n":8,"w":2.3,"h":1.35,"sill":0.9,"frame":"#7d8486","lintel":"none","sillMat":"none","tint":"#5d666b"},"bands":[],"pilasters":0},{"storeys":1,"h":2.6,"mat":"panel","col":"#3b3d42","win":{"type":"none","n":0}}],"pilasters":{"n":4,"w":0.35,"out":0.12,"mat":"panel","col":"#5b6064"},"signs":[]}]},{"wi":5,"s":[19,36],"d":[0,7],"y":5.7,"h":43,"wall":{"mat":"ribbed","col":"#3b3d42"},"side":{"mat":"stucco","col":"#7d6a55"},"roof":{"parapet":0.8,"corniceCol":"#3b3d42","units":[]},"faces":[{"dir":"E","ground":{"h":0.4,"low":true,"mat":"ribbed","col":"#3b3d42","bays":[{"type":"blank","w":10}]},"upper":[{"storeys":11,"h":3.3,"mat":"ribbed","col":"#3b3d42","win":{"type":"none","n":0},"bands":[{"y":0.0,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":3.3,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":6.6,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":9.9,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":13.2,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":16.5,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":19.8,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":23.1,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":26.4,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":29.7,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"},{"y":33.0,"h":0.12,"out":0.07,"mat":"metal","col":"#9da1a3"}]}],"pilasters":{"n":1,"w":0.2,"out":0.1,"mat":"metal","col":"#9da1a3"},"signs":[{"text":"Hilton","x":0.5,"w":8,"y":35.3,"h":2,"style":"channel","font":"sans","col":"#f0f0ee","lit":true},{"text":"Garden Inn","x":0.5,"w":7.36,"y":33.66,"h":1.0,"style":"channel","font":"sans","col":"#f0f0ee","lit":true}]},{"dir":"S","ground":{"h":0.4,"low":true,"mat":"panel","col":"#d6d9da","bays":[{"type":"blank","w":10}]},"upper":[{"storeys":10,"h":3.05,"mat":"panel","col":"#d6d9da","win":{"type":"slider","n":2,"w":2.3,"h":1.35,"sill":0.9,"frame":"#7d8486","lintel":"none","sillMat":"none","tint":"#5d666b"},"bands":[]},{"storeys":1,"h":6,"mat":"panel","col":"#3b3d42","win":{"type":"none","n":0}}],"signs":[{"text":"Hilton","x":0.5,"w":5.6,"y":34.9,"h":1.7,"style":"channel","font":"sans","col":"#f0f0ee","lit":true},{"text":"Garden Inn","x":0.5,"w":5.152,"y":33.506,"h":0.85,"style":"channel","font":"sans","col":"#f0f0ee","lit":true}]}]},{"wi":5,"s":[36,42],"d":[5,17],"y":5.7,"h":36.5,"wall":{"mat":"stucco","col":"#8a7a66"},"faces":[{"dir":"N","ground":{"h":0.4,"low":true,"mat":"stucco","col":"#8a7a66","bays":[{"type":"blank","w":10}]},"upper":[],"signs":[]}]}],
   "name": "Hilton Garden Inn",
   "addr": "90 22nd St E",
   "seen": true,
