@@ -25,7 +25,7 @@ w1489304203:['#8d5b45',1,1,0,0,0],w266899092:['#a68b66',1,10,2,0,0]};
 // Front yards of City Park as photographed: wall = height of the poured wall at the sidewalk, plants = [what, how many or size].
 // lilac 3 m thicket, tall 2 m clipped caragana, hedge 1.1 m clipped, cedars = columns by the door, spruce / blue = one big tree, bush = one big shrub.
 const Y={wall:.62,gate:1,bed:0},P=(...plants)=>({plants,gate:/lilac|tall|hedge/.test(plants.join())?1:0});
-const YARD={w554300500:{...Y,plants:['spruce']},w554300499:{...Y,rocks:2,plants:['bush']},w554300494:{...Y,pots:1,plants:['cedars']},w554300495:{...Y,plants:['cedars']},w554300496:{...Y,plants:['bush']},
+const YARD={w554300500:{...Y,plants:['spruce']},w554300499:{...Y,rocks:2,plants:['bush']},w554300494:{...Y,pots:1},w554300495:{...Y,plants:['cedars']},w554300496:{...Y,plants:['bush']},
 w551946396:{...Y,block:1,wcol:'#b59f7e',wall:.8},w553569078:{...Y,wall:.95,wcol:'#9d978c',plants:['juniper']},w553565161:{rocks:9,bed:1},w551946397:P('blue'),w557140812:{rocks:5,bed:1},w554300497:{pots:1},w557140818:{...P('blue','bush'),rocks:6},
 w557141863:{rocks:1,bed:1},w557141865:P('lilac'),w557141851:{...P('bush'),bed:1},w556075353:P('spruce'),w556073102:P('spruce'),w556073096:P('hedge'),w556073095:P('cedars'),w544886706:P('cedars'),
 w1392742485:P('tall'),w1392742484:P('tall'),w557144159:P('lilac'),w557144157:{...P('bush'),pots:1},w557144156:P('spruce'),w557144154:{rocks:7,bed:1},w557144152:P('tall'),w557144147:P('lilac'),w557144146:P('lilac'),w557144145:P('lilac'),

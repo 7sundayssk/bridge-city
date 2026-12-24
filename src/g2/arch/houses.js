@@ -239,7 +239,7 @@ export function house(g,b,spec,lod=0,ctx={}){
   const C={lod,r,trim:D.trim,frame:D.frame,casing:D.casing,brick:[L.brick_red,L.brick_buff,L.brick_dark].includes(D.wall[0])?D.wall:null};
   // levels carry heights above y0; make them world heights once
   for(const l of T.lv){l.top=Y(l.top);if(l.hi!==undefined)l.hi=Y(l.hi)}for(const f of all)f.y+=y0;for(const k of D.gables)k.y+=y0;
-  if(form==='infill'&&D.type!=='gable'){modern(g,b,D,C,base,Y,ter,out);g.gy=gy;return out}
+  if(form==='infill'&&D.type!=='gable'){modern(g,b,D,C,base,Y,ter,out);if(lod<2&&yardOf(b)?.wall)yard(g,b,T,D,C,ctx,{run:{side:'F',w:{lo:(M.s0+M.s1)/2},at:M.d1,la:0},s:0});g.gy=gy;return out}
   const runs=T.runs(base),MS=(M.s0+M.s1)/2,fdn=[q(301)<.72?L.limeplaster:L.concrete,old?at(H(['#a9a498','#8f8b82','#b5ad9c','#7d7a74']),q(302)):hex('#a8a49a')];
   // ---- the front door
   const P=D.porch,frontAt=P?P.r.d1:null,pr=P?P.r:null;let door=null;{const lvF=P?P.l:0;let fr=runs.filter(k=>k.side==='F'&&k.la===(P&&P.closed?lvF:0)&&!(k.n&&!k.n.open)&&!(b.gf!==undefined&&D.gar&&Math.abs(k.at-D.gar.r.d1)<.05));if(P&&!P.closed)fr=runs.filter(k=>k.side==='F'&&k.porch);if(!fr.length)fr=runs.filter(k=>k.side==='F'&&k.la!==undefined&&!(D.gar&&Math.abs(k.at-D.gar.r.d1)<.05));
@@ -333,18 +333,18 @@ function yard(g,b,T,D,C,ctx,door){
   let a0=0,a1=0,rd=0;for(let d=foot[1]+.1;d<foot[1]+26;d+=.2){const k=at_(foot[0],d);if(k==='sidewalk'||k==='path'){a0||=d;a1=d+.2}else if(k==='road'){rd=d;break}else if(k!=='grass')return}if(!rd)return;if(!a0)a0=a1=rd-.3;
   const f=b.ring[b.front??0],e=b.ring[((b.front??0)+1)%b.ring.length],S0=Math.min(T.S[0],T.S[T.S.length-1])-1.3,S1=Math.max(T.S[0],T.S[T.S.length-1])+1.3,mid=((f[0]+e[0])/2-T.ox)*T.rx+((f[1]+e[1])/2-T.oz)*T.rz,yaw=Math.atan2(T.fx,T.fz),deep=a0-foot[1];
   // straight out, unless a fence or a hedge leaves its gap in the middle of the lot
-  const gp=T.P(foot[0],a0-.75,0),shut=Y.gate||wd.pgrid.box(gp[0]-1.3,gp[0]+1.3,gp[2]-1.3,gp[2]+1.3).some(i=>/picket|iron|hedge/.test(wd.props[i].type||wd.props[i].kind)),gs=shut&&deep>2?mid:foot[0],wall=Y.wall&&deep>3.2?Y.wall:0,g0=ter(gs,a0+.2);
+  const gp=T.P(foot[0],a0-.75,0),shut=Y.gate||wd.pgrid.box(gp[0]-1.3,gp[0]+1.3,gp[2]-1.3,gp[2]+1.3).some(i=>/picket|iron|hedge/.test(wd.props[i].type||wd.props[i].kind)),gs=shut&&deep>2?mid:foot[0],wall=Y.wall&&deep>1.7?Y.wall:0,b1=Math.min(1.5,deep-.15),b2=Math.min(3.1,deep+.3),g0=ter(gs,a0+.2);
   let top=g0+wall;if(wall)for(const s of[S0,gs,S1])top=Math.max(top,ter(s,a0-.4)+wall*.8);
   const W=Y.wide?.8:.56,H=(s,d)=>{const y=ter(s,d)+.065;return wall?Math.max(y,top-.06-Math.max(0,a0-1.1-d)*.2):y},ct=mul3([.43,.415,.375],.82+q(1)*.26);
   const slab=(s,d,s2,d2,h=H)=>{const n=1-.10*g.rnd();g.m(L.concrete,mul3(ct,n),0,1);const P=(x,d)=>T.P(x,d,h(x,d)),a=P(s-W,d),z=P(s+W,d),y=P(s2+W,d2),x=P(s2-W,d2);g.q(a,z,y,x,UP,s,d,s+2*W,d2);if(!lod){const lo=p=>[p[0],p[1]-(wall?.6:.12),p[2]];g.q(lo(a),a,x,lo(x),[-T.rx,0,-T.rz],0,0,.1,1);g.q(lo(z),z,y,lo(y),[T.rx,0,T.rz],0,0,.1,1)}};
   g.rnd=mulberry(b.i*977+3);
-  {const d0=foot[1]-.04,d1=wall?a0-1.0:a0+.03,n=Math.max(1,Math.round((d1-d0)/1.2)),sm=t=>t*t*(3-2*t);for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n;slab(foot[0]+(gs-foot[0])*sm(u),d0+(d1-d0)*u,foot[0]+(gs-foot[0])*sm(v),d0+(d1-d0)*v-.018)}
+  {const d0=foot[1]-.04,d1=wall?Math.max(d0+.3,a0-1.0):a0+.03,n=Math.max(1,Math.round((d1-d0)/1.2)),sm=t=>t*t*(3-2*t);for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n;slab(foot[0]+(gs-foot[0])*sm(u),d0+(d1-d0)*u,foot[0]+(gs-foot[0])*sm(v),d0+(d1-d0)*v-.018)}
     const bw=rd-.34-a1;if(bw>.5&&bw<9){const m=Math.max(1,Math.round(bw/1.2)),fl=(s,d)=>ter(s,d)+.05;for(let i=0;i<m;i++)slab(gs,a1-.02+bw*i/m,gs,a1-.02+bw*(i+1)/m-.018,fl)}}
   if(wall){ // poured wall along the back of the sidewalk, returns at the lot lines and beside the steps, soil behind it
     const w=T.frame('F',a0-.06,S0,S1),gl=gs-S0,k=.68,c=mul3(hex(Y.wcol||'#b9b2a4'),.9+q(2)*.15),bot=g0-.5;g.m(Y.block?L.cmu:L.concrete,c,0,1);const x0=[[0,gl-k],[gl+k,w.l]];
     for(const[a,e]of x0){if(e-a<.4)continue;wbev(g,w,a,e,bot,top,-.22,0,lod?.001:.018);if(!lod){let n=Math.max(1,Math.round((e-a)/2.4));g.m(L.plain,mul3(c,.35),0,0);for(let i=1;i<n;i++){const s=a+(e-a)*i/n;wbox(g,w,s-.008,s+.008,g0,top-.02,0,.004,1)}if(Y.pier){for(let i=0;i<=n;i++){const s=Math.min(e-.2,Math.max(a+.2,a+(e-a)*i/n));g.m(L.brick_red,hex('#8a4a38'),0,1);wbev(g,w,s-.2,s+.2,bot,top+.12,-.26,.05,.01)}}g.m(Y.block?L.cmu:L.concrete,c,0,1)}}
     for(const s of[S0+.1,gs-k,gs+k,S1-.1]){const p=T.P(s,a0-1.05,0);g.m(L.concrete,c,0,1);g.box(p[0],bot,p[2],.2,top-bot-.01,1.6,yaw)}
-    for(const[a,e]of[[S0,gs-k],[gs+k,S1]])if(e-a>.4){g.m(L.gravel,SOIL,0,1);const p=[T.P(a,a0-.26,top-.07),T.P(e,a0-.26,top-.07),T.P(e,a0-1.5,top-.10),T.P(a,a0-1.5,top-.10)],z=[T.P(e,a0-3.1,ter(e,a0-3.1)-.03),T.P(a,a0-3.1,ter(a,a0-3.1)-.03)];g.q(p[0],p[1],p[2],p[3],UP,a,0,e,1.3);g.q(p[3],p[2],z[0],z[1],UP,a,1.3,e,3.2);if(!lod){const y=[S0,e-a];for(let n=Math.max(1,Math.round((e-a)/1.7)),i=0;i<n;i++){const o=T.P(a+(e-a)*(i+.5)/n,a0-.75,top-.08);ctx.plant({x:o[0],y:o[1],z:o[2],w:Math.min(1.5,(e-a)/n),d:.75,yaw})}}}
+    for(const[a,e]of[[S0,gs-k],[gs+k,S1]])if(e-a>.4){g.m(L.gravel,SOIL,0,1);const p=[T.P(a,a0-.26,top-.07),T.P(e,a0-.26,top-.07),T.P(e,a0-b1,top-.10),T.P(a,a0-b1,top-.10)],zy=s=>deep<3.4?top-.14:ter(s,a0-b2)-.03,z=[T.P(e,a0-b2,zy(e)),T.P(a,a0-b2,zy(a))];g.q(p[0],p[1],p[2],p[3],UP,a,0,e,b1);if(b2>b1+.1)g.q(p[3],p[2],z[0],z[1],UP,a,b1,e,b2);if(!lod){const y=[S0,e-a];for(let n=Math.max(1,Math.round((e-a)/1.7)),i=0;i<n;i++){const o=T.P(a+(e-a)*(i+.5)/n,a0-.75,top-.08);ctx.plant({x:o[0],y:o[1],z:o[2],w:Math.min(1.5,(e-a)/n),d:.75,yaw})}}}
     const n=Math.max(2,Math.round((top-g0)/.17)),r=(top-.06-g0)/n;g.m(L.concrete,mul3(ct,1.05),0,1);for(let i=0;i<n;i++){const p=T.P(gs,a0-.02-i*.31-.17,0);g.box(p[0],bot,p[2],1.18,g0+r*(i+1)-bot,.34,yaw)}
     if(!lod){const x=gs+k-.16,w2=T.frame('F',a0,S0,S1);railing(g,[w2.p(x-S0,g0+.02,.05),w2.p(x-S0,top-.04,-.95)],{h:.86,col:[.025,.025,.027],pitch:.5})}}
   if(lod)return;
