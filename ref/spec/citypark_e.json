@@ -10479,7 +10479,7 @@
   },
   "wall": {
    "mat": "stucco",
-   "col": "#63656a"
+   "col": "#75736f"
   },
   "trim": "#efefec",
   "faces": [
@@ -10489,7 +10489,7 @@
     "ground": {
      "h": 2.6,
      "mat": "stucco",
-     "col": "#63656a",
+     "col": "#75736f",
      "bays": [
       {
        "type": "window",
@@ -10546,7 +10546,7 @@
       "storeys": 2,
       "h": 2.8,
       "mat": "stucco",
-      "col": "#63656a",
+      "col": "#75736f",
       "win": {
        "type": "slider",
        "n": 4,

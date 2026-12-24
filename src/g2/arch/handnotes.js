@@ -21,3 +21,18 @@ w427481995:['#b9b2a2',4,4,0,1,0],w1393744539:['#9a8f84',4,3,4,1,0],w467673351:['
 w427482005:['#c5b08c',3,1,1,0,0],w467787402:['#8d8a85',4,3,4,1,0],w467787401:['#b9ab92',4,3,1,1,0],w427481983:['#aab4b9',5,7,1,1,0],
 w467812333:['#b7a07a',4,3,0,1,0],r19329200:['#8f785c',4,4,1,3,0,3.5],w292386356:['#8c6d52',1,3,1,1,0],w482973397:['#6b4333',1,1,0,0,1],
 w1489304203:['#8d5b45',1,1,0,0,0],w266899092:['#a68b66',1,10,2,0,0]};
+
+// Front yards of City Park as photographed: wall = height of the poured wall at the sidewalk, plants = [what, how many or size].
+// lilac 3 m thicket, tall 2 m clipped caragana, hedge 1.1 m clipped, cedars = columns by the door, spruce / blue = one big tree, bush = one big shrub.
+const Y={wall:.62,gate:1,bed:0},P=(...plants)=>({plants,gate:/lilac|tall|hedge/.test(plants.join())?1:0});
+const YARD={w554300500:{...Y,plants:['spruce']},w554300499:{...Y,rocks:2,plants:['bush']},w554300494:{...Y,pots:1,plants:['cedars']},w554300495:{...Y,plants:['cedars']},w554300496:{...Y,plants:['bush']},
+w551946396:{...Y,block:1,wcol:'#b59f7e',wall:.8},w553569078:{...Y,wall:.95,wcol:'#9d978c',plants:['juniper']},w553565161:{rocks:9,bed:1},w551946397:P('blue'),w557140812:{rocks:5,bed:1},w554300497:{pots:1},w557140818:{...P('blue','bush'),rocks:6},
+w557141863:{rocks:1,bed:1},w557141865:P('lilac'),w557141851:{...P('bush'),bed:1},w556075353:P('spruce'),w556073102:P('spruce'),w556073096:P('hedge'),w556073095:P('cedars'),w544886706:P('cedars'),
+w1392742485:P('tall'),w1392742484:P('tall'),w557144159:P('lilac'),w557144157:{...P('bush'),pots:1},w557144156:P('spruce'),w557144154:{rocks:7,bed:1},w557144152:P('tall'),w557144147:P('lilac'),w557144146:P('lilac'),w557144145:P('lilac'),
+w557441428:P('tall'),w557441424:P('spruce','bush'),w557441417:P('spruce','cedars'),w556072047:P('bush'),w556070854:{rocks:4},w556072041:{pots:1,plants:['cedars']},
+w553569080:P('cedars'),w554990401:{...Y,wall:.9,pier:1,wcol:'#5d6066',plants:['cedars']},w554102258:{...Y,wall:.9,pier:1,wcol:'#5d6066',plants:['bush']},w554102255:{...Y,wall:.9,plants:['spruce']},w554990436:P('hedge'),w554990410:P('cedars'),w554992822:P('spruce','blue'),w553566526:P('hedge'),w555210761:P('spruce'),w554300492:P('cedars'),w554993376:{rocks:16},w554300488:P('hedge'),w556070017:{rocks:5,bed:1},w556069999:{...P('juniper'),rocks:5},w556068935:P('spruce'),w556068937:P('spruce','blue'),
+w556068954:P('hedge'),w1373775331:P('tall'),w1373775330:{bed:1},w1373775329:{pots:1,bed:1},w557135848:P('cedars'),w557054849:P('tall'),w1373805925:P('bush'),w1373820026:P('spruce'),w553315976:{rocks:6},w544612683:P('cedars'),w554300478:P('cedars'),
+w554300481:P('spruce','blue'),w551946394:P('spruce'),w1373820067:P('spruce','hedge'),w1373820066:P('hedge'),w1392737821:{...P('cedars'),bed:1},w1392737815:P('spruce'),w556861359:P('cedars'),w556861348:P('hedge'),w553315203:P('spruce'),w553315204:P('spruce','tall'),w552667439:P('lilac')};
+// what stands in front of house b, or null outside the old streets; the lots nobody photographed closely get the usual mix
+export function yardOf(b){const x=(b.box[0]+b.box[1])/2,z=(b.box[2]+b.box[3])/2;if(b.k!==0||x<130||x>1180||z<-1520||z>-640)return null;const o=YARD[b.id];if(o)return o;const h=(b.i*2654435761>>>0)/4294967296,k=h*8%1;
+  return{...(h<.09?P('lilac'):h<.2?P('hedge'):h<.36?P('cedars'):h<.56?P('bush'):h<.68?P('juniper'):{}),bed:k<.55,pots:k>.35&&k<.7,rocks:k>.88?3:0}}

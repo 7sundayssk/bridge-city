@@ -8,6 +8,7 @@ import {L} from '../tex.js';
 import {Geo} from '../geo.js';
 import {hex} from '../env.js';
 import {hash,mulberry} from '../../core/data.js';
+import {yardOf} from './handnotes.js';
 import {wallsOf,areaOf,obbOf} from './walls.js';
 import {commercial} from './commercial.js';
 import {wallFrame,shifted,panel,wbox,wbev,ring,sweep,holedWall,reveal,sill,railing,wallLamp,meters,gasMeter,louvreVent,wallAC,stack,mushroom,lathe,chimneyStack,flatPoly,cleanRing,offsetRing,hvac,bulkhead,canopy,PROF,FR,lum,mul3,clamp} from './parts.js';
@@ -305,12 +306,13 @@ export function house(g,b,spec,lod=0,ctx={}){
   // ---- the way in: stoop, steps, canopy, light, number
   if(door?.o&&lod<2){const k=door.run,w=k.w,s=(door.o.s0+door.o.s1)/2,sp=T,ds=w.lo+s;const open=P&&!P.closed;let o0=.0;const fy=door.o.y0-.03;const wood=q(352)<.5&&er<2,col=wood?at(H(['#8a5a34','#6d4a30','#9a8f80','#b3764a','#7d3a2c']),q(353)):null,iron=!wood&&q(354)<.7;
     if(!open){const dpt=er>1?1.3:1.05,W0=er>1?1.7:1.5;const g0=ter(ds,k.at+dpt+1);if(lod===0||fy-g0>.3){if(wood){g.m(L.woodfloor,col,0,1);wbox(g,w,s-W0/2,s+W0/2,fy-.05,fy,0,dpt,15);g.m(L.wood,mul3(col,.8),0,.3);wbox(g,w,s-W0/2+.02,s+W0/2-.02,fy-.25,fy-.05,.02,dpt-.03,7);if(!lod)for(const e of[-1,1]){const p=w.p(s+e*(W0/2-.08),0,dpt-.09);g.box(p[0],base,p[2],.1,fy-.05-base,.1,w.yaw)}}else{g.m(L.concrete,hex('#aaa69c'),0,1);wbev(g,w,s-W0/2,s+W0/2,base,fy,0,dpt,.015,15)}
-        const run=steps(g,w,s,1.25,dpt,fy,g0,C,{mat:wood?'wood':'conc',col,railCol:wood?col:D.trim,iron,rails:fy-g0>.55});if(!lod&&fy-g0>.55)for(const e of[-1,1]){const x=s+e*(W0/2-.06),a=w.p(x,fy,.08),c=w.p(x,fy,dpt-.08),c2=w.p(s+e*.6,fy,dpt-.08);if(iron){railing(g,[a,c,c2],{h:.88,col:[.025,.025,.027],pitch:.14})}else{rail(g,a,c,.9,wood?col:D.trim,0);post(g,c[0],c[1],c[2],w.yaw,1,.1,wood?col:D.trim)}}}
+        const run=steps(g,w,s,1.25,dpt,fy,g0,C,{mat:wood?'wood':'conc',col,railCol:wood?col:D.trim,iron,rails:fy-g0>.55});if(k.side==='F')D.foot=[ds,k.at+dpt+run];if(!lod&&fy-g0>.55)for(const e of[-1,1]){const x=s+e*(W0/2-.06),a=w.p(x,fy,.08),c=w.p(x,fy,dpt-.08),c2=w.p(s+e*.6,fy,dpt-.08);if(iron){railing(g,[a,c,c2],{h:.88,col:[.025,.025,.027],pitch:.14})}else{rail(g,a,c,.9,wood?col:D.trim,0);post(g,c[0],c[1],c[2],w.yaw,1,.1,wood?col:D.trim)}}}
       // little gabled hood on brackets or posts
       const covered=D.seen?spec?.roof?.porch?.style==='cover'||/gable.*(door|porch|vestibule)|hood/.test(spec?.notes||''):!P&&(q(355)<.6||er>1);if(covered&&!P){const top=door.o.y1+.32,pw=er>1?2.1:1.7,dd=er>1?1.45:1.05,x={s0:w.lo+s-pw/2,s1:w.lo+s+pw/2,d0:k.at,d1:k.at+dd};const F2=gableFaces(x,top,.55,.16,.12,'d',true,false);emitRoof(g,T,F2,{...RO,ov:.16,rk:.1,fas:.12,gutter:false,tails:false});const fw=T.frame('F',x.d1-.04,x.s0,x.s1);g.m(D.gab[0],D.gab[1],0,0);gableWall(g,fw,top-.0,.55);g.m(L.plain,D.trim,0,.3);wbox(g,fw,0,pw,top-.2,top,-.1,.02,lod?1:17);for(const sd of['R','L']){const sw=T.frame(sd,sd==='R'?x.s1:x.s0,x.d0,x.d1);wbox(g,sw,0,sw.l,top-.2,top,-.09,.0,lod?1:17)}
         if(er>1||q(356)<.55){for(const e of er>1&&q(357)<.5?[1]:[-1,1]){const p=T.P(w.lo+s+e*(pw/2-.09),x.d1-.1,0);post(g,p[0],fy,p[2],w.yaw,top-.2-fy,er>1?.2:.12,D.trim,{},lod)}}else if(!lod){g.m(L.wood,D.trim,0,0);for(const e of[-1,1])for(const[a,c]of[[[.05,top-.95],[dd-.15,top-.2]],[[.04,top-1],[.04,top-.15]]])g.tube([w.p(s+e*(pw/2-.1),a[1],a[0]),w.p(s+e*(pw/2-.1),c[1],c[0])],[.045],4,false)}}}
     if(lod===0){const lx=s+(door.f<.5?.82:-.82),ly=door.o.y0+1.72;if(lx>.2&&lx<w.l-.2){wallLamp(g,w,lx,ly,{kind:q(358)<.6?'lantern':'box',lit:.6});out.lamps.push(w.p(lx,ly+.12,.3))}const no=houseNo(b,ctx.F),dn=q(359)<.3,nx=s+(door.f<.5?-.86-(dn?0:.16):.68);if(nx>.1&&nx<w.l-.3){numbers(g,w,nx,door.o.y0+(dn?1.92:1.6),no,.13,lum(D.wall[1])>.25?[.02,.02,.022]:[.8,.79,.75],.034,dn)}
       if(q(360)<.5){const mx=s+(door.f<.5?-.95:.95);if(mx>.3&&mx<w.l-.3){g.m(L.plain,q(360)<.25?[.02,.02,.022]:[.5,.5,.48],0,.5);wbev(g,w,mx-.18,mx+.18,door.o.y0+1.08,door.o.y0+1.3,0,.1,.012);g.m(L.plain,[.12,.12,.12],0,0);wbox(g,w,mx-.18,mx+.18,door.o.y0+1.3,door.o.y0+1.325,0,.115,9)}}}}
+  if(door&&lod<2)yard(g,b,T,D,C,ctx,door);
   // ---- back door: deck or steps
   if(D.back&&lod<2){const{k,o}=D.back,w=k.w,s=(o.s0+o.s1)/2,fy=o.y0-.04,dk=er>0?q(361)<.7:q(361)<.4,col=at(H(['#8f7658','#7a6a58','#a0886c','#6b4c38']),q(362));if(dk){const W0=Math.min(w.l,3+q(363)*2),d0=2.2+q(364)*1.2,a=clamp(s-W0/2,0,w.l-W0),e=a+W0;g.m(L.woodfloor,col,0,1);wbox(g,w,a,e,fy-.04,fy,0,d0,15);g.m(L.wood,mul3(col,.85),0,.3);wbox(g,w,a,e,fy-.28,fy-.04,.02,d0-.02,7);for(const x of[a+.08,(a+e)/2,e-.08]){const p=w.p(x,0,d0-.08);g.box(p[0],base,p[2],.1,fy+(lod?0:1)-base,.1,w.yaw)}const A=w.p(a+.05,fy,.05),B=w.p(a+.05,fy,d0-.08),B2=w.p(e-1.2,fy,d0-.08),E2=w.p(e-.05,fy,d0-.08),E=w.p(e-.05,fy,.05);for(const[p,z]of[[A,B],[B,B2],[E2,E]])rail(g,p,z,.95,col,lod);steps(g,w,e-.6,1.05,d0,fy,ter(w.side==='B'?w.hi-e+.6:0,w.at-d0-1),C,{mat:'wood',col,railCol:col,rails:!lod})}
     else{g.m(L.concrete,hex('#a09c92'),0,1);wbox(g,w,s-.65,s+.65,base,fy,0,1,15);steps(g,w,s,1.05,1,fy,ter(w.side==='B'?w.hi-s:0,w.at-2),C,{mat:'conc',iron:true,rails:!lod})}}
@@ -321,6 +323,36 @@ export function house(g,b,spec,lod=0,ctx={}){
     if(er>1?q(264)<.55:q(264)<.2){const k=runs.find(k=>k.side==='B'&&k.la===0&&!k.n&&k.w.l>4)||null;if(k){const s=q(265)<.5?.75:k.w.l-.75;if(!D.back||Math.abs(s-D.back.s)>2.6)condenser(g,k.w,s,ter(k.side==='B'?k.w.hi-s:0,k.at-.6))}}
     if(q(374)<.2){const k=runs.find(k=>(k.side==='R'||k.side==='B')&&(ops.get(k)||[]).some(h=>!h.door&&!h.bsm&&h.y0>Y(D.f2)));const h=k&&ops.get(k).find(h=>!h.door&&!h.bsm&&h.y0>Y(D.f2));if(h)wallAC(g,k.w,(h.s0+h.s1)/2,h.y0+.02)}}
   g.gy=gy;return out}
+// ---------------------------------------------------------------- the front yard of a City Park house: the walk from the steps to the
+// sidewalk and on over the boulevard to the curb, low concrete walls with steps in them, planting beds, pots, boulders
+const SOIL=hex('#3a2c20');
+function yard(g,b,T,D,C,ctx,door){
+  const wd=ctx.world,Y=wd&&yardOf(b),{lod}=C;if(!Y)return;const q=k=>hash(b.i*131+k),ter=T.gnd,foot=D.foot||[door.run.w.lo+door.s,door.run.at+1.3],at_=(s,d)=>{const p=T.P(s,d,0);return wd.surfaceAt(p[0],p[2])};
+  if(door.run.side!=='F')return;
+  // where the sidewalk starts and stops and where the road is, straight out from the door
+  let a0=0,a1=0,rd=0;for(let d=foot[1]+.1;d<foot[1]+26;d+=.2){const k=at_(foot[0],d);if(k==='sidewalk'||k==='path'){a0||=d;a1=d+.2}else if(k==='road'){rd=d;break}else if(k!=='grass')return}if(!rd)return;if(!a0)a0=a1=rd-.3;
+  const f=b.ring[b.front??0],e=b.ring[((b.front??0)+1)%b.ring.length],S0=Math.min(T.S[0],T.S[T.S.length-1])-1.3,S1=Math.max(T.S[0],T.S[T.S.length-1])+1.3,mid=((f[0]+e[0])/2-T.ox)*T.rx+((f[1]+e[1])/2-T.oz)*T.rz,yaw=Math.atan2(T.fx,T.fz),deep=a0-foot[1];
+  // straight out, unless a fence or a hedge leaves its gap in the middle of the lot
+  const gp=T.P(foot[0],a0-.75,0),shut=Y.gate||wd.pgrid.box(gp[0]-1.3,gp[0]+1.3,gp[2]-1.3,gp[2]+1.3).some(i=>/picket|iron|hedge/.test(wd.props[i].type||wd.props[i].kind)),gs=shut&&deep>2?mid:foot[0],wall=Y.wall&&deep>3.2?Y.wall:0,g0=ter(gs,a0+.2);
+  let top=g0+wall;if(wall)for(const s of[S0,gs,S1])top=Math.max(top,ter(s,a0-.4)+wall*.8);
+  const W=Y.wide?.8:.56,H=(s,d)=>{const y=ter(s,d)+.065;return wall?Math.max(y,top-.06-Math.max(0,a0-1.1-d)*.2):y},ct=mul3([.43,.415,.375],.82+q(1)*.26);
+  const slab=(s,d,s2,d2,h=H)=>{const n=1-.10*g.rnd();g.m(L.concrete,mul3(ct,n),0,1);const P=(x,d)=>T.P(x,d,h(x,d)),a=P(s-W,d),z=P(s+W,d),y=P(s2+W,d2),x=P(s2-W,d2);g.q(a,z,y,x,UP,s,d,s+2*W,d2);if(!lod){const lo=p=>[p[0],p[1]-(wall?.6:.12),p[2]];g.q(lo(a),a,x,lo(x),[-T.rx,0,-T.rz],0,0,.1,1);g.q(lo(z),z,y,lo(y),[T.rx,0,T.rz],0,0,.1,1)}};
+  g.rnd=mulberry(b.i*977+3);
+  {const d0=foot[1]-.04,d1=wall?a0-1.0:a0+.03,n=Math.max(1,Math.round((d1-d0)/1.2)),sm=t=>t*t*(3-2*t);for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n;slab(foot[0]+(gs-foot[0])*sm(u),d0+(d1-d0)*u,foot[0]+(gs-foot[0])*sm(v),d0+(d1-d0)*v-.018)}
+    const bw=rd-.34-a1;if(bw>.5&&bw<9){const m=Math.max(1,Math.round(bw/1.2)),fl=(s,d)=>ter(s,d)+.05;for(let i=0;i<m;i++)slab(gs,a1-.02+bw*i/m,gs,a1-.02+bw*(i+1)/m-.018,fl)}}
+  if(wall){ // poured wall along the back of the sidewalk, returns at the lot lines and beside the steps, soil behind it
+    const w=T.frame('F',a0-.06,S0,S1),gl=gs-S0,k=.68,c=mul3(hex(Y.wcol||'#b9b2a4'),.9+q(2)*.15),bot=g0-.5;g.m(Y.block?L.cmu:L.concrete,c,0,1);const x0=[[0,gl-k],[gl+k,w.l]];
+    for(const[a,e]of x0){if(e-a<.4)continue;wbev(g,w,a,e,bot,top,-.22,0,lod?.001:.018);if(!lod){let n=Math.max(1,Math.round((e-a)/2.4));g.m(L.plain,mul3(c,.35),0,0);for(let i=1;i<n;i++){const s=a+(e-a)*i/n;wbox(g,w,s-.008,s+.008,g0,top-.02,0,.004,1)}if(Y.pier){for(let i=0;i<=n;i++){const s=Math.min(e-.2,Math.max(a+.2,a+(e-a)*i/n));g.m(L.brick_red,hex('#8a4a38'),0,1);wbev(g,w,s-.2,s+.2,bot,top+.12,-.26,.05,.01)}}g.m(Y.block?L.cmu:L.concrete,c,0,1)}}
+    for(const s of[S0+.1,gs-k,gs+k,S1-.1]){const p=T.P(s,a0-1.05,0);g.m(L.concrete,c,0,1);g.box(p[0],bot,p[2],.2,top-bot-.01,1.6,yaw)}
+    for(const[a,e]of[[S0,gs-k],[gs+k,S1]])if(e-a>.4){g.m(L.gravel,SOIL,0,1);const p=[T.P(a,a0-.26,top-.07),T.P(e,a0-.26,top-.07),T.P(e,a0-1.5,top-.10),T.P(a,a0-1.5,top-.10)],z=[T.P(e,a0-3.1,ter(e,a0-3.1)-.03),T.P(a,a0-3.1,ter(a,a0-3.1)-.03)];g.q(p[0],p[1],p[2],p[3],UP,a,0,e,1.3);g.q(p[3],p[2],z[0],z[1],UP,a,1.3,e,3.2);if(!lod){const y=[S0,e-a];for(let n=Math.max(1,Math.round((e-a)/1.7)),i=0;i<n;i++){const o=T.P(a+(e-a)*(i+.5)/n,a0-.75,top-.08);ctx.plant({x:o[0],y:o[1],z:o[2],w:Math.min(1.5,(e-a)/n),d:.75,yaw})}}}
+    const n=Math.max(2,Math.round((top-g0)/.17)),r=(top-.06-g0)/n;g.m(L.concrete,mul3(ct,1.05),0,1);for(let i=0;i<n;i++){const p=T.P(gs,a0-.02-i*.31-.17,0);g.box(p[0],bot,p[2],1.18,g0+r*(i+1)-bot,.34,yaw)}
+    if(!lod){const x=gs+k-.16,w2=T.frame('F',a0,S0,S1);railing(g,[w2.p(x-S0,g0+.02,.05),w2.p(x-S0,top-.04,-.95)],{h:.86,col:[.025,.025,.027],pitch:.5})}}
+  if(lod)return;
+  const bed=(s,d,w,dp)=>{const o=T.P(s,d,0),y=ter(s,d)+.03;g.m(L.gravel,SOIL,0,1);g.box(o[0],y-.2,o[2],w+.2,.22,dp+.2,yaw);ctx.plant({x:o[0],y,z:o[2],w,d:dp,yaw})};
+  if(Y.bed&&deep>1.6)for(const e of[-1,1]){const s=foot[0]+e*(1.0+.9),l=e<0?foot[0]-1-S0-1.3:S1-1.3-foot[0]-1;if(l>1.2){const w=Math.min(l,3.2),fd=D.porch&&door.run.la!==0?D.porch.r.d1:T.D[T.D.length-1];if(q(5+e)<.8)bed(foot[0]+e*(1+w/2),Math.max(fd,door.run.at)+.55,w,.75)}}
+  if(Y.pots)for(const e of[-1,1]){const p=T.P(foot[0]+e*.95,foot[1]-.1,0),y=ter(foot[0],foot[1]);g.m(L.concrete,hex(q(8)<.6?'#a5583c':'#3e4a55'),0,.5);lathe(g,p[0],y,p[2],[[.12,0],[.19,.3],[.21,.32],[.21,.36],[.17,.36],[.16,.32]],10);ctx.plant({x:p[0],y:y+.33,z:p[2],w:.42,d:.42,yaw})}
+  if(Y.rocks)for(let i=0;i<Y.rocks;i++){const s=S0+.8+(S1-S0-1.6)*g.rnd(),d=a0-.7-g.rnd()*Math.min(1.6,deep*.3);if(Math.abs(s-gs)<1.1)continue;const p=T.P(s,d,0),k=.6+g.rnd()*.9;g.m(L.stone_rough,mul3(hex(['#8e877c','#9a8474','#77756f'][i%3]),.9),0,1);lathe(g,p[0],ter(s,d)-.08,p[2],[[.34*k,0],[.36*k,.12*k],[.28*k,.29*k],[.12*k,.37*k],[0,.38*k]],7)}
+}
 // ---------------------------------------------------------------- pieces of a house
 // what level covers a plan point (-1 = outside)
 const lvAt=(T,s,d)=>{const i=T.S.findIndex((v,k)=>k<T.S.length-1&&s>=v&&s<T.S[k+1]),j=T.D.findIndex((v,k)=>k<T.D.length-1&&d>=v&&d<T.D[k+1]);return i<0||j<0?-1:T.c[j][i]};
@@ -342,7 +374,7 @@ function openPorch(g,b,T,D,C,P,door,ter,base,Y,out){
     if(R)rl(T.P(r.s1-.1,r.d1-.1,fy),T.P(r.s1-.1,r.d0+.03,fy));if(Lf)rl(T.P(r.s0+.1,r.d1-.1,fy),T.P(r.s0+.1,r.d0+.03,fy))}
   if(!lod&&!half)for(const v of[sc-gap,sc+gap])if(!ps.some(t=>Math.abs(t-v)<.14)){const p=w.p(v,0,-.1);post(g,p[0],fy,p[2],yaw,1.02,.1,trim)}
   // steps down the walk
-  const wood=q(406)<.55,scol=wood?at(H(['#7a5638','#8f8a80','#6b4a35','#9a5b34']),q(407)):null,g0=ter(w.lo+sc,r.d1+1.2);steps(g,w,sc,gap*2-.06,0,fy,g0,C,{mat:wood?'wood':'conc',col:scol,railCol:q(408)<.6?trim:scol||trim,iron:!wood&&q(409)<.7,rails:fy-g0>.45});
+  const wood=q(406)<.55,scol=wood?at(H(['#7a5638','#8f8a80','#6b4a35','#9a5b34']),q(407)):null,g0=ter(w.lo+sc,r.d1+1.2);D.foot=[w.lo+sc,r.d1+.05];D.foot[1]+=steps(g,w,sc,gap*2-.06,0,fy,g0,C,{mat:wood?'wood':'conc',col:scol,railCol:q(408)<.6?trim:scol||trim,iron:!wood&&q(409)<.7,rails:fy-g0>.45});
   if(!lod){const p=T.P(w.lo+sc,(r.d0+r.d1)/2,top-.1);g.m(L.plain,[.1,.09,.08],0,0);lathe(g,p[0],p[1]-.05,p[2],[[.05,0],[.09,.03],[.09,.05]],10);g.m(L.plain,[1,.82,.6],.5,0);lathe(g,p[0],p[1]-.19,p[2],[[0,0],[.07,.02],[.1,.08],[.07,.13],[.05,.15]],10);out.lamps.push([p[0],p[1]-.2,p[2]]);
     // a couple of things people leave on a porch
     const bx=sc>l/2?.75:l-.75,cy=q(410);if(cy<.55&&l>4.5&&Math.abs(bx-sc)>1.3){const c=at(H(['#4f6b58','#e2ddd0','#8a4a33','#33424f']),q(411));for(const dx of[0,cy<.3?.8:9]){if(dx>5)break;const x=sc>l/2?bx+dx:bx-dx;chair(g,w,x,fy,-(r.d1-r.d0)+.75,c)}}}
