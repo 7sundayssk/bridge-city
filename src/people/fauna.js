@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {GooseHerd} from '../game/critters-bird.js';
-import {DogHerd} from './dog.js';
+import {DogHerd,BREEDS} from './dog.js';
 const {sin,cos,hypot,atan2,PI}=Math, clamp=THREE.MathUtils.clamp;
 const up=new THREE.Vector3(0,1,0);
 
@@ -64,10 +64,10 @@ export class Fauna {
   dog(ped){
     const p=ped.pos,s=sin(ped.heading),c=cos(ped.heading),x=p.x+c*.74+s*.58,z=p.z+s*.74-c*.58;
     const y=this.ctx.world.heightAt(x,z,p.y), t=this.time*11+ped.id, bounce=ped.speed>.1?.019*sin(2*t):0;
-    // the lead: hand to collar, hanging a little
-    const hx=p.x+c*.277,hy=p.y+.80*ped.char.scale,hz=p.z+s*.277,nx=x+s*.24,ny=y+.53,nz=z-c*.24,mx=(hx+nx)/2,my=(hy+ny)/2-.07,mz=(hz+nz)/2;
+    const d=ped._dog??={seed:(ped.id*.37)%1,coat:Math.floor(ped.id/12)%BREEDS.length},col=BREEDS[d.coat].collar; // the lead: hand to collar, hanging a little
+    const hx=p.x+c*.277,hy=p.y+.80*ped.char.scale,hz=p.z+s*.277,nx=x+s*col[1],ny=y+col[0],nz=z-c*col[1],mx=(hx+nx)/2,my=(hy+ny)/2-.07,mz=(hz+nz)/2;
     this.segment(hx,hy,hz,mx,my,mz,.006,.006,0x5a1d1a);this.segment(mx,my,mz,nx,ny,nz,.006,.006,0x5a1d1a);
-    const d=ped._dog??={seed:(ped.id*.37)%1,coat:ped.id%4};d.x=x;d.y=y+bounce;d.z=z;d.h=ped.heading;d.t=t;d.speed=ped.speed;this.dogs.draw(d,this.time);
+    d.x=x;d.y=y+bounce;d.z=z;d.h=ped.heading;d.t=t;d.speed=ped.speed;this.dogs.draw(d,this.time);
   }
   phone(ped){
     const p=ped.pos,H=ped.char.scale;
