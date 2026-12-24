@@ -13,6 +13,7 @@ import { Builds } from './builds.js'
 import { Avatar } from './avatar.js'
 import { Sound } from './sound.js'
 import { sharpMap } from './ui.js'
+import { pushPose, samplePose } from './smooth.js'
 
 const DELAY = .14 // seconds other players are drawn in the past, so their movement is smooth
 const V = () => new THREE.Vector3(), clamp = (v, a, b) => v < a ? a : v > b ? b : v, wrap = a => a - Math.PI * 2 * Math.round(a / (Math.PI * 2))
@@ -147,7 +148,7 @@ export class Play {
   }
   // ---- poses from others
   pose(from, arr) { if (from === this.myId) return; const p = this.players.get(from), q = cleanPose(arr); if (p && q) this.push(p, q) }
-  push(p, q) { const b = p.buf; b.push([this.t, q]); if (b.length > 8) b.shift() }
+  push(p, q) { pushPose(p.buf, this.t, q) }
   snap(s) {
     if (!s || typeof s !== 'object') return
     if (Number.isFinite(s.storm)) this.m.storm = s.storm; if (Number.isFinite(s.n)) this.alive = s.n
@@ -160,11 +161,7 @@ export class Play {
     const s = p.s, M = this.r.match; let q = null
     if (M && p.bot) q = M.actors.get(p.id)?.pose // the host has the real thing
     if (q) { const k = 1 - Math.exp(-dt * 22), far = Math.hypot(q[0] - s.x, q[2] - s.z) > 12; s.x += (q[0] - s.x) * (far ? 1 : k); s.y += (q[1] - s.y) * (far ? 1 : k); s.z += (q[2] - s.z) * (far ? 1 : k); s.yaw += wrap(q[3] - s.yaw) * k; s.pitch += (q[4] - s.pitch) * k; s.speed = q[5]; s.vy = q[6]; s.flags = q[7]; s.held = q[8]; return }
-    const b = p.buf; if (!b.length) return
-    const t = this.t - DELAY; let i = b.length - 1; while (i > 0 && b[i][0] > t) i--
-    const A = b[i], B = b[Math.min(b.length - 1, i + 1)], f = B === A ? 0 : clamp((t - A[0]) / (B[0] - A[0] || 1), 0, 1), a = A[1], c = B[1], lead = B === A ? clamp(t - A[0], 0, .18) : 0
-    s.x = a[0] + (c[0] - a[0]) * f; s.y = a[1] + (c[1] - a[1]) * f; s.z = a[2] + (c[2] - a[2]) * f; if (lead && b.length > 1) { const z = b[i - 1], dt2 = A[0] - z[0] || 1; s.x += (a[0] - z[1][0]) / dt2 * lead; s.z += (a[2] - z[1][2]) / dt2 * lead }
-    s.yaw = a[3] + wrap(c[3] - a[3]) * f; s.pitch = a[4] + (c[4] - a[4]) * f; s.speed = c[5]; s.vy = c[6]; s.flags = c[7]; s.held = c[8]
+    samplePose(p.buf, this.t - DELAY, s)
   }
   // ---- my hands
   get slot() { return this.me.slots[this.me.sel] || null }
