@@ -121,3 +121,17 @@ def _terrace(d):
     mid={'w':12,'ground':{'h':.4,'low':True,'mat':'glass','col':K,'bays':[{'type':'blank','w':12}]},'upper':[_row(16,2.92,'glass',K,{'type':'curtain','n':8,'w':1.5,'h':2.7,'sill':0,'frame':'#2e2520','tint':'#4a3b32'})],'signs':[],'awnings':[],'extras':[]}
     v['steps']=[{'h':13.6},{'wi':0,'s':[4,29],'d':[7,32],'y':13.5,'h':61,'wall':{'mat':'concrete','col':B},'faces':[{'dir':k,'parts':[side,mid,side],'signs':[],'awnings':[],'extras':[]} for k in 'NESW'],'roof':{**_flat,'parapet':.9,'corniceCol':'#a99a80','units':['penthouse','hvac','vent']}}]
 spec('dt_gaps',_terrace)
+# south and north ends of two 25-storey towers on 5th Avenue: balconies round both corners, a plain strip of windows between
+def _ends(d):
+    for k,n,mat,col,fr,dirs in(('w427424637',25,'concrete','#c3b19b','#4a4d50','SN'),('w427474512',24,'brick','#a08a6c','#5b4a3e','S')):
+        v=d.get(k)
+        if not v:continue
+        g=lambda w:{'h':4,'mat':mat,'col':col,'bays':[{'type':'window','w':w*.6,'h':2.2,'sill':.6,'mull':2,'frame':fr}]}
+        side={'w':5,'ground':g(5),'upper':[_row(n,2.95,mat,col,{'type':'balcony','n':1,'w':3.4,'h':2.1,'sill':.1,'frame':fr})],'signs':[],'awnings':[],'extras':['balconies']}
+        mid={'w':9.3,'ground':g(9),'upper':[_row(n,2.95,mat,col,{'type':'fixed','n':3,'w':1.3,'h':1.3,'sill':1,'frame':fr,'lintel':'none','sillMat':'none'})],'signs':[],'awnings':[],'extras':[]}
+        for x,y in(('W','E'),('E','W')):
+            f=[f for f in v['faces'] if f.get('dir')==x]
+            if f and not any(f.get('dir')==y for f in v['faces']):v['faces'].append({**f[0],'dir':y,'signs':[],'street':''})
+        v['wall']={'mat':mat,'col':col}
+        v['faces']=[f for f in v['faces'] if f.get('dir') not in dirs]+[{'dir':q,'parts':[side,mid,side],'signs':[],'awnings':[],'extras':[]} for q in dirs]
+for _f in('dt_gaps','dt_east','dt_2nd_n','citypark_25th'):spec(_f,_ends)
