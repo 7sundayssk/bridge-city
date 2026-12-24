@@ -33,18 +33,19 @@ export class Upscale extends Node{
       const d=sampleCurrentDepth(this.depth,tf,this.nf),near=d.get('closestDepth'),far=d.get('farthestDepth'),hp=this.rep.getHistoryUV(p,d.get('closestPositionTexel')).toConst(),was=this.rep.getPreviousDepth(hp,this.nf).toConst(),fresh=this.fresh.greaterThan(.5);
       const inside=hp.greaterThanEqual(0).all().and(hp.lessThanEqual(1).all()),good=inside.and(far.sub(near).greaterThan(.001).or(near.sub(was).greaterThan(.0005).not()).or(fresh)).toConst();
       // the new samples, weighed by how close they fall to this pixel
-      let mid,lo,hi;const sum=vec4(0).toVar(),ws=float(0).toVar(),m1=vec4(0).toVar(),m2=vec4(0).toVar(),ks=good.select(vec2(old.size(0)).div(nf).min(1.99),vec2(1)).toConst();
+      let mid,lo,hi;const sum=vec4(0).toVar(),ws=float(0).toVar(),m1=vec4(0).toVar(),m2=vec4(0).toVar(),speed=p.sub(hp).mul(nf).length().div(128).saturate().toConst(),hist=read(hp).toConst(),had=good.select(hist.a,0).toConst(),
+        ks=mix(vec2(.8),vec2(old.size(0)).div(nf).min(1.99),had.div(8).saturate().mul(speed.mul(6).oneMinus().max(0))).toConst(); // a narrow filter only where history fills the gaps: a new or fast spot is smooth, not jagged
       for(const[x,y]of[[0,0],[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]]){const t=tap.add(ivec2(x,y)),e=at.sub(vec2(t).add(vec2(.5).add(this.jit))).mul(ks),d2=e.dot(e),q=d2.mul(.25).oneMinus().max(0),w=d2.oneMinus().mul(q.pow2()).mul(q).toConst(),c=safeHalfFloat(this.color.load(t.clamp(ivec2(0),ivec2(n).sub(1)))).toConst();
         if(!x&&!y)mid=lo=hi=c;else{lo=lo.min(c);hi=hi.max(c)}sum.addAssign(c.mul(w));ws.addAssign(w);m1.addAssign(c);m2.addAssign(c.pow2())}
       lo=lo.toConst();hi=hi.toConst();const any=ws.greaterThan(1e-5),cur=any.select(sum.div(ws.max(1e-5)).clamp(lo,hi),mid).toConst(),mean=m1.div(9).toConst();
-      const speed=p.sub(hp).mul(nf).length().div(128).saturate().toConst(),dev=m2.div(9).sub(mean.pow2()).max(0).sqrt().mul(mix(.5,1,speed.oneMinus().pow2())).toConst();
-      const hist=read(hp).toConst(),clip=clipAABB(mean,hist,mean.sub(dev),mean.add(dev)).toConst();
+      const dev=m2.div(9).sub(mean.pow2()).max(0).sqrt().mul(mix(.5,1,speed.oneMinus().pow2())).toConst();
+      const clip=clipAABB(mean,hist,mean.sub(dev),mean.add(dev)).toConst();
       // thin or sharp things (a wire that this frame's few samples half miss) keep their history, unless it is a colour that is not here any more
       const l=luminance(mean.rgb).add(1e-4).toConst(),thin=max(luminance(cur.rgb).sub(l).abs().div(l).smoothstep(0,.2),luminance(hi.rgb).sub(luminance(lo.rgb)).div(l).smoothstep(.3,.9).mul(.8)),off=hist.rgb.sub(hist.rgb.clamp(lo.rgb,hi.rgb)).abs(),stale=max(off.x,max(off.y,off.z)).div(l).smoothstep(.04,.3).oneMinus();
       const lock=inside.and(near.sub(was).lessThanEqual(.0005).or(fresh)).select(thin.mul(stale),float(0));
       // alpha counts what the history is made of: a spot that just came into view averages its first frames evenly and is smooth within a few of them
-      const add=any.select(ws.mul(ks.x.mul(ks.y)),0).max(0).toConst(),had=good.select(hist.a,0).toConst(),w=good.select(add.div(had.add(add).max(1e-4)).add(speed).saturate(),1).toConst();
-      return vec4(flickerReduction(cur,mix(clip,hist,lock),w).rgb,had.add(add).clamp(.3,30))});
+      const add=any.select(ws.mul(ks.x.mul(ks.y)),0).max(0).toConst(),w=good.select(add.div(had.add(add).max(1e-4)).add(speed).saturate(),1).toConst();
+      return vec4(flickerReduction(cur,mix(clip,hist,lock.mul(speed.mul(12).oneMinus().max(0))),w).rgb,had.add(add).clamp(.3,30))});
     const cx=context(b.getSharedContext());this.mat.contextNode=cx;this.mat.fragmentNode=go();this.seed.contextNode=cx;this.seed.fragmentNode=this.color.sample(uv());return this.out}
   dispose(){super.dispose();for(const o of[this.old,this.now,this.rep,this.mat,this.seed])o.dispose()}
 }
