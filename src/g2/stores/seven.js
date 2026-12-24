@@ -32,7 +32,9 @@ export function roomMaterial(F,inst=false){const c=Math.cos(F.yaw),s=Math.sin(F.
     const p=vec3(pw.x.sub(F.x),pw.y.sub(F.y),pw.z.sub(F.z)),lp=turn(p).toVar(),bump=vec3(n.x.sub(.5),0,n.y.sub(.5)).mul(mix(float(.07),float(0),mi)),R=turn(reflect(V.negate(),normalize(ng.add(bump)))).toVar(),fr=mix(float(.045),float(1),pow(nv.oneMinus(),5)),seen=look(lp,R,mix(float(.10),float(.004),mi)).toVar();
     em.addAssign(seen.mul(fr).mul(gl).mul(clamp(li.x.mul(1.6),.25,1)));em.assign(mix(em,seen.mul(vec3(.90,.93,.92)),mi));em.addAssign(col.mul(tn.a).mul(6));
     pE.assign(em);pR.assign(mix(mix(rough,float(.45),gl),float(1),mi));pN.assign(mix(nEnc(n),vec3(.5,.5,1),max(cloth,mi)));pA.assign(li.y.mul(.5).add(.10));return vec4(mix(col,vec3(0),mi),1)})();
-  m.roughnessNode=pR;m.metalnessNode=float(0);m.normalNode=normalMap(pN,vec2(.8));m.aoNode=pA;m.emissiveNode=pE;return m}
+  m.roughnessNode=pR;m.metalnessNode=float(0);m.normalNode=normalMap(pN,vec2(.8));m.aoNode=pA;m.emissiveNode=pE;
+  // the sun only comes in through the front glass, whatever a coarse shadow map says about the seams of the building
+  m.receivedShadowNode=Fn(([sh])=>{const p=turn(vec3(positionWorld.x.sub(F.x),positionWorld.y.sub(F.y),positionWorld.z.sub(F.z))),d=turn(U.sunDir),t=p.z.negate().div(max(d.z,1e-3)),h=p.add(d.mul(t));return sh.mul(step(.02,d.z)).mul(step(h.y,HEAD)).mul(step(XN,h.x)).mul(step(h.x,1.3))});return m}
 
 // ---- small builders on top of Geo
 // curved surface fn(i,j)->[x,y,z,u,v,shade]; the side it shows is decided once, from `hint` at `at` (0..1 of i,j), so closed shapes come out right all round. wrap = first and last column are the same line
