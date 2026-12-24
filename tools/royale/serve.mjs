@@ -6,7 +6,7 @@ export async function serve(html, { port = 0, Room = null } = {}) {
   const srv = http.createServer((q, s) => {
     const f = decodeURIComponent(q.url.split('?')[0]).slice(1)
     if (f === 'api/lobbies') { s.setHeader('content-type', 'application/json'); return Room ? s.end('[{"id":"test","name":"Test","count":0}]') : (s.statusCode = 404, s.end()) }
-    if (f.startsWith('assets/') && !f.includes('..')) { if (!existsSync(f)) { s.statusCode = 404; return s.end() } s.setHeader('content-type', TYPES[path.extname(f)] || 'application/octet-stream'); return s.end(readFileSync(f)) }
+    if (f.startsWith('assets/') && !f.includes('..')) { const g = path.join(process.env.ROOT || '.', f); if (!existsSync(g)) { s.statusCode = 404; return s.end() } s.setHeader('content-type', TYPES[path.extname(f)] || 'application/octet-stream'); return s.end(readFileSync(g)) }
     s.setHeader('content-type', 'text/html'); s.end(html)
   })
   srv.on('upgrade', (q, k) => {
