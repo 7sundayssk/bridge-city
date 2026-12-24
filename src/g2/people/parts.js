@@ -1,8 +1,9 @@
-// Loads the baked body parts (assets/people/people.json, gzip inside) and unpacks each on first use. Names starting m. or f. are grown men and women, the rest is the child. part(name,lod) -> [{sub,nv,pos,nor,tan,uv,pp,fold,ao,zone,si,sw,am,lm,idx}], game space, bind pose.
+// Loads the baked body parts (assets/people/people.bin, gzip inside) and unpacks each on first use. Names starting m. or f. are grown men and women, the rest is the child. part(name,lod) -> [{sub,nv,pos,nor,tan,uv,pp,fold,ao,zone,si,sw,am,lm,idx}], game space, bind pose.
 import {B} from './rig.js';
 // one file for every host; Node (the smoke tests) reads it from the disk, tools/try-people.js brings it along
-const {parts,data}=globalThis.__people||(typeof document==='undefined'?JSON.parse(process.getBuiltinModule('fs').readFileSync(new URL('../../../assets/people/people.json',import.meta.url),'utf8')):await fetch('assets/people/people.json').then(r=>r.json()).catch(e=>{console.error('people.json',e);return{parts:[],data:null}}));
-const bin=data?new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):null;// undo pack() of the bake: steps between neighbours, one byte plane at a time
+const file=globalThis.__people||(typeof document==='undefined'?process.getBuiltinModule('fs').readFileSync(new URL('../../../assets/people/people.bin',import.meta.url)):await fetch('assets/people/people.bin').then(r=>{if(!r.ok)throw Error('people.bin '+r.status);return r.arrayBuffer()}));
+const all=new Uint8Array(await new Response(new Blob([file]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),n0=new DataView(all.buffer).getUint32(0,true),parts=JSON.parse(new TextDecoder().decode(all.subarray(4,4+n0))),bin=all.subarray(4+n0);
+// undo pack() of the bake: steps between neighbours, one byte plane at a time
 const plain=(o,n,w,c)=>{const N=n*c,out=new(w===2?Uint16Array:Uint8Array)(N);let k=o;for(let q=0;q<c;q++){let p=0;for(let i=0;i<n;i++){p=w===2?(p+bin[k+i]+(bin[k+n+i]<<8))&65535:(p+bin[k+i])&255;out[i*c+q]=p}k+=n*w}return out};
 const by=new Map(),done=new Map();
 for(const h of parts){const k=h[0]+h[2];(by.get(k)||by.set(k,[]).get(k)).push(h)}
