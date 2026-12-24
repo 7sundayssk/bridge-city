@@ -42,7 +42,7 @@ export class Engine{
   // 1. short turns: after 120 ms of new shaders and uploads the rest of the city is left out of that picture and comes in the next turn.
   // 2. a line for the pipelines: the browser draws the page itself with the same few threads. With all 190 in front of it, it stood still until the last one was done (8 s).
   // frame() draws one frame, tell(done, all) moves the bar. Only main.render is cut into turns: other pictures (ground, sky light) are drawn once and must be whole.
-  async prepare(frame,tell){if(!this.isGPU)return frame();const r=this.renderer,P=r._pipelines,D=r.backend.device,M=this.main,make=D.createRenderPipelineAsync,draw=r._renderObjectDirect,room=Math.max(2,(navigator.hardwareConcurrency||4)-2),all=[],line=[];let dry=true,city=false,t0=0,left=0,busy=0,n=0;
+  async prepare(frame,tell){if(!this.isGPU)return frame();const r=this.renderer,P=r._pipelines,D=r.backend.device,M=this.main,make=D.createRenderPipelineAsync,draw=r._renderObjectDirect,room=navigator.hardwareConcurrency||4,all=[],line=[];let dry=true,city=false,t0=0,left=0,busy=0,n=0;
     const next=()=>{while(busy<room&&line.length){const[d,ok,no]=line.shift();busy++;make.call(D,d).then(ok,no).finally(()=>{busy--;next()})}};
     D.createRenderPipelineAsync=d=>new Promise((ok,no)=>{line.push([{...d,multisample:{...d.multisample}},ok,no]);next()}); // a copy: three uses one description for all
     P.updateForRender=o=>{const k=all.length;P.getForRender(o,city?all:null);for(const q of all.slice(k))q.then(()=>tell(++n,all.length))};
