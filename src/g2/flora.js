@@ -112,9 +112,11 @@ function farMaterial(T,I){
   const vw=float(I.VW),k=fract(yawV.negate().add(1)).mul(vw).add(n.sub(.5).mul(.5)).add(.5).floor().mod(vw),id=tileV.add(k),cell=vec2(id.mod(I.cols),floor(id.div(I.cols))),guv=cell.add(V.uv.clamp(.004,.996)).div(vec2(I.cols,I.rows));
   const g1=dFdx(V.uv).div(vec2(I.cols,I.rows)),g2=dFdy(V.uv).div(vec2(I.cols,I.rows)),c=texture(I.col,guv).grad(g1,g2),q=texture(I.nor,guv).grad(g1,g2);
   const lm=max(log2(max(dot(dFdx(V.uv),dFdx(V.uv)),dot(dFdy(V.uv),dFdy(V.uv))).mul(I.TW*I.TH).add(1e-9)).mul(.5),0),al=c.a.mul(lm.mul(.10).add(1.06));
-  const n2=fract(n.mul(7.31).add(.37));const cut=al.greaterThan(T.win?n2.mul(.62).add(.14):n2.mul(.40).add(.28));
+  const n2=fract(n.mul(7.31).add(.37));// winter: bare crowns are haze, not balls. Evergreens keep their body
+  const twig=T.win?float(1).sub(smoothstep(.02,.09,c.g.sub(c.r))).mul(smoothstep(.3,2.0,lm)):float(0);
+  const cut=al.greaterThan(T.win?mix(n2.mul(.62).add(.14),n2.mul(1.75).add(.04),twig):n2.mul(.40).add(.28));
   m.maskNode=cut.and(n.greaterThanEqual(V.fade.x.oneMinus())).and(n.lessThan(V.fade.y));m.maskShadowNode=al.greaterThan(.4).and(n.greaterThanEqual(V.fade.x.oneMinus()));
-  m.colorNode=vec4(c.rgb.mul(V.tint),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);return m}
+  m.colorNode=vec4(mix(c.rgb,c.rgb.mul(vec3(1.25,1.32,1.5)).add(.035),twig).mul(V.tint),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);return m}
 // ---------- the forest
 let LIB=null;
 export function library(season,q){ // textures and models are kept between rebuilds of the same season
