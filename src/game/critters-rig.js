@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import {Fn,attribute,varying,varyingProperty,property,textureLoad,instanceIndex,positionGeometry,normalGeometry,normalLocal,positionPrevious,normalView,positionView,positionViewDirection,int,float,vec3,vec4,ivec2,mix,dot,clamp as clampN,fract,floor,length,normalize,smoothstep} from 'three/tsl';
-import {ENV} from '../g2/env.js';
+import {ENV} from '../g2/env.js';import {Batch} from '../g2/cull.js';
 import {kh,kn} from './critters-paint.js';
 // One draw call for a whole crowd of jointed animals or people. Every bone of every instance is a row in a small float
 // texture and the vertex stage does the bending, so forty cats cost the same draw as one.
@@ -43,7 +43,7 @@ export class Herd{
       if(shell)m.maskNode=Fn(()=>{const d=length(fract(cell).sub(.5));return long.greaterThan(.0006).and(kh(floor(cell)).greaterThan(h.mul(.86))).and(d.lessThan(h.mul(-.42).add(.80)))})();
       else if(grain)m.normalNode=Fn(()=>{const q=rest.mul(vec3(330,330,110)),k=smoothstep(9,2,positionView.z.negate()).mul(grain).mul(gl.oneMinus());return normalize(normalView.add(vec3(kn(q).sub(.5),kn(q.add(17)).sub(.5),0).mul(k)))})();
       return m};
-    this.mesh=new THREE.Mesh(geo,material(false));this.mesh.frustumCulled=false;this.mesh.castShadow=shadow;this.mesh.receiveShadow=true;this.geo=geo;geo.instanceCount=0;scene.add(this.mesh);this.o=this.mesh.position;
+    this.mesh=new THREE.Mesh(geo,material(false));this.mesh.frustumCulled=false;this.mesh.castShadow=shadow;this.mesh.receiveShadow=true;this.geo=geo;geo.instanceCount=0;scene.add(this.mesh);this.o=this.mesh.position;geo.computeBoundingSphere();this.ball=geo.boundingSphere;this.cull=new Batch([this.mesh],max);
     this.fur=null;if(fur&&ENV.quality>0){const N=(fur.layers||12)-(ENV.quality>1?0:4),A=geo.attributes,n=A.position.count,g=new THREE.InstancedBufferGeometry(),F=this.fur={max:fur.max||6,near:fur.near||9};
       for(const k of['position','normal','aBind','aPart']){const a=A[k],o=new Float32Array(a.array.length*N);for(let i=0;i<N;i++)o.set(a.array,i*a.array.length);g.setAttribute(k,new THREE.BufferAttribute(o,a.itemSize))}
       const L=new Float32Array(n*N),I=[];for(let i=0;i<N;i++)L.fill((i+1)/N,i*n,(i+1)*n);g.setAttribute('aLayer',new THREE.BufferAttribute(L,1));const X=geo.index.array;for(let i=0;i<N;i++)for(let k=0;k<X.length;k+=3)if(fur.keep(A.aPart.getX(X[k])))I.push(X[k]+i*n,X[k+1]+i*n,X[k+2]+i*n);g.setIndex(I);
@@ -52,9 +52,10 @@ export class Herd{
   // Coordinates seven kilometres out lose millimetres in 32 bits, so bones are stored relative to an anchor near the camera.
   begin(x,z){this.old.image.data.set(this.data);this.o.set(Math.round(x/32)*32,0,Math.round(z/32)*32);this.mesh.updateMatrixWorld();this.n=0;this.cx=x;this.cz=z}
   bone(i,b,e){const k=i*this.S+b*12,d=this.data,x=this.o.x,z=this.o.z;d[k]=e[0];d[k+1]=e[4];d[k+2]=e[8];d[k+3]=e[12]-x;d[k+4]=e[1];d[k+5]=e[5];d[k+6]=e[9];d[k+7]=e[13];d[k+8]=e[2];d[k+9]=e[6];d[k+10]=e[10];d[k+11]=e[14]-z}
-  end(){this.geo.instanceCount=this.n;this.mesh.visible=this.n>0;const F=this.fur;if(!this.n)return;this.tex.needsUpdate=this.old.needsUpdate=true;
+  end(){const D=this.data,c=this.ball.center,o=this.o,far=[36,100,240][ENV.quality]*Math.max(1,this.ball.radius/.7);for(let i=0;i<this.n;i++){const j=i*this.S;if(hypot(D[j+3]+o.x-this.cx,D[j+11]+o.z-this.cz)>far){const l=--this.n*this.S;D.copyWithin(j,l,l+this.S);i--;continue}
+      this.cull.set(i,D[j]*c.x+D[j+1]*c.y+D[j+2]*c.z+D[j+3]+o.x,D[j+4]*c.x+D[j+5]*c.y+D[j+6]*c.z+D[j+7]+o.y,D[j+8]*c.x+D[j+9]*c.y+D[j+10]*c.z+D[j+11]+o.z,this.ball.radius*1.35*hypot(D[j],D[j+4],D[j+8]))}this.cull.size(this.n);const F=this.fur;if(!this.n)return;this.tex.needsUpdate=this.old.needsUpdate=true;
     if(F){const d=this.data,S=this.S,R=F.row.array,X=this.o.x-this.cx,Z=this.o.z-this.cz;let k=0;for(let i=0;i<this.n&&k<F.max;i++){const r=hypot(d[i*S+3]+X,d[i*S+11]+Z);if(r<F.near){R[k*2]=i;R[k*2+1]=Math.min(1,(F.near-r)/(F.near*.35));k++}}F.mesh.geometry.instanceCount=k;F.mesh.visible=k>0;F.row.needsUpdate=k>0}}
-  dispose(){this.mesh.removeFromParent();this.geo.dispose();this.mesh.material.dispose();if(this.fur){this.fur.mesh.geometry.dispose();this.fur.mesh.material.dispose()}this.tex.dispose();this.old.dispose()}
+  dispose(){this.cull.dispose();this.mesh.removeFromParent();this.geo.dispose();this.mesh.material.dispose();if(this.fur){this.fur.mesh.geometry.dispose();this.fur.mesh.material.dispose()}this.tex.dispose();this.old.dispose()}
 }
 // Joint maths shared by cats, birds, geese and people. A joint is a matrix in the animal's own space; `rest` is where that joint sits in the bind pose.
 const _r=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(0,0,0,'YXZ'),_s=new THREE.Vector3(1,1,1),_v=new THREE.Vector3();

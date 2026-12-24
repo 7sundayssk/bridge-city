@@ -7,6 +7,7 @@ import {U} from './env.js';
 import {RoadField,buildTile} from './ground-geo.js';
 import {Fields} from './ground-bake.js';
 import {groundMaterial} from './ground-mat.js';
+import {FRAME} from './pool.js';
 const ROOT=2048,LEAF=32;
 export class Ground{
   constructor(world,opt){this.w=world;this.season=opt.season;this.winter=opt.season==='winter';this.q=opt.q??{low:0,medium:1,high:2}[opt.quality]??2;this.r=opt.renderer||globalThis.__game?.renderer;
@@ -16,7 +17,7 @@ export class Ground{
     const h=world.d.bld.find(b=>b.id==='w467673365');let pebble=null; // the Dominion Building: its north half is Seven Sundays, with an exposed-pebble strip along the shop front
     if(h){const[a,b]=h.ring,l=Math.hypot(b[0]-a[0],b[1]-a[1]);pebble=[a[0],a[1],(b[0]-a[0])/l,(b[1]-a[1])/l,l*.56]}
     this.mat=groundMaterial(this.fields,{q:this.q,winter:this.winter,angle:this.angle,pebble});
-    this.K=[.45,.5,.58][this.q];this.live=new Map();this.tick=0;this.roots=[];const b=world.bounds;for(let z=b.minZ;z<b.maxZ;z+=ROOT)for(let x=b.minX;x<b.maxX;x+=ROOT)this.roots.push(this.node(x,z,ROOT));
+    this.K=[.27,.46,.58][this.q];this.live=new Map();this.tick=0;this.roots=[];const b=world.bounds;for(let z=b.minZ;z<b.maxZ;z+=ROOT)for(let x=b.minX;x<b.maxX;x+=ROOT)this.roots.push(this.node(x,z,ROOT));
     for(const n of this.roots)this.make(n);this.show=new Set()}
   // the city map calls everything inside the downtown ring pavement; east of Spadina it is really river park
   river(){const w=this.w,d=w.d;if(d.riverPark)return;d.riverPark=true;const o=[];for(const[a,b]of[[71,1],[70,0],[1105,1],[437,1],[436,0],[209,1],[207,1]]){const s=w.streets.find(s=>s.id===a);if(!s)return;const p=b?[...s.pts].reverse():s.pts;s.river=b?-1:1;for(let i=1;i<p.length;i++){const q=p[i-1],r=p[i],l=Math.hypot(r[0]-q[0],r[1]-q[1])||1,h=s.half+2.6;o.push([(q[0]+r[0])/2-(r[1]-q[1])/l*h,(q[1]+r[1])/2+(r[0]-q[0])/l*h])}}
@@ -45,9 +46,10 @@ export class Ground{
       if(!n.mesh)this.want.push([-1,n])}
     else n.split=false;
     if(n.mesh)this.show.add(n.mesh);else this.want.push([-1,n])}
-  update(x,z,burst=1){this.tick++;const all=burst>4;if(this.pit!==this.w.pitGrid){const w=this.w;this.pit=w.pitGrid;w.treeAt=(w.props||[]).filter(p=>p&&p.type==='tree').map(p=>[p.x,p.z,p.r]);w.treeGrid=new Grid(32);w.treeAt.forEach((p,i)=>w.treeGrid.add(i,p[0],p[0],p[1],p[1]));this.fields.c0.value.set(1e6,1e6);this.fields.c1.value.set(1e6,1e6)}
-    this.fields.update(x,z,all&&Math.hypot(x-(this.lx??1e9),z-(this.lz??1e9))>20);
-    const mv=Math.hypot(x-(this.vx??1e9),z-(this.vz??1e9));if(!all&&mv<2&&!this.busy)return;this.vx=x;this.vz=z;if(all){this.lx=x;this.lz=z}
+  update(x,z,burst=1){const T0=performance.now(),r=this.move(x,z,burst);FRAME.ms+=performance.now()-T0;return r}
+  move(x,z,burst){this.tick++;const all=burst>4;if(this.pit!==this.w.pitGrid){const w=this.w;this.pit=w.pitGrid;w.treeAt=(w.props||[]).filter(p=>p&&p.type==='tree').map(p=>[p.x,p.z,p.r]);w.treeGrid=new Grid(32);w.treeAt.forEach((p,i)=>w.treeGrid.add(i,p[0],p[0],p[1],p[1]));this.fields.c0.value.set(1e6,1e6);this.fields.c1.value.set(1e6,1e6)}
+    const baked=this.fields.update(x,z,all&&Math.hypot(x-(this.lx??1e9),z-(this.lz??1e9))>20);
+    const mv=Math.hypot(x-(this.vx??1e9),z-(this.vz??1e9));if(!all&&(baked||mv<2&&!this.busy))return this.busy?1:0;this.vx=x;this.vz=z;if(all){this.lx=x;this.lz=z}
     for(let pass=0;pass<(all?12:1);pass++){this.want=[];const old=this.show;this.show=new Set();for(const n of this.roots)this.visit(n,x,z);for(const m of old)if(!this.show.has(m))m.visible=false;for(const m of this.show)m.visible=true;
       this.busy=this.want.length>0;if(!this.busy)break;this.want.sort((a,b)=>a[0]-b[0]);const t=performance.now();for(const[,n]of this.want){this.make(n);if(!all&&performance.now()-t>2.5)break}}
     if(this.live.size>190){const l=[...this.live.values()].filter(n=>n.s<ROOT&&!n.mesh.visible&&n.used<this.tick-60).sort((a,b)=>a.used-b.used);for(const n of l.slice(0,this.live.size-170))this.drop(n)}

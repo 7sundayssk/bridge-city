@@ -11,7 +11,7 @@ import {spec,make,LENS,WIRES} from './props.js';
 import {CELL,artTexture,ledIcon} from './props-art.js';
 import {buildFlora,Grass} from './flora.js';
 import {cityPlants} from './flora-city.js';
-import {RoadField} from './ground-geo.js';import {Batch} from './cull.js';
+import {RoadField} from './ground-geo.js';import {Batch} from './cull.js';import {FRAME} from './pool.js';
 import {town,C24,GARDEN,CAIRNS} from './props-town.js';
 export const windU={uT:{value:0}};
 // set real=false if another module owns the point lights near the player
@@ -41,9 +41,9 @@ const D={
 const _Q=new THREE.Quaternion(),_V=new THREE.Vector3(),_S=new THREE.Vector3(),_Y=new THREE.Vector3(0,1,0),_M=new THREE.Matrix4();
 export class Scatter{
   constructor(world,opt={}){
-    const q=this.q=opt.q??({low:0,medium:1,high:2}[opt.quality]??ENV.quality??1);this.w=world;this.opt=opt;this.season=opt.season||ENV.season;this.group=new THREE.Group();this.group.name='scatter';this.last=new THREE.Vector2(1e9,1e9);const win=this.season==='winter';this.scale=[.55,.8,1][q];
+    const q=this.q=opt.q??({low:0,medium:1,high:2}[opt.quality]??ENV.quality??1);this.w=world;this.opt=opt;this.season=opt.season||ENV.season;this.group=new THREE.Group();this.group.name='scatter';this.last=new THREE.Vector2(1e9,1e9);const win=this.season==='winter';this.scale=[.42,.74,1][q];
     this.M=materials();this.art=this.M.signMat(artTexture());this.own=[this.art];this.S={...spec(this.season),...town(this.season,CELL,world)};this.rf=new RoadField(world);this.types={};this.debris=[];this.lamps=[];
-    for(const k in D){if(!this.S[k])continue;const d=D[k];this.types[k]={k,items:[],near:d[0]*(q===2?1:q?.8:.55),far:d[1]*this.scale,r:d[2],h:d[3],brk:!!d[4],shadow:!!d[5]&&(q>0||d[1]>250),cap:q===2?d[6]:Math.ceil(d[6]*(q?.75:.45)),grid:null,lights:this.S[k].lights||null,parts:null}}
+    for(const k in D){if(!this.S[k])continue;const d=D[k];this.types[k]={k,items:[],near:d[0]*(q===2?1:q?.75:.42),far:d[1]*this.scale,r:d[2],h:d[3],brk:!!d[4],shadow:!!d[5]&&(q>0||d[1]>250),cap:q===2?d[6]:Math.ceil(d[6]*(q?.75:.4)),grid:null,lights:this.S[k].lights||null,parts:null}}
     // plants: recorded here, drawn by flora.js. `forest` keeps the old shape for code that clears building sites
     this.plants=[];this.forest={group:new THREE.Group(),items:this.plants,mx:new Float32Array(1),at:[0,0],fa:[0,0]};
     const t0=performance.now();this.done=[];this.real(win);this.place(win);const t1=performance.now();this.dress(win);this.spadina();const t2=performance.now();this.w.pitGrid=new Grid(32);this.w.pits.forEach((p,i)=>this.w.pitGrid.add(i,p[0],p[0],p[1],p[1]));for(const p of this.w.pits)this.add('grate',p[0],p[1],p[2]+PI/2,.83);
@@ -213,10 +213,12 @@ export class Scatter{
     if(old&&p.lo){near.push(...old.near)}else{if(old)for(const m of old.near)this.drop(m);const b=this.mesh(tint(p.base,cap),M.inst,cap,null,t.shadow);b.name=t.k;near.push(b);for(const[g,m]of[[p.glow,M.emit],[p.dec,this.art],[p.glass,M.glassClear]])if(g){const q=this.mesh(g,m,cap,b);q.name=t.k+'+';near.push(q)}}
     if(p.lo){if(old)for(const m of old.far)this.drop(m);const b=this.mesh(tint(p.lo,fc),M.inst,fc,null,this.q>1&&t.h>5);b.name=t.k+' far';far.push(b);if(p.glowLo){const q=this.mesh(p.glowLo,M.emit,fc,b);q.name=t.k+' far+';far.push(q)}}
     old?.nb.dispose();old?.fb?.dispose();const bs=p.base.boundingSphere||(p.base.computeBoundingSphere(),p.base.boundingSphere);const tiny=t.h<1.6?.1:t.h<3.2?.3:1;return t.parts={p,cy:bs.center.y,cr:bs.radius+hypot(bs.center.x,bs.center.z),near,far,cap,farCap:p.lo?fc:cap,nb:new Batch(near,cap,tiny),fb:far.length?new Batch(far,fc,tiny):null}}
+  // every kind that stands anywhere in the city gets its models now, behind the loading screen, with room for the thickest spot of a sample
+  warm(){for(const k in this.types){const t=this.types[k],n=t.items.length;if(!n||t.parts)continue;let room=1;for(let i=0;i<24;i++){const o=t.items[(i*n/24)|0];room=mmax(room,mmin(600,t.grid.box(o.x-t.far,o.x+t.far,o.z-t.far,o.z+t.far).length))}this.parts(t,room)}}
   drop(m){this.group.remove(m);if(m.geometry.attributes.icol)m.geometry.deleteAttribute('icol');m.dispose()}
   static at(o,out){_Q.setFromAxisAngle(_Y,-o.h);const s=o.s||1;return out.compose(_V.set(o.x,o.y,o.z),_Q,_S.set(s*(o.sx||1),s,s))}
   fill(px,pz){
-    const f=this.forest;if(f.at[0]>1e8){f.at=[px,pz];this.flora.removeWhere((x,z,i)=>this.plants[i]?.dead)}
+    const f=this.forest;if(f.at[0]>1e8){f.at=[px,pz];this.warm();this.flora.removeWhere((x,z,i)=>this.plants[i]?.dead)}
     this.lamps.length=0;const buf=this._b||(this._b=[]),c=this._c||(this._c=[]);
     for(const k in this.types){const t=this.types[k];if(!t.items.length)continue;buf.length=0;c.length=0;for(const i of t.grid.box(px-t.far,px+t.far,pz-t.far,pz+t.far,buf)){const o=t.items[i];if(o.dead)continue;const d=hypot(o.x-px,o.z-pz);if(d<t.far){o.d=d;c.push(o)}}
       if(!c.length){if(t.parts){t.parts.nb.size(0);t.parts.fb?.size(0)}if(k==='signal')this.vis=[];continue}
@@ -267,7 +269,7 @@ export class Scatter{
     g.setDrawRange(0,v/(2*(seg+1))*seg*6);for(const n of['position','tg','sd'])g.attributes[n].needsUpdate=true;this.wireMesh.visible=v>0}
   // ---------- every frame
   update(p,dt,night,time){
-    windU.uT.value=time;this._t=time;if(hypot(p.x-this.last.x,p.z-this.last.y)>14||this.dirty){this.last.set(p.x,p.z);this.dirty=false;this.fill(p.x,p.z);this.nearSigns(p.x,p.z)}
+    windU.uT.value=time;this._t=time;const mv=hypot(p.x-this.last.x,p.z-this.last.y);if(this.dirty||mv>14&&(FRAME.ms<2||mv>30)){this.last.set(p.x,p.z);this.dirty=false;this.fill(p.x,p.z);this.nearSigns(p.x,p.z)}
     this.grass.update(p.x,p.z,dt,p);const cam=this.opt.engine?.camera;this.flora.update(dt,cam?.position,cam);
     this._st=(this._st||0)-dt;if(this._st<0&&this.vis){this._st=.2;this.lights()}
     this.glow(p,night);

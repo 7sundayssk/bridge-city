@@ -12,6 +12,8 @@ export class Batch{constructor(meshes,cap,tiny=1e9){this.m=meshes;this.p=new Flo
   dispose(){ALL.delete(this)}}
 // the shadow maps of the running city, and whether a ball touches what one of them sees
 export const MAPS={C:null};
+// on for one hidden picture while loading: every set is drawn once by every camera, so no shader is left to compile on the road
+export const WARM={on:false};
 export const hits=(c,x,y,z,r)=>{const a=c.at.value,X=c.ax.value,Y=c.ay.value,R=c.R+r;x-=a.x;y-=a.y;z-=a.z;return Math.abs(x*X.x+y*X.y+z*X.z)<R&&Math.abs(x*Y.x+y*Y.y+z*Y.z)<R};
 // key -> [detailed meshes, plain meshes] of the same buildings, the detailed ones on show: wide shadow maps take the plain ones
 export const SWAP=new Map();
@@ -24,16 +26,16 @@ function survey(scene){small=[];const walk=o=>{if(!o.visible||o.userData.keep)re
 const hid=[];const hide=o=>{o.visible=false;hid.push(o)};
 // around the main picture. px: radians one pixel covers
 export function mainBegin(scene,cam,px){if(tick--<=0){survey(scene);tick=45}cam.updateMatrixWorld();pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);fr.setFromProjectionMatrix(pm,cam.coordinateSystem,cam.reversedDepth);fr.planes.forEach((q,i)=>{P[i*4]=q.normal.x;P[i*4+1]=q.normal.y;P[i*4+2]=q.normal.z;P[i*4+3]=q.constant});
-  for(const b of ALL){b.k=b.main?b.main():seen(b);if(b.n)for(const m of b.m)put(m,b.k)}
-  const e=cam.matrixWorld.elements,x=e[12],y=e[13],z=e[14],lim=px*1.3;for(const[a,b,r,end,q]of FAR){const d=Math.hypot(Math.max(q[0]-x,0,x-q[1]),Math.max(q[2]-z,0,z-q[3]));a.visible=d<=r;b.visible=d>r&&d<end;if(b.visible)b.count=Math.ceil(a.count*Math.max(.22,Math.min(1,1000/d)))}
-  for(const q of small){const o=q.o;if(!o.visible)continue;const w=o.matrixWorld.elements,d=Math.hypot(w[12]-x,w[13]-y,w[14]-z)-q.s*(Math.abs(q.c.x)+Math.abs(q.c.y)+Math.abs(q.c.z));if(d>0&&q.r<d*lim)hide(o)}sm=hid.length}
-export function mainEnd(){for(const b of ALL)if(b.n)for(const m of b.m)put(m,b.n);for(const o of hid)o.visible=true;hid.length=0}
+  for(const b of ALL){b.k=b.main?b.main():seen(b);if(WARM.on)for(const m of b.m)put(m,Math.max(1,b.k));else if(b.n)for(const m of b.m)put(m,b.k)}
+  const e=cam.matrixWorld.elements,x=e[12],y=e[13],z=e[14],lim=px*1.3;for(const[a,b,r,end,q]of FAR){const d=Math.hypot(Math.max(q[0]-x,0,x-q[1]),Math.max(q[2]-z,0,z-q[3]));a.visible=d<=r;b.visible=d>r&&d<end;if(b.visible)b.count=Math.ceil(a.count*Math.max(.22,Math.min(1,1000/d)));if(WARM.on)a.visible=b.visible=true}
+  if(!WARM.on)for(const q of small){const o=q.o;if(!o.visible)continue;const w=o.matrixWorld.elements,d=Math.hypot(w[12]-x,w[13]-y,w[14]-z)-q.s*(Math.abs(q.c.x)+Math.abs(q.c.y)+Math.abs(q.c.z));if(d>0&&q.r<d*lim)hide(o)}sm=hid.length}
+export function mainEnd(){for(const b of ALL)if(b.n||WARM.on)for(const m of b.m)put(m,b.n);for(const o of hid)o.visible=true;hid.length=0}
 // around one shadow map c (nested in the main picture or alone)
-export function shadeBegin(c){for(const b of ALL){if(!b.n)continue;const k=c.texel>b.tiny?0:b.shade?b.shade(c):lit(b,c);for(const m of b.m)put(m,m.castShadow?k:0)}
+export function shadeBegin(c){for(const b of ALL){if(WARM.on){for(const m of b.m)put(m,m.castShadow?1:0);continue}if(!b.n)continue;const k=c.texel>b.tiny?0:b.shade?b.shade(c):lit(b,c);for(const m of b.m)put(m,m.castShadow?k:0)}
   if(c.R>60)for(const[a,b]of SWAP.values()){for(const m of a)m.visible=false;for(const m of b)m.visible=true}
-  c.hid=hid.length;const lim=c.texel*2.2;for(const q of small)if(q.r<lim&&q.o.castShadow&&q.o.visible)hide(q.o)}
+  c.hid=hid.length;const lim=c.texel*2.2;if(!WARM.on)for(const q of small)if(q.r<lim&&q.o.castShadow&&q.o.visible)hide(q.o)}
 export function shadeEnd(c){if(c.R>60)for(const[a,b]of SWAP.values()){for(const m of a)m.visible=true;for(const m of b)m.visible=false}
-  for(const b of ALL)if(b.n)for(const m of b.m)put(m,b.k??b.n);while(hid.length>c.hid)hid.pop().visible=true}
+  for(const b of ALL)if(WARM.on)for(const m of b.m)put(m,Math.max(1,b.k??0));else if(b.n)for(const m of b.m)put(m,b.k??b.n);while(hid.length>c.hid)hid.pop().visible=true}
 // ---- a crowd of instances kept in quarters, with rich and plain models under one name: far quarters all use the plainest one
 // a tree a few pixels high: eight sides around the same middle
 function crown(g){g.computeBoundingBox();const b=g.boundingBox,c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).multiplyScalar(.56),o=new THREE.OctahedronGeometry(1,0),P=o.attributes.position,N=o.attributes.normal;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),l=Math.hypot(x,y*.9,z);N.setXYZ(i,x/l,y*.9/l,z/l);P.setXYZ(i,c.x+x*s.x,c.y+y*s.y,c.z+z*s.z)}o.deleteAttribute('uv');return o}

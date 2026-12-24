@@ -1,5 +1,7 @@
 // Heavy sums on other processor cores. fn must be self-contained: its text is sent to the worker, so no outside names. work(fn,arg,[buffers to hand over]) -> promise of its answer.
 // fn may return {out, move:[buffers]} to hand big arrays back without copying. Where workers are not allowed, or lack something it needs, it simply runs here.
+// milliseconds this frame has already spent on building things for later: ground, houses and props take turns instead of all landing in one frame. engine.render sets it back to 0
+export const FRAME={ms:0};
 const pools=new Map(),N=Math.max(1,Math.min(4,(globalThis.navigator?.hardwareConcurrency||2)-1));
 export function work(fn,arg,move=[]){let P=pools.get(fn);if(!P){P={idle:[],wait:[],n:0,url:null,bad:typeof Worker==='undefined'};pools.set(fn,P);if(!P.bad)P.url=URL.createObjectURL(new Blob([`const fn=${fn.toString()};onmessage=async e=>{try{const r=await fn(e.data);postMessage({r:r&&r.move?r.out:r},r&&r.move||[])}catch(x){postMessage({x:String(x&&x.stack||x)})}}`],{type:'text/javascript'}))}
   const here=async()=>{const r=await fn(arg);return r&&r.move?r.out:r};if(P.bad)return here();

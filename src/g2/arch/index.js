@@ -7,7 +7,7 @@ import * as THREE from 'three/webgpu';
 import {hash,inRing,ringArea} from '../../core/data.js';
 import {Geo} from '../geo.js';import {materials} from '../mat.js';import {L} from '../tex.js';import {hex,ENV} from '../env.js';import {rng} from '../math.js';
 import {frameOf,wallsFor} from './walls.js';import {decide,autospec} from './autospec.js';import {SignSet} from './signs.js';import {Far,CELL} from './far.js';
-import {SWAP} from '../cull.js';
+import {SWAP} from '../cull.js';import {FRAME} from '../pool.js';
 import * as Shops from './commercial.js';import * as Homes from './houses.js';import {church,lid,slabs} from './civic.js';
 import SPEC from '../../../data/spec.json';
 export {facadeUniforms} from './compat.js';
@@ -17,7 +17,7 @@ export {facadeUniforms} from './compat.js';
 const PITCHED=new Set(['gable','hip','chateau','gambrel','shed','mansard']);
 const NOSIGN=new Set(['school','university','college','hospital','place_of_worship','library','office','hotel','apartment','viewpoint','information','social_facility','social_centre','community_centre','police','fire_station','courthouse','townhall','monument','camp_site','kindergarten','childcare','parking_space','shelter','grave_yard','recycling','prison','fountain','zoo','yes','building']);
 const HOME={house:1,garage:1,apartment:1};
-export const RANGE=[[45,230,2000],[80,460,5200],[125,650,7600]]; // lod0, lod1, far city, by quality
+export const RANGE=[[32,160,1300],[76,420,4600],[125,650,7600]]; // lod0, lod1, far city, by quality
 export class Buildings{
   constructor(world,opt,heroIds){
     this.w=world;const q=this.q=typeof opt.quality==='number'?opt.quality:opt.quality==='low'?0:opt.quality==='high'?2:1;[this.R0,this.R1,this.R2]=RANGE[q];this.M=materials();this.group=new THREE.Group();this.group.name='buildings';this.chunks=new Map();this.todo=true;this.at=[1e9,1e9];this.night=0;this.job=null;this.errs=new Map();this.ms=[0,0];this.count=[0,0];heroIds=heroIds||new Set();
@@ -43,8 +43,9 @@ export class Buildings{
   // a photographed shopping street: whoever took the pictures wrote down every sign, so none are made up here
   known(b){if(!this.shots){this.shots=new Set();for(const q of this.w.d.bld)if(SPEC[q.id]?.seen&&q.k>2)for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)this.shots.add(Math.floor(q.box[0]/45+i)+','+Math.floor(q.box[2]/45+j))}return this.shots.has(Math.floor(b.box[0]/45)+','+Math.floor(b.box[2]/45))}
   // ---- building one chunk, a building at a time so a frame never stalls
-  begin(c,lod){return{c,lod,n:0,list:c.list,parts:[],lamps:[],clear:new Geo(256),g:new Geo(lod?20000:60000),done:false}}
-  step(J){const b=J.list[J.n++];if(b){this.make(J,b);if(J.g.v>40000){this.part(J,J.g,this.M.arch);J.g=new Geo(60000)}return}
+  begin(c,lod){return{c,lod,n:0,list:c.list,parts:[],lamps:[],clear:new Geo(256),g:this.blank(),done:false,full:false}}
+  blank(){const g=this.geo||(this.geo=new Geo(this.q?170000:70000));g.v=g.i=g.glow=g.wear=g._w=0;g.snow=1;return g} // one work buffer for all: a mesh takes a copy, so nothing is thrown away while driving
+  step(J){if(J.full){J.full=false;this.part(J,J.g,this.M.arch);this.blank();return}const b=J.list[J.n++];if(b){this.make(J,b);J.full=J.g.v>40000;return}
     if(J.g.v)this.part(J,J.g,this.M.arch);if(J.clear.v&&this.M.glassClear)this.part(J,J.clear,this.M.glassClear,false);const s=J.c.signs,q=s?.panelGeo(J.lod);if(q){const m=new THREE.Mesh(q,s.mat);m.userData.sign=true;this.add(J,m,false)}J.done=true;J.wait=1}
   add(J,m,cast){m.castShadow=cast;m.receiveShadow=true;m.matrixAutoUpdate=false;m.geometry.setDrawRange(0,0);m.frustumCulled=false;J.parts.push(m);this.group.add(m)} // zero-length draw: the graphics card gets the data now, one part a frame, and shows it later
   part(J,g,mat,cast=true){this.add(J,new THREE.Mesh(g.build(),mat),cast)}
@@ -56,19 +57,22 @@ export class Buildings{
     const top=S.roof?.type,cap=!(S.kind in HOME)&&b.k!==5&&(top==='gable'||top==='hip'),fn=S.kind in HOME?Homes[S.kind]:b.k===5?church:Shops.commercial;try{if(cap)S.roof.units??=[];const o=fn(g,b,S,lod,ctx);if(lod===1&&o?.walls)slabs(g,o,F);if(cap)lid(g,F,S,lod);if(o?.lamps)J.lamps.push(...o.lamps);if(b.hollow&&!lod){hollow(g,i,b.hollow);hollow(clear,ci,b.hollow)}}catch(e){g.v=v;g.i=i;clear.v=cv;clear.i=ci;signs.length=0;const k=(e.stack||''+e).split('\n').slice(0,3).join(' ');if(!this.errs.has(k)){this.errs.set(k,b.id||b.i);console.error('building',b.id||b.i,S.kind,k)}standin(g,F,S,lod)}
     for(const f of S.faces||[])if(f.extras?.some(e=>(e.type||e)==='mural'))for(const W of wallsFor(F,f))signs.push({mural:f,id:b.id,x:W.x(W.L/2),y:b.y0,z:W.z(W.L/2),nx:W.nx,nz:W.nz,w:W.L,h:F.H}); // both detail levels, or the atlas is baked without it
     if(signs.length){const q=J.c.signs||(J.c.signs=new SignSet([80,110,128][this.q]));for(const o of signs)q.place(g,o,lod)}
-    this.ms[lod]+=performance.now()-t0;this.count[lod]++}
+    const ms=performance.now()-t0;if(lod)b.ms1=ms;else b.ms0=ms;this.ms[lod]+=ms;this.count[lod]++}
   stream(x,z,burst=1){
-    if(!this.todo&&!this.more&&!this.job&&Math.hypot(x-this.at[0],z-this.at[1])<8)return;const all=burst>4,T=performance.now(),lim=all?1e9:4;this.at=[x,z];const{R0,R1,R2}=this;
+    if(!this.todo&&!this.more&&!this.job&&Math.hypot(x-this.at[0],z-this.at[1])<8)return;const all=burst>4,T=performance.now(),lim=all?1e9:3-FRAME.ms;if(lim<=0)return; // the ground had this frame
+    this.at=[x,z];const{R0,R1,R2}=this;
     if(this.job?.done&&(all||--this.job.wait<0)){this.finish(this.job);this.job=null}
     const Q=[];for(const c of this.chunks.values()){if(c.farList!==c.list){c.farList=c.list;this.far.drop(c.tile);if(c.near)c.near=this.free(c.near);if(c.far)c.far=this.free(c.far);this.show(c)} // someone took a building out
       const D=Math.hypot(Math.max(c.x-x,0,x-c.x-CELL),Math.max(c.z-z,0,z-c.z-CELL));c.D=D;if(D<R0){if(!c.near)Q.push([D-(c.far?0:400),c,0]);else if(!c.far&&this.q)Q.push([D+900,c,1])}else if(D<R1){if(!c.far&&!(all&&D>380))Q.push([D+(c.near?-50:200),c,1])}
       if(c.near&&D>R0+36&&(c.far||D>R1)){c.near=this.free(c.near);this.show(c)}if(c.far&&!c.near&&D>R1+70){c.far=this.free(c.far);this.show(c)}if(!c.near&&!c.far&&c.signs&&D>R1+70&&this.job?.c!==c){c.signs.dispose();c.signs=null}}
-    let ft=null,fd=1e9;for(const t of this.far.tiles.values()){const D=Math.hypot(Math.max(t.x-x,0,x-t.x-896),Math.max(t.z-z,0,z-t.z-896));if(!t.mesh&&D<R2){if(all)this.far.build(t);else if(D<fd){fd=D;ft=t}}else if(t.mesh&&D>R2+900)this.far.drop(t);if(t.mesh){const k=D>2800?t.big:Infinity;t.mesh.geometry.setDrawRange(0,k);t.mesh.visible=k>0}} // past 2.8 km a house is two pixels high: only the big ones are drawn
+    let ft=null,fd=1e9;for(const t of this.far.tiles.values()){const D=Math.hypot(Math.max(t.x-x,0,x-t.x-896),Math.max(t.z-z,0,z-t.z-896));if(!t.mesh&&D<R2){if(all)this.far.build(t);else if(D<fd){fd=D;ft=t}}else if(t.mesh&&D>R2+900)this.far.drop(t);if(t.mesh){const k=D>[600,2300,2800][this.q]?t.big:Infinity;t.mesh.geometry.setDrawRange(0,k);t.mesh.visible=k>0}} // past 2.8 km a house is two pixels high: only the big ones are drawn
     Q.sort((a,b)=>a[0]-b[0]);let k=0;
-    for(;;){if(!this.job){const n=Q[k++];if(!n)break;this.job=this.begin(n[1],n[2])}const J=this.job;while(!J.done&&performance.now()-T<lim)this.step(J);if(!J.done||(!all))break;this.finish(J);this.job=null}
-    if(ft&&!this.job&&performance.now()-T<lim)this.far.build(ft);
-    let half=false;if(this.q)for(const c of this.chunks.values())if(c.near&&!c.far){half=true;break}
+    for(;;){if(!this.job){const n=Q[k++];if(!n)break;this.job=this.begin(n[1],n[2])}const J=this.job;while(!J.done&&performance.now()-T<lim){if(!all&&performance.now()-T>.4&&(J.full||J.list[J.n]&&this.cost(J.list[J.n],J.lod)>lim-performance.now()+T))break;this.step(J)}if(!J.done||(!all))break;this.finish(J);this.job=null}
+    if(ft&&!this.job&&!Q.length)this.far.slice(ft,lim-performance.now()+T);
+    let half=false;if(this.q)for(const c of this.chunks.values())if(c.near&&!c.far){half=true;break}FRAME.ms+=performance.now()-T;
     this.todo=!!this.job||k<Q.length||!!ft||half;this.more=all} // after a jump the rings beyond 380 m follow in the next frames
+  // what a building will take, in ms: remembered from last time, else guessed. A heavy one waits for a frame of its own
+  cost(b,lod){return(lod?b.ms1:b.ms0)??(SPEC[b.id]?5:b.k>1?3:1)}
   link(){}
   update(night){this.night=night}
   dispose(){for(const c of this.chunks.values()){this.free(c.near);this.free(c.far);c.signs?.dispose()}if(this.job)for(const m of this.job.parts){this.group.remove(m);m.geometry.dispose()}this.far.dispose();this.chunks.clear();SWAP.clear()}

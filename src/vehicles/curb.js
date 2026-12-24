@@ -26,9 +26,13 @@ export class CurbCars{
     if(this.ctx.scene?.isScene)this.meshes();
   }
   meshes(){
-    const q=({low:0,medium:1})[this.ctx.settings?.quality]??2;this.g=new THREE.Group();this.g.name='curb';this.b=new Map();[this.near,this.mid,this.far]=[[0,42,130],[11,50,200],[14,60,260]][q];this.ctx.scene.add(this.g);
+    const q=({low:0,medium:1})[this.ctx.settings?.quality]??2;this.g=new THREE.Group();this.g.name='curb';this.b=new Map();[this.near,this.mid,this.far]=[[0,26,95],[11,48,190],[14,60,260]][q];this.ctx.scene.add(this.g);
     // near cars throw the shadow of their simple body: the shadow cameras get a layer of their own
-    const e=this.ctx.engine;if(e?.sun?.shadow){for(const s of[e.sun.shadow,...(e.csm?.C||[]).map(c=>c.lamp?.shadow)])s?.camera.layers.enable(SHADE);carEye.shade=true}}
+    const e=this.ctx.engine;if(e?.sun?.shadow){for(const s of[e.sun.shadow,...(e.csm?.C||[]).map(c=>c.lamp?.shadow)])s?.camera.layers.enable(SHADE);carEye.shade=true}this.warm()}
+  // every body style at every distance, made behind the loading screen
+  warm(){if(!this.g)return;for(const k of new Set(MIX.flatMap(m=>COLS.map(c=>carModel(m[0],c)))))for(const l of[...this.near?[0]:[],1,2,...carEye.shade?['s']:[]])this.bucket(k,l);
+    // moving cars wear the same paint without the instancing: one hidden body of each, only there for engine.warm
+    const h=new THREE.Group();h.visible=false;h.name='car kinds';for(const k of new Set([...MIX.map(m=>m[0]),...LINEUP,'taxi','police','bus','cruiser']))for(const l of[0,1,2]){let g;try{g=carGeo(k,l)}catch{}if(g?.parts?.paint){const m=new THREE.Mesh(g.parts.paint,carPaint(k,{far:l>0}));m.receiveShadow=true;h.add(m)}}this.g.add(h)}
   // the drawn copies of one body style at one level of detail
   bucket(k,l){const id=k+l;let b=this.b.get(id);if(b)return b;if(l==='s'){const g=carGeo(k,2),m=new THREE.InstancedMesh(inset(solid(k,g)),shadeMat(),160);m.count=0;m.visible=m.frustumCulled=false;m.castShadow=true;m.layers.set(SHADE);this.g.add(m);b={max:160,list:[m],items:[],at:new Map(),want:new Set(),cull:new Batch([m],160,.2)};b.cull.main=()=>0;this.b.set(id,b);return b}
     const g=l?carGeo(k,l):whole(k);if(!g)return null;const max=l?200:24,e=wheelInfo(g.D),ic=new THREE.InstancedBufferAttribute(new Float32Array(max*4),4);b={max,ic,list:[],items:[],at:new Map(),want:new Set()};
