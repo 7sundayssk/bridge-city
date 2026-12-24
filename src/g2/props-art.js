@@ -1,5 +1,6 @@
 // Printed faces for the street furniture: signs, posters, banners, chalkboards, clock. One 2048 canvas, drawn at boot.
 // CELL[name] = [u0,v0,u1,v1]; artTexture() paints it. No brand marks, plain lettering only.
+import {phonePic} from './cull.js';
 import * as THREE from 'three/webgpu';
 import {rng} from './math.js';
 const S=2048,TAU=Math.PI*2,F='"Helvetica Neue",Helvetica,Arial,sans-serif',C='"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif',H='"Marker Felt","Chalkboard SE","Comic Sans MS",cursive';
@@ -68,6 +69,6 @@ const LIFT=8;export const CELL={},RECT={};{let x=LIFT,y=LIFT,row=0;for(const[k,[
 let tex=null;
 export function artTexture(){if(tex)return tex;const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');fill(g,'#8b8d8f',0,0,S,S);
   for(const k in ART){const[x,y,w,h]=RECT[k];const q=document.createElement('canvas');q.width=w;q.height=h;const e=q.getContext('2d');e.lineJoin='round';ART[k][2](e,w,h);/* bleed the edge so mip levels never pull in the neighbour */g.drawImage(q,0,0,w,h,x-LIFT+1,y-LIFT+1,w+LIFT*2-2,h+LIFT*2-2);g.drawImage(q,x,y)}
-  tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;return tex}
+  tex=new THREE.CanvasTexture(phonePic(c));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;return tex}
 // LED faces for signals: dots that melt into an even glow with distance. kind: 'ball' | 'hand' | 'walk'
 export function ledIcon(kind){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');fill(g,'#000',0,0,128,128);kind==='hand'?hand(g,64,66,56,'#fff'):walker(g,60,68,58,'#fff');const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.NoColorSpace;t.anisotropy=4;return t}
