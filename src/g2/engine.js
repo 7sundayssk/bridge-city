@@ -14,7 +14,8 @@ export class Engine{
     {const A=r._attributes,up=A.update;A.update=function(a,t){const b=a.isInterleavedBufferAttribute?a.data:a,d=this.get(a);if(d.version!==undefined&&b.usage===THREE.DynamicDrawUsage&&d.sent===b.version)return;up.call(this,a,t);d.sent=b.version}}
     this.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.12,9000);this.scene=new THREE.Scene();this.isGPU=!!r.backend.isWebGPUBackend;
     const L=this.sun=new THREE.DirectionalLight(0xffffff,1);L.castShadow=true;const m=[1024,2048,2048][this.quality];L.shadow.mapSize.set(m,m);L.shadow.camera.near=1;L.shadow.camera.far=900;L.shadow.bias=-.0002;L.shadow.normalBias=.06;L.shadow.radius=2;
-    this.maxPR=Math.min(devicePixelRatio||1,[.8,1.1,1.5][this.quality]);this.resize();addEventListener('resize',()=>this.resize());
+    this.maxPR=Math.min(devicePixelRatio||1,[Math.max(.8,Math.sqrt(.46e6/(innerWidth*innerHeight))),1.1,1.5][this.quality]); // low on a phone: 461 x 998, not 291 x 629
+    this.resize();addEventListener('resize',()=>this.resize());
     this.main=new View(this,this.scene,this.camera,L);this.views.set(this.scene,this.main);return this}
   resize(){const w=innerWidth,h=innerHeight;let pr=this.maxPR*this.scale;const cap=[1.0e6,2.1e6,3.7e6][this.quality];pr=Math.min(pr,Math.sqrt(cap/(w*h)));this.renderer.setPixelRatio(pr);this.renderer.setSize(w,h,false);const s=this.renderer.domElement.style;s.width=w+'px';s.height=h+'px';for(const v of[{camera:this.camera},...this.views.values()]){v.camera.aspect=w/h;v.camera.updateProjectionMatrix();if(v.u)v.u.aspect.value=w/h}}
   // sun or moon. Safe to call every frame: only the first call builds the shadow cascades.
