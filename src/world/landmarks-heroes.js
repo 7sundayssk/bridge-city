@@ -2,56 +2,9 @@ import { edges, rect, shade } from './landmarks-geometry.js';
 import { stone, pale, slate, bronze, ink, glass, letters, slab, panel, band, windows, curtain, roof, plant, archWindow } from './landmarks-facades.js';
 
 export { bess } from './landmarks-bess.js';
+import { riverGroup } from '../g2/landmarks/riverlanding.js';
 
-function screen(b,p,lo,hi,hue){
-  curtain(b,p,lo,hi,1,2.27,0x3e5666,0x352c2a);
-  edges(p,e=>{
-    // Corrugated anodized screen with a recessed glazed ribbon and folded returns.
-    const count=Math.ceil(e.l/.43),step=e.l/count;
-    for(let i=0;i<count;i++){
-      const s=(i+.5)*step;
-      if((e.l>49&&s/e.l>.32&&s/e.l<.44)||(e.l>31&&e.l<42&&s/e.l>.69))continue;
-      const c=shade(hue,[.83,1.03,.94,1.15][i%4]);
-      panel(b,e,c,s,(hi+lo)/2,.61*step,hi-lo,.29,0);
-      panel(b,e,shade(c,.56),s+.321*step,(hi+lo)/2,.055,hi-lo,.31,0);
-    }
-    for(let j=0;j<e.l/3.25;j++){
-      const [x,z]=e.at((j+.5)*3.25,-.69);
-      if((j+.5)*3.25<e.l)b.use(2).post(0xffcd88,x,z,lo-.086,lo+.01,.113,.113,6);
-    }
-    b.use(0);
-    for(let j=0;j<=3;j++)slab(b,e,hue,e.l/2,lo+(hi-lo)*j/3,e.l,.097,.15,.327);
-  });
-  band(b,p,0x704c39,lo+.079,.16,.85);band(b,p,hue,hi-.13,.26,.84);
-}
-export function remai(b,{p}){
-  // The north-south gallery passes through the two transverse river volumes.
-  const spine=rect(-18.57,.06,23.35,85.09), river=rect(-.06,21.27,74.93,19.06),
-    west=rect(-14.66,-8.73,31.65,31.97), east=rect(12.89,20.54,40.41,25.37);
-  b.prism(0x888781,p,0,.38);
-  curtain(b,rect(-17.65,-1,21.82,80.42),.38,5.8,1,1.95,0x698ca1);
-  curtain(b,rect(.14,20.77,60.96,16.9),.38,5.8,1,2.04,0x779bb3);
-  // Lit lobby bays behind the blue curtain wall, with dark transoms and recessed doors.
-  for(const q of [rect(-17.65,-1,21.82,80.42),rect(.14,20.77,60.96,16.9)])edges(q,e=>{
-    const n=Math.floor(e.l/2.04);
-    for(let i=0;i<n;i++){
-      const s=(i+.5)*e.l/n;
-      if(i%11<6)panel(b,e,[0xd4a575,0xb9865e,0xe3ba87][i%3],s,2.41,e.l/n-.13,3.16,.133,2);
-      slab(b,e,ink,i*e.l/n,2.98,.084,5.02,.12,.17);
-    }
-    slab(b,e,ink,e.l/2,4.04,e.l,.116,.18,.15);
-  });
-  for(const x of [-33,-24,-10,6,21,32])for(const z of [13.65,28.6])b.post(ink,x,z,.35,5.8,.249);
-  screen(b,river,5.8,11.7,0x5c4639);
-  screen(b,west,5.8,12.71,0x564236);
-  curtain(b,rect(-18.5,-32.2,22.9,20.61),5.8,11.7,1);
-  curtain(b,rect(-18.5,36.4,21.93,12.46),5.8,11.7,1);
-  screen(b,spine,11.7,17.87,0x4a3a32);
-  screen(b,east,11.7,16.92,0x503e34);
-  curtain(b,rect(-18.63,-6,22.43,60),17.87,21.38,1,2.3,0x7898aa);
-  for(const z of [-20,-9,2,13])roof(b,0xa6a9a0,-19,z,15,8,21.38,22.27);
-  plant(b,-19,17.87,31,10.6,8.5,1.9);
-}
+export function remai(b,site){b.group=riverGroup('remai',site)}
 
 export function midtown(b,{p}){
   const sand=0xd1b99a,terracotta=0x9a654d;
