@@ -27,6 +27,8 @@ export class Engine{
     for(const v of[{camera:this.camera},...this.views.values()]){v.camera.aspect=w/h;v.camera.updateProjectionMatrix();if(v.u){v.u.aspect.value=w/h}}this.inner()}
   // the size of the 3D passes and how much the shading helpers may cost (ease 0, 1, 2)
   inner(){const s=this.scale;MIP.value=Math.log2(s);GRAD.value=s;for(const v of this.views.values())v.inner(s,this.ease);if(this.csm)this.csm.C.forEach((c,i)=>{c.rhythm??=c.every;c.every=this.ease>1&&i>=this.quality?c.rhythm*2:c.rhythm})}
+  // waits, without holding the page, until the graphics card has done all it was given: a big upload right behind a pile of work would block instead
+  idle(){return this.isGPU?this.renderer.backend.device.queue.onSubmittedWorkDone():null}
   // sun or moon. Safe to call every frame: only the first call builds the shadow cascades.
   sunLight(dir,color,intensity){
     const L=this.sun;L.color.set(color);L.intensity=intensity;L.position.copy(dir).multiplyScalar(300);(this.sunDir||(this.sunDir=V3())).copy(dir).normalize();if(this.csm)return;
@@ -36,15 +38,26 @@ export class Engine{
   render(scene,camera,dt,look){let v=this.views.get(scene);if(!v){v=new View(this,scene,scene===this.scene?this.camera:new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.05,2000),null);this.views.set(scene,v);v.setLook({...PLAIN,...look})}
     if(camera!==v.camera){camera.updateMatrixWorld();const c=v.camera;c.near=camera.near;c.far=camera.far;c.fov=camera.fov;c.aspect=camera.aspect;c.updateProjectionMatrix();camera.matrixWorld.decompose(c.position,c.quaternion,c.scale);c.layers.mask=camera.layers.mask}
     if(v===this.main&&this.isGPU&&!this.warmed){this.warmed=true;this.warm(dt)}this.renderer.info.reset();v.render(dt);FRAME.ms=0;const i=this.renderer.info.render;this.info={calls:i.drawCalls,tris:i.triangles,scale:+this.scale.toFixed(2),ease:this.ease};this.pace(dt)}
-  // A computer that never saw the game needs up to 80 s for its 170 pipelines one by one, and the page is frozen meanwhile. So: draw the first picture behind the loading screen,
-  // let the graphics chip make them side by side (what is not ready is left out of that picture), and wait for all. frame() draws one frame, tell(done, all) moves the bar.
-  async prepare(frame,tell){if(!this.isGPU)return frame();const P=this.renderer._pipelines,all=[];let n=0;P.updateForRender=o=>P.getForRender(o,all);
-    try{for(let k=0,from=0;k<3;k++){frame();const job=all.slice(from);from=all.length;if(!job.length)break;await Promise.all(job.map(q=>q.then(()=>tell(++n,all.length))))}}finally{delete P.updateForRender}}
+  // A computer that never saw the game has some 190 pipelines to make, two minutes of work for one core. They are made side by side behind the loading screen, and the page stays alive:
+  // 1. short turns: after 120 ms of new shaders and uploads the rest of the city is left out of that picture and comes in the next turn.
+  // 2. a line for the pipelines: the browser draws the page itself with the same few threads. With all 190 in front of it, it stood still until the last one was done (8 s).
+  // frame() draws one frame, tell(done, all) moves the bar. Only main.render is cut into turns: other pictures (ground, sky light) are drawn once and must be whole.
+  async prepare(frame,tell){if(!this.isGPU)return frame();const r=this.renderer,P=r._pipelines,D=r.backend.device,M=this.main,make=D.createRenderPipelineAsync,draw=r._renderObjectDirect,room=navigator.hardwareConcurrency||4,all=[],line=[];let dry=true,city=false,t0=0,left=0,busy=0,n=0;
+    const next=()=>{while(busy<room&&line.length){const[d,ok,no]=line.shift();busy++;make.call(D,d).then(ok,no).finally(()=>{busy--;next()})}};
+    D.createRenderPipelineAsync=d=>new Promise((ok,no)=>{line.push([{...d,multisample:{...d.multisample}},ok,no]);next()}); // a copy: three uses one description for all
+    P.updateForRender=o=>{const k=all.length;P.getForRender(o,city?all:null);for(const q of all.slice(k))q.then(()=>tell(++n,all.length))};
+    r._renderObjectDirect=function(o,m,s,c,l,g,clip,id){// only look whether three knows this object: one that is made here and never drawn would later be built outside its picture and spoil the shader for all of its kind
+      if(city&&!o.isQuadMesh){const k=[o,m,this._currentRenderContext,l],src=this._currentSourceMaterial;if(src!==null)k.push(src);if(!this._objects.getChainMap(id).get(k)){const t=performance.now();t0||=t;if(t-t0>120){left++;return}}}draw.call(this,o,m,s,c,l,g,clip,id)};
+    M.render=dt=>{if(dry)return;city=true;try{View.prototype.render.call(M,dt)}finally{city=false}};
+    // the first turn is dry: the city gets ready, nothing is drawn
+    const turn=async()=>{left=t0=0;r._nodes.nodeFrame.update();frame();await new Promise(q=>setTimeout(q))};
+    try{await turn();dry=false;await this.idle();do{this.warmed=false;await turn()}while(left);for(let k=0,from=-1;k<3&&from<all.length;k++){from=all.length;do await turn();while(left);await Promise.all(all)}}
+    finally{delete D.createRenderPipelineAsync;delete P.updateForRender;delete r._renderObjectDirect;delete M.render}}
   // behind the loading screen: one picture with every kind of thing in it, in every shadow map too, so that shaders and pipelines are ready before the first drive
   warm(dt){const seen=new Set(),undo=[],set=(o,k,v)=>{if(o[k]!==v){undo.push([o,k,o[k]]);o[k]=v}},lamp=o=>{let l=false;o.traverse(q=>{if(q.isLight)l=true});return l};
-    this.scene.traverse(o=>{const g=o.geometry,m=o.material;if(!g||!m)return;const k=[[m].flat().map(q=>q.uuid),Object.keys(g.attributes),o.isInstancedMesh?1+!!o.instanceColor:0,!!o.isSkinnedMesh,o.castShadow,o.receiveShadow].join();if(seen.has(k))return;const up=[];for(let p=o;p&&p!==this.scene;p=p.parent)if(!p.visible)up.push(p);
+    this.scene.traverse(o=>{const g=o.geometry,m=o.material;if(!g||!m)return;const k=[[m].flat().map(q=>q.uuid),Object.keys(g.attributes),o.isInstancedMesh?1+!!o.instanceColor:0,!!o.isSkinnedMesh,o.castShadow,o.receiveShadow].join();if(seen.has(k))return;const up=[];let lod=null;for(let p=o;p&&p!==this.scene;p=p.parent){if(!p.visible)up.push(p);if(p.isLOD)lod=p}
       if(up.some(lamp))return; // a hidden lamp would change every shader
-      seen.add(k);for(const p of up)set(p,'visible',true);set(o,'frustumCulled',false)});
+      seen.add(k);for(const p of up)set(p,'visible',true);if(lod)set(lod,'autoUpdate',false);/* or three hides it again */set(o,'frustumCulled',false)});
     WARM.on=true;if(this.csm)this.csm.force=true;try{this.main.render(dt)}finally{WARM.on=false;for(const[o,k,v]of undo.reverse())o[k]=v;if(this.csm)this.csm.force=true}}
   drop(scene){const v=this.views.get(scene);if(v&&v!==this.main){v.dispose();this.views.delete(scene)}}
   // Once a second: too slow, then first cheaper contact shadows, AO and far shadow maps, only after that a smaller inner picture. Never under 0.6.
