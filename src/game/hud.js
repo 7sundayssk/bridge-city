@@ -3,51 +3,59 @@ import {route} from './roads.js'
 import {showMenu} from './menu.js'
 import {PLACES} from './missions-data.js'
 import {PRIZES} from './prizes.js'
+import {MapTiles} from './map-tiles.js'
+const ARC='M47.4 152.6A74.4 74.4 0 1 1 152.6 152.6',SWEEP=350.6 // the speedometer: 270 degrees, its length in units
 const markup=`
 <div class="play">
-  <div class="stats glass"><div class="stars"></div><div class="tag search"></div><span class="clock"></span><span class="cash"></span></div>
-  <div class="objective glass" hidden><div class="tag">On the move</div><div class="goal"></div><div class="timer"></div></div>
-  <div class="nav"><div class="place"><div class="tag area"></div><div class="street"></div></div><canvas class="mini" aria-label="Open map"></canvas></div>
-  <div class="speed glass" hidden><b></b><div><div class="tag">km/h</div><div class="gear"></div></div></div>
-  <div class="center toast glass" hidden><span class="tag"></span><strong></strong></div>
+  <div class="stats"><span class="cash"></span><span class="clock"></span><div class="stars calm"></div><div class="tag search"></div></div>
+  <div class="objective" hidden><div class="tag">On the move</div><div class="goal"></div><div class="timer"></div></div>
+  <div class="nav"><div class="place"><div class="tag area"></div><div class="street"></div></div><div class="mini" role="button" aria-label="Open map"><canvas class="plan"></canvas><canvas class="pins"></canvas></div><div class="vitals" aria-hidden="true"><i><b class="hp"></b></i><i><b class="legs"></b></i></div></div>
+  <div class="speed" hidden><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${ARC}"></path><path class="ticks" d="${ARC}"></path><path class="needle" d="${ARC}"></path></svg><b></b><div class="unit tag">km/h</div><div class="gear"></div></div>
+  <div class="center toast" hidden><span class="tag"></span><strong></strong></div>
   <div class="center say" hidden></div><div class="center prompt glass" hidden></div>
   <div class="center pass" hidden><div class="tag">Job done</div><strong></strong><span></span></div>
   <div class="touch"><div data-control="look" class="look"></div><div class="stick" data-control="stick"><i></i></div>
   <div class="bank"><button data-control="sprint">Run</button><button data-control="jump">Jump</button><button data-control="enter">Enter</button>
   <button data-control="action">Punch</button><button data-control="interact">Use</button><button data-control="camera">View</button>
   <button data-control="radio">Radio</button><button data-control="outfit" hidden>Style</button><button data-control="shop" hidden>Shop</button><button data-control="fight">Fight</button><button data-control="retry" hidden>Retry</button></div>
-  <button class="touchmenu" data-control="pause">Ⅱ</button></div>
+  <button class="touchmenu" data-control="pause" aria-label="Pause"><i></i></button></div>
   <div class="cinema" hidden><b></b><div class="tag"></div></div>
 </div>
-<div class="atlas" hidden><canvas class="bigmap"></canvas><div class="maptitle glass"><div class="tag">Bridge City / Saskatoon</div>Drag to pan · Tap to route</div>
-<div class="mapkeys glass"><span style="color:#ffcb86">◆ Story</span>　<span style="color:#82ead8">◆ Side job</span>　<span style="color:#f78b9e">● Police</span>　<span class="distance"></span></div>
-<div class="zoom glass"><button data-map="close">Close</button><button data-map="plus">＋</button><button data-map="minus">−</button><button data-map="home">Locate</button><button data-map="clear">Clear</button><button data-map="cab">Cab there</button></div></div>
-<div class="sheet" hidden><section class="panel glass">
-<div class="tag">Bridge City / Saskatoon</div><h2>Taking five</h2>
+<div class="atlas" hidden><canvas class="bigmap"></canvas><div class="maptitle glass"><div class="tag">Bridge City</div><strong>Saskatoon</strong>Drag to pan. Tap to set a route.</div>
+<div class="mapkeys glass"><span><i style="--c:#f3b94f"></i>Story</span><span><i style="--c:#8fdcb0"></i>Side job</span><span><i class="o" style="--c:#ff5d4a"></i>Police</span><span class="distance"></span></div>
+<div class="zoom glass"><button data-map="close">Close</button><button data-map="plus" aria-label="Zoom in">+</button><button data-map="minus" aria-label="Zoom out">−</button><button data-map="home">Locate</button><button data-map="clear">Clear</button><button data-map="cab">Cab there</button></div></div>
+<div class="sheet" hidden><section class="panel paused">
+<div class="head"><div class="tag">Bridge City / Saskatoon</div><h2>Taking five</h2></div>
+<div class="options">
 <label>Season<select name="season"><option value="summer">Summer</option><option value="winter">Winter</option></select></label>
 <label>Time of day<input name="hour" type="range" min="0" max="23.75" step=".25"></label>
 <label>Quality<select name="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
 <label>Cars<select name="cars"><option value="few">Very few</option><option value="normal">Normal</option><option value="more">More</option><option value="rush">Rush hour</option></select></label>
 <label>Volume<input type="range" name="volume" min="0" max="1" step=".01"></label>
 <label>Mute<input type="checkbox" name="muted"></label>
-<label>Look sensitivity<input name="sensitivity" type="range" min=".2" max="3" step=".1"></label>
-<div class="controls"><strong>WASD / arrows</strong> Move or drive　 <strong>Shift</strong> Sprint<br>
-<strong>Space</strong> Jump / handbrake　 <strong>E / F</strong> Enter or exit<br>
-<strong>Drag / mouse</strong> Look　 <strong>Click / X</strong> Punch　 <strong>C</strong> Camera<br>
-<strong>Q / R</strong> Radio　 <strong>H</strong> Horn / whistle　 <strong>T</strong> Phone &amp; time<br>
-<strong>G</strong> Interact　 <strong>V</strong> Outfit, <strong>B</strong> Shop, inside Seven Sundays　 <strong>Y</strong> Retry<br>
-<strong>K</strong> Fight: challenge a player or spar　 <strong>M</strong> City map　 <strong>Esc / P</strong> Pause<br>
-<strong>Gamepad</strong> Sticks move/look · A jump · B enter · X punch · Y interact, shop, outfit · triggers drive · bumpers tune · View map · Start pause</div>
+<label>Look sensitivity<input name="sensitivity" type="range" min=".2" max="3" step=".1"></label></div>
+<div class="controls">${[['Move or drive','WASD','Arrows'],['Sprint','Shift'],['Jump / handbrake','Space'],['Enter or exit','E','F'],['Look','Drag','Mouse'],['Punch','Click','X'],['Camera','C'],['Radio','Q','R'],['Horn / whistle','H'],['Phone and time','T'],['Interact','G'],['Outfit / shop, inside Seven Sundays','V','B'],['Fight: challenge a player or spar','K'],['Retry','Y'],['City map','M'],['Pause','Esc','P']].map(([t,...k])=>'<div><span>'+t+'</span><span>'+k.map(q=>'<kbd>'+q+'</kbd>').join('')+'</span></div>').join('')}
+<p><strong>Gamepad</strong> Sticks move and look. A jump, B enter, X punch, Y interact, shop, outfit. Triggers drive, bumpers tune. View map, Start pause.</p></div>
 <div class="actions"><button class="primary resume">Resume</button><button class="openmap">City map</button><button class="retry">Retry job</button></div>
 <p class="credit">Streets, buildings and business names © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles on AWS, incl. data © Government of Canada. Fan-made city; the people and jobs are invented.</p>
 </section></div>`
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+const TILT=.82,DISP='"BC Label","Avenir Next Condensed",Bahnschrift,"Roboto Condensed","Arial Narrow",sans-serif',FONT13='700 13px '+DISP,FONT14='700 14px '+DISP,FONT17='700 17px '+DISP
 const two=n=>String(n).padStart(2,'0')
 const clock=h=>two(Math.floor(h)%24)+':'+two(Math.floor(h*60)%60)
-const gold='#ffcb86',mint='#82ead8',ink='#191a2d'
+const gold='#f3b94f',mint='#8fdcb0',ink='#0b1511',red='#ff5d4a'
 function set(el,value) { if(el.textContent!==value) el.textContent=value }
-function arc(g,x,y,r,a,b,colour,w) {
-  g.beginPath();g.arc(x,y,r,a,b);g.strokeStyle=colour;g.lineWidth=w;g.stroke()
+// 'E  —  Get in' is drawn as a key cap and a label. The text of the element stays the same.
+function keys(el,text,pad) {
+  if(el.shown===text) return
+  el.shown=text;el.textContent=''
+  let at=0
+  const put=(tag,t,cls)=>{const n=document.createElement(tag);n.textContent=t;if(cls) n.className=cls;el.append(n)}
+  for(const m of text.matchAll(/\b([A-Z])(  [\/—]  )/g)) {
+    if(m.index>at) put('span',text.slice(at,m.index))
+    put('kbd',m[1],pad?'pad '+m[1]:'');put('s',m[2]);at=m.index+m[0].length
+  }
+  if(at<text.length) put('span',text.slice(at))
 }
 function badge(g,x,y,r,color,diamond) {
   g.beginPath()
@@ -71,7 +79,7 @@ export class HUD {
     on('objective',e=>{this.goal=e.text})
     on('enterVehicle',e=>this.toast(e.vehicle.name??e.vehicle.kind?.toUpperCase(),e.vehicle.remote?'Riding along':'Now driving'))
     on('toast',e=>this.toast(e.text,e.sub))
-    on('radio',e=>this.toast(e.station,'◖  Car radio  ◗    /    Q   R'))
+    on('radio',e=>this.toast(e.station,'Car radio'+(this.touch?'':'  ·  Q  R')))
     on('say',e=>{
       if(!this.root || (!e.mission && this.dialogueUntil>this.time)) return
       if(e.mission) this.dialogueUntil=this.time+4.8
@@ -91,7 +99,7 @@ export class HUD {
     })
     on('outfit',()=>this.outfit())
     if(typeof document==='undefined') return
-    if(!ctx.world.minimap) ctx.world.makeMinimap?.()
+    this.tiles=ctx.world.d?.bld?new MapTiles(ctx.world):null
     const root=this.root=document.createElement('div')
     root.className='bc';root.innerHTML='<style>'+css+'</style>'+markup
     document.body.append(root)
@@ -256,25 +264,34 @@ export class HUD {
     window.removeEventListener('keydown',this.key,true);window.removeEventListener('resize',this.resize)
     this.root.remove()
   }
+  // The big map is flat. The small one lies back: its picture is tilted with CSS, and pins and the arrow stand upright on a second canvas.
   draw(full=false) {
     if(!this.ui) return
     const {world,player,missions,police}=this.ctx, car=player.vehicle
     const p=car?.pos??player.pos, h=car?.heading??player.heading
-    const el=full?this.ui.bigmap:this.ui.mini
-    const w=el.clientWidth,H=el.clientHeight
+    const el=full?this.ui.bigmap:this.ui.plan
+    if(!full&&!this.layMini()) return
+    const M=this.lay,w=full?el.clientWidth:M.w,H=full?el.clientHeight:M.h
     if(!w||!H) return
     const dpr=Math.min(2,window.devicePixelRatio||1)
     if(el.width!==Math.round(w*dpr) || el.height!==Math.round(H*dpr)) {
       el.width=Math.round(w*dpr);el.height=Math.round(H*dpr)
     }
     const g=el.getContext('2d'), x=full?this.cx:p.x,z=full?this.cz:p.z
-    const scale=full?this.zoom:w/(235+Math.abs(car?.speed??0)*4),r=full?0:-h
-    const B=world.bounds,S=world.minimapScale
+    this.fast=(this.fast??0)+(Math.abs(car?.speed??0)-(this.fast??0))*.05
+    const scale=full?this.zoom:M.W/(190+this.fast*5),r=full?0:-h,X0=full?w/2:M.x,Y0=full?H/2:M.y
     g.setTransform(dpr,0,0,dpr,0,0)
-    g.fillStyle=ink;g.fillRect(0,0,w,H)
-    g.save();g.translate(w/2,H/2);g.rotate(r);g.scale(scale,scale);g.translate(-x,-z)
-    if(world.minimap) g.drawImage(world.minimap,B.minX,B.minZ,world.minimap.width/S,world.minimap.height/S)
-    else {
+    g.fillStyle='#1a2620';g.fillRect(0,0,w,H)
+    g.save();g.translate(X0,Y0);g.rotate(r);g.scale(scale,scale);g.translate(-x,-z)
+    if(this.tiles) {
+      // Everything the picture can see, whichever way it is turned.
+      let bx=0,bz=0,ax=0,az=0
+      for(const u of [-X0,w-X0]) for(const v of [-Y0,H-Y0]) {
+        const wx=(Math.cos(r)*u+Math.sin(r)*v)/scale,wz=(-Math.sin(r)*u+Math.cos(r)*v)/scale
+        ax=Math.min(ax,wx);bx=Math.max(bx,wx);az=Math.min(az,wz);bz=Math.max(bz,wz)
+      }
+      if(this.tiles.draw(g,x+ax,x+bx,z+az,z+bz,scale*dpr,full?30:3)&&full&&!this.again) this.again=requestAnimationFrame(()=>{this.again=0;if(this.mode==='map') this.draw(true)})
+    } else {
       g.lineWidth=5;g.strokeStyle='#c7bbae';g.beginPath()
       for(const e of world.graph.edges) {
         g.moveTo(...e.pts[0]);for(let i=1;i<e.pts.length;i++) g.lineTo(...e.pts[i])
@@ -282,7 +299,8 @@ export class HUD {
       g.stroke()
     }
     if(police?.searching) {
-      g.fillStyle='#f6809840';g.beginPath();g.arc(police.last.x,police.last.z,police.radius,0,Math.PI*2);g.fill()
+      g.fillStyle='#ff5d4a33';g.beginPath();g.arc(police.last.x,police.last.z,police.radius,0,Math.PI*2);g.fill()
+      g.strokeStyle='#ff5d4ab0';g.lineWidth=2/scale;g.stroke()
     }
     if(this.route.length) {
       g.lineCap=g.lineJoin='round'
@@ -295,52 +313,79 @@ export class HUD {
       }
       g.beginPath();g.moveTo(p.x,p.z)
       for(;i<this.route.length;i++) g.lineTo(this.route[i].x,this.route[i].z)
-      g.lineWidth=7/scale;g.strokeStyle='#392044';g.stroke()
-      g.lineWidth=3.8/scale;g.strokeStyle='#ffa658';g.stroke()
+      g.lineWidth=9/scale;g.strokeStyle=ink;g.stroke()
+      g.lineWidth=5.5/scale;g.strokeStyle=gold;g.stroke()
     }
-    if(this.waypoint) badge(g,this.waypoint.x,this.waypoint.z,8/scale,'#ed92f3',true)
-    for(const r of this.ctx.world.ramps??[]) badge(g,r.x,r.z,6/scale,'#ff7a2f',false) // RAMPS
-    if(missions) for(const b of missions.blips) badge(g,b.x,b.z,8/scale,b.kind==='side'?mint:gold,true)
-    if(police) for(const u of police.units) badge(g,u.car.pos.x,u.car.pos.z,5/scale,this.time%1>.5?'#fa8190':'#7eaaff',false)
-    for(const r of this.ctx.net?.players.values()??[]) if(!r.away) badge(g,r.pos.x,r.pos.z,(full?7:6)/scale,r.color,false)
-    g.translate(p.x,p.z);g.rotate(h);g.scale(1/scale,1/scale)
-    g.beginPath();g.moveTo(0,-12);g.lineTo(-8,8);g.lineTo(0,5);g.lineTo(8,8);g.closePath()
-    g.fillStyle='#fff9ef';g.fill();g.strokeStyle=ink;g.lineWidth=2;g.stroke()
-    g.restore()
+    // Pins: placed in the world on the big map, on the tilted ground on the small one.
+    let k=g,put=(q,f)=>{g.save();g.translate(q.x,q.z);g.scale(1/scale,1/scale);f(g);g.restore()}
+    if(!full) {
+      g.restore();g.save();k=this.ui.pins.getContext('2d')
+      const pw=Math.round(M.W*dpr),ph=Math.round(M.H*dpr)
+      if(this.ui.pins.width!==pw||this.ui.pins.height!==ph) {this.ui.pins.width=pw;this.ui.pins.height=ph}
+      k.setTransform(dpr,0,0,dpr,0,0);k.clearRect(0,0,M.W,M.H)
+      put=(q,f)=>{
+        const [u,v,s]=this.onMini(q,x,z,r,scale);if(s<=0||u<-12||u>M.W+12||v<4||v>M.H+12) return
+        k.save();k.translate(u,v);const m=clamp(s*1.15,.62,1.15);k.scale(m,m);f(k);k.restore()
+      }
+    }
+    if(this.waypoint) put(this.waypoint,c=>{c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-3,-7,-9,-10,-9,-17);c.arc(0,-17,9,Math.PI,0);c.bezierCurveTo(9,-10,3,-7,0,0);c.fillStyle=gold;c.fill();c.lineWidth=2;c.strokeStyle=ink;c.stroke();c.beginPath();c.arc(0,-17,3.4,0,7);c.fillStyle=ink;c.fill()})
+    for(const r of this.ctx.world.ramps??[]) put(r,c=>badge(c,0,0,full?5:4,'#ff8a3c',false)) // RAMPS
+    if(missions) for(const b of missions.blips) put(b,c=>badge(c,0,0,8.5,b.kind==='side'?mint:gold,true))
+    if(police) for(const u of police.units) put(u.car.pos,c=>badge(c,0,0,5.5,this.time%1>.5?red:'#6fa8ff',false))
+    for(const r of this.ctx.net?.players.values()??[]) if(!r.away) put(r.pos,c=>badge(c,0,0,full?7:6,r.color,false))
+    if(full) {g.translate(p.x,p.z);g.rotate(h);g.scale(1/scale,1/scale)} else {k.save();k.translate(M.W/2,M.py);k.scale(1.1,.86)}
+    k.beginPath();k.moveTo(0,-13);k.lineTo(-9,9);k.lineTo(0,5);k.lineTo(9,9);k.closePath()
+    k.shadowColor='#000';k.shadowBlur=7;k.fillStyle='#fffaf0';k.fill();k.shadowBlur=0;k.strokeStyle=ink;k.lineWidth=2;k.lineJoin='round';k.stroke()
+    k.restore();if(!full) g.restore()
     if(full) {
-      g.font='600 13px system-ui';g.lineWidth=3.5;g.strokeStyle=ink;g.lineJoin='round'
+      g.lineWidth=4;g.strokeStyle='#0b1511d9';g.lineJoin='round'
       const labels=[]
       const friends=[...this.ctx.net?.players.values()??[]].map(r=>({name:r.name,x:r.pos.x,z:r.pos.z}))
       for(const list of [friends,missions?.blips??[],this.poi]) for(const q of list) {
         if(!q.name) continue
-        const X=(q.x-x)*scale+w/2+10,Y=(q.z-z)*scale+H/2+4
+        const big=list!==this.poi||q.job;g.font=big?FONT17:FONT14
+        const X=(q.x-x)*scale+w/2+12,Y=(q.z-z)*scale+H/2+5
         if(X<0||X>w||Y<0||Y>H) continue
         const right=X+g.measureText(q.name).width
         if(right>w-4 || Y<16 || labels.some(l=>Math.abs(l.y-Y)<19 && X<l.right+10 && right>l.x-10)) continue
         labels.push({x:X,y:Y,right})
-        g.fillStyle=q.job?gold:'#fff7e2'
+        g.fillStyle=q.job?gold:big?'#fffaf0':'#d3dcd2'
         g.strokeText(q.name,X,Y);g.fillText(q.name,X,Y)
       }
       set(this.ui.distance,this.waypoint?(this.route.length?Math.round(this.metres)+' m':'Off road'):'')
     } else {
-      const a=w/2,b=H/2
-      g.lineCap='round'
-      for(let i=0;i<2;i++) {
-        const start=i?-.99:2.15, value=i?player.stamina:player.health
-        arc(g,a,b,18,start,start+1.98,ink,5)
-        arc(g,a,b,18,start,start+1.98*clamp(value/100,0,1),i?mint:'#ff8c88',3)
+      // North, and a far waypoint, ride the rim.
+      const rim=(dx,dz,f)=>{
+        const u=Math.cos(r)*dx-Math.sin(r)*dz,v=Math.sin(r)*dx+Math.cos(r)*dz
+        const a=M.W/2-13,b=v<0?M.py-13:M.H-M.py-13,q=Math.max(Math.abs(u)/a,Math.abs(v)/b)||1
+        k.save();k.translate(M.W/2+u/q,M.py+v/q);f(k);k.restore()
       }
-      g.font='800 12px system-ui';g.textAlign='center'
-      const X=a+Math.sin(r)*(a-16),Y=b-Math.cos(r)*(b-16)
-      badge(g,X,Y,10,ink,false);g.fillStyle=gold;g.fillText('N',X,Y+4)
+      rim(0,-1,c=>{c.beginPath();c.arc(0,0,9,0,7);c.fillStyle=ink;c.fill();c.font=FONT13;c.textAlign='center';c.fillStyle='#fffaf0';c.fillText('N',0,4.5)})
       const q=this.waypoint
       if(q) {
-        const dx=(q.x-x)*scale,dz=(q.z-z)*scale
-        const u=Math.cos(r)*dx-Math.sin(r)*dz,v=Math.sin(r)*dx+Math.cos(r)*dz
-        const ratio=Math.max(Math.abs(u)/(a-14),Math.abs(v)/(b-14))
-        if(ratio>1) badge(g,a+u/ratio,b+v/ratio,6,gold,true)
+        const [u,v,s]=this.onMini(q,x,z,r,scale)
+        if(s<=0||u<6||u>M.W-6||v<16||v>M.H-2) rim(q.x-x,q.z-z,c=>badge(c,0,0,7,gold,true))
       }
     }
+  }
+  // Sizes of the tilted picture. Its ground lies back by TILT about the player's spot, seen from EYE pixels away.
+  layMini() {
+    const el=this.ui.mini,W=el.clientWidth,H=el.clientHeight
+    if(!W||!H) return false
+    if(this.lay?.W===W&&this.lay.H===H) return true
+    const py=H*.68,eye=W*1.35,S=Math.sin(TILT),C=Math.cos(TILT)
+    const back=v=>v*eye/(C*eye+v*S) // a height on the screen -> how far along the ground
+    const up=-back(-py),down=back(H-py),far=eye/(eye+up*S),x=Math.ceil(W/2/far)+2,y=Math.ceil(up)+2
+    this.lay={W,H,py,eye,S,C,x,y,w:x*2,h:y+Math.ceil(down)+2}
+    const c=this.ui.plan.style,m=this.lay
+    c.width=m.w+'px';c.height=m.h+'px';c.left=W/2-x+'px';c.top=py-y+'px';c.transformOrigin=x+'px '+y+'px'
+    c.transform=`perspective(${eye}px) rotateX(${TILT}rad)`
+    return true
+  }
+  onMini(q,x,z,r,scale) {
+    const M=this.lay,dx=(q.x-x)*scale,dz=(q.z-z)*scale
+    const u=Math.cos(r)*dx-Math.sin(r)*dz,v=Math.sin(r)*dx+Math.cos(r)*dz,s=M.eye/(M.eye-v*M.S)
+    return [M.W/2+u*s,M.py+v*M.C*s,s]
   }
   update(dt) {
     const {player,input,missions,police,world,traffic,audio}=this.ctx
@@ -366,7 +411,7 @@ export class HUD {
       if((id==='cinema'?this.ctx.realTime??this.time:this.time)>=this.deadlines[id]) {u[id].hidden=true;delete this.deadlines[id]}
     }
     const level=police?.level??0
-    if(this._lv!==level){this._lv=level;u.stars.innerHTML='<span>Police</span>'+[1,2,3,4,5].map(i=>`<i${i<=level?' class="on"':''}></i>`).join('');u.stars.setAttribute?.('aria-label',`Police attention ${level} of 5`)}
+    if(this._lv!==level){this._lv=level;u.stars.classList.toggle('calm',!level);u.stars.innerHTML='<span>Police</span>'+[1,2,3,4,5].map(i=>`<i${i<=level?' class="on"':''}></i>`).join('');u.stars.setAttribute?.('aria-label',`Police attention ${level} of 5`)}
     u.stars.classList.toggle('seek',!!police?.searching)
     set(u.search,police?.arrest?'Arrest '+Math.ceil(100*police.arrest/2.5)+'%':police?.searching?'Searching':'')
     set(u.cash,'$'+(missions?.cash??this.money).toLocaleString('en-CA'))
@@ -379,7 +424,10 @@ export class HUD {
     if(car) {
       set(u.kmh,String(Math.round(Math.abs(car.speed)*3.6)))
       set(u.gear,car.speed<-.4?'R':'D '+(audio?.gear??car.gear??1))
+      u.needle.style.strokeDasharray=(SWEEP*clamp(Math.abs(car.speed)*3.6/200,0,1)).toFixed(1)+' 400'
     }
+    u.hp.style.transform='scaleX('+clamp(player.health/100,0,1).toFixed(3)+')';u.legs.style.transform='scaleX('+clamp(player.stamina/100,0,1).toFixed(3)+')'
+    u.vitals.classList.toggle('hurt',player.health<30)
     const street=world.streetName(p.x,p.z),area=world.placeName(p.x,p.z)
     if(street!==this.lastStreet || area!==this.lastArea) {
       set(u.street,street);set(u.area,area);this.lastArea=area;this.lastStreet=street;this.placeUntil=this.time+4.5
@@ -387,7 +435,7 @@ export class HUD {
     u.place.style.opacity=this.time<this.placeUntil?'1':'0'
     const job=this.ctx.net?.prompt || missions?.prompt||this.ctx.quests?.hint,rival=this.ctx.duel?.prompt||''
     const prompt=job?(rival?rival+'    ·    '+job:job):rival || (!car && !player.mount && !player.transition && traffic?.nearestEnterable?.(p,3.6)?'E  —  Get in':'')
-    u.prompt.hidden=!prompt;set(u.prompt,this.touch?touchText(prompt):this.ctx.input?.padUsed?padText(prompt):prompt)
+    u.prompt.hidden=!prompt;keys(u.prompt,this.touch?touchText(prompt):this.ctx.input?.padUsed?padText(prompt):prompt,this.ctx.input?.padUsed)
     this.ui.styleButton.hidden=!prompt.includes('Change outfit');this.ui.shopButton.hidden=!prompt.includes('B  /')
     this.ui.retryButton.hidden=!missions?.failed
     if(this.wasDriving!==!!car) {

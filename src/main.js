@@ -36,12 +36,12 @@ import {Engine} from './g2/engine.js';import {U,ENV} from './g2/env.js';
 import * as gTex from './g2/tex.js';import * as gMat from './g2/mat.js';import * as gSky from './g2/sky.js';import * as gGround from './g2/ground.js';import * as gArch from './g2/arch/index.js';import * as gScatter from './g2/scatter.js';import * as gWater from './g2/water.js';import * as gLights from './g2/citylights.js';import * as gFx from './g2/fx.js';import * as gClub from './g2/stores/clubhouse.js';
 const Q=new URLSearchParams(location.search);const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const HOME={x:-207,z:398,h:-.5};
+const HOME={x:-207,z:398,h:-.5},DAWN=5.7; // hour of the title picture: low sun across the river
 const step=async(t,p)=>{const b=$('bar'),m=$('msg');if(b)b.style.width=p+'%';if(m)m.textContent=t;await new Promise(r=>setTimeout(r,16))};
 class Events{constructor(){this.m={}}on(n,f){(this.m[n]??=[]).push(f);return()=>{this.m[n]=this.m[n].filter(q=>q!==f)}}emit(n,d){for(const f of this.m[n]||[])try{f(d)}catch(e){console.error('event',n,e)}}}
 async function boot(){
   const saved=store.get('bridge.city.settings')||{};const mobile=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&innerWidth<1100;
-  const qm={low:'low',medium:'medium',high:'high'};const settings={season:Q.get('season')||saved.season||'summer',quality:qm[Q.get('q')||saved.quality]||(mobile?'low':'medium'),hour:+(Q.get('hour')??saved.hour??18.6),volume:saved.volume??.7,cars:[Q.get('cars'),saved.cars].find(c=>c&&Object.hasOwn(CARS,c))||'normal',sensitivity:saved.sensitivity??1,look:null};
+  const qm={low:'low',medium:'medium',high:'high'};const settings={season:Q.get('season')||saved.season||'summer',quality:qm[Q.get('q')||saved.quality]||(mobile?'low':await navigator.gpu?.requestAdapter().catch(()=>null)?'high':'medium'),hour:+(Q.get('hour')??saved.hour??6.6),volume:saved.volume??.7,cars:[Q.get('cars'),saved.cars].find(c=>c&&Object.hasOwn(CARS,c))||'normal',sensitivity:saved.sensitivity??1,look:null};
   await step('Unfolding the map of Saskatoon',6);
   ENV.quality={low:0,medium:1,high:2}[settings.quality];ENV.season=settings.season;
   const engine=await new Engine({quality:ENV.quality,webgl:Q.has('webgl'),fixed:Q.has('fixed')}).init();const {renderer,scene,camera}=engine;$('app').appendChild(renderer.domElement);
@@ -97,7 +97,7 @@ async function boot(){
   ev.on('outfit',()=>{if(!ctx.menuOpen&&!ctx.player.mauled)ctx.menu=showMenu(ctx,{wardrobe:true,onLook:l=>ctx.player.setLook(l),onStart:l=>ctx.player.setLook(l)})});
   const down=(kind,wait,place)=>{if(ko)return;ko={kind,t:wait,place}};
   ev.on('knockout',()=>down('knockout',ctx.net.on?14:4.2,[470,-560]));ctx.revive=()=>{if(ko?.kind!=='knockout')return false;ko=null;ctx.player.health=50;return true};ev.on('booked',()=>down('booked',4.2,ctx.spawnPoint));
-  ev.on('creator',e=>{ctx.creating=e.open});
+  let intro=0;ev.on('creator',e=>{ctx.creating=e.open;if(intro)setHour(e.open?intro:DAWN)});
   // --- loop
   let last=performance.now(),fps=60,acc=0;const cine={t:0};const lookAt=new THREE.Vector3();ctx.free=Q.get('cam')?.split(',').map(Number);
   const loop=ctx.tick=(now,forced)=>{
@@ -117,7 +117,7 @@ async function boot(){
     }else if(ctx.menuOpen){ctx.time+=dt*.6;world.time=ctx.time;cine.t+=dt;ctx.traffic.update(dt);ctx.peds.update(dt);
       for(const q of ctx.peds.list){const o=q.char?.group||q.low?.group;if(o&&ctx.creating&&Math.hypot(q.pos.x-ctx.player.pos.x,q.pos.z-ctx.player.pos.z)<6)o.visible=false}
       if(ctx.creating){const p=ctx.player,h=p.heading;const a=h-.2+Math.sin(cine.t*.25)*.2;const w=innerWidth>innerHeight*1.1;const D=2.55;camera.fov=42;camera.updateProjectionMatrix();const cx=p.pos.x+Math.sin(a)*D,cz=p.pos.z-Math.cos(a)*D;camera.position.lerp(lookAt.set(cx,p.pos.y+1.35,cz),1-Math.exp(-dt*5));const rx=Math.cos(a),rz=Math.sin(a);const o=w?-.55:0;lookAt.set(p.pos.x+rx*o,p.pos.y+(w?.98:.72),p.pos.z+rz*o);camera.lookAt(lookAt);p.anim.update(dt,{mode:'foot',speed:0,vy:0,grounded:true,turn:0})}
-      else{const a=cine.t*.045+2.2;const R=250;camera.fov=50;camera.updateProjectionMatrix();camera.position.set(175+Math.sin(a)*R,58+Math.sin(cine.t*.1)*10,430-Math.cos(a)*R);camera.lookAt(185,34,420)}}
+      else{const s=Math.sin(cine.t*.045-.35),wide=innerWidth>innerHeight,x=452+18*s,z=392+92*s,dx=190-x,dz=405-z,o=(wide?72:0)/Math.hypot(dx,dz);camera.fov=wide?44:60;camera.updateProjectionMatrix();camera.position.set(x,21+7*Math.cos(cine.t*.06),z);camera.lookAt(190+dz*o,wide?38:8,405-dx*o)}}
     ctx.net.after(dt);
     if(free){camera.position.set(free[0],free[1],free[2]);camera.lookAt(free[3],free[4],free[5]);camera.fov=free[6]||55;camera.updateProjectionMatrix()}
     const p=free?{x:free[0],y:world.terrain(free[0],free[2]),z:free[2]}:ctx.menuOpen&&!ctx.creating?camera.position:(ctx.player.vehicle?.pos||ctx.player.pos);const T=ctx.time;
@@ -128,7 +128,7 @@ async function boot(){
     fps+=(1/Math.max(raw,.001)-fps)*.05;ctx.fps=fps;
   };
   await step('Saskatoon is ready',100);
-  if(Q.has('auto')||ctx.free){ctx.player.setLook({...BECKETT,...(lk||{}),faceImage:null})}else ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onStart:l=>{ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}});
+  if(Q.has('auto')||ctx.free){ctx.player.setLook({...BECKETT,...(lk||{}),faceImage:null})}else{if(!Q.has('hour')){intro=ctx.hour;setHour(DAWN)}ctx.menu=showMenu(ctx,{onLook:l=>ctx.player.setLook(l),onStart:l=>{if(intro)setHour(intro);intro=0;ctx.player.setLook(l);ctx.audio.start?.();camera.fov=58;ctx.followCam.started=false}})}
   ctx.home.onMenu(ctx.menu);if(Q.has('hangout')){ctx.menu?.start();ctx.home.enter()} // HOUSE
   $('load').hidden=true;if(Q.has('manual'))ctx.ready=true;else renderer.setAnimationLoop(t=>loop(t));ctx.ready=true;
 }
