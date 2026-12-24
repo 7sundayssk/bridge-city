@@ -3,7 +3,7 @@
 import {Geo} from './geo.js';
 import {L} from './tex.js';
 import {rng} from './math.js';
-import {put,lathe,paint,tinted,mat,skin,arc,ball,rod,curve,bez,ring,bolt,B,loLamp,loGlow,castBase,collar,BLK,IRON,GAL,GAL2,CON,bell} from './props.js';
+import {put,lathe,paint,tinted,mat,skin,arc,ball,rod,curve,bez,ring,bolt,B,loLamp,loGlow,castBase,collar,rot,BLK,IRON,GAL,GAL2,CON,bell} from './props.js';
 const {cos,sin,PI,hypot,max,min,abs}=Math,TAU=PI*2;
 const BRZ=[.105,.066,.036],GRAN=[.40,.385,.36],EXPO=[.47,.41,.33],BLOCK=[.41,.375,.32],DUST=[.33,.27,.20],ORG=[.80,.105,.018],GOLD=[.78,.50,.12],STEEL=[.60,.61,.62];
 // a natural stone: a lumpy ball cut by a few flat breaks. y is the underside
@@ -106,7 +106,43 @@ const ringLo=g=>{mat(g,L.precast,[.47,.44,.39]);for(const[R,h]of[[3.6,.14],[3.1,
 // the hotel garden's river gate: two open leaves with leaf scrolls
 function ironGate(g){paint(g,[.022,.03,.026]);for(const s of[-1,1]){B(g,s*1.95,0,0,.12,2.55,.12,.012);ball(g,s*1.95,2.62,0,.08,8);put(g,[s*1.88,.12,0],[0,s*-1.15,0],q=>{const X=t=>-s*t*1.7;B(q,X(.5),0,0,1.7,.42,.03,.006);for(const y of[.44,1.35])B(q,X(.5),y,0,1.7,.04,.035,.005);const top=t=>1.75+.62*sin((1-t)*PI*.5);q.tube(curve(t=>[X(t),top(t),0],10),[.02],6);for(const t of[0,.97])B(q,X(t),0,0,.05,top(t),.05,.006);for(let i=1;i<11;i++){const t=i/11;rod(q,[X(t),1.37,0],[X(t),top(t),0],.009,5)}for(let i=0;i<7;i++)for(const k of[1,-1]){const a=(i+.0)/7,b=(i+1)/7;rod(q,[X(a),k>0?.46:1.35,0],[X(b),k>0?1.35:.46,0],.008,4)}
       for(let i=0;i<7;i++){const t=.08+i*.14,y=top(t);q.tube(curve(u=>{const a=u*5.2;return[X(t)+(.13-.02*u*4)*cos(a)*.8,y+.13+.11*sin(a)*(1-u*.4),0]},9),[.012],5);for(const f of[-1,1]){rod(q,[X(t),y+.05,0],[X(t)+f*.11,y+.27,.02],.028,5,.004)}}})}}
-export const town=(S,CELL)=>({fountain:{f:fountain(S==='winter'),lo:fountainLo},ringart:{f:ringArt,lo:ringLo},igate:{f:ironGate},isle:{f:isle},
+// ---- pieces drawn for one spot on the map. They sit on the ground there: P(x,z,up) = map place -> model place
+const place=(w,[X,Z])=>{const y0=w.terrain(X,Z);return(x,z,y=0)=>[x-X,w.terrain(x,z)-y0+y,z-Z]};
+// a standing figure on its own feet, 1 = 2.1 m. o.ball: one foot on a football, arms free
+function standing(g,k,o={}){const T=(p,r,n=8)=>g.tube(p.map(q=>q.map(v=>v*k)),r.map(v=>v*k),n),f=o.ball?.16:0;for(const s of[-1,1]){const z=s>0?-f:.03;T([[s*.11,0,z],[s*.115,.08,z],[s*.11,.5,z*.6-.02],[s*.10,.98,0]],[.075,.062,.082,.112]);put(g,[s*.12*k,0,(z-.07)*k],[0,0,0],q=>q.bbox(0,0,0,.11*k,.09*k,.29*k,.03*k))}
+  T(o.ball?[[0,.92,0],[0,1.12,0],[0,1.42,-.01],[0,1.60,0],[0,1.68,0]]:[[0,.55,.01],[0,.95,0],[0,1.2,0],[0,1.45,-.01],[0,1.62,0],[0,1.69,0]],o.ball?[.17,.155,.195,.15,.07]:[.225,.19,.175,.21,.16,.07],12);T([[0,1.66,0],[0,1.76,-.01]],[.062,.058]);ball(g,0,1.87*k,-.015*k,.118*k,12,1.2);
+  for(const s of[-1,1])T(o.ball?[[s*.19,1.53,0],[s*.30,1.27,.05],[s*.31,1.02,-.05]]:[[s*.2,1.53,0],[s*.27,1.25,.03],[s*(s>0?.22:.12),1.04,-.17]],[.07,.055,.042]);if(o.ball)ball(g,.13*k,.12*k,-.36*k,.115*k,12);else B(g,.05*k,.98*k,-.23*k,.2*k,.26*k,.05*k,.01)}
+export const C24=[583,-33],GARDEN=[269.25,451],CAIRNS=[670,-278];
+// 24th and Spadina: Knox's two signs on its lawn, the bronze by the park gate, the park's name board and map stand
+const corner24=(w,CELL)=>(g,_,d)=>{const P=place(w,C24),at=(x,z,yaw,fn)=>{const p=P(x,z);put(g,p,[0,yaw,0],q=>fn(q,(a,b,c,ww,h,cell)=>{const v=rot([0,yaw,0],[a,b,c]);d.face(p[0]+v[0],p[1]+v[1],p[2]+v[2],ww,h,cell,{yaw})}))};
+  at(550.5,-25.2,-PI/2+.3,(q,face)=>{for(const s of[-1,1]){mat(q,L.brick_red,[.30,.12,.085]);B(q,s*.98,-.2,0,.46,1.75,.46,.012);mat(q,L.precast,[.62,.56,.46]);B(q,s*.98,1.55,0,.56,.12,.56,.02)}mat(q,L.precast,[.58,.52,.43]);B(q,0,.18,0,1.5,.16,.34,.02);paint(q,[.05,.042,.04]);B(q,0,.36,0,1.5,1.16,.16,.012);face(0,.94,-.084,1.42,1.08,CELL.knox)});
+  at(553.8,-20.4,-PI/2+.15,(q,face)=>{paint(q,[.02,.021,.023]);B(q,0,.55,0,1.7,1.42,.13,.012);for(const s of[-1,1]){rod(q,[s*.7,.6,0],[s*.78,0,-.45],.022,6);rod(q,[s*.7,.6,0],[s*.78,0,.45],.022,6)}face(0,1.26,-.07,1.6,1.32,CELL.knoxp)});
+  at(577,-12.4,.35,q=>{mat(q,L.granite,[.44,.42,.39]);B(q,0,-.2,0,1.5,.34,1.3,.02);B(q,0,.14,0,1.02,.78,.86,.02);paint(q,[.12,.085,.045]);B(q,0,.36,-.437,.5,.3,.014,.004);paint(q,[.062,.056,.045]);put(q,[0,.92,0],[0,0,0],e=>standing(e,1.08))});
+  at(579.4,-8.6,.35,(q,face)=>{paint(q,[.02,.022,.025]);B(q,0,.42,0,4.7,.44,.1,.012);for(const s of[-1,1])B(q,s*1.6,-.2,.03,.12,.7,.12,.012);face(0,.64,-.053,4.6,.42,CELL.kiwanis)});
+  at(581,-21.8,.75,q=>{paint(q,[.022,.024,.027]);for(const s of[-1,1])B(q,s*.56,-.05,0,.13,2.35,.16,.012);B(q,0,.42,0,1.06,1.72,.09,.01);B(q,0,2.28,0,1.36,.08,.3,.012);for(const s of[-1,1]){paint(q,[.10,.20,.11]);B(q,0,.56,s*.05,.96,1.44,.012,.003);paint(q,[.62,.62,.55]);B(q,0,1.02,s*.056,.84,.86,.01,.003);paint(q,[.12,.27,.34]);B(q,.12,1.1,s*.0605,.3,.72,.008,.002)}})};
+// the hotel's sunken lawn: red dirt paths in the form of a cross with brick edges, four flower ovals, concrete steps at both ends
+const garden=(w,win)=>g=>{const P=place(w,GARDEN),r=rng(77),m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],A=[253,429],B0=[296,443],C=[285,473],D=[243,459],Wm=m(A,D),Em=m(B0,C),Nm=m(A,B0),Sm=m(D,C),O=GARDEN,DIRT=[.25,.115,.066],BRK=[.33,.13,.085];
+  const strip=(a,b,o0,o1,lift,side=0,st=1.1)=>{const l=hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l,n=Math.ceil(l/st),q=(t,o,y=lift)=>P(a[0]+ux*l*t-uz*o,a[1]+uz*l*t+ux*o,y);for(let i=0;i<n;i++){const t=i/n,e=(i+1)/n;g.q(q(t,o0),q(t,o1),q(e,o1),q(e,o0),[0,1,0],o0,l*t,o1,l*e);if(side)for(const[o,k]of[[o0,-1],[o1,1]])g.q(q(t,o),q(e,o),q(e,o,-.12),q(t,o,-.12),[-uz*k,0,ux*k],l*t,0,l*e,.22)}};
+  const HW=.62,R=2.5,toC=(p,k)=>{const l=hypot(p[0]-O[0],p[1]-O[1]);return[O[0]+(p[0]-O[0])/l*k,O[1]+(p[1]-O[1])/l*k]};
+  for(const p of[Wm,Em,Nm,Sm]){mat(g,L.gravel,DIRT);strip(toC(p,R-.1),p,-HW,HW,.075);mat(g,L.brick_red,BRK);for(const s of[-1,1])strip(toC(p,R-.05),p,s*HW+(s<0?-.2:0),s*HW+(s<0?0:.2),.10,1)}
+  // the round where the paths meet
+  const ell=(c,rx,rz,ang,lift,n=28)=>(t,k,y=lift)=>{const a=t/n*TAU,u=cos(a)*rx*k,v=sin(a)*rz*k;return P(c[0]+u*cos(ang)-v*sin(ang),c[1]+u*sin(ang)+v*cos(ang),y)};
+  const disc=(E,n,k,k0=0)=>{for(let i=0;i<n;i++)for(let j=0;j<2;j++){const a=k0+(k-k0)*j/2,b=k0+(k-k0)*(j+1)/2;g.q(E(i,a),E(i,b),E(i+1,b),E(i+1,a),[0,1,0],i*.4,a*2,i*.4+.4,b*2)}},rim=(E,n,k0,k1,lift)=>{for(let i=0;i<n;i++){g.q(E(i,k0,lift),E(i,k1,lift),E(i+1,k1,lift),E(i+1,k0,lift),[0,1,0],i*.5,0,i*.5+.5,.2);const a=(i+.5)/n*TAU;g.q(E(i,k1,lift),E(i+1,k1,lift),E(i+1,k1,-.1),E(i,k1,-.1),[cos(a),0,sin(a)],i*.5,0,i*.5+.5,.2)}};
+  const E0=ell(O,R,R,0,.08);mat(g,L.gravel,DIRT);disc(E0,28,1);mat(g,L.brick_red,BRK);rim(E0,28,.99,1.08,.105);
+  // white and pink ovals, one in each quarter, and a small round one in the middle
+  const ang=Math.atan2(Em[1]-Wm[1],Em[0]-Wm[0]),PINK=[[.80,.20,.36],[.78,.32,.46],[.70,.09,.24]],WHT=[[.84,.83,.78],[.80,.80,.76]],bed=(c,rx,rz,n)=>{const E=ell(c,rx,rz,ang,.09,22),F=(a,k,y)=>E(a/TAU*22,k,y);mat(g,L.gravel,[.085,.055,.036]);disc(E,22,1.06);if(win)return;g.m(L.plain,[.040,.088,.026],0,.9);g.seed=0;for(let i=0;i<22;i++)for(let j=0;j<3;j++){const h=k=>.10+.24*(1-k*k)+.05*sin(k*9+i),a=j/3*.96,b=(j+1)/3*.96,h1=x=>x>=.95?.06:h(x);g.q(E(i,a,h1(a)),E(i,b,h1(b)),E(i+1,b,h1(b)),E(i+1,a,h1(a)),[0,1,0])}
+    // leaves standing up out of the mound, then small heads in clumps: white outside, pink inside, white heart
+    for(let i=0;i<n;i++){const a=r()*TAU,k=Math.sqrt(r())*.97,h=.08+.24*(1-k*k),p=F(a,k,h),t=r()*TAU,c=cos(t)*.06,e=sin(t)*.06,u=.6+r()*.8;g.m(L.plain,[.075*u,.17*u,.035*u],0,.6);g.t3([p[0]-c,p[1]+.02,p[2]-e],[p[0]+c,p[1]+.02,p[2]+e],[p[0]-e*1.6,p[1]+.05+r()*.04,p[2]+c*1.6],[0,1,0],0,0,.1,0,0,.1)}
+    for(let i=0;i<n;i++){const a=r()*TAU,k=Math.sqrt(r())*.96,C0=k>.66?WHT:k>.3?PINK:WHT;for(let j=0;j<4;j++){const p=F(a+(r()-.5)*.10/(k+.2),min(.98,k+(r()-.5)*.07),.17+.24*(1-k*k)+r()*.05),q=.022+r()*.016,t=r()*TAU,V=(m,y)=>[p[0]+cos(t+m*PI/2)*q,p[1]+y,p[2]+sin(t+m*PI/2)*q],e=(r()-.5)*.03;g.m(L.plain,C0[r()*C0.length|0].map(v=>v*(.75+r()*.3)),0,.6);g.q(V(0,e),V(1,.006),V(2,-e),V(3,.006),[0,1,0])}}};
+  for(const i of[-1,1])for(const j of[-1,1])bed([O[0]+(Em[0]-Wm[0])*.25*i+(Sm[0]-Nm[0])*.25*j,O[1]+(Em[1]-Wm[1])*.25*i+(Sm[1]-Nm[1])*.25*j],3.3,1.75,520);bed(O,1.15,1.15,130);
+  // cracked concrete walk to the river gate and up to the terrace, with steps where the lawn begins
+  const gate=[309.6,452.4],ter=[240.6,443.4];mat(g,L.concrete,[.27,.26,.235]);strip(Em,gate,-1.4,1.4,.07,1);strip(Wm,ter,-1.4,1.4,.07,1);for(const[a,b]of[[Em,gate],[Wm,ter]]){const l=hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l;for(let i=0;i<5;i++){const x=a[0]+ux*(i*.42-.6),z=a[1]+uz*(i*.42-.6),p=P(x,z);put(g,p,[0,-Math.atan2(uz,ux),0],q=>q.bbox(0,-.25,0,.44,.42,3.0,.015))}}};
+// Hugh Cairns: a footballer in pale stone on a tall stepped pedestal
+const cairns=g=>{mat(g,L.concrete,CON);B(g,0,-.4,0,3.6,.5,3.6,.02);mat(g,L.tyndall,[.52,.48,.41]);for(const[y,h,s]of[[.1,.26,2.5],[.36,.26,2.0],[.62,1.75,1.3],[2.37,.16,1.56],[2.53,.14,1.2]])B(g,0,y,0,s,h,s,.02);paint(g,[.13,.09,.05]);B(g,0,1.1,-.657,.86,.74,.02,.005);mat(g,L.precast,[.60,.57,.50]);put(g,[0,2.67,0],[0,0,0],q=>standing(q,1.05,{ball:1}))};
+// lane-use sign that hangs from the arm of a signal; same origin as the signal
+const laneSign=CELL=>(g,_,d)=>{paint(g,[.5,.51,.52]);B(g,-1.42,5.98,.07,1.06,.8,.012,.004);for(const s of[-.36,.36])B(g,-1.42+s,6.5,.09,.04,.22,.03,.004);d.face(-1.42,6.38,.062,1.05,.79,CELL.lanes)};
+export const town=(S,CELL,world)=>({corner24:{f:corner24(world,CELL)},garden:{f:garden(world,S==='winter')},cairns:{f:cairns},lanes:{f:laneSign(CELL)},
+  fountain:{f:fountain(S==='winter'),lo:fountainLo},ringart:{f:ringArt,lo:ringLo},igate:{f:ironGate},isle:{f:isle},
   wavy:{f:wavyBed,lo:wavyLo},tweezer:{f:tweezer,lo:tweezLo},bust:{f:bust,lo:bustLo},stones:{f:stones,lo:stonesLo},sheaf:{f:sheaf,lo:sheafLo},flower:{f:flower,lo:flowerLo},
   lampt:{f:lampTwin,lo:g=>{loLamp(8.7,0,.1,[.12,.5,.12])(g);tinted(g);g.box(0,8.2,0,3.1,.05,.05);for(const s of[-1,1])g.box(s*1.5,7.7,0,.7,.3,.7)},glo:loGlow([[-1.5,7.68,0,.34],[1.5,7.68,0,.34]]),lights:[[-1.5,7.8,0,12],[1.5,7.8,0,12]]},twinban:{f:twinBan(CELL.ban0)},twinban1:{f:twinBan(CELL.ban2)},
   scoot:{f:scooter,lo:scootLo},globes:{f:globes,lo:loLamp(2.7,0,.055,[.06,.06,.06]),glo:loGlow([[0,2.75,.3,.24],[.3,2.75,-.2,.24],[-.3,2.75,-.2,.24]]),lights:[[0,2.9,0,7]]},seat:{f:seatWall},slab:{f:slabBench},

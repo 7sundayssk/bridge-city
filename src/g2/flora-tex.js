@@ -1,17 +1,21 @@
 // Leaf sprays, bark, flowers and grass tufts: every plant texture is drawn here once at boot, twice over:
 // colour + cut-out into one array texture, leaf tilt + depth into a second one. Seasons redraw the same twigs.
 import * as THREE from 'three/webgpu';
-const TAU=Math.PI*2,{sin,cos,min,max,abs,floor,hypot,PI,sqrt,exp}=Math;
+import {work} from './pool.js';
 export const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v;
 // layer ids. x = twig seen up close, x+1 = a whole bough for the middle distance
 export const Y={elm:0,elm2:1,elmC:2,ash:3,ashC:4,maple:5,mapleC:6,poplar:7,poplarC:8,aspen:9,aspenC:10,willow:11,willowC:12,crab:13,crabC:14,lilac:15,lilacC:16,dogwood:17,hedge:18,spruce:19,spruceC:20,pine:21,pineC:22,cedar:23,
   flowerA:24,flowerB:25,flowerC:26,flowerD:27,tuft:28,seed:29,barkElm:30,barkAsh:31,barkPale:32,barkSpruce:33,barkPine:34,barkYoung:35};
 export const NL=36,BARK0=30;
+// Everything in here runs on another core (pool.js) while the game goes on loading: no outside names, only what comes in through the brackets.
+function paintPlants({win,n,NL,BARK0,Y}){
+const TAU=Math.PI*2,{sin,cos,min,max,abs,floor,hypot,PI,sqrt,exp}=Math;
+const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v;
 const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 // Draws in unit card space (0,0 top left, base of the twig at .5,1) into both sheets, turning the leaf normals with the card.
 class Pen{
-  constructor(n,m){const mk=k=>{const c=document.createElement('canvas');c.width=c.height=k;const g=c.getContext('2d',{willReadFrequently:true});g.lineCap='round';g.lineJoin='round';return g};this.n=n;this.m=m;this.c=mk(n);this.d=mk(m);this.x=0;this.y=0;this.r=0;this.s=1;this.st=[];this.puff=.55;this.sh=1;this.dep=1}
+  constructor(n,m){const mk=k=>{let c;if(typeof document==='undefined')c=new OffscreenCanvas(k,k);else{c=document.createElement('canvas');c.width=c.height=k}const g=c.getContext('2d',{willReadFrequently:true});g.lineCap='round';g.lineJoin='round';return g};this.n=n;this.m=m;this.c=mk(n);this.d=mk(m);this.x=0;this.y=0;this.r=0;this.s=1;this.st=[];this.puff=.55;this.sh=1;this.dep=1}
   clear(){this.c.clearRect(0,0,this.n,this.n);this.d.clearRect(0,0,this.m,this.m);this.x=this.y=this.r=0;this.s=1;this.st.length=0;this.sh=this.dep=1}
   push(x,y,r,s,sh=1,dep=1){this.st.push([this.x,this.y,this.r,this.s,this.sh,this.dep]);const[X,Y]=this.at(x,y);this.x=X;this.y=Y;this.r+=r;this.s*=s;this.sh*=sh;this.dep*=dep}
   pop(){[this.x,this.y,this.r,this.s,this.sh,this.dep]=this.st.pop()}
@@ -105,8 +109,7 @@ function bark(kind,n){
     else{const lz=cl((E(u*.3,v*1.4)-.7)*6);H=.55+.12*e+.10*f-.2*cl((B(u,v)-.62)*5);c=[112+40*H,104+36*H,90+30*H].map(q=>q+(f-.5)*12+lz*24)}
     h[k]=H;C[k*3]=c[0];C[k*3+1]=c[1];C[k*3+2]=c[2]}
   return{h,C}}
-export function plantTextures(season,quality){
-  const win=season==='winter',n=quality>1?512:quality?384:256,m=n>>1,P=new Pen(n,m),col=new Uint8Array(n*n*4*NL),nor=new Uint8Array(m*m*4*NL);
+  const m=n>>1,P=new Pen(n,m),col=new Uint8Array(n*n*4*NL),nor=new Uint8Array(m*m*4*NL);
   const store=(id,fade)=>{const a=P.c.getImageData(0,0,n,n).data,b=P.d.getImageData(0,0,m,m).data;
     // empty texels carry the mean leaf colour, so smaller mips never turn dark or white at the rims
     let R=0,G=0,B=0,W=0;for(let i=0;i<a.length;i+=4)if(a[i+3]>200){R+=a[i];G+=a[i+1];B+=a[i+2];W++}W=W||1;R/=W;G/=W;B/=W;const o=id*n*n*4;for(let i=0;i<a.length;i+=4){const q=a[i+3];const k=q>110?1:q/110;col[o+i]=R+(a[i]-R)*k;col[o+i+1]=G+(a[i+1]-G)*k;col[o+i+2]=B+(a[i+2]-B)*k;col[o+i+3]=q}
@@ -118,5 +121,10 @@ export function plantTextures(season,quality){
   for(let i=0;i<4;i++)go(Y.flowerA+i,80+i,r=>flower(P,r,i,win));go(Y.tuft,91,r=>tuft(P,r,win,false));go(Y.seed,92,r=>tuft(P,r,win,true));
   const N3=[0,0,0];for(let b=0;b<6;b++){const{h,C}=bark(b,n),o=(BARK0+b)*n*n*4,p=(BARK0+b)*m*m*4,st=[5.2,4.6,1.6,4,4.5,1.6][b]*n/512;for(let k=0;k<n*n;k++){for(let q=0;q<3;q++)col[o+k*4+q]=cl(C[k*3+q],0,255);col[o+k*4+3]=255}
     const at=(x,y)=>h[((y+n)%n)*n+(x+n)%n];for(let y=0;y<m;y++)for(let x=0;x<m;x++){const X=x*2,Y2=y*2,dx=(at(X-2,Y2)-at(X+2,Y2))*st,dy=(at(X,Y2+2)-at(X,Y2-2))*st*.8,l=1/hypot(dx,dy,1),k=p+(y*m+x)*4;const av=(at(X-6,Y2)+at(X+6,Y2)+at(X,Y2-6)+at(X,Y2+6))/4,ao=cl(.86+(at(X,Y2)-av)*1.6,.25,1);nor[k]=127.5+127.5*dx*l;nor[k+1]=127.5+127.5*dy*l;nor[k+2]=255*ao;nor[k+3]=255}}
-  const T=(d,k,srgb)=>{const t=new THREE.DataArrayTexture(d,k,k,NL);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=quality>1?8:4;t.needsUpdate=true;return t};
-  return{col:T(col,n,true),nor:T(nor,m,false),n,m,colData:col,norData:nor,win}}
+  // small linear copies, for painting the far trees
+  const S=64,q=n/S,small=new Float32Array(NL*S*S*4),c=Math.ceil(q/2)**2;for(let l=0;l<NL;l++)for(let y=0;y<S;y++)for(let x=0;x<S;x++){let r=0,g=0,b=0,a=0;for(let v=0;v<q;v+=2)for(let u=0;u<q;u+=2){const i=((l*n+(y*q+v|0))*n+(x*q+u|0))*4;r+=col[i];g+=col[i+1];b+=col[i+2];a+=col[i+3]}const o=((l*S+y)*S+x)*4;small[o]=(r/c/255)**2.2;small[o+1]=(g/c/255)**2.2;small[o+2]=(b/c/255)**2.2;small[o+3]=a/c/255}
+  return{out:{col,nor,small},move:[col.buffer,nor.buffer,small.buffer]}}
+export function plantTextures(season,quality){const win=season==='winter',n=quality>1?512:quality?384:256,m=n>>1;
+  const T=srgb=>{const t=new THREE.DataArrayTexture(new Uint8Array(4*NL).fill(128),1,1,NL);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=quality>1?8:4;t.needsUpdate=true;return t},col=T(true),nor=T(false);
+  const put=(t,d,k)=>{t.dispose();t.image={data:d,width:k,height:k,depth:NL};t.needsUpdate=true};
+  return{col,nor,n,m,win,ready:work(paintPlants,{win,n,NL,BARK0,Y}).then(r=>{put(col,r.col,n);put(nor,r.nor,m);return r.small})}}

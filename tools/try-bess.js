@@ -1,0 +1,6 @@
+// The Bessborough alone: node tools/view.mjs tools/try-bess.js bess '{"season":"summer","range":75,"el":38,"az":235,"views":[[x,y,z,tx,ty,tz,fov],...]}'
+import * as THREE from 'three/webgpu';
+import {LANDMARKS} from '../src/world/landmarks.js';import {loadTextures} from '../src/g2/tex.js';import {materials} from '../src/g2/mat.js';
+export default async ctx=>{const O=ctx.opt||ctx.O||window.__opt||{};await loadTextures(ctx.quality??2);materials();const gr=new THREE.Mesh(new THREE.PlaneGeometry(1600,1600),new THREE.MeshStandardMaterial({color:0x77756f,roughness:.95}));gr.rotation.x=-Math.PI/2;gr.position.y=-.5;gr.receiveShadow=true;ctx.scene.add(gr);
+  const l=LANDMARKS.find(l=>l.key==='bess'),t=performance.now(),g=l.build({season:ctx.season||'summer',THREE});g.position.set(0,0,0);g.rotation.y=0;ctx.scene.add(g);g.traverse(o=>{if(o.geometry)console.log('LOG',o.name,o.geometry.index.count/3+' tris')});console.log('LOG built',Math.round(performance.now()-t)+'ms');const lod=g.children[0];if(O.far){lod.autoUpdate=false;lod.levels[0].object.visible=false;lod.levels[1].object.visible=true}
+  return(O.views||[[-85,2,7,-19,26,0,60],[-50,3,48,-15,18,20,62],[112,3,0,5,22,0,48],[60,75,-70,0,20,0,50]]).map(v=>({pos:v.slice(0,3),look:v.slice(3,6),fov:v[6]}))}

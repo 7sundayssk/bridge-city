@@ -1,4 +1,8 @@
-import * as THREE from 'three';
+import * as THREE from 'three/webgpu';
+import {materialEmissive,attribute} from 'three/tsl';
+import {Geo} from '../g2/geo.js';
+import {materials} from '../g2/mat.js';
+import {L,dots} from '../house/scan.js';
 import {Buf,Frame,U,kitMaterial,inside as inPoly} from './school-kit.js';
 import {atlas} from './school-art.js';
 import {buildInside,roomAt,F1,ROOMS,WALLS} from './school-inside.js';
@@ -26,11 +30,12 @@ export class School{
     const t0=performance.now(),{F,S}=this;this.mat=kitMaterial();this.mat.shadowSide=THREE.DoubleSide;this.gmat=kitMaterial({polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
     this.R=this.root(F);S.G=new Frame(F.x,F.y,F.z,F.a);const out=buildOutside(F,this.ring,S);this.inn=buildInside(F,this.ring,S);for(const k in out.I){const a=this.inn.Z[k]??=new Buf(1),b=out.I[k],n=a.p.length/3;for(const q of['p','n','c','s'])for(const v of b[q])a[q].push(v);for(const i of b.i)a.i.push(i+n)}
     this.R.add(this.shell=this.mesh(out.B,this.mat));
-    if(this.h){const L=r=>r.map(p=>F.L(p[0],p[1],[0,0])),h=buildHoly(L(this.h.ring),this.p?L(this.p.ring):[[0,0],[0,1]],this.h.top-F.y,S);this.R.add(this.mesh(h.B,this.mat));this.pane=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.14,envMapIntensity:1.3,emissive:0xffffff,emissiveIntensity:0});const g=h.pane.geo();g.setAttribute('color',new THREE.Float32BufferAttribute(h.pane.c,3));this.pane.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance*=vColor.rgb;')};this.R.add(this.mesh(g,this.pane))}
+    if(this.h){const L=r=>r.map(p=>F.L(p[0],p[1],[0,0])),h=buildHoly(L(this.h.ring),this.p?L(this.p.ring):[[0,0],[0,1]],this.h.top-F.y,S);this.R.add(this.mesh(h.B,this.mat));this.pane=new THREE.MeshStandardNodeMaterial({vertexColors:true,roughness:.14,envMapIntensity:1.3,emissive:0xffffff,emissiveIntensity:0});this.pane.emissiveNode=materialEmissive.mul(attribute('color','vec3'));const g=h.pane.geo();g.setAttribute('color',new THREE.Float32BufferAttribute(h.pane.c,3));this.R.add(this.mesh(g,this.pane))}
     if(this.p){const L=r=>r.map(p=>F.L(p[0],p[1],[0,0]));this.R.add(this.mesh(buildNext(L(this.p.ring),[this.ring,...(this.h?[L(this.h.ring)]:[])],4.7,S),this.mat))}
     const quads=(l,out)=>{const b=new Buf(0);for(const[e,a,c,y0,y1,d]of l){b.equad(e,a,c,y0,y1,d,1,'#ffffff');if(!out)b.equad(e,a,c,y0,y1,d-.01,-1,'#ffffff')}return b};
     this.dark=new THREE.MeshStandardMaterial({color:0x1a242a,roughness:.07,envMapIntensity:1.25,emissive:0xffc27a,emissiveIntensity:0});this.glass=new THREE.MeshStandardMaterial({color:0x24343c,roughness:.05,envMapIntensity:1.1,transparent:true,opacity:.95,emissive:0xffc27a,emissiveIntensity:0});
-    this.R.add(this.mesh(quads(S.blind,1),this.dark,false));this.R.add(this.pg=this.mesh(quads(out.GL),this.glass,false,{renderOrder:3}));this.inGL=quads(this.inn.GL);
+    const sheets=l=>{const g=new Geo();for(const[e,a,c,y0,y1,d]of l){const n=Math.max(1,Math.round((c-a)/1.6)),P=(t,y)=>[e.o[0]+e.d[0]*t+e.n[0]*d,y,e.o[1]+e.d[1]*t+e.n[1]*d];for(let i=0;i<n;i++){const s=a+(c-a)*i/n,t=a+(c-a)*(i+1)/n;g.m(L.glass,[1,1,1],0,0);g.seed=Geo.room('work',((a*7.13+i*.37+y0)%1+1)%1);g.pane(P(s,y0),P(t,y0),P(t,y1),P(s,y1),[e.n[0],0,e.n[1]])}}return g.build()};
+    if(S.blind.length)this.R.add(this.mesh(sheets(S.blind),materials().arch,false));if(out.GL.length)this.R.add(this.far=this.mesh(sheets(out.GL),materials().arch,false));this.R.add(this.pg=this.mesh(quads(out.GL),this.glass,false,{renderOrder:3}));this.pg.visible=false;this.inGL=quads(this.inn.GL);
     {const c=document.createElement('canvas');c.width=1024;c.height=128;const g=c.getContext('2d');g.fillStyle='#fff';g.font='500 104px "Helvetica Neue",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Willowgrove School',512,68,1000);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const s=S.sign,m=this.mesh(new THREE.PlaneGeometry(s.w,s.w/8),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.6,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.12,polygonOffset:true,polygonOffsetFactor:-3}),false);m.position.set(s.x,s.y,s.v);m.rotation.y=Math.PI/2;m.updateMatrix();this.R.add(m)}
     S.apron=(u,v)=>this.apron(u,v);this.ms=[performance.now()-t0]
   }
@@ -41,7 +46,7 @@ export class School{
     const g=buildGrounds(F,(x,z)=>w.terrain(x,z),win,S);for(const l of[keep.b])for(const b of l)if(!g.G.b.includes(b)){g.G.box(b.u0,b.u1,b.v0,b.v1,b.y0,b.y1,b)}S.G=g.G;this.zones=g.zones;this.fr=[F,g.G,g.Rk];
     const a=this.root(F),b=this.root(g.Rk);a.add(this.mesh(g.D,this.gmat,false,{renderOrder:-1}),this.mesh(g.B,this.mat));b.add(this.mesh(g.RB,this.mat));this.yd=[a,b];
     {const c=document.createElement('canvas');c.width=256;c.height=128;const k=c.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,256,128);k.fillStyle='#d52b1e';k.fillRect(0,0,64,128);k.fillRect(192,0,64,128);k.beginPath();[[0,-52],[9,-33],[22,-40],[17,-10],[31,-24],[34,-14],[50,-17],[43,0],[50,5],[26,26],[29,36],[3,32],[3,54],[-3,54],[-3,32],[-29,36],[-26,26],[-50,5],[-43,0],[-50,-17],[-34,-14],[-31,-24],[-17,-10],[-22,-40],[-9,-33]].forEach((p,i)=>i?k.lineTo(128+p[0],64+p[1]):k.moveTo(128+p[0],64+p[1]));k.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;this.flag=this.mesh(new THREE.PlaneGeometry(2.2,1.1,14,3).translate(1.1,0,0),new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.8}),true);this.flag.matrixAutoUpdate=true;this.flag.position.set(S.flag.u+.08,S.flag.y-.6,S.flag.v);a.add(this.flag);this.flag0=this.flag.geometry.attributes.position.array.slice()}
-    this.jets=null;if(win==='summer'&&S.jets.length){const n=S.jets.length*16,p=new THREE.BufferGeometry();p.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));this.jets=new THREE.Points(p,new THREE.PointsMaterial({color:0xe8f4fa,size:.17,transparent:true,opacity:.8,depthWrite:false}));this.jets.frustumCulled=false;a.add(this.jets)}
+    this.jets=null;if(win==='summer'&&S.jets.length){this.jets=dots(new THREE.InstancedBufferAttribute(new Float32Array(S.jets.length*48),3),{size:.13,color:[.82,.90,.95],opacity:.7});a.add(this.jets)}
   }
   interior(){const t0=performance.now(),{Z,P}=this.inn;this.I=new THREE.Group();this.I.matrixAutoUpdate=false;for(const k in Z)if(!Z[k].empty){const m=this.mesh(Z[k],this.mat,k[0]==='a');m.name=k;this.I.add(m)}
     this.I.add(this.mesh(P.pics.geo(),this.pmat=new THREE.MeshStandardMaterial({map:atlas(),roughness:.75,emissive:0xffffff,emissiveMap:atlas(),emissiveIntensity:.3,polygonOffset:true,polygonOffsetFactor:-1}),false));
@@ -85,11 +90,11 @@ export class School{
   update(dt){
     if(this.off)return;const{ctx}=this,p=ctx.player.pos,f=ctx.free,c=f?{x:f[0],y:f[1],z:f[2]}:p;if(ctx.vis!==this.vis)this.dress();
     const l=this.F.L(c.x,c.z,_l),d=hypot(max(-39-l[0],0,l[0]-30),max(-42-l[1],0,l[1]-61));this.dist=d;this.group.visible=d<2600;if(d<250&&!this.I)this.interior();
-    if(this.I){const on=d<75;this.I.visible=on;if(this.glOn!==on){this.glOn=on;this.glass.opacity=on?.3:.97;this.glass.depthWrite=!on}this.ball.m.visible=d<75;if(d<75)this.play(dt);else this.prompt=''}
+    if(this.I){const on=d<75;this.I.visible=on;if(this.glOn!==on){this.glOn=on;this.glass.opacity=.3;this.glass.depthWrite=false;this.pg.visible=on;if(this.far)this.far.visible=!on}this.ball.m.visible=d<75;if(d<75)this.play(dt);else this.prompt=''}
     const sky=ctx.vis?.sky,n=ctx.night??sky?.night??0,isIn=this.inside(c);if(abs(n-this.night)>.004){this.night=n;U.uIn.value=.40+.24*n;U.uLamp.value=1.3+.1*n;if(this.pmat)this.pmat.emissiveIntensity=.24+.3*n;this.dark.emissiveIntensity=n*.05;this.glass.emissiveIntensity=0;this.pane.emissiveIntensity=n*.7}
     const h=sky?.hemi;if(h){if(h.intensity!==this.hs)this.h0=h.intensity;h.intensity=this.hs=isIn?max(this.h0,1.15):this.h0}
     if(d<160&&this.flag){const a=this.flag.geometry.attributes.position,o=this.flag0,t=ctx.time||0;for(let i=0;i<a.count;i++){const x=o[i*3];a.array[i*3+2]=sin(x*3.1-t*5)*.13*x*.7+sin(x*1.3-t*2.3)*.1*x;a.array[i*3+1]=o[i*3+1]-.05*x*x}a.needsUpdate=true;this.flag.geometry.computeVertexNormals();this.flag.rotation.y=.35+.12*sin(t*.4)}
-    if(this.jets){const on=this.jets.visible=d<130;if(on){const a=this.jets.geometry.attributes.position,J=this.S.jets,t=ctx.time||0;let k=0;for(let j=0;j<J.length;j++){const q=J[j],T=q[4]>1?.68:.62,pul=q[4]>1?.65+.35*sin(t*1.3+j*.8):1;for(let i=0;i<16;i++){const s=((t*1.15+i/16*T+j*.13)%T);a.array[k++]=q[0]+q[3]*s+sin(i*9+j)*.05*s;a.array[k++]=max(q[4]>1?q[1]:this.jy??=this.ty(-66,43)+.05,q[1]+q[4]*pul*s-4.9*s*s);a.array[k++]=q[2]+q[5]*s+cos(i*7+j)*.05*s}}a.needsUpdate=true}}
+    if(this.jets){const on=this.jets.visible=d<130;if(on){const a=this.jets.geometry.attributes.iAt,J=this.S.jets,t=ctx.time||0;let k=0;for(let j=0;j<J.length;j++){const q=J[j],T=q[4]>1?.68:.62,pul=q[4]>1?.65+.35*sin(t*1.3+j*.8):1;for(let i=0;i<16;i++){const s=((t*1.15+i/16*T+j*.13)%T);a.array[k++]=q[0]+q[3]*s+sin(i*9+j)*.05*s;a.array[k++]=max(q[4]>1?q[1]:this.jy??=this.ty(-66,43)+.05,q[1]+q[4]*pul*s-4.9*s*s);a.array[k++]=q[2]+q[5]*s+cos(i*7+j)*.05*s}}a.needsUpdate=true}}
     if(!this.met&&this.inside(p)){this.met=true;ctx.events.emit('toast',{text:'Willowgrove School',sub:'Closed for the holidays, doors open. Have a look around.'})}
   }
 }

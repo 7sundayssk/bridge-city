@@ -1,4 +1,8 @@
-import * as THREE from 'three';
+import * as THREE from 'three/webgpu';
+import {Fn,attribute,property,uniform,floor,float,vec2,vec3,vec4,mix,min,abs,step,select,smoothstep,normalMap,normalWorldGeometry,screenCoordinate} from 'three/tsl';
+import {U as U0} from '../g2/env.js';
+import {L,TILE,nEnc,ratio,relief} from '../house/scan.js';
+import {schoolLay,schoolBump,schoolMetal,schoolKeep,schoolPaint} from './school-paint.js';
 // Building kit for the school: one merged-geometry buffer, one patterned material, and small rotated collision frames.
 const cc=new Map();export const lin=h=>{if(Array.isArray(h))return h;let c=cc.get(h);if(!c){const q=new THREE.Color(h);cc.set(h,c=[q.r,q.g,q.b])}return c};
 export const M={plain:0,brick:1,block:2,ribs:3,panel:4,conc:5,gym:6,vinyl:7,carpet:8,ceil:9,wall:10,lamp:11,wood:12,rubber:13,asphalt:14,ice:15,books:16,snow:17,link:19,net:20,locker:22,tile:23,steel:24};
@@ -38,7 +42,7 @@ export class Buf{
   arc(x,z,r,a0,a1,w,y,col,l=this.L,n=Math.max(6,Math.ceil(Math.abs(a1-a0)*r*1.1+6))){for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,b=a0+(a1-a0)*(i+1)/n,p=(t,R)=>[x+Math.cos(t)*R,z+Math.sin(t)*R];this.poly([p(a,r-w/2),p(b,r-w/2),p(b,r+w/2),p(a,r+w/2)],y,true,col,0,l)}}
   get empty(){return!this.i.length}
   geo(){const g=new THREE.BufferGeometry(),n=this.p.length/3;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(this.p),3));const N=new Int8Array(n*4),K=new Uint8Array(n*4);for(let i=0;i<n;i++)for(let k=0;k<3;k++){N[i*4+k]=Math.max(-127,Math.min(127,Math.round(this.n[i*3+k]*127)));K[i*4+k]=Math.max(0,Math.min(255,Math.round(Math.sqrt(this.c[i*3+k])*255)))}
-    g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));g.setAttribute('aK',new THREE.BufferAttribute(K,4,true));g.setAttribute('aS',new THREE.BufferAttribute(new Float32Array(this.s),4));g.setIndex(n>65535?new THREE.Uint32BufferAttribute(this.i,1):new THREE.Uint16BufferAttribute(this.i,1));g.computeBoundingSphere();return g}
+    g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));g.setAttribute('aK',new THREE.BufferAttribute(K,4,true));g.setAttribute('aS',new THREE.BufferAttribute(new Float32Array(this.s),4));const Q=new Float32Array(n*2);for(let i=0;i<n;i++){Q[i*2]=this.s[i*4+1];Q[i*2+1]=this.s[i*4+2]}g.setAttribute('uv',new THREE.BufferAttribute(Q,2));g.setIndex(n>65535?new THREE.Uint32BufferAttribute(this.i,1):new THREE.Uint16BufferAttribute(this.i,1));g.computeBoundingSphere();return g}
 }
 export class Pic{ // quads cut from the picture atlas
   constructor(){this.p=[];this.n=[];this.u=[];this.i=[]}
@@ -47,38 +51,14 @@ export class Pic{ // quads cut from the picture atlas
     const f=-E.d[1]*E.n[0]+E.d[0]*E.n[1];f>0?this.i.push(k,k+1,k+2,k,k+2,k+3):this.i.push(k,k+2,k+1,k,k+3,k+2);if(f<=0)for(let q=0;q<4;q++)this.u[(k+q)*2]=2*cell[0]+cell[2]-this.u[(k+q)*2]}
   geo(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(this.u,2));g.setIndex(this.i);return g}
 }
-export const U={uIn:{value:.3},uLamp:{value:1.2}};
-const GL=`varying vec4 vS;uniform float uIn,uLamp;
-float hh(vec2 p){p=fract(p*vec2(.1031,.1137)+.13);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*17.3);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
-float ln(float x,float w){float f=fwidth(x)+1e-5,W=max(w,f*.6),d=abs(fract(x-.5)-.5);return(1.-smoothstep(W-f*.6,W+f*.6,d))*min(1.,w/W);}
-float fd(float s){return 1.-smoothstep(.25*s,.9*s,max(fwidth(vS.y),fwidth(vS.z)));}
-float gR=.82,gM=0.;`;
-const PAT=`{int id=int(vS.x+.5);vec2 q=vS.yz;vec3 c=diffuseColor.rgb;
-if(id==1){vec2 b=q/vec2(.22,.075);float r=floor(b.y+.0);b.x+=.5*mod(r,2.);float k=hh(floor(b)+3.);c*=mix(1.,.74+.5*k,fd(.22));c=mix(c,vec3(.44,.41,.37),max(ln(b.x,.03),ln(b.y,.085))*.6);c*=.92+.16*vn(q*.6);gR=.9;}
-else if(id==2){vec2 b=q/vec2(.6,.3);b.x+=.5*mod(floor(b.y),2.);c*=.88+.24*hh(floor(b))*fd(.6);c*=.9+.2*vn(q*26.)*fd(.05);c=mix(c,c*.42,max(ln(b.x,.012),ln(b.y,.022)));gR=.82;}
-else if(id==3){float r=fract(q.x/.3);c*=.93+.1*smoothstep(.06,.12,r)*(1.-smoothstep(.5,.56,r))-.32*ln(q.x/.3,.02);gR=.42;gM=.45;}
-else if(id==4){c*=1.-.45*max(ln(q.x/2.4,.004),ln(q.y/1.05,.009));c*=.96+.08*hh(floor(q/vec2(2.4,1.05)));gR=.5;gM=.15;}
-else if(id==5){c*=.9+.12*vn(q*1.3)+.1*vn(q*11.)*fd(.1);c*=1.-.4*max(ln(q.x/1.8,.006),ln(q.y/1.8,.006));gR=.88;}
-else if(id==6){float r=floor(q.y/.065);float a=q.x/1.7+hh(vec2(r,4.))*7.;float k=hh(vec2(r,floor(a)));c*=mix(1.,.86+.26*k,fd(.13));c*=.95+.1*vn(vec2(q.x*2.,q.y*46.))*fd(.05);c*=1.-.3*max(ln(q.y/.065,.03),ln(a,.002));gR=.24;}
-else if(id==7){vec2 t=floor(q/.6);c*=.965+.05*hh(t);c*=.96+.08*step(.62,vn(q*46.))*fd(.05);c*=1.-.16*max(ln(q.x/.6,.006),ln(q.y/.6,.006));gR=.36;}
-else if(id==8){vec2 t=floor(q/.5);c*=.8+.34*vn(q*vec2(90.,70.)*mix(.5,1.,mod(t.x+t.y,2.)))*fd(.03)+.06*(1.-fd(.03));c*=.95+.1*mod(t.x+t.y,2.);gR=.98;}
-else if(id==9){c*=1.-.34*max(ln(q.x/.6,.02),ln(q.y/1.2,.012));c*=.97+.05*step(.7,vn(q*60.))*fd(.03);gR=.95;}
-else if(id==10){float h=mod(q.y+.0005,4.2);c*=.985+.03*vn(q*3.);c=mix(c,vec3(.075,.08,.09),1.-smoothstep(.11,.115,h));gR=.8;}
-else if(id==12){c*=.84+.2*vn(vec2(q.x*2.2,q.y*34.))+.12*vn(vec2(q.x*.7,q.y*9.));gR=.5;}
-else if(id==13){float a=vn(q*34.),b=vn(q*31.+9.);c*=mix(1.,.82+.3*step(.55,a)+.12*step(.7,b),fd(.06));c*=.94+.1*vn(q*.5);gR=.96;}
-else if(id==14){c*=.84+.3*vn(q*40.)*fd(.05)+.15*(1.-fd(.05));c*=.9+.2*vn(q*.35);gR=.95;}
-else if(id==15){float a=vn(q*.8),s=ln(q.x*.31+vn(q*.35)*1.7+q.y*.13,.003)+ln(q.x*.12-q.y*.29+vn(q*.27+5.)*1.9,.002);c*=.93+.1*a;c=mix(c,vec3(.97),clamp(s,0.,1.)*.5);c=mix(c,vec3(.93,.95,.97),smoothstep(.55,.85,vn(q*.45+3.))*.4);gR=.14+.3*a;}
-else if(id==16){vec2 b=vec2(q.x/.042,mod(q.y+.0005,4.2)/.36);float s=floor(b.y);float k=hh(vec2(floor(b.x),s+2.)),t=fract(b.y);vec3 bk=.14+.5*(.5+.5*cos(6.283*(k*1.7+vec3(0.,.33,.62))));bk*=.55+.7*hh(vec2(floor(b.x)+7.,s));float g=step(t,.62+.26*hh(vec2(floor(b.x*.5),s+5.)))*step(.06,t);vec3 d=mix(vec3(.05,.04,.035),bk*(1.-.5*ln(b.x,.07)),g);d=mix(d,vec3(.42,.29,.17),step(t,.06));c=mix(vec3(.2,.15,.12),d,fd(.12));}
-else if(id==17){c*=.95+.07*vn(q*1.7)+.03*vn(q*19.);gR=.85;}
-else if(id==19||id==20){float s=id==19?.075:.055;vec2 b=id==19?vec2(q.x+q.y,q.x-q.y)/s:q/s;float f=max(fwidth(b.x),fwidth(b.y));float a=max(ln(b.x,.055),ln(b.y,.055));if(f<.55){if(a<.3)discard;}else{vec2 k=mod(floor(gl_FragCoord.xy),2.);if(k.x+k.y>.5)discard;}gR=.5;}
-else if(id==22){vec2 b=q/vec2(.31,.92);float t=fract(b.y),x=abs(fract(b.x)-.5);c*=1.-.55*max(ln(b.x,.014),ln(b.y,.006));c*=1.-.45*step(.74,t)*step(t,.9)*step(x,.26)*step(.5,fract(t*46.))*fd(.05);c*=1.+.5*step(abs(t-.5),.045)*step(abs(fract(b.x)-.84),.05)*fd(.1);gR=.45;gM=.25;}
-else if(id==23){c*=.94+.08*hh(floor(q/.15));c*=1.-.3*max(ln(q.x/.15,.02),ln(q.y/.15,.02));gR=.25;}
-else if(id==24){gR=.3;gM=.75;}
-diffuseColor.rgb=c;}`;
-export function kitMaterial(extra={}){const m=new THREE.MeshStandardMaterial({roughness:.8,metalness:0,envMapIntensity:.7,...extra});m.onBeforeCompile=s=>{s.uniforms.uIn=U.uIn;s.uniforms.uLamp=U.uLamp;
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aS;attribute vec4 aK;varying vec4 vS;varying vec3 vK;').replace('#include <begin_vertex>','#include <begin_vertex>\nvS=aS;vK=aK.rgb*aK.rgb;');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vK;\n'+GL).replace('#include <color_fragment>','diffuseColor.rgb*=vK;\n'+PAT).replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*vS.w*uIn;if(int(vS.x+.5)==11)totalEmissiveRadiance+=vK*uLamp;').replace('#include <aomap_fragment>','#include <aomap_fragment>\nif(vS.w>0.){float ik=1.-.38*min(vS.w,1.);reflectedLight.indirectDiffuse*=ik;reflectedLight.indirectSpecular*=ik*ik;}')};m.customProgramCacheKey=()=>'schoolkit';return m}
+export const U={uIn:uniform(.3),uLamp:uniform(1.2)};
+// one material for the whole school: pattern number and metres in aS, colour in aK; brick, block, wood, carpet, concrete and tile take their grain and relief from the scans
+export function kitMaterial(extra={}){const m=new THREE.MeshStandardNodeMaterial({envMapIntensity:.85,...extra}),aS=attribute('aS','vec4'),aK=attribute('aK','vec4'),id=floor(aS.x.add(.5)),q=aS.yz,pR=property('vec4','kR'),pN=property('vec3','kN'),pE=property('vec3','kE');
+  m.colorNode=Fn(()=>{const i=id.toVar(),l=schoolLay(i).toVar(),u=vec2(q.x,q.y).div(tileOf(i)).toVar(),n=relief(u,l).toVar(),t=vec4(ratio(u,l),n.b).toVar(),bump=schoolBump(i).toVar(),c=schoolPaint(i,q,aK.rgb.mul(aK.rgb),t).toVar();
+    const w=U0.wet.mul(aS.w.lessThan(.01).select(1,0)).mul(smoothstep(.6,.9,normalWorldGeometry.y));pR.assign(vec4(mix(c.w,float(.22),w.mul(.7)),schoolMetal(i),bump,mix(float(1),n.a,min(bump,1))));pN.assign(nEnc(n));
+    pE.assign(c.rgb.mul(aS.w).mul(U.uIn).add(aK.rgb.mul(aK.rgb).mul(U.uLamp).mul(step(abs(i.sub(11)),.5))));return vec4(c.rgb.mul(mix(float(1),float(.62),w)),1)})();
+  m.roughnessNode=pR.x;m.metalnessNode=pR.y;m.normalNode=normalMap(pN,vec2(pR.z));m.aoNode=pR.w.mul(min(aS.w,1).mul(.38).oneMinus());m.emissiveNode=pE;m.maskNode=schoolKeep(id,q,screenCoordinate.xy).greaterThan(.5);return m}
+const tileOf=i=>{let n=float(1);for(const[id,l]of[[1,L.brick_red],[2,L.cmu],[3,L.ribbed],[5,L.concrete],[6,L.woodfloor],[8,L.carpet],[10,L.limeplaster],[12,L.wood],[14,L.gravel],[23,L.tile]])n=select(i.equal(id),float(TILE[l]||1),n);return n};
 
 // ---- collision: axis-aligned boxes and thick segments in a rotated local frame
 export const STEP=.55;const CS=3,HEAD=1.55;

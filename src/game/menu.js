@@ -2,45 +2,55 @@ import {DEFAULT_LOOK,BECKETT} from '../people/character.js'
 import base from './hud-style.js'
 const key='bridge.city.look.2', carterKey='bridge.city.look.1' // .1 holds the Carter people made before Beckett took the lead
 const style=`
-.bc.menu{pointer-events:auto;display:flex;align-items:center;padding:5vw;background:linear-gradient(83deg,#111328dd,transparent 75%),linear-gradient(0deg,#1a152665,transparent 42%);z-index:50}
-.bc.menu.creating{justify-content:flex-end;padding:2.5vw;background:linear-gradient(270deg,#17172970,transparent 60%)}
-.bc .title{max-width:min(760px,94vw);text-shadow:0 3px 18px #14132b77}
-.bc .title h1{font:1000 clamp(48px,10vw,150px)/.88 system-ui;letter-spacing:-.07em;transform:skewX(-6deg);margin:22px 0 12px;color:#ffedc7}
-.bc .title h1 span{display:block;color:#ffa481}
-.bc .title h2{font:700 clamp(17px,2.5vw,34px) system-ui;letter-spacing:.32em;margin:0 0 28px}
-.bc .keys{font-size:14px;font-weight:500;margin:20px 0 0;color:#f3e6d6}.bc .keys b{color:#ffcb86}
+.bc.menu{pointer-events:auto;z-index:50;background:linear-gradient(90deg,#07100cd0,#07100ca6 18%,#07100c5c 36%,#07100c1f 52%,#07100c00 68%),linear-gradient(0deg,#07100ca8,#07100c38 18%,#07100c00 36%)}
+.bc.menu.creating{background:linear-gradient(270deg,#07100c99,#07100c00 60%)}
+.bc .title{position:absolute;left:clamp(20px,5vw,84px);right:20px;bottom:clamp(20px,5.4vh,56px);animation:bcTitle .9s var(--ease) both}@keyframes bcTitle{from{opacity:0;transform:translateX(-30px)}}
+.bc .title h1{font:900 clamp(60px,min(13.4vw,23vh),216px)/.8 var(--disp);letter-spacing:-.015em;margin:0;color:var(--paper);text-shadow:0 4px 44px #0006}
+.bc .title h1 span{display:block}
+.bc .title h2{display:flex;align-items:center;gap:16px;font:700 clamp(15px,1.7vw,26px)/1 var(--lab);letter-spacing:.34em;margin:clamp(12px,2.4vh,24px) 0 clamp(16px,3.4vh,34px);color:var(--gold)}
+.bc .title .actions{display:grid;justify-items:start;gap:2px;margin-left:-16px}
+.bc .title .actions button{position:relative;background:none;color:var(--paper);font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 var(--lab);letter-spacing:.015em;padding:7px 26px 7px 16px;text-align:left;text-shadow:0 1px 12px #0009;transition:padding .18s var(--ease),color .12s;isolation:isolate}
+.bc .title .actions button:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
+.bc .title .actions button:hover,.bc .title .actions button:focus-visible{color:var(--ink);text-shadow:none;padding-left:26px;outline:0}
+.bc .title .actions button:hover:before,.bc .title .actions button:focus-visible:before,.bc .title .actions:not(:hover):not(:focus-within) .primary:before{transform:none}
+.bc .title .actions:not(:hover):not(:focus-within) .primary{color:var(--ink);text-shadow:none;padding-left:26px}
+.bc .title .actions button:disabled{opacity:.45}.bc .title .actions button:disabled:before{display:none}
+.bc .keys{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;margin:clamp(16px,3.4vh,32px) 0 0;color:#e4e9de}.bc .keys span{white-space:nowrap}.bc .keys kbd{font-size:12px;margin-right:7px;background:#ffffff26;color:var(--paper);box-shadow:none}
+.bc .title .credit{margin-top:12px}
 @media(pointer:coarse){.bc .keys{display:none}}
-.bc .horizon{width:130px;height:34px;overflow:hidden;position:relative;border-bottom:3px solid #ffb080}
-.bc .horizon:before{content:"";position:absolute;bottom:-32px;left:34px;width:62px;height:62px;background:repeating-linear-gradient(#ffce8a 0 5px,#ff9c7600 5px 7px);border-radius:50%}
-.bc .creator{width:min(405px,44vw);padding:20px;max-height:94dvh;display:flex;flex-direction:column;backdrop-filter:blur(15px)}
-.bc .creator h2{margin:2px 0 10px;font-size:27px}.bc .creator label{font-size:14px;grid-template-columns:1fr 55%}
-.bc .fields{overflow:auto;overscroll-behavior:contain;padding-right:7px;scrollbar-width:thin}
-.bc .fields input[type=text]{border:1px solid #ffdebf55;border-radius:6px;color:#fff4de;background:#241f33;padding:7px;user-select:text}
-.bc .fields input[type=color]{width:100%;padding:0 2px;border:0;background:none;height:31px;cursor:pointer}
-.bc .fields fieldset{border:0;border-top:1px solid #ffdbb72e;margin:7px 0;padding:7px 0}
-.bc .fields legend{padding-right:8px}.bc .creator footer{display:flex;gap:7px;padding-top:10px}
-.bc .small{font-size:12px;font-weight:500;color:#ded7dc;margin:8px 0}
-.bc .crop{width:min(390px,94vw);overflow:auto;text-align:center;max-height:95dvh}
-.bc .crop canvas,.bc .crop video{width:min(260px,60vw,38dvh);aspect-ratio:1;object-fit:cover;border-radius:50%;outline:2px solid var(--gold);touch-action:none;cursor:grab}
+.bc .creator{position:absolute;right:clamp(10px,2.4vw,40px);top:clamp(10px,3vh,34px);bottom:clamp(10px,3vh,34px);width:min(430px,46vw);max-height:none;padding:22px 22px 18px;display:flex;flex-direction:column;background:linear-gradient(180deg,#12211bdb,#0b1612ee);backdrop-filter:blur(18px) saturate(1.2);animation:bcSide .4s var(--ease)}@keyframes bcSide{from{opacity:0;transform:translateX(30px)}}
+.bc .creator h2{margin:3px 0 14px;font-size:clamp(34px,3.6vw,52px)}.bc .creator label{grid-template-columns:1fr 56%;min-height:42px;font-size:14px}
+.bc .fields{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 10px 14px 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#000 calc(100% - 26px),#0000);scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
+.bc .fields input[type=text]{width:100%;border:0;border-bottom:2px solid #ffffff3d;color:var(--paper);background:#ffffff12;border-radius:3px 3px 0 0;padding:8px 10px;user-select:text;-webkit-user-select:text;font-weight:600}
+.bc .fields input[type=text]:focus{border-color:var(--gold);outline:0}
+.bc .fields input[type=color]{appearance:none;-webkit-appearance:none;width:100%;padding:0;border:0;background:none;height:28px;cursor:pointer}
+.bc .fields input[type=color]::-webkit-color-swatch-wrapper{padding:0}.bc .fields input[type=color]::-webkit-color-swatch{border:0;border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff52}.bc .fields input[type=color]::-moz-color-swatch{border:0;border-radius:3px}
+.bc .fields fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+.bc .fields legend{padding:0 0 7px;font-size:15px}.bc .fields .actions{padding:4px 0}.bc .fields .actions button{padding:9px 6px;font-size:15px;flex:1 1 auto}
+.bc .creator footer{display:flex;gap:8px;padding-top:14px}.bc .creator footer button{padding:14px 20px;font-size:20px}.bc .creator footer .primary{flex:1}
+.bc .small{font-size:12px;color:var(--dim);margin:8px 0}
+.bc .crop{width:min(400px,94vw);overflow:auto;text-align:center;max-height:95dvh}
+.bc .crop canvas,.bc .crop video{width:min(260px,60vw,38dvh);aspect-ratio:1;object-fit:cover;border-radius:50%;outline:3px solid var(--gold);outline-offset:3px;touch-action:none;cursor:grab}
 .bc .crop video{transform:scaleX(-1)}
-.bc .crop .actions{justify-content:center}.bc .error{color:#ffb9a1}
+.bc .crop .actions{justify-content:center;margin-top:12px}.bc .error{color:#ffb09f}
 @media(max-width:700px){
-.bc.menu.creating{align-items:flex-end;justify-content:center;padding:8px}.bc .creator{width:100%;max-height:49dvh;padding:14px}
-.bc .creator h2{font-size:21px}.bc .title h1{font-size:16vw}.bc .creator footer{padding-top:6px}
+.bc.menu:not(.creating){background:linear-gradient(0deg,#07100cf0,#07100ca8 40%,#07100c00 72%)}
+.bc .creator{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:50dvh;padding:14px 14px 12px}.bc .creator h2{font-size:27px;margin-bottom:8px}.bc .creator footer{padding-top:8px}.bc .creator footer button{padding:12px 16px;font-size:18px}
+.bc .title h1{font-size:min(27vw,19vh)}.bc .title .actions button{font-size:clamp(24px,7.4vw,32px);padding-block:8px}
 }
 @media(max-height:480px) and (orientation:landscape){
-.bc .creator{max-height:96dvh;width:47vw;padding:12px}.bc .title h1{font-size:15vh}.bc .creator h2{display:none}
+.bc .creator{width:47vw;padding:12px}.bc .creator h2{display:none}.bc .title{bottom:14px}.bc .title h1{font-size:25vh}.bc .title h2{margin:8px 0 10px;font-size:14px}.bc .title .actions{display:flex;margin:0;gap:8px}.bc .title .actions button{font-size:19px;background:#0b1511a8;padding:10px 16px!important}.bc .title .credit{margin-top:8px}
 }
 `
 const html=`
 <section class="title">
-<div class="horizon"></div><h1>BRIDGE<span>CITY</span></h1><h2>SASKATOON</h2>
-<div class="actions"><button class="primary online">Play online　↗</button><button class="playgame">Play solo</button><button class="custom">Create character</button></div>
-<p class="keys"><b>WASD</b> move · <b>Mouse</b> look · <b>Shift</b> run · <b>E</b> get in / out · <b>G</b> start a job · <b>K</b> fight · <b>M</b> map · <b>Esc</b> pause</p>
+<h1><span>BRIDGE</span><span>CITY</span></h1><h2>SASKATOON</h2>
+<div class="actions"><button class="primary online">Play online</button><button class="playgame">Play solo</button><button class="custom">Create character</button></div>
+<p class="keys"><span><kbd>WASD</kbd>Move</span><span><kbd>Mouse</kbd>Look</span><span><kbd>Shift</kbd>Run</span><span><kbd>E</kbd>Get in / out</span><span><kbd>G</kbd>Start a job</span><span><kbd>K</kbd>Fight</span><span><kbd>M</kbd>Map</span><span><kbd>Esc</kbd>Pause</span></p>
 <p class="credit">Map data © OpenStreetMap contributors</p>
 </section>
 <section class="creator glass panel" hidden>
-<div class="tag">Seven Sundays　/　249 2nd Ave S</div><h2>Make it yours</h2>
+<div class="tag">Seven Sundays / 249 2nd Ave S</div><h2>Make it yours</h2>
 <div class="fields"></div>
 <footer><button class="primary accept">Start playing</button><button class="cancel">Back</button></footer>
 </section>
@@ -147,7 +157,7 @@ export function showMenu(ctx,{onStart,onLook,wardrobe=false,look:initial}={}) {
   }
   function edit(net) {online=net;$('.accept').textContent=net?'Save and pick a lobby':'Start playing';toggle(true)}
   $('.online').onclick=()=>{if(loadLook().name) {online=true;openLobby()} else {look.name='';$('[name=name]').value='';edit(true)}}
-  if(new URLSearchParams(location.search).has('crew')) $('.online').textContent='Join your crew　↗'
+  if(new URLSearchParams(location.search).has('crew')) $('.online').textContent='Join your crew'
   $('.custom').onclick=()=>edit(false)
   if(ctx.player?.mauled) {$('.custom').disabled=true;$('.custom').textContent='Look locked by the cats'}
   $('.cancel').onclick=()=>wardrobe?start(true):online&&loadLook().name?openLobby():(online=false,toggle(false))

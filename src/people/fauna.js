@@ -1,13 +1,16 @@
 import * as THREE from 'three';
+import {GooseHerd} from '../game/critters-bird.js';
+import {DogHerd} from './dog.js';
 const {sin,cos,hypot,atan2,PI}=Math, clamp=THREE.MathUtils.clamp;
 const up=new THREE.Vector3(0,1,0);
 
-// One dynamic instance stream for birds, dogs, leads and phones.
+// River geese and dogs on the shared creature rig; leads and phones in one small instance stream.
 export class Fauna {
   constructor(ctx){
     this.ctx=ctx;this.birds=[];this.time=this.hiss=0;
-    this.mesh=new THREE.InstancedMesh(new THREE.SphereGeometry(1,7,5),
-      new THREE.MeshStandardMaterial({roughness:.88,vertexColors:false}),1024);
+    this.mesh=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),
+      new THREE.MeshStandardMaterial({roughness:.5}),128);
+    this.geese=new GooseHerd(ctx.scene,18);this.dogs=new DogHerd(ctx.scene,16);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.frustumCulled=false;ctx.scene.add(this.mesh);
     this.mat=new THREE.Matrix4();this.scale=new THREE.Vector3();this.rot=new THREE.Quaternion();
@@ -44,7 +47,7 @@ export class Fauna {
   }
   segment(x,y,z,X,Y,Z,w,d,color){
     const dir=this.dir.set(X-x,Y-y,Z-z), length=dir.length();
-    if(length<.0001||this.mesh.count>=1024)return;
+    if(length<.0001||this.mesh.count>=128)return;
     this.p.set((X+x)/2,(Y+y)/2,(Z+z)/2);this.scale.set(w,length*.55,d);
     this.rot.setFromUnitVectors(up,dir.normalize());
     this.mat.compose(this.p,this.rot,this.scale);
@@ -61,24 +64,10 @@ export class Fauna {
   dog(ped){
     const p=ped.pos,s=sin(ped.heading),c=cos(ped.heading),x=p.x+c*.74+s*.58,z=p.z+s*.74-c*.58;
     const y=this.ctx.world.heightAt(x,z,p.y), t=this.time*11+ped.id, bounce=ped.speed>.1?.019*sin(2*t):0;
-    this.begin(x,y+bounce,z,ped.heading);
-    const amber=0xb67c45,cream=0xecd8b7,black=0x362724;
-    this.segment(p.x+c*.277,p.y+.80*ped.char.scale,p.z+s*.277,x,y+.49,z,.007,.007,black);
-    this.part(0,.39,-.21,0,.38,.23,.125,amber);
-    this.part(0,.42,-.18,0,.62,-.27,.097,cream);
-    this.part(0,.6,-.18,0,.59,-.39,.11,amber);
-    this.part(0,.57,-.32,0,.555,-.46,.063,cream);
-    this.part(0,.56,-.431,0,.565,-.49,.031,black);
-    this.part(0,.51,-.212,0,.541,-.225,.104,0xba372b);
-    this.part(0,.39,.17,.115*sin(t),.58,.42,.039,cream);
-    for(let i=-1;i<=1;i+=2){
-      this.part(i*.08,.652,-.24,i*.13,.504,-.24,.043,black);
-      this.part(i*.056,.62,-.35,i*.056,.627,-.377,.014,black);
-      for(let j=-1;j<=1;j+=2){
-        const k=ped.speed>.1?i*j:0;
-        this.part(i*.071,.36,j*.158,i*.079,.018+.061*Math.max(0,k*cos(t)),j*.158+.105*k*sin(t),.04,amber);
-      }
-    }
+    // the lead: hand to collar, hanging a little
+    const hx=p.x+c*.277,hy=p.y+.80*ped.char.scale,hz=p.z+s*.277,nx=x+s*.24,ny=y+.53,nz=z-c*.24,mx=(hx+nx)/2,my=(hy+ny)/2-.07,mz=(hz+nz)/2;
+    this.segment(hx,hy,hz,mx,my,mz,.006,.006,0x5a1d1a);this.segment(mx,my,mz,nx,ny,nz,.006,.006,0x5a1d1a);
+    const d=ped._dog??={seed:(ped.id*.37)%1,coat:ped.id%4};d.x=x;d.y=y+bounce;d.z=z;d.h=ped.heading;d.t=t;d.speed=ped.speed;this.dogs.draw(d,this.time);
   }
   phone(ped){
     const p=ped.pos,H=ped.char.scale;
@@ -86,7 +75,7 @@ export class Fauna {
     this.part(.125*H,1.445*H,-.043,.121*H,1.611*H,-.036,.037,0x1e2731);
   }
   flock(dt){
-    this.time+=dt;this.hiss-=dt;this.mesh.count=0;
+    this.time+=dt;this.hiss-=dt;this.mesh.count=0;const eye=this.ctx.camera?.position??this.ctx.player.pos;this.geese.begin(eye.x,eye.z);this.dogs.begin(eye.x,eye.z);
     const {world,player,events}=this.ctx,target=player.vehicle?.pos??player.pos;
     for(let i=0;i<this.birds.length;i++){
       const b=this.birds[i],p=b.pos,dx=p.x-target.x,dz=p.z-target.z,dist=hypot(dx,dz);
@@ -114,30 +103,11 @@ export class Fauna {
       const lift=b.flight?Math.min(1,b.flight*.8,Math.max(.05,(hypot(p.x-b.x,p.z-b.z)-2.3)*.13)):0;
       const ground=Math.max(world.heightAt(p.x,p.z),world.waterY??-Infinity);
       p.y=ground+lift*(3.3+.32*sin(t*2));
-      const gait=sin(t*8), fly=b.flight?1:0,flap=sin(t*12);
-      this.begin(p.x,p.y+.026*Math.abs(gait),p.z,b.h);
-      const black=0x202125, white=0xefeae1, brown=0x776856;
-      this.part(0,.257,-.262,0,.246,.319,.168,white);
-      this.part(0,.313,-.263,0,.322,.33,.159,brown);
-      this.part(0,.31,.22,0,.365,.48,.072,black);
-      const z=-.285-.324*fly, y=.731-.29*fly+.035*gait;
-      this.part(0,.325,-.206,0,y,z,.056,black);
-      this.part(0,y,z+.042,0,y+.024,z-.105,.079,black);
-      this.part(0,y+.009,z-.066,0,y-.011,z-.2,.034,black);
-      for(let j=-1;j<=1;j+=2){
-        this.part(.06*j,y-.02,z+.019,.064*j,y-.015,z-.069,.027,white);
-        this.part(.065*j,y+.042,z-.06,.069*j,y+.042,z-.07,.011,0x050607);
-        if(fly){
-          this.part(j*.08,.34,0,j*.47,.4+flap*.31,.068,.083,brown);
-          this.part(j*.42,.4+flap*.31,.063,j*.796,.39+flap*.58,.198,.064,black);
-        }else{
-          this.part(j*.124,.337,-.12,j*.104,.371,.359,.076,0x554b42);
-          this.part(j*.071,.18,0,j*.074,.014,j*.094*gait,.019,black);
-          this.part(j*.074,.014,j*.094*gait,j*.074,.014,j*.094*gait-.091,.023,black);
-        }
-      }
+      const g=b.g??={pos:new THREE.Vector3(),scale:.78+.08*sin(i*3.1)};g.pos.copy(p);g.h=b.h;g.speed=b.flight?0:v;g.flap=t*12;
+      g.wing=THREE.MathUtils.damp(g.wing||0,b.flight?1:0,9,dt);g.neck=THREE.MathUtils.damp(g.neck||0,b.flight?1:0,6,dt);g.peck=b.flight?0:Math.max(0,sin(t*.37+i))**6*.9;this.geese.draw(g,dt,t);
     }
+    this.geese.end();
   }
-  finish(){this.mesh.instanceMatrix.needsUpdate=this.mesh.instanceColor.needsUpdate=true;}
-  dispose(){this.mesh.removeFromParent();this.mesh.dispose();this.mesh.geometry.dispose();this.mesh.material.dispose();}
+  finish(){this.dogs.end();this.mesh.instanceMatrix.needsUpdate=this.mesh.instanceColor.needsUpdate=true;}
+  dispose(){this.geese.dispose();this.dogs.dispose();this.mesh.removeFromParent();this.mesh.dispose();this.mesh.geometry.dispose();this.mesh.material.dispose();}
 }

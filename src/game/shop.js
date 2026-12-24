@@ -18,22 +18,23 @@ export const PAINT=60,FIX=50,VICO=5,DONUTS=50
 const DOOR=[21.8,20,24,17,27,13,11,31,8,36,0,44,-14,52]
 const money=n=>'$'+n.toLocaleString('en-CA')
 const css=`
-.bc.shop .panel{width:min(94vw,600px);padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;overflow:hidden}
-.bc.shop .goods{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;padding:0 10px 6px 4px;scrollbar-width:thin}
-.bc.shop header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.bc.shop h2{margin:2px 0 8px}
-.bc.shop .wallet{color:var(--mint);font-size:26px;font-weight:800}
-.bc.shop h3{margin:14px 0 2px}
-.bc.shop .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid #ffdbb722}
-.bc.shop .row small{display:block;font-size:13px;font-weight:500;color:#ded7dc}
-.bc.shop .row button{flex:none;min-width:118px;font-weight:800}
-.bc.shop button:disabled{opacity:.5;cursor:default;background:#302c42;outline:0}
-.bc.shop .paints{display:flex;flex-wrap:wrap;gap:9px;padding:8px 0 2px}
-.bc.shop .paints button{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #ffefcd66}
+.bc.shop .panel{width:min(94vw,680px);padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;overflow:hidden}
+.bc.shop .goods{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;padding:0 12px 18px 4px;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#000 calc(100% - 26px),#0000);scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
+.bc.shop header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px}.bc.shop h2{margin:3px 0 0}
+.bc.shop .wallet{font:900 clamp(32px,4vw,48px)/.95 var(--disp);color:var(--gold)}
+.bc.shop h3{margin:18px 0 7px;font-size:15px}.bc.shop h3:first-child{margin-top:2px}
+.bc.shop .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font:700 21px/1.15 var(--lab);letter-spacing:.015em}
+.bc.shop .row small{display:block;font:500 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:0;color:var(--dim);margin-top:2px}
+.bc.shop .row button{flex:none;min-width:124px;font-size:19px;background:var(--gold);color:var(--ink)}
+.bc.shop .row button:hover,.bc.shop .row button:focus-visible{background:#ffd37f}
+.bc.shop .row button:disabled{opacity:.5;background:#ffffff17;color:var(--paper);outline:0}
+.bc.shop .paints{display:flex;flex-wrap:wrap;gap:10px;padding:8px 0 4px 4px}
+.bc.shop .paints button{width:46px;height:46px;padding:0;border-radius:4px;box-shadow:inset 0 0 0 1px #ffffff57,inset 0 14px 14px -8px #ffffff4d}
 .bc.shop .paints button[aria-pressed=true]{opacity:1;outline:3px solid var(--gold);outline-offset:2px}
 .bc.shop .paints button:disabled{background:var(--c)}
 .bc.shop .paints button{background:var(--c)!important}
-.bc.shop footer{border-top:1px solid #ffdbb744;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
-.bc.shop .said{color:var(--gold)}
+.bc.shop footer{border-top:1px solid #ffffff38;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}.bc.shop footer button{padding:13px 30px;font-size:19px}
+.bc.shop .said{color:var(--gold);font-weight:600}
 `
 export class Shop {
   constructor(ctx) {

@@ -40,7 +40,8 @@ function count(m,low){
     calls+=Array.isArray(o.material)?g.groups.length:1;
     if(o.material.transparent&&o.material.side===THREE.DoubleSide&&!o.material.forceSinglePass)calls++;
   });
-  assert.ok(tris<=(low?1250:9400)&&calls<=(low?3:10),m.name+' budget '+tris+' / '+calls);
+  assert.ok(tris<=(low?8600:82000)&&calls<=(low?3:12), // graphics 2: the full model is only drawn within about 14 m
+    m.name+' budget '+tris+' / '+calls);
   return [tris,calls];
 }
 const drive={throttle:1,steer:0},brake={throttle:-1,steer:0};
@@ -50,7 +51,7 @@ for(const [kind,[lo,hi,limit]] of Object.entries(ranges)){
   const [hero,draw]=count(mesh,false),[far,lodDraw]=count(lod,true);
   const d=mesh.userData;
   if(['dirtbike','sportbike','superbike','cruiser','sled'].includes(kind)){
-    assert.ok(d.wheels.every(w=>w.isGroup)&&d.rider?.isMesh&&!d.rider.visible,kind+' waits without a rider');
+    assert.ok(d.wheels.every(w=>w.isGroup)&&d.rider?.isObject3D&&!d.rider.visible,kind+' waits without a rider');
   }else assert.equal(d.wheels.length,4),assert.equal(d.frontWheels.length,2),
   assert.ok(d.wheels.every((w,i)=>w.isGroup&&(i%2?w.position.x>0:w.position.x<0)&&
     (i<2?w.position.z<0:w.position.z>0)));
@@ -88,7 +89,7 @@ console.table(results);
 const make=(ctx,type='pickup',x=0,z=0,h=0)=>new Vehicle(ctx,createCarMesh(type),type,x,z,h);
 {
   const ctx=context(),v=make(ctx),fx=new SkidFX(ctx);
-  let impacts=0,front=-Infinity;
+  let impacts=0,sparks=0,front=-Infinity;const put=fx.sparks.put;fx.sparks.put=function(...a){sparks++;return put.apply(this,a)};
   ctx.events.on('crash',()=>impacts++);
   ctx.world.collide=(p,r)=>{
     if(p.z-r>=-24||p.z<-24)return null;
@@ -100,7 +101,7 @@ const make=(ctx,type='pickup',x=0,z=0,h=0)=>new Vehicle(ctx,createCarMesh(type),
     v.step(.05,{});finite(v);front=Math.max(front,-v.pos.z+v.spec.length/2);
     fx.update(.05,v);
   }
-  assert.ok(impacts&&v.health<100&&front<=24.0001&&fx.sparks.next>0);
+  assert.ok(impacts&&v.health<100&&front<=24.0001&&sparks>0);
   console.log('180 km/h wall, front travel',front.toFixed(3),'m, impacts',impacts);
 }
 {
@@ -109,9 +110,10 @@ const make=(ctx,type='pickup',x=0,z=0,h=0)=>new Vehicle(ctx,createCarMesh(type),
   for(let i=0;i<14;i++)a.step(1/60,{});
   assert.ok(b.vel.z<0&&Math.abs(b.yawRate)>.05&&a.health<100&&b.health<100);
   const fx=new SkidFX(ctx);ctx.traffic=null;
+  let puffs=0;const puff=fx.smoke.put;fx.smoke.put=function(...q){puffs++;return puff.apply(this,q)};
   a.pos.set(0,0,0);a.vel.set(0,0,-18);a.heading=0;
   for(let i=0;i<80;i++){a.step(1/60,{steer:.8,handbrake:true});fx.update(1/60,a)}
-  assert.ok(fx.next>0&&fx.smoke.next>0&&fx.marks.geometry.attributes.position.array.every(Number.isFinite));
+  assert.ok(fx.next>0&&puffs>0&&fx.marks.geometry.attributes.position.array.every(Number.isFinite));
 }
 {
   const ctx=context();

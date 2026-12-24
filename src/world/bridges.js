@@ -1,25 +1,18 @@
 import * as THREE from 'three';
-import {buildBridgeStructure} from './landmarks.js';
-function deckTex(k,win){const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');const W=k.half*2,s=512/W;
-  g.fillStyle=k.rail?'#7b7368':win?'#94979c':'#5f6063';g.fillRect(0,0,512,512);for(let i=0;i<9000;i++){const v=Math.random()<.5?20:210;g.fillStyle=`rgba(${v},${v},${v},${Math.random()*.1})`;g.fillRect(Math.random()*512,Math.random()*512,2,2)}
-  if(k.rail){g.fillStyle='#4c4036';for(let i=0;i<20;i++)g.fillRect(256-1.3*s,i*25.6,2.6*s,12);g.fillStyle='#b9b4ac';for(const o of[-.75,.75])g.fillRect(256+o*s-.06*s,0,.12*s,512);return c}
-  const sw=k.oneway?.9:2.1;g.fillStyle=win?'#d5d8dc':'#aaa598';g.fillRect(0,0,sw*s,512);g.fillRect(512-sw*s,0,sw*s,512);g.fillStyle='rgba(40,38,34,.5)';if(!k.oneway)for(let i=0;i<8;i++){g.fillRect(0,i*64,sw*s,2);g.fillRect(512-sw*s,i*64,sw*s,2)}g.fillStyle='#d9d5c9';g.fillRect(sw*s-.18*s,0,.18*s,512);g.fillRect(512-sw*s,0,.18*s,512);
-  const wh='rgba(240,240,235,.9)',ye='rgba(224,180,56,.95)';const v=(x,w,col,d)=>{g.fillStyle=col;if(d){g.fillRect(x-w/2,0,w,170);g.fillRect(x-w/2,256,w,170)}else g.fillRect(x-w/2,0,w,512)};const lw=Math.max(2,.13*s);
-  if(k.oneway){v(1.25*s,lw,ye);v(512-1.25*s,lw,wh);for(let i=1;i<k.lanes;i++)v(256+(i-k.lanes/2)*3.6*s,lw,wh,true)}
-  else{v(256-.14*s,lw,ye);v(256+.14*s,lw,ye);if(k.lanes>2)for(const o of[-3.7,3.7])v(256+o*s,lw,wh,true)}return c}
+import {buildBridge,deckMaterial,deckStyle} from '../g2/landmarks/bridges.js';
 export function buildBridges(world,opt){
-  const G=new THREE.Group();G.name='bridges';const win=opt.season==='winter';
+  const G=new THREE.Group();G.name='bridges';
   for(const k of world.decks){
     const L=[];let len=0;for(let i=1;i<k.line.length;i++){const a=k.line[i-1],b=k.line[i],d=Math.hypot(b.x-a.x,b.z-a.z);if(d<.2)continue;const n=Math.max(1,Math.ceil(d/8));for(let j=(L.length?1:0);j<=n;j++){const t=j/n;L.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t})}}
     let gap=0;for(const p of L)gap=Math.max(gap,p.y-world.terrain(p.x,p.z));if(k.rail&&gap<2)continue;
-    const P=[],U=[],I=[],SP=[],SI=[];for(let i=0;i<L.length;i++){const a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)];let dx=b.x-a.x,dz=b.z-a.z;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;if(i)len+=Math.hypot(L[i].x-L[i-1].x,L[i].z-L[i-1].z);
-      for(const s of[-1,1]){const x=L[i].x-dz*k.half*s,z=L[i].z+dx*k.half*s;P.push(x,L[i].y+.03,z);U.push(s<0?0:1,len/12);const t=Math.min(L[i].y-.5,Math.max(world.terrain(x,z)-.6,L[i].y-(gap>2?1.1:9)));SP.push(x,L[i].y+.02,z,x,t,z)}
+    const P=[],U=[],D=[],dk=deckStyle(k),I=[],SP=[],SI=[];for(let i=0;i<L.length;i++){const a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)];let dx=b.x-a.x,dz=b.z-a.z;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;if(i)len+=Math.hypot(L[i].x-L[i-1].x,L[i].z-L[i-1].z);
+      for(const s of[-1,1]){const x=L[i].x-dz*k.half*s,z=L[i].z+dx*k.half*s;P.push(x,L[i].y+.03,z);U.push(s*k.half,len);D.push(...dk);const t=Math.min(L[i].y-.5,Math.max(world.terrain(x,z)-.6,L[i].y-(gap>2?1.1:9)));SP.push(x,L[i].y+.02,z,x,t,z)}
       if(i){const q=i*2;I.push(q-2,q-1,q,q-1,q+1,q);const r=i*4;SI.push(r-4,r,r-3,r-3,r,r+1,r-2,r-1,r+2,r-1,r+3,r+2)}}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();const t=new THREE.CanvasTexture(deckTex(k,win));t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=12;
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();g.setAttribute('dk',new THREE.Float32BufferAttribute(D,4));
     if(k.kind==='over'&&!k.rail)overpass(world,k,L,G);
-    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,roughness:.92,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));m.receiveShadow=true;m.castShadow=gap>2;G.add(m);
+    if(!k.rail||gap<2.2){const m=new THREE.Mesh(g,deckMaterial());m.receiveShadow=true;m.castShadow=gap>2;G.add(m)}
     const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(SP,3));sg.setIndex(SI);sg.computeVertexNormals();G.add(new THREE.Mesh(sg,this_conc||(this_conc=new THREE.MeshStandardMaterial({color:0xa49d8e,roughness:.95,side:THREE.DoubleSide}))));
-    if(k.kind!=='over'&&gap>2.2&&!/^idy(168|56)$/.test(k.key)){try{const o=buildBridgeStructure(k.kind,k.line,k.half*2,{waterY:world.waterY});o.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true}});G.add(o)}catch(e){console.error('bridge',k.key,e)}}
+    if(k.kind!=='over'&&gap>2.2){try{const o=buildBridge(k,world);if(o)G.add(o)}catch(e){console.error('bridge',k.key,e)}}
   }return G}
 // Concrete highway overpass: barriers, underside, abutments, round piers kept clear of the road below.
 function overpass(world,k,L,G){const P=[],I=[];const H=k.half;const fr=L.map((p,i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)];const l=Math.hypot(b.x-a.x,b.z-a.z)||1;return[(b.x-a.x)/l,(b.z-a.z)/l]});

@@ -7,7 +7,13 @@ const FR=4,FAR=7.5,{min,max,abs,sqrt,hypot,floor,ceil}=Math;
 const sm=(a,b,v)=>{v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)};
 export const prof=e=>{const t=e<0?1:e>2.6?0:1-e/2.6;return .014+.119*t*t}; // how far the road lies under the terrain, e = metres in from the curb
 const EDGE=prof(0),CB=ringBox(CORE);
-export const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]&&inRing(x,z,CORE);
+// 24th and Spadina: Knox, St John's, McNaughton Place and the Riverfront stand on lawn behind a grass boulevard, not on downtown paving
+const LEAFY=[[446,-225],[760,-200],[660,50],[575,125],[505,115],[440,60],[446,-20]];
+export const leafy=(x,z)=>x>440&&x<760&&z>-225&&z<125&&inRing(x,z,LEAFY);
+// Broadway: shop walks, the plaza at Five Corners and the walk by the school are paved like downtown, wall to curb
+const BWY=[[324,1133],[346,1111],[359,1129],[375,1138],[375,1290],[336,1290],[336,1143]];
+export const bwy=(x,z)=>x>320&&x<376&&z>1110&&inRing(x,z,BWY);
+export const inCore=(x,z)=>x>CB[0]&&x<CB[1]&&z>CB[2]&&z<CB[3]?inRing(x,z,CORE)&&!leafy(x,z):bwy(x,z);
 export const MID=6.2; // half length of a mid-block bulb
 // corners that step out into the parking strip: the road is narrow near the crossing, wide between. d = metres inside the full width, v = metres along
 function bulb(q,d,v){const n=d-q.d,r=1.5;let t=min(q.A?v-q.A:99,q.B?q.L-q.B-v:99);if(q.M)for(const m of q.M)t=min(t,abs(v-m)-MID);let w=min(d,t);if(d<r&&t<r)w=max(r,w)-hypot(r-d,r-t);const R=2.4,A=R+n,B=R+w;let e=max(n,w);if(A>0&&B>0){const f=sqrt(A*A+B*B)-max(R,min(-n,-w));if(f>e)e=f}return e}
@@ -15,20 +21,23 @@ function bulb(q,d,v){const n=d-q.d,r=1.5;let t=min(q.A?v-q.A:99,q.B?q.L-q.B-v:99
 export class RoadField{
   constructor(w){this.w=w;this.g=new Grid(32);this.seg=[];
     w.streets.forEach((s,k)=>{if(s.ys)return;let L=0;const par=s.oneway?(s.lanes%2?1.7:0):0;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;const n=this.seg.length;
-      this.seg.push({pave:(s.pave||0)/4,age:s.age??.5,park:Math.min(1,(max(1.6,s.half-(s.park??2.2))+par)/16),b:s.bulb?{...s.bulb,L:s.len}:null,ax:a[0],az:a[1],dx:(b[0]-a[0])/l,dz:(b[1]-a[1])/l,l,h:s.half,k,v:L,par});L+=l;const p=s.half+FAR;this.g.add(n,min(a[0],b[0])-p,max(a[0],b[0])+p,min(a[1],b[1])-p,max(a[1],b[1])+p)}});
-    this.D=new Float64Array(64);this.S=new Array(64);this.V=new Float64Array(64);this.U=new Float64Array(64);this.X=new Float64Array(64);this.Z=new Float64Array(64);
+      this.seg.push({pave:(s.pave||0)/4,age:s.age??.5,park:Math.min(1,(max(1.6,s.half-(s.park??2.2))+par)/16),b:s.bulb?{...s.bulb,L:s.len}:null,ax:a[0],az:a[1],dx:(b[0]-a[0])/l,dz:(b[1]-a[1])/l,l,h:s.half,k,v:L,par,par0:s.oneway?Math.ceil((s.lanes||1)/2)*3.4-.2:0});L+=l;const p=s.half+FAR;this.g.add(n,min(a[0],b[0])-p,max(a[0],b[0])+p,min(a[1],b[1])-p,max(a[1],b[1])+p)}});
+    this.D=new Float64Array(64);this.S=new Array(64);this.V=new Float64Array(64);this.U=new Float64Array(64);this.X=new Float64Array(64);this.Z=new Float64Array(64);this.W=new Float64Array(64);
     this.o={e:0,u:0,v:0,x:0,s:null};this.cg=new Map();this.cuts=[];this._cb=[]}
   list(x0,x1,z0,z1){return this.g.box(x0,x1,z0,z1).sort((a,b)=>a-b).map(i=>this.seg[i])}
   near(l,x0,x1,z0,z1){const cx=(x0+x1)/2,cz=(z0+z1)/2,r=hypot(x1-x0,z1-z0)/2+FAR,o=[];for(const s of l){let t=(cx-s.ax)*s.dx+(cz-s.az)*s.dz;t=t<0?0:t>s.l?s.l:t;if(hypot(cx-s.ax-s.dx*t,cz-s.az-s.dz*t)<r+s.h)o.push(s)}return o}
   // signed metres inside the paved road (rounded curb returns at corners), lane offset, metres along, 1 inside a crossing
-  at(l,x,z){const{D,S,V,U,X,Z,o}=this;let n=0,cur=-1,b=-1e9,bs=null,bt=0,bu=0;
-    const L=l.length;for(let i=0;i<=L;i++){const s=i<L?l[i]:null;if(!s||s.k!==cur){if(bs&&b>-FAR&&n<64){D[n]=bs.b?bulb(bs.b,b,bs.v+bt):b;S[n]=bs;V[n]=bs.v+bt;U[n]=bu;n++}if(!s)break;cur=s.k;b=-1e9;bs=null}
-      const rx=x-s.ax,rz=z-s.az;let t=rx*s.dx+rz*s.dz;t=t<0?0:t>s.l?s.l:t;const ex=rx-s.dx*t,ez=rz-s.dz*t,d=s.h-sqrt(ex*ex+ez*ez);if(d>b){b=d;bs=s;bt=t;bu=abs(rz*s.dx-rx*s.dz)}}
+  at(l,x,z){const{D,S,V,U,X,Z,W,o}=this;let n=0,cur=-1,b=-1e9,bs=null,bt=0,bu=0,bx=0,bz=0;
+    const L=l.length;for(let i=0;i<=L;i++){const s=i<L?l[i]:null;if(!s||s.k!==cur){if(bs&&b>-FAR&&n<64){D[n]=bs.b?bulb(bs.b,b,bs.v+bt):b;S[n]=bs;V[n]=bs.v+bt;U[n]=bu;W[n]=b;X[n]=bx;Z[n]=bz;n++}if(!s)break;cur=s.k;b=-1e9;bs=null}
+      const rx=x-s.ax,rz=z-s.az;let t=rx*s.dx+rz*s.dz;t=t<0?0:t>s.l?s.l:t;const ex=rx-s.dx*t,ez=rz-s.dz*t,d=s.h-sqrt(ex*ex+ez*ez);if(d>b){b=d;bs=s;bt=t;bu=abs(rz*s.dx-rx*s.dz);bx=ex;bz=ez}}
     if(!n){o.e=-FAR;o.u=o.v=o.x=0;o.s=null;return o}
-    let m=0;for(let i=1;i<n;i++)if(D[i]>D[m])m=i;let e=D[m],c=0;const q=S[m];
+    let m=0;for(let i=1;i<n;i++)if(D[i]>D[m])m=i;let e=D[m],c=0,cap=99;const q=S[m];
     if(n>1)for(let i=0;i<n;i++){const a=S[i],da=D[i];if(i!==m&&da>-2.5&&abs(a.dx*q.dz-a.dz*q.dx)>.35)c=max(c,min(1,(da+2.5)/2.5));if(da<-FR)continue;
-      for(let j=i+1;j<n;j++){const db=D[j];if(db<-FR)continue;const g=S[j],s=abs(a.dx*g.dz-a.dz*g.dx);if(s<.25)continue;const R=FR*min(1,s*1.15),A=R+da,B=R+db;if(A<=0||B<=0)continue;const f=sqrt(A*A+B*B)-max(R,min(-da,-db));if(f>e)e=f}}
-    o.e=max(e,-FAR);o.u=U[m]+q.par;o.v=V[m];o.x=c;o.s=q;return o}
+      for(let j=i+1;j<n;j++){const db=D[j];if(db<-FR)continue;const g=S[j],s=abs(a.dx*g.dz-a.dz*g.dx);
+        // the two halves of one street that touch: no curb between them, whatever the corners do
+        if(a.par0&&g.par0&&s<.35&&X[i]*X[j]+Z[i]*Z[j]<0&&W[i]+W[j]>-.2){e=max(e,min(2.6,(W[i]+W[j]+.2)*8));cap=q.par0} // nobody drives between the two centre lines: the wheel tracks end at the lane edge
+        if(s<.25)continue;const R=FR*min(1,s*1.15),A=R+da,B=R+db;if(A<=0||B<=0)continue;const f=sqrt(A*A+B*B)-max(R,min(-da,-db));if(f>e)e=f}}
+    o.e=max(e,-FAR);o.u=min(U[m]+q.par,cap);o.v=V[m];o.x=c;o.s=q;return o}
   e(x,z){return this.at(this.g.at(x,z).map(i=>this.seg[i]).sort((a,b)=>a.k-b.k),x,z).e}
   grad(x,z){const h=.12,a=this.e(x+h,z)-this.e(x-h,z),b=this.e(x,z+h)-this.e(x,z-h),l=hypot(a,b)||1;return[a/l,b/l]}
   // lowered curbs: pedestrian ramps at crossings, aprons where lanes and driveways meet the street
@@ -50,10 +59,9 @@ export class RoadField{
   offset(x,z){const e=this.e(x,z);if(e>=0)return-prof(e);if(e<-2.8)return 0;return-this.drop(this.cutsIn(x-4,x+4,z-4,z+4),x,z)}
 }
 // ---------------------------------------------------------------- one square of ground
-export const N=64;
 const PO=[0,.010,.022,.029,.040],PY=[0,-.0025,-.013,-.030,-.139],PN=[[0,1],[.42,.91],[.87,.5],[1,.10],[1,.06]]; // curb nose: metres in, metres down, normal
 const WO=[-1.45,-1.12,-.78,-.42,-.08,.22,.5],WY=[-.03,.42,.86,1,.82,.42,-.06];
-export function buildTile(F,size,ox,oz,winter){
+export function buildTile(F,size,ox,oz,winter,N=64){
   const w=F.w,d=w.d,B=w.bounds,c=size/N,cut=c<=4.01,M=N+3,A=M*M;const T=w.terrain.bind(w);
   const cx=i=>min(ox+i*c,B.maxX),cz=j=>min(oz+j*c,B.maxZ);
   const W=new Float32Array(A),PK=new Float32Array(A),PV=new Float32Array(A),E=new Float32Array(A),U=new Float32Array(A),V=new Float32Array(A),I=new Float32Array(A),Y=new Float32Array(A),D=new Float32Array(A);

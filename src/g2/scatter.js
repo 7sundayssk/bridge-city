@@ -11,8 +11,8 @@ import {spec,make,LENS,WIRES} from './props.js';
 import {CELL,artTexture,ledIcon} from './props-art.js';
 import {buildFlora,Grass} from './flora.js';
 import {cityPlants} from './flora-city.js';
-import {RoadField} from './ground-geo.js';
-import {town} from './props-town.js';
+import {RoadField} from './ground-geo.js';import {Skyline} from './skyline.js';import {Batch} from './cull.js';import {FRAME} from './pool.js';
+import {town,C24,GARDEN,CAIRNS} from './props-town.js';
 export const windU={uT:{value:0}};
 // set real=false if another module owns the point lights near the player
 export const LAMPS={real:true};
@@ -35,18 +35,18 @@ const D={
   cone:[60,120,.14,.7,1,1,40],barr:[70,160,.5,1.1,1,1,12],snow:[60,200,0,0,0,1,60],snow1:[60,200,0,0,0,1,60],snow2:[60,200,0,0,0,1,60],plug:[50,90,.1,1,1,1,20],
   wavy:[110,420,0,5,0,1,2],tweezer:[110,420,.6,5,0,1,2],bust:[90,260,.95,2.5,0,1,2],stones:[90,260,1.2,2.5,0,1,2],sheaf:[90,380,.8,4.5,0,1,2],flower:[80,220,.4,2.4,0,1,2],
   lampt:[110,480,.16,8.5,1,1,30],twinban:[240,240,0,0,0,1,20],twinban1:[240,240,0,0,0,1,20],scoot:[50,150,.3,1.1,1,1,40],globes:[70,260,.12,2.9,1,1,12],seat:[90,90,0,0,0,1,60],slab:[90,90,.7,.5,0,1,12],sqlamp:[80,420,.12,5,1,1,20],arch:[90,300,0,2.7,0,1,4],
-  shade:[70,400,.1,4.5,1,1,40],disc:[70,400,.09,4.5,1,1,40],heart:[60,60,.1,1,1,1,30],flagc:[260,260,.1,8,0,1,4],flags:[260,260,.1,8,0,1,4],fstone:[48,240,0,0,0,1,40],fstone1:[48,240,0,0,0,1,40],med:[60,260,0,0,0,1,60],med1:[60,260,0,0,0,1,60],medend:[120,260,0,0,0,1,4],isle:[120,120,0,0,0,1,4],fountain:[120,420,0,2,0,1,1],ringart:[120,400,1.3,3.6,0,1,1],igate:[120,120,0,0,0,1,1],
+  shade:[70,400,.1,4.5,1,1,40],disc:[70,400,.09,4.5,1,1,40],heart:[60,60,.1,1,1,1,30],flagc:[260,260,.1,8,0,1,4],flags:[260,260,.1,8,0,1,4],fstone:[48,240,0,0,0,1,40],fstone1:[48,240,0,0,0,1,40],med:[60,260,0,0,0,1,60],med1:[60,260,0,0,0,1,60],medend:[120,260,0,0,0,1,4],isle:[120,120,0,0,0,1,4],fountain:[120,420,0,2,0,1,1],ringart:[120,400,1.3,3.6,0,1,1],igate:[120,120,0,0,0,1,1],corner24:[200,200,0,3.5,0,1,1],garden:[230,230,0,3.5,0,0,1],cairns:[220,220,0,4.6,0,1,1],lanes:[120,120,0,3.5,0,0,2],
   ban0:[240,240,0,0,0,1,40],ban1:[240,240,0,0,0,1,40],ban2:[240,240,0,0,0,1,40],ban3:[240,240,0,0,0,1,40],bladeCore:[120,240,0,0,0,1,40],blade:[70,240,0,0,0,1,50]
 };
 const _Q=new THREE.Quaternion(),_V=new THREE.Vector3(),_S=new THREE.Vector3(),_Y=new THREE.Vector3(0,1,0),_M=new THREE.Matrix4();
 export class Scatter{
   constructor(world,opt={}){
-    const q=this.q=opt.q??({low:0,medium:1,high:2}[opt.quality]??ENV.quality??1);this.w=world;this.opt=opt;this.season=opt.season||ENV.season;this.group=new THREE.Group();this.group.name='scatter';this.last=new THREE.Vector2(1e9,1e9);const win=this.season==='winter';this.scale=[.55,.8,1][q];
-    this.M=materials();this.art=this.M.signMat(artTexture());this.own=[this.art];this.S={...spec(this.season),...town(this.season,CELL)};this.rf=new RoadField(world);this.types={};this.debris=[];this.lamps=[];
-    for(const k in D){if(!this.S[k])continue;const d=D[k];this.types[k]={k,items:[],near:d[0]*(q===2?1:q?.8:.55),far:d[1]*this.scale,r:d[2],h:d[3],brk:!!d[4],shadow:!!d[5]&&(q>0||d[1]>250),cap:q===2?d[6]:Math.ceil(d[6]*(q?.75:.45)),grid:null,lights:this.S[k].lights||null,parts:null}}
+    const q=this.q=opt.q??({low:0,medium:1,high:2}[opt.quality]??ENV.quality??1);this.w=world;this.opt=opt;this.season=opt.season||ENV.season;this.group=new THREE.Group();this.group.name='scatter';this.last=new THREE.Vector2(1e9,1e9);const win=this.season==='winter';this.scale=[.42,.74,1][q];
+    this.M=materials();this.art=this.M.signMat(artTexture());this.own=[this.art];this.S={...spec(this.season),...town(this.season,CELL,world)};this.rf=new RoadField(world);this.types={};this.debris=[];this.lamps=[];
+    for(const k in D){if(!this.S[k])continue;const d=D[k];this.types[k]={k,items:[],near:d[0]*(q===2?1:q?.75:.30),far:d[1]*this.scale,r:d[2],h:d[3],brk:!!d[4],shadow:!!d[5]&&(q>0||d[1]>250),cap:q===2?d[6]:Math.ceil(d[6]*(q?.75:.4)),grid:null,lights:this.S[k].lights||null,parts:null}}
     // plants: recorded here, drawn by flora.js. `forest` keeps the old shape for code that clears building sites
     this.plants=[];this.forest={group:new THREE.Group(),items:this.plants,mx:new Float32Array(1),at:[0,0],fa:[0,0]};
-    const t0=performance.now();this.done=[];this.real(win);this.place(win);const t1=performance.now();this.dress(win);const t2=performance.now();this.w.pitGrid=new Grid(32);this.w.pits.forEach((p,i)=>this.w.pitGrid.add(i,p[0],p[0],p[1],p[1]));for(const p of this.w.pits)this.add('grate',p[0],p[1],p[2]+PI/2,.83);
+    const t0=performance.now();this.done=[];this.real(win);this.place(win);const t1=performance.now();this.dress(win);this.spadina();const t2=performance.now();this.w.pitGrid=new Grid(32);this.w.pits.forEach((p,i)=>this.w.pitGrid.add(i,p[0],p[0],p[1],p[1]));for(const p of this.w.pits)this.add('grate',p[0],p[1],p[2]+PI/2,.83);
     this.flora=buildFlora({trees:this.plants,world,season:this.season,quality:q});this.forest.group=this.flora.group;this.group.add(this.flora.group);
     this.grass=new Grass(world,{...opt,season:this.season,q,quality:q});this.group.add(this.grass.group);
     this.buildSigns();this.buildWires();this.buildLenses();this.buildPools();this.index();this.ms=[t1-t0,t2-t1,performance.now()-t2].map(Math.round);
@@ -111,6 +111,13 @@ export class Scatter{
     row(7,253.6,334.6,E+.35,...[-.55,.83],.42);for(const[x,z]of[[405,117],[477,51]])put('hydrant',x,z,W,null,.7);
     if(put('fountain',329,328,0))for(let i=0;i<16;i++){const a=i*PI/8;w.addProp(329+cos(a)*4.4,328+sin(a)*4.4,.9,.9)}{const q=put('ringart',415,138,E+.5);if(q)for(let i=0;i<14;i++){const a=i*TAU/14;w.addProp(q.x+cos(a)*2.9,q.z+sin(a)*2.9,.62,.4)}}
     this.trail(win);if(miss.length&&globalThis.location?.search?.includes('dbg'))console.warn('scatter: no room for',miss.join(' | '));this.miss=miss}
+  // 24th and Spadina: green signals with curved arms (the crossing is too skewed for the general rule), its signs and bronze; the hotel garden; Hugh Cairns.
+  // Looks only: a new pole stands where a corner bollard stood and keeps that bollard's solid spot, the map stand keeps the kiosk's
+  spadina(){const w=this.w,n=w.graph.nodes.find(n=>n.signal&&hypot(n.x-C24[0],n.z-C24[1])<6),c=[.020,.115,.058],T=this.types,near=(k,x,z,r)=>T[k].items.filter(o=>!o.dead&&hypot(o.x-x,o.z-z)<r);
+    if(n)for(const[px,pz,dx,dz,lane]of[[577.5,-40.7,-.96,-.28,1],[586.2,-25,.96,.28,0],[605.4,-46.2,.72,-.69,0],[568.7,-29.3,-.72,.69,0]]){const h=atan2(dx,-dz),x=px+dz*3.65,z=pz-dx*3.65;for(const b of near('bollard',px,pz,.6))b.dead=true;for(const b of near('chain',px,pz,1.5))b.dead=true;const o={dy:0,c},it=this.add('signal',x,z,h+PI,1,o);it.y=w.terrain(px,pz);it.node=n.id;it.hd=h;if(lane)this.add('lanes',x,z,h+PI,1,{}).y=it.y}
+    for(const k of near('kiosk',581,-21.8,2))k.dead=true;// the clipped juniper along the foot of the Riverfront's river end
+    const J=[[557,-57.4],[577.4,-51.3],[582.6,-56.2],[587.6,-61.4],[591.2,-67.6]];for(let i=1;i<J.length;i++){const[a,b]=[J[i-1],J[i]],l=hypot(b[0]-a[0],b[1]-a[1]),m=Math.round(l/1.2);for(let k=0;k<m;k++){const x=a[0]+(b[0]-a[0])*(k+.5)/m,z=a[1]+(b[1]-a[1])*(k+.5)/m;if(!this.onRoad(x,z,1)&&this.free(x,z,.5))this.plant('hedge',x,z,-atan2(b[1]-a[1],b[0]-a[0]),.8+hash(k*7+i)*.12)}}
+    this.add('corner24',...C24);this.add('garden',...GARDEN);this.add('cairns',...CAIRNS,.5)}
   // the fieldstone wall at the foot of the park slope, and the iron fence of the hotel garden, both follow the lower trail
   trail(){const w=this.w;for(const s of w.d.paths){if(s.half<1.6)continue;const L=[];let run=0;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.01)continue;const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l;for(;run<l;run+=2.3)L.push([a[0]+dx*run,a[1]+dz*run,dx,dz]);run-=l}
       let k=0;for(const[x,z,dx,dz]of L){let g=0;if(x>392&&x<552&&z>50&&z<196)g=1.15;else if(x>312&&x<345&&z>404&&z<484)g=-2.2;else continue;const nx=-dz,nz=dx,sd=nx<0?1:-1/* toward the city */,o=s.half+mabs(g),px=x+nx*sd*o,pz=z+nz*sd*o;if(this.onWalk(px,pz,.3)||!this.free(px,pz,.5))continue;k++;if(g<0&&mabs(pz-452)<3.4){if(mabs(pz-452)<1.2&&!this.types.igate.items.length)this.add('igate',px,pz,atan2(-nx*sd,nz*sd));continue}
@@ -122,7 +129,7 @@ export class Scatter{
     for(const s of w.streets){if(s.ys||s.cls>=8)continue;const mid=s.pts[s.pts.length>>1],inC=core(...mid)||/^Broadway/.test(s.name)&&mid[1]>1030;const pn=w.placeName(...mid);
       if(inC&&s.cls<8){const LK=this.lampOf(s.name),LC=LK==='lamp2'?PAINT.char:LK==='lampb'?PAINT.blue:/^Spadina/.test(s.name)&&mid[1]<-40?PAINT.green:PAINT.black;const second=/^2nd Ave/.test(s.name),fancy=/^21st|^Broadway|^Spadina/.test(s.name);
         for(const sg of[-1,1]){const H0=(dx,dz)=>atan2(dx,-dz)+(sg>0?-PI/2:PI/2);
-          this.along(s,27,0,(x,z,dx,dz,k)=>{const o=s.half+.75;let px=x-dz*o*sg,pz=z+dx*o*sg;if(sg<0&&s.oneway&&s.tw)return;if(s.bulb)[px,pz]=this.curb(px,pz,.8);if(!this.onRoad(px,pz,.2)&&this.free(px,pz,.5)&&!this.lampBy(px,pz,12)&&!this.crowd(px,pz,.7)){const H=H0(dx,dz);this.add(LK,px,pz,H,1,{c:LC});if(LK!=='hlamp'&&/^(2nd|3rd|1st|4th) Ave|^2[0-3]\w+ St/.test(s.name))this.add('ban'+((s.id+k)%4),px,pz,H);else if(LK==='hlamp'&&!win&&(k+s.id)%2===0)this.add('basket',px,pz,H)}},5);
+          this.along(s,27,0,(x,z,dx,dz,k)=>{const o=s.half+.75;let px=x-dz*o*sg,pz=z+dx*o*sg;if(sg<0&&s.oneway&&s.tw)return;if(s.bulb)[px,pz]=this.curb(px,pz,.8);if(!this.onRoad(px,pz,.2)&&this.free(px,pz,.5)&&!this.lampBy(px,pz,12)&&!this.crowd(px,pz,.7)){const H=H0(dx,dz);this.add(LK,px,pz,H,1,{c:LC});if(/^Broadway/.test(s.name)||LK!=='hlamp'&&/^(2nd|3rd|1st|4th) Ave|^2[0-3]\w+ St/.test(s.name))this.add('ban'+((s.id+k)%4),px,pz,H);else if(LK==='hlamp'&&!win&&(k+s.id)%2===0)this.add('basket',px,pz,H)}},5);
           if(sg>0||!s.oneway||!s.tw)if(/^(2nd|3rd) Ave|^21st/.test(s.name)&&s.len>60)for(const f of[.36,.64]){const L=s.len*f;let ac=0;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],l=hypot(b[0]-a[0],b[1]-a[1]);if(ac+l>L){const t=(L-ac)/l,dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l,o=s.half+2.15,px=a[0]+(b[0]-a[0])*t-dz*o*sg,pz=a[1]+(b[1]-a[1])*t+dx*o*sg;if(!this.onRoad(px,pz,.7)&&this.free(px,pz,1.5)&&!this.crowd(px,pz,1.9)&&!this.skip(px,pz)&&hypot(px+215,pz-418)>14){this.add('lplanter',px,pz,atan2(dx,-dz)+PI/2);for(const e of[-1.2,1.2])w.addProp(px+dx*e,pz+dz*e,.6,.8)}break}ac+=l}}
           this.along(s,13.5,0,(x,z,dx,dz,k)=>{id++;const o=s.half+.7;let px=x-dz*o*sg,pz=z+dx*o*sg;const r=hash(id*13);if(s.bulb)[px,pz]=this.curb(px,pz,.75);if(this.skip(px,pz))return;if(sg<0&&s.oneway&&s.tw||this.onRoad(px,pz,.2)||!this.free(px,pz,1)||this.crowd(px,pz,1.3))return;const H=H0(dx,dz);
             if(k%2&&r<.5){const m=(k>>1)%4;m===1?this.add('meter',px,pz,H+PI,1,{c:[.02,.026,.045]}):m===3||r<.1?this.add('parksign',px,pz,H+PI/2):this.add('hitch',px,pz,H)}
@@ -205,18 +212,20 @@ export class Scatter{
   parts(t,room){if(t.parts&&t.parts.farCap>=room)return t.parts;const M=this.M,old=t.parts,p=old?.p||make(this.S[t.k]),near=[],far=[];const cap=p.lo?t.cap:Math.max(t.cap,room),fc=Math.max(8,Math.ceil(room*1.25));const tint=(g,n)=>{const q=g.clone?Object.assign(new THREE.BufferGeometry(),{}):g;for(const a in g.attributes)if(a!=='icol')q.setAttribute(a,g.attributes[a]);q.setIndex(g.index);q.boundingSphere=g.boundingSphere;const c=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);c.setUsage(THREE.DynamicDrawUsage);q.setAttribute('icol',c);return q};
     if(old&&p.lo){near.push(...old.near)}else{if(old)for(const m of old.near)this.drop(m);const b=this.mesh(tint(p.base,cap),M.inst,cap,null,t.shadow);b.name=t.k;near.push(b);for(const[g,m]of[[p.glow,M.emit],[p.dec,this.art],[p.glass,M.glassClear]])if(g){const q=this.mesh(g,m,cap,b);q.name=t.k+'+';near.push(q)}}
     if(p.lo){if(old)for(const m of old.far)this.drop(m);const b=this.mesh(tint(p.lo,fc),M.inst,fc,null,this.q>1&&t.h>5);b.name=t.k+' far';far.push(b);if(p.glowLo){const q=this.mesh(p.glowLo,M.emit,fc,b);q.name=t.k+' far+';far.push(q)}}
-    return t.parts={p,near,far,cap,farCap:p.lo?fc:cap}}
+    old?.nb.dispose();old?.fb?.dispose();const bs=p.base.boundingSphere||(p.base.computeBoundingSphere(),p.base.boundingSphere);const tiny=t.h<1.6?.1:t.h<3.2?.3:1;return t.parts={p,cy:bs.center.y,cr:bs.radius+hypot(bs.center.x,bs.center.z),near,far,cap,farCap:p.lo?fc:cap,nb:new Batch(near,cap,tiny),fb:far.length?new Batch(far,fc,tiny):null}}
+  // every kind that stands anywhere in the city gets its models now, behind the loading screen, with room for the thickest spot of a sample
+  warm(){for(const k in this.types){const t=this.types[k],n=t.items.length;if(!n||t.parts)continue;let room=1;for(let i=0;i<24;i++){const o=t.items[(i*n/24)|0];room=mmax(room,mmin(600,t.grid.box(o.x-t.far,o.x+t.far,o.z-t.far,o.z+t.far).length))}this.parts(t,room)}}
   drop(m){this.group.remove(m);if(m.geometry.attributes.icol)m.geometry.deleteAttribute('icol');m.dispose()}
   static at(o,out){_Q.setFromAxisAngle(_Y,-o.h);const s=o.s||1;return out.compose(_V.set(o.x,o.y,o.z),_Q,_S.set(s*(o.sx||1),s,s))}
   fill(px,pz){
-    const f=this.forest;if(f.at[0]>1e8){f.at=[px,pz];this.flora.removeWhere((x,z,i)=>this.plants[i]?.dead)}
+    const f=this.forest;if(f.at[0]>1e8){f.at=[px,pz];this.warm();this.flora.removeWhere((x,z,i)=>this.plants[i]?.dead)}
     this.lamps.length=0;const buf=this._b||(this._b=[]),c=this._c||(this._c=[]);
     for(const k in this.types){const t=this.types[k];if(!t.items.length)continue;buf.length=0;c.length=0;for(const i of t.grid.box(px-t.far,px+t.far,pz-t.far,pz+t.far,buf)){const o=t.items[i];if(o.dead)continue;const d=hypot(o.x-px,o.z-pz);if(d<t.far){o.d=d;c.push(o)}}
-      if(!c.length){if(t.parts)for(const m of[...t.parts.near,...t.parts.far]){m.count=0;m.visible=false}if(k==='signal')this.vis=[];continue}
-      c.sort((a,b)=>a.d-b.d);const P=this.parts(t,c.length),nb=P.near[0],fb=P.far[0];let n=0,m=0;const N=nb.instanceMatrix.array,NC=nb.geometry.attributes.icol.array,FM=fb?.instanceMatrix.array,FC=fb?.geometry.attributes.icol.array;
-      for(const o of c){Scatter.at(o,_M);const col=o.c||PAINT.galv;if(n<P.cap&&(!fb||o.d<t.near)){_M.toArray(N,n*16);NC[n*4]=col[0];NC[n*4+1]=col[1];NC[n*4+2]=col[2];NC[n*4+3]=1;n++}else if(fb&&m<P.farCap){_M.toArray(FM,m*16);FC[m*4]=col[0];FC[m*4+1]=col[1];FC[m*4+2]=col[2];FC[m*4+3]=1;m++}
+      if(!c.length){if(t.parts){t.parts.nb.size(0);t.parts.fb?.size(0)}if(k==='signal')this.vis=[];continue}
+      c.sort((a,b)=>a.d-b.d);const P=this.parts(t,c.length),nb=P.near[0],fb=P.far[0];let n=0,m=0;const hh=P.cy,hr=P.cr;const N=nb.instanceMatrix.array,NC=nb.geometry.attributes.icol.array,FM=fb?.instanceMatrix.array,FC=fb?.geometry.attributes.icol.array;
+      for(const o of c){Scatter.at(o,_M);const col=o.c||PAINT.galv;if(n<P.cap&&(!fb||o.d<t.near)){_M.toArray(N,n*16);NC[n*4]=col[0];NC[n*4+1]=col[1];NC[n*4+2]=col[2];NC[n*4+3]=1;P.nb.set(n++,o.x,o.y+hh,o.z,hr*(o.s||1)*(o.sx||1))}else if(fb&&m<P.farCap){_M.toArray(FM,m*16);FC[m*4]=col[0];FC[m*4+1]=col[1];FC[m*4+2]=col[2];FC[m*4+3]=1;P.fb.set(m++,o.x,o.y+hh,o.z,hr*(o.s||1)*(o.sx||1))}
         if(t.lights&&o.d<280)for(const l of t.lights){const a=-o.h,x=o.x+l[0]*cos(a)+l[2]*sin(a),z=o.z-l[0]*sin(a)+l[2]*cos(a);this.lamps.push({x,y:o.y+l[1],z,g:o.y,r:l[3],d:o.d,cool:k==='lamp',it:o})}}
-      const up=(l,n)=>{for(const q of l){q.count=n;q.visible=n>0}if(n){l[0].instanceMatrix.needsUpdate=true;l[0].geometry.attributes.icol.needsUpdate=true}};up(P.near,n);if(fb)up(P.far,m);if(k==='signal')this.vis=c.slice()}
+      const up=(l,n)=>{(l===P.near?P.nb:P.fb).size(n);if(n){l[0].instanceMatrix.needsUpdate=true;l[0].geometry.attributes.icol.needsUpdate=true}};up(P.near,n);if(fb)up(P.far,m);if(k==='signal')this.vis=c.slice()}
     this.fillPools();this.fillWires(px,pz)}
   // ---------- signals: one instanced quad per lit lens; the shader draws LED dots up close and an even disc far away
   buildLenses(){const cap=this.lensCap=[160,360,640][this.q],g=new THREE.PlaneGeometry(2,2);g.rotateY(PI);this.lensCol=new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4);this.lensCol.setUsage(THREE.DynamicDrawUsage);g.setAttribute('lc',this.lensCol);const m=new THREE.MeshBasicNodeMaterial({alphaTest:.5});this.own.push(m);const H=texture(ledIcon('hand')),W=texture(ledIcon('walk'));
@@ -260,8 +269,8 @@ export class Scatter{
     g.setDrawRange(0,v/(2*(seg+1))*seg*6);for(const n of['position','tg','sd'])g.attributes[n].needsUpdate=true;this.wireMesh.visible=v>0}
   // ---------- every frame
   update(p,dt,night,time){
-    windU.uT.value=time;this._t=time;if(hypot(p.x-this.last.x,p.z-this.last.y)>14||this.dirty){this.last.set(p.x,p.z);this.dirty=false;this.fill(p.x,p.z);this.nearSigns(p.x,p.z)}
-    this.grass.update(p.x,p.z,dt,p);const cam=this.opt.engine?.camera;this.flora.update(dt,cam?.position,cam);
+    windU.uT.value=time;this._t=time;const mv=hypot(p.x-this.last.x,p.z-this.last.y);if(this.dirty||mv>14&&(FRAME.ms<2||mv>30)){this.last.set(p.x,p.z);this.dirty=false;this.fill(p.x,p.z);this.nearSigns(p.x,p.z)}
+    this.grass.update(p.x,p.z,dt,p);const cam=this.opt.engine?.camera;(this.skyline??=new Skyline(this.w)).update(this.group.parent,cam);this.flora.update(dt,cam?.position,cam);
     this._st=(this._st||0)-dt;if(this._st<0&&this.vis){this._st=.2;this.lights()}
     this.glow(p,night);
     // knocked-over furniture
@@ -269,5 +278,5 @@ export class Scatter{
       m.position.set(o.x,o.y,o.z);m.rotation.y=-o.h;m.scale.set((o.s||1)*(o.sx||1),o.s||1,o.s||1);this.group.add(m);const sp=Math.min(16,hypot(vx,vz));this.debris.push({m,vx:vx*.75,vy:1.6+sp*.16,vz:vz*.75,ax:new THREE.Vector3(vz,0,-vx).normalize(),w:sp*.32+1,a:0,t:0,q0:m.quaternion.clone()});if(this.debris.length>26){const q=this.debris.shift();this.group.remove(q.m);for(const e of q.m.children)e.dispose()}}
     for(const q of this.debris){if(q.t>6)continue;q.t+=dt;q.vy-=11*dt;const m=q.m;m.position.x+=q.vx*dt;m.position.z+=q.vz*dt;m.position.y+=q.vy*dt;const g=this.w.terrain(m.position.x,m.position.z)+.12;if(m.position.y<g){m.position.y=g;q.vy*=-.25;q.vx*=.82;q.vz*=.82;q.w*=.8}q.a=Math.min(1.52,q.a+q.w*dt);m.quaternion.setFromAxisAngle(q.ax,-q.a).multiply(q.q0)}
   }
-  dispose(){for(const t of Object.values(this.types))if(t.parts){const p=t.parts.p;for(const m of[...t.parts.near,...t.parts.far]){m.geometry.dispose();m.dispose()}for(const g of[p.base,p.lo,p.glow,p.glowLo,p.dec,p.glass])g?.dispose()}this.flora.dispose();this.grass.dispose?.();this.lens.geometry.dispose();this.pools.geometry.dispose();this.wireMesh.geometry.dispose();this.signMesh.geometry.dispose();for(const o of this.own)o.dispose?.();for(const b of this.bulbs)b.dispose?.();this.group.removeFromParent()}
+  dispose(){this.skyline?.dispose();for(const t of Object.values(this.types))if(t.parts){t.parts.nb.dispose();t.parts.fb?.dispose();const p=t.parts.p;for(const m of[...t.parts.near,...t.parts.far]){m.geometry.dispose();m.dispose()}for(const g of[p.base,p.lo,p.glow,p.glowLo,p.dec,p.glass])g?.dispose()}this.flora.dispose();this.grass.dispose?.();this.lens.geometry.dispose();this.pools.geometry.dispose();this.wireMesh.geometry.dispose();this.signMesh.geometry.dispose();for(const o of this.own)o.dispose?.();for(const b of this.bulbs)b.dispose?.();this.group.removeFromParent()}
 }

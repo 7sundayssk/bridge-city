@@ -1,4 +1,4 @@
-> **NOTICE (lead, 16:45): budget is tight, read this first.**
+> **NOTICE (lead): budget is tight, read this first.**
 > 1. The jobs "store-seven", "store-club", "bess", "landmarks-downtown" and "water" are ALREADY TAKEN by wave 2. If one of them is your job and your prompt does not say WAVE 2, do nothing and return the single word: taken.
 > 2. Everyone else: be economical. Few, large edits; few screenshots; no long reading. Commit working states often. Finish within about 25 minutes. "creatures" and "house-school": do only the port to node materials plus one quick quality pass.
 > 3. `node tools/spots.mjs <sheet> "hour=15&q=high&season=summer" spot ...` renders the game beside the real photo from the same place (list: `node tools/spots.mjs`).

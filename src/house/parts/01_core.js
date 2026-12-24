@@ -7,6 +7,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { scanned, dots, L as LAY, G as GND } from './scan.js';
+import { houseSky } from './sky-paint.js';
+import { uniform, positionGeometry, vec3, vec4, Fn, min as nmin, attribute, float as nfloat } from 'three/tsl';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const PI = Math.PI;
@@ -47,6 +50,9 @@ function surf(name, size, px, draw, o = {}) {
   m.userData.size = Array.isArray(size) ? size : [size, size];
   return M[name] = m;
 }
+// scanned materials where a scan exists: grain, relief and roughness from the scan, hue from the drawn one it replaces. The canvas stays in userData.map for whoever borrows it.
+const mean = c => { const d = cv(8, 8, g => g.drawImage(c, 0, 0, 8, 8)).getContext('2d').getImageData(0, 0, 8, 8).data, o = [0, 0, 0], k = new THREE.Color(); for (let i = 0; i < 256; i += 4) { k.setRGB(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255, THREE.SRGBColorSpace); o[0] += k.r / 64; o[1] += k.g / 64; o[2] += k.b / 64; } return o; };
+function scan(name, layer, o = {}) { const old = M[name], m = scanned(layer, { size: old.userData.size, own: 0, mul: o.own ? [1, 1, 1] : mean(old.map.image), ...o }); m.userData.map = old.map; old.normalMap?.dispose(); return M[name] = m; }
 const plain = (name, o) => M[name] = new THREE.MeshStandardMaterial({ roughness: .6, vertexColors: true, ...o });
 
 surf('siding', [1.6, .8], 512, (g, b, w, h) => {
@@ -124,6 +130,10 @@ surf('wrapB', .3, 256, (g, b, w) => { g.fillStyle = '#17563a'; g.fillRect(0, 0, 
 surf('wrapC', .24, 256, (g, b, w) => { g.fillStyle = '#f3ede0'; g.fillRect(0, 0, w, w); g.fillStyle = '#b3202a'; for (let i = -4; i < 8; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64 + 26, 0); g.lineTo(i * 64 + 282, 256); g.lineTo(i * 64 + 256, 256); g.fill(); } }, { roughness: .4 });
 surf('plaid', .5, 256, (g, b, w) => { g.fillStyle = '#a51d24'; g.fillRect(0, 0, w, w); g.fillStyle = 'rgba(12,12,12,.55)'; g.fillRect(0, 0, 128, w); g.fillRect(0, 0, w, 128); }, { roughness: 1 });
 surf('knit', .3, 256, (g, b, w) => { g.fillStyle = '#efe9dd'; g.fillRect(0, 0, w, w); for (let x = 0; x < 8; x++) for (let y = 0; y < 16; y++) { b.strokeStyle = '#fff'; b.lineWidth = 7; b.beginPath(); b.moveTo(x * 32 + 4, y * 16); b.lineTo(x * 32 + 16, y * 16 + 12); b.lineTo(x * 32 + 28, y * 16); b.stroke(); g.strokeStyle = 'rgba(90,70,50,.22)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x * 32, y * 16 + 6); g.lineTo(x * 32 + 16, y * 16 + 18); g.lineTo(x * 32 + 32, y * 16 + 6); g.stroke(); } }, { bump: 2, roughness: 1 });
+
+scan('siding', LAY.siding); scan('stone', LAY.stone_rough, { bump: 1.3 }); scan('shingle', LAY.shingle, { bump: 1.2 }); scan('concrete', LAY.concrete); scan('asphalt', GND.asphalt, { ground: true }); scan('paver', GND.brick_paver, { ground: true }); scan('paverDark', GND.pavers, { ground: true });
+scan('oak', LAY.woodfloor, { rough: .62, bump: .6 }); scan('vinyl', LAY.woodfloor, { rough: .75, bump: .5 }); scan('pine', LAY.wood, { rough: .8 }); scan('cedar', LAY.wood, { bump: 1.2 });
+scan('carpet', LAY.carpet, { bump: 1.2 }); scan('granite', LAY.granite, { rough: .5, bump: .15 }); scan('wall', LAY.limeplaster, { bump: .25, vary: .12 });
 
 const firTex = toTex(cv(256, 256, g => {
   const twig = (x0, y0, a, len, w) => { const x1 = x0 + Math.sin(a) * len, y1 = y0 - Math.cos(a) * len; g.strokeStyle = '#4b3a25'; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); const n = len / 2.1; for (let i = 0; i < n; i++) { const t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t; for (const s of [-1, 1]) { const b = a + s * rr(.5, 1), l = rr(11, 19) * (1 - t * .35); g.strokeStyle = hsl(rr(120, 150), rr(24, 40), rr(26, 48)); g.lineWidth = rr(1.4, 2.4); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(b) * l, y - Math.cos(b) * l); g.stroke(); } } };

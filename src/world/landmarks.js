@@ -1,6 +1,5 @@
 import { sites } from './landmarks-data.js';
 import { Batch } from './landmarks-geometry.js';
-import { bridge } from './landmarks-bridges.js';
 import * as heroes from './landmarks-heroes.js';
 import * as towers from './landmarks-towers.js';
 import * as churches from './landmarks-churches.js';
@@ -11,7 +10,7 @@ import * as park from './landmarks-park.js';
 export const landmarkMaterials=[];
 const builders={...heroes,...towers,...churches,...downtown,...park};
 // drawn better from a photo spec by src/g2/arch (their map ids are left to it)
-const RETIRED=new Set(['senator','canada','birks','nutrien']);
+const RETIRED=new Set(['senator','canada','birks']);
 export const LANDMARKS=Object.entries(sites).filter(([key])=>!RETIRED.has(key)).map(([key,site])=>{
   const {osm,x,z,a,p}=site;
   return {key,osm,x,z,build(ctxLike){
@@ -23,7 +22,3 @@ export const LANDMARKS=Object.entries(sites).filter(([key])=>!RETIRED.has(key)).
     return g;
   }};
 });
-export function buildBridgeStructure(kind,line,width,opts={}){
-  return bridge(kind,line,width,opts,landmarkMaterials);
-}
-

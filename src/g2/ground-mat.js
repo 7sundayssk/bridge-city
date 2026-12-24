@@ -27,6 +27,8 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
     // noise drawn out along the street: tyre and plough marks, water runs
     const sv=vec2(rd.y.div(5.5),rd.z.div(70)).toVar(),sx=clamp(dFdx(sv),vec2(-.2),vec2(.2)).toVar(),sy=clamp(dFdy(sv),vec2(-.2),vec2(.2)).toVar();
     const vl=vec2(age.mul(7.3),rd.z.div(190)).toVar(),lng=raw(texture(T.galb,vl).depth(int(G.noise)).grad(vec2(0,sx.y.mul(.37)),vec2(0,sy.y.mul(.37)))).toVar(); // one value per stretch of street
+    // where the two halves of a street meet, "metres along" jumps inside one square of the grid: 1 there
+    const jump=max(step(length(dFdx(xz)).mul(1.5).add(1e-4),abs(dFdx(rd.z))),step(length(dFdy(xz)).mul(1.5).add(1e-4),abs(dFdy(rd.z)))).toVar();
     // ---- fields
     const A=vec4(-3).toVar(),B=vec4(-3).toVar(),C=vec4(-3).toVar(),D=vec4(-16).toVar(),Pt=vec4(-.5,-.5,0,-.5).toVar();
     const S1=F.S1,S0=F.S0,h0=S0*F.t0/2,hh1=S1*F.t1/2,dz=interleavedGradientNoise(screenCoordinate.xy).mul(.05);
@@ -55,7 +57,7 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
       const green=max(max(lot,area),strip).toVar();
       If(green.lessThan(.995),()=>{
         const wood=smoothstep(-2.5,2.5,D.y),park=smoothstep(-3,3,D.x),field=smoothstep(-3,3,D.z),pitch=smoothstep(-1,1.5,D.w);
-        const dry=sat(n0.x.sub(.42).mul(1.7).add(n1.y.sub(.45).mul(1.5)).add(n2.z.sub(.5).mul(.55)).add(crest.mul(.55)).add(.20).sub(park.mul(.16)).sub(pitch.mul(.35)).add(field.mul(.8))).toVar();
+        const dry=sat(n0.x.sub(.42).mul(1.7).add(n1.y.sub(.45).mul(1.5)).add(n2.z.sub(.5).mul(.55)).add(crest.mul(.55)).mul(field.mul(.55).add(.45)).sub(.08).sub(pitch.mul(.12)).add(field.mul(1.08))).toVar();
         const a=ton(lay(G.grass,{a:.4}),G.grass,vec3(.080,.094,.034),.95),ga=vec3(a.c).toVar(),gh=float(a.h).toVar(),gg=vec2(a.g).toVar(),gr=float(a.r).toVar(),go=float(a.o).toVar();
         const pick=smoothstep(.42,.58,n2.w.add(gh.sub(.5).mul(.2)));if(hq){const b=ton(lay(G.grass,{k:1.31,a:2.1}),G.grass,vec3(.092,.098,.038),.95);ga.assign(mix(ga,b.c,pick));gh.assign(mix(gh,b.h,pick));gg.assign(mix(gg,b.g,pick))}
         const s=ton(lay(G.grass_dry,{k:1.1,a:1.2}),G.grass_dry,vec3(.215,.178,.098),.8),wd=smoothstep(-.30,.30,dry.sub(.66).add(s.h.sub(gh).mul(.4)).add(n3.w.sub(.5).mul(.3)));
@@ -179,7 +181,7 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
     if(winter){const sA=lay(G.snow,{a:.3}),sP=lay(G.snow_packed,{a:.9}),wr=kind.sub(5).abs().step(.5).oneMinus();
       const road=hard.mul(max(inR.mul(farT.oneMinus()),cov(e).mul(farT))).toVar(),lc=abs(fract(us.div(3.4)).sub(.5)).mul(3.4),drv=smoothstep(.5,1.8,e),st=it.oneMinus();
       const wob=n2.y.sub(.5).mul(.40).add(n1.x.sub(.5).mul(.9)),rut=smoothstep(.80,.08,abs(lc.sub(.82).add(wob.mul(.6))).add(n3.y.sub(.5).mul(.22))).mul(drv).mul(st).add(it.mul(drv).mul(n2.x.mul(.9).add(.1))).toVar();
-      const plow=smoothstep(.30,.72,mix(lng.x.mul(.7).add(n2.w.mul(.3)),n1.y,max(it,farT)).add(core.mul(.24))).toVar(); // how bare this stretch has been scraped
+      const plow=smoothstep(.30,.72,mix(lng.x.mul(.7).add(n2.w.mul(.3)),n1.y,max(max(it,farT),jump)).add(core.mul(.24))).toVar(); // how bare this stretch has been scraped
       const bare=sat(rut.mul(plow.mul(.55).add(.62)).add(plow.sub(.45).mul(1.1).mul(drv))).mul(mix(float(1),float(.7),farT)).toVar();
       const walk=hard.mul(road.oneMinus()).mul(is(5).oneMinus()).toVar();const kept=smoothstep(.30,.75,n1.z.mul(.55).add(n2.x.mul(.45)).add(core.mul(.24))).mul(walk);
       c.assign(mix(c,vec3(.235,.23,.225),hard.mul(.32)));const cover=sat(float(1).sub(road.mul(bare)).sub(kept.mul(.85))).toVar(),k=smoothstep(.22,.78,cover.add(n3.x.sub(.5).mul(.55)).add(n2.w.sub(.5).mul(.4)).sub(h.sub(.5).mul(.25))).mul(max(step(kind,.5),max(max(is(1).mul(.7),is(5)),is(7).mul(.55)))).mul(cov(C.z).mul(core).mul(n2.x.mul(.5).add(.1)).oneMinus()).toVar();
@@ -196,8 +198,8 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
       hard.mulAssign(kk.mul(.9).oneMinus())}
     // ==================================================== rain: dark stone, water in the low spots and gutters
     const wet=U.wet.mul(hard.mul(.75).add(.25)).toVar(),low=n2.x.mul(.52).add(n1.x.mul(.30)).add(n3.x.mul(.18)).sub(h.sub(.5).mul(.08)).add(smoothstep(.9,.05,e).mul(inR).mul(.12)).sub(inR.oneMinus().mul(.045)).toVar();
-    const pud=smoothstep(.60,.635,low.add(U.wet.sub(1).mul(.07))).mul(hard).mul(smoothstep(.985,.997,ng.y)).mul(step(kind,.5)).mul(smoothstep(.05,.5,U.wet)).toVar();
-    c.mulAssign(mix(float(1),mix(float(.78),float(.50),hard),wet));c.mulAssign(pud.mul(.35).oneMinus());ro.assign(mix(ro,mix(ro.mul(.52),float(.035),pud),wet));g.mulAssign(pud.mul(wet).mul(.985).oneMinus());ao.assign(mix(ao,float(1),pud));
+    const pud=smoothstep(.60,.70,low.add(U.wet.sub(1).mul(.30))).mul(hard).mul(smoothstep(.985,.997,ng.y)).mul(step(kind,.5)).mul(smoothstep(.05,.5,U.wet)).toVar();
+    c.mulAssign(mix(float(1),mix(float(.78),float(.50),hard),wet));c.mulAssign(pud.mul(.5).oneMinus());ro.assign(mix(ro,mix(ro.mul(.52),float(.09),pud),wet));g.mulAssign(pud.mul(wet).mul(.985).oneMinus());ao.assign(mix(ao,float(.42),pud)); // the street mirrors dark fronts more than open sky: let less of the sky in
     if(hq){const rp=sin(xz.x.mul(23).add(U.time.mul(2.1)).add(n3.x.mul(9))).add(sin(xz.y.mul(19).sub(U.time.mul(1.7)).add(n3.y.mul(9)))).mul(.006);g.addAssign(vec2(rp,rp.negate()).mul(pud))}
     g.mulAssign(smoothstep(140,25,dist).mul(.75).add(.25));
     // a little of the scan's own shade goes into sunlight too

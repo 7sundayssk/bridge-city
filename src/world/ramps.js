@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import {texture,uv,positionWorld,vec2,vec3,float,mix,smoothstep,normalMap,mx_noise_float} from 'three/tsl';
+import {MeshStandardNodeMaterial} from 'three/webgpu';import {alb,nrm,L} from '../g2/tex.js';import {U} from '../g2/env.js';
 // RAMPS: stunt kickers in clear open spots (sites found with tools/ramp-sites.mjs: 60 m run-up, 95 m landing).
 // x,z = middle of the low edge; h = heading you drive up it.
 const SMALL={L:10,W:6.4,H:2},BIG={L:16,W:8,H:4.6};
@@ -32,17 +34,25 @@ export function installRamps(world){
   };
 }
 function paint(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+// plywood and planks from the scanned wood, paint worn through where tyres and boots have been, frost on top in winter
+function boards(map,deck){
+  const m=new MeshStandardNodeMaterial({side:deck?THREE.FrontSide:THREE.DoubleSide}),u=uv(),p=texture(map,u),g=deck?vec2(u.y.mul(6),u.x.mul(3)):u.mul(1.1);
+  const w=alb(g,float(L.wood)),n=nrm(g,float(L.wood)),big=mx_noise_float(positionWorld.mul(1.7)),fine=mx_noise_float(positionWorld.mul(11));
+  const track=deck?smoothstep(.13,.04,u.x.sub(.5).abs().sub(.2).abs()).mul(.35):smoothstep(.5,0,u.y).mul(.3),wear=smoothstep(.28,-.12,big.mul(.5).add(fine.mul(.4)).add(.42).sub(track)).mul(.85);
+  const row=deck?smoothstep(0,.035,u.y.mul(20).fract()).mul(smoothstep(1,.965,u.y.mul(20).fract())).mul(.72).add(.28):float(1),ice=deck?U.snow.mul(smoothstep(-.1,.35,big.add(fine.mul(.4)).sub(track))).mul(.8):float(0);
+  const wood=w.rgb.mul(vec3(.52,.42,.32)).mul(big.mul(.22).add(.9));
+  m.colorNode=mix(mix(wood,p.rgb.mul(fine.mul(.12).add(.86)),p.a.mul(wear.oneMinus())).mul(row),vec3(.72,.77,.84),ice);
+  m.roughnessNode=mix(n.b.clamp(.55,.95),float(.5),p.a.mul(wear.oneMinus()).mul(.7)).sub(U.wet.mul(.18));m.normalNode=normalMap(vec3(n.xy,1),vec2(1));return m}
 export class Ramps{
   constructor(ctx){
     this.ctx=ctx;const {world,scene}=ctx;world.rampRider=()=>ctx.player.vehicle;
     const deck=paint(256,512,(g,w,h)=>{
-      g.fillStyle='#8b6a45';g.fillRect(0,0,w,h);
-      for(let y=0;y<h;y+=16){g.fillStyle=`rgba(40,22,8,${.08+.12*((y*7919)%13)/13})`;g.fillRect(0,y,w,16);g.fillStyle='#3a2716';g.fillRect(0,y,w,2)}
+      g.clearRect(0,0,w,h); // clear = bare boards
       g.strokeStyle='#ffd21f';g.lineWidth=26;g.lineJoin='miter';for(const y of[150,280,410]){g.beginPath();g.moveTo(62,y+48);g.lineTo(w/2,y-18);g.lineTo(w-62,y+48);g.stroke()}
       g.fillStyle='#f4f1e8';g.fillRect(0,0,w,20);g.fillStyle='#d8341c';for(let x=0;x<w;x+=64)g.fillRect(x,0,32,20)});
     const side=paint(128,128,(g,w,h)=>{g.fillStyle='#f4f1e8';g.fillRect(0,0,w,h);g.fillStyle='#d8341c';for(let i=-1;i<2;i++){g.beginPath();g.moveTo(i*w,h);g.lineTo(i*w+w/2,h);g.lineTo(i*w+w*1.5,0);g.lineTo(i*w+w,0);g.fill()}});
     side.wrapS=side.wrapT=THREE.RepeatWrapping;
-    const mats=[new THREE.MeshStandardMaterial({map:deck,roughness:.85}),new THREE.MeshStandardMaterial({map:side,roughness:.6,side:THREE.DoubleSide})];
+    const mats=[boards(deck,true),boards(side,false)];
     for(const r of RAMPS){
       const pos=[],uv=[],idx=[],n=14,m=4,g=new THREE.BufferGeometry();
       const at=(a,b,up)=>{const x=r.x+r.s*a+r.c*b,z=r.z-r.c*a+r.s*b;return pos.push(x-r.x,world.terrain(x,z)+up,z-r.z)/3-1};
