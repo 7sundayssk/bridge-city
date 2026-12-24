@@ -1,0 +1,8 @@
+// node tools/gaps.mjs : how wide the strip between the two halves of a divided street is, by street (raw widths, before corner bulbs)
+import {readFileSync} from 'fs';import {gunzipSync} from 'zlib';import {decodeFile} from '../src/core/data.js';import {World} from '../src/world/world.js';
+const w=new World(decodeFile(new Uint8Array(gunzipSync(readFileSync('data/city.bin.gz')))));const S=w.streets.filter(s=>s.oneway&&!s.ys),H={},by={};
+const near=(s,x,z)=>{let b=1e9,o=null;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],c=s.pts[i],l=Math.hypot(c[0]-a[0],c[1]-a[1]);if(l<.05)continue;const dx=(c[0]-a[0])/l,dz=(c[1]-a[1])/l;const t=(x-a[0])*dx+(z-a[1])*dz;if(t<0||t>l)continue;const d=Math.abs((x-a[0])*dz-(z-a[1])*dx);if(d<b){b=d;o=[d,dx,dz]}}return o};
+for(const s of S)for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],c=s.pts[i],l=Math.hypot(c[0]-a[0],c[1]-a[1]);if(l<4)continue;const x=(a[0]+c[0])/2,z=(a[1]+c[1])/2,dx=(c[0]-a[0])/l,dz=(c[1]-a[1])/l;let best=null;
+for(const q of S){if(q===s||q.name!==s.name)continue;const o=near(q,x,z);if(!o||o[0]>30||o[1]*dx+o[2]*dz>-.9)continue;const g=o[0]-s.half-q.half;if(!best||g<best)best=g}
+if(best==null)continue;const k=best<0?'<0':best<.8?'0-.8':best<1.6?'.8-1.6':best<2.4?'1.6-2.4':best<4?'2.4-4':'4+';H[k]=(H[k]||0)+l;if(best<2.4){const n=s.name||'?';(by[n]||(by[n]={}))[k]=Math.round((by[n][k]||0)+l)}}
+console.log('metres of half-street by gap',Object.fromEntries(Object.entries(H).map(([k,v])=>[k,Math.round(v)])));for(const[n,v]of Object.entries(by).sort((a,b)=>Object.values(b[1]).reduce((x,y)=>x+y)-Object.values(a[1]).reduce((x,y)=>x+y)).slice(0,22))console.log(n,JSON.stringify(v));
