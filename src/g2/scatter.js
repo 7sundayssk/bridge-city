@@ -11,7 +11,7 @@ import {spec,make,LENS,WIRES} from './props.js';
 import {CELL,artTexture,ledIcon} from './props-art.js';
 import {buildFlora,Grass} from './flora.js';
 import {cityPlants} from './flora-city.js';
-import {RoadField} from './ground-geo.js';import {Batch} from './cull.js';import {FRAME} from './pool.js';
+import {RoadField} from './ground-geo.js';import {Skyline} from './skyline.js';import {Batch} from './cull.js';import {FRAME} from './pool.js';
 import {town,C24,GARDEN,CAIRNS} from './props-town.js';
 export const windU={uT:{value:0}};
 // set real=false if another module owns the point lights near the player
@@ -270,7 +270,7 @@ export class Scatter{
   // ---------- every frame
   update(p,dt,night,time){
     windU.uT.value=time;this._t=time;const mv=hypot(p.x-this.last.x,p.z-this.last.y);if(this.dirty||mv>14&&(FRAME.ms<2||mv>30)){this.last.set(p.x,p.z);this.dirty=false;this.fill(p.x,p.z);this.nearSigns(p.x,p.z)}
-    this.grass.update(p.x,p.z,dt,p);const cam=this.opt.engine?.camera;this.flora.update(dt,cam?.position,cam);
+    this.grass.update(p.x,p.z,dt,p);const cam=this.opt.engine?.camera;(this.skyline??=new Skyline(this.w)).update(this.group.parent,cam);this.flora.update(dt,cam?.position,cam);
     this._st=(this._st||0)-dt;if(this._st<0&&this.vis){this._st=.2;this.lights()}
     this.glow(p,night);
     // knocked-over furniture
@@ -278,5 +278,5 @@ export class Scatter{
       m.position.set(o.x,o.y,o.z);m.rotation.y=-o.h;m.scale.set((o.s||1)*(o.sx||1),o.s||1,o.s||1);this.group.add(m);const sp=Math.min(16,hypot(vx,vz));this.debris.push({m,vx:vx*.75,vy:1.6+sp*.16,vz:vz*.75,ax:new THREE.Vector3(vz,0,-vx).normalize(),w:sp*.32+1,a:0,t:0,q0:m.quaternion.clone()});if(this.debris.length>26){const q=this.debris.shift();this.group.remove(q.m);for(const e of q.m.children)e.dispose()}}
     for(const q of this.debris){if(q.t>6)continue;q.t+=dt;q.vy-=11*dt;const m=q.m;m.position.x+=q.vx*dt;m.position.z+=q.vz*dt;m.position.y+=q.vy*dt;const g=this.w.terrain(m.position.x,m.position.z)+.12;if(m.position.y<g){m.position.y=g;q.vy*=-.25;q.vx*=.82;q.vz*=.82;q.w*=.8}q.a=Math.min(1.52,q.a+q.w*dt);m.quaternion.setFromAxisAngle(q.ax,-q.a).multiply(q.q0)}
   }
-  dispose(){for(const t of Object.values(this.types))if(t.parts){t.parts.nb.dispose();t.parts.fb?.dispose();const p=t.parts.p;for(const m of[...t.parts.near,...t.parts.far]){m.geometry.dispose();m.dispose()}for(const g of[p.base,p.lo,p.glow,p.glowLo,p.dec,p.glass])g?.dispose()}this.flora.dispose();this.grass.dispose?.();this.lens.geometry.dispose();this.pools.geometry.dispose();this.wireMesh.geometry.dispose();this.signMesh.geometry.dispose();for(const o of this.own)o.dispose?.();for(const b of this.bulbs)b.dispose?.();this.group.removeFromParent()}
+  dispose(){this.skyline?.dispose();for(const t of Object.values(this.types))if(t.parts){t.parts.nb.dispose();t.parts.fb?.dispose();const p=t.parts.p;for(const m of[...t.parts.near,...t.parts.far]){m.geometry.dispose();m.dispose()}for(const g of[p.base,p.lo,p.glow,p.glowLo,p.dec,p.glass])g?.dispose()}this.flora.dispose();this.grass.dispose?.();this.lens.geometry.dispose();this.pools.geometry.dispose();this.wireMesh.geometry.dispose();this.signMesh.geometry.dispose();for(const o of this.own)o.dispose?.();for(const b of this.bulbs)b.dispose?.();this.group.removeFromParent()}
 }

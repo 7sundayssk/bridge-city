@@ -17,8 +17,10 @@ class Kit{
   m(l,c,k=1,snow=1){this.g.m(l,mul3(c,k),0,snow);return this.g}
 }
 // glass wall: panes that each catch the sky a little differently, black caps, floor lines
-function cw(K,w,s0,s1,y0,y1,{rows=1,pitch=1.5,z=0,tint=BLUE,clear=.04,kind='work',frame=BLK,fw=.028,fd=.07,tr=.03,vary=.16,folded=false,far=4}={}){const{g,hi,r}=K,n=Math.max(1,Math.round((s1-s0)/(hi?pitch:pitch*far))),H=(y1-y0)/rows,D=(s1-s0)/n;
-  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){const a=s0+D*i,b=a+D,c=y0+H*j,d=c+H,k=1-(hi?vary:vary*.4)*r();if(hi){glass(g,w,a,b,c,d,z,{tint:mul3(tint,k),clear,kind,seed:r()});continue}g.m(L.glass,mul3(tint,k),0,clear);g.seed=Geo.room(kind,r());g.q(w.p(a,c,z),w.p(b,c,z),w.p(b,d,z),w.p(a,d,z),w.n,0,0,1,1);g.seed=0}
+// office rooms without a blind behind the pane (same dice as the glass in mat.js): a mirror front reads as one skin
+const CALM=[];for(let q=64;q<128;q++){const h=n=>{const s=Math.sin(n*12.9898+4.137)*43758.5453;return s-Math.floor(s)};if(h(q+71)<.36)CALM.push(q)}
+function cw(K,w,s0,s1,y0,y1,{rows=1,pitch=1.5,z=0,tint=BLUE,clear=.04,kind='work',frame=BLK,fw=.028,fd=.07,tr=.03,vary=.16,folded=false,far=4,calm=false}={}){const{g,hi,r}=K,n=Math.max(1,Math.round((s1-s0)/(hi?pitch:pitch*far))),H=(y1-y0)/rows,D=(s1-s0)/n;
+  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){const a=s0+D*i,b=a+D,c=y0+H*j,d=c+H,k=1-(hi?vary:vary*.4)*r();if(hi){const q=calm?CALM[(r()*CALM.length)|0]:0,e=calm?(r()-.5)*.008:0;glass(g,calm?{...w,p:(s,y,o=0)=>w.p(s,y,o+(s>a+.01?e:-e))}:w,a,b,c,d,z,{tint:mul3(tint,k),clear,kind:calm?q>>5:kind,seed:calm?((q&31)+.5)/32:r()});continue}const q=calm?CALM[(r()*CALM.length)|0]:0;g.m(L.glass,mul3(tint,k),0,clear);g.seed=calm?q/255:Geo.room(kind,r());g.q(w.p(a,c,z),w.p(b,c,z),w.p(b,d,z),w.p(a,d,z),w.n,0,0,1,1);g.seed=0}
   g.m(L.plain,frame,0,.2);if(hi)for(let i=0;i<=n;i++)for(let j=0;j<(folded?rows:1);j++)wbox(g,w,s0+D*i-fw,s0+D*i+fw,folded?y0+H*j:y0,folded?y0+H*(j+1):y1,z-.03,z+fd,7);
   for(let j=0;j<=rows;j++)wbox(g,w,s0,s1,y0+H*j-tr,y0+H*j+tr,z-.03,z+fd*.6,hi?25:1)}
 // upright fins that follow the wall
@@ -126,7 +128,7 @@ function no1Geo(hi,S,p){const K=new Kit(hi,17),{g,r}=K,Q=walls(p),B=4.8,T=62.4,n
 
 // ---------- 409 East Tower: three blocks of blue mirror glass that slide past each other, folded skin, black and cedar portal
 function eastGeo(hi,S,p){const K=new Kit(hi,23),{g,r}=K,Q=walls(p),F=3.95,G=11.9;
-  const skin=(w,y0,rows,seed,dark)=>{const T=y0+rows*F,k=seed%2?1:-1,f=(s,y)=>{const u=k>0?s/w.l:1-s/w.l,v=(y-y0)/(T-y0);return w.l<9?0:1.15*Math.max(0,Math.min(1,(v-.12)*.9)-Math.abs(u-.28-.5*v)*1.5)},v=fold(w,f);cw(K,v,0,w.l,y0,T,{rows,pitch:1.5,tint:dark||BLUE,clear:.03,vary:.05,fd:.05,folded:true});return[v,T]};
+  const skin=(w,y0,rows,seed,dark)=>{const T=y0+rows*F,k=seed%2?1:-1,f=(s,y)=>{const u=k>0?s/w.l:1-s/w.l,v=(y-y0)/(T-y0);return w.l<9?0:1.15*Math.max(0,Math.min(1,(v-.12)*.9)-Math.abs(u-.28-.5*v)*1.5)},v=fold(w,f);cw(K,v,0,w.l,y0,T,{rows,pitch:1.5,tint:dark||BLUE,clear:.03,vary:.015,fd:.05,folded:true,calm:true});return[v,T]};
   Q.forEach((w,i)=>{K.m(L.granite,[.3,.31,.32]);panel(g,w,0,w.l,-3,.2,.02);cw(K,w,0,w.l,.2,G,{rows:3,pitch:1.5,tint:[.42,.58,.55],clear:.2,vary:.3});const[v,T]=skin(w,G,10,i);const east=w.nx>.85;if(w.l>40)for(const[a,b,o,k,h]of[[0,.3,.55,1,9],[.36,.72,1.1,2,10],[.78,1,.5,3,9]]){const m=wallFrame(w.x+w.rx*w.l*a+w.nx*o,w.z+w.rz*w.l*a+w.nz*o,w.x+w.rx*w.l*b+w.nx*o,w.z+w.rz*w.l*b+w.nz*o,w.nx,w.nz),[mv,mt]=skin(m,G-(k===2?0:7.9),k===2?10:h+2,k);if(k!==2)fins(K,mv,0,m.l,G,mt-F,{rows:9,pitch:1.5,skip:6});for(const e of[0,m.l]){K.m(L.plain,[.12,.15,.18]);wbox(g,m,e-.04,e+.04,G-(k===2?0:7.9),mt,-o-.05,.05,31)}if(k===2){K.m(L.panel,BLK,1.4);wbev(g,m,-2,m.l+6,G-.5,G+.6,-.4,3.4,.03);K.m(L.wood,CEDAR);g.q(m.p(-1.9,G-.52,-.3),m.p(m.l+5.9,G-.52,-.3),m.p(m.l+5.9,G-.52,3.3),m.p(-1.9,G-.52,3.3),DN,0,0,m.l+7.8,3.6)}}if(east)fins(K,v,0,w.l,G,T,{rows:10,d:.36,pitch:1.5,skip:5});K.m(L.plain,[.2,.22,.24]);wbox(g,w,-.03,w.l+.03,T,T+.3,-.3,.05,31)});
   roof(K,p,G+10*F-.6,[.55,.55,.54]);
   // the middle block stands higher
@@ -154,7 +156,7 @@ function deltaGeo(hi,S,p,parts){const K=new Kit(hi,37),{g,r}=K;blankBase(K,p,9);
 
 // ---------- Nutrien Tower: two blocks of folded sky-blue glass, white fins on the west half, bank podium on the corner, cedar portal on 19th
 function nutrienGeo(hi){const K=new Kit(hi,43),{g,r}=K,F=4.15,G=9.4,SKY=[.66,.84,1],GREEN=hex('#3f9a45');
-  const skin=(w,y0,rows,k)=>{const T=y0+rows*F,f=(s,y)=>{const u=k>0?s/w.l:1-s/w.l,v=(y-y0)/(T-y0);return w.l<9?0:1.3*Math.max(0,Math.min(1,(v-.08)*.9)-Math.abs(u-.25-.55*v)*1.4)},v=fold(w,f);cw(K,v,0,w.l,y0,T,{rows,pitch:1.5,tint:SKY,clear:.03,vary:.05,fd:.05,folded:true});K.m(L.plain,[.35,.4,.44]);wbox(g,w,-.03,w.l+.03,T,T+1.3,-.3,.05,31);return v};
+  const skin=(w,y0,rows,k)=>{const T=y0+rows*F,f=(s,y)=>{const u=k>0?s/w.l:1-s/w.l,v=(y-y0)/(T-y0);return w.l<9?0:1.3*Math.max(0,Math.min(1,(v-.08)*.9)-Math.abs(u-.25-.55*v)*1.4)},v=fold(w,f);cw(K,v,0,w.l,y0,T,{rows,pitch:1.5,tint:SKY,clear:.03,vary:.015,fd:.05,folded:true,calm:true});K.m(L.plain,[.35,.4,.44]);wbox(g,w,-.03,w.l+.03,T,T+1.3,-.3,.05,31);return v};
   const tall=box4(-16.5,-17.4,22.9,1.2),low=box4(-18.6,1.2,22.4,18.7),east=box4(22.4,-19.1,31.1,-.4);
   const block=(b,rows,k)=>{for(const n of['S','E','N','W']){const w=b[n];if(b===low&&n==='N'){cw(K,w,0,w.l,G,G+rows*F,{rows,pitch:3,tint:SKY,clear:.03});continue}const v=skin(w,G,rows,k*(n==='N'||n==='S'?1:-1));if(n==='W'||n==='N'&&b===tall||n==='S'&&b===low){const s0=n==='N'?w.l*.45:0,s1=n==='S'?w.l*.5:w.l;fins(K,v,s0,s1,G,G+rows*F,{rows,pitch:1.5,d:.4,t:.04,col:hex('#dfe5e8'),skip:6})}}roof(K,b.ring,G+rows*F+.9,[.6,.61,.62])};
   block(tall,18,1);block(low,15,-1);block(east,16,1);plant(K,2,G+18*F+.9,-8,20,2,9,[.45,.5,.53]);plant(K,2,G+15*F+.9,10,16,1.8,8,[.45,.5,.53]);
@@ -172,3 +174,38 @@ const GEO={nutrien:nutrienGeo,remai:remaiGeo,alt:altGeo,no1:no1Geo,eastTower:eas
 export const riverGroup=(key,site)=>()=>{const M=materials(),out=new THREE.Group(),lod=new THREE.LOD();out.name=key;lod.name=key+'-lod';const far=ENV.quality>0?430:210;
   for(const[hi,d]of[[true,0],[false,far]]){const K=GEO[key](hi,site,site.p,site.parts),m=new THREE.Mesh(K.g.build(),M.arch);m.name=key+(hi?'-near':'-far');m.castShadow=m.receiveShadow=true;if(K.c.i){const c=new THREE.Mesh(K.c.build(),M.glassClear);c.name=key+'-rails';c.renderOrder=2;m.add(c)}lod.addLevel(m,d,.04)}
   out.add(lod);return out};
+
+// ---------- the river front below the Remai: walk edge, seat blocks, riprap, amphitheatre, spray park, shade sails, Market Square lamps. Looks only, nothing here is solid.
+const WALK=[[-441,869],[-428,869],[-389.5,864],[-363,867.5],[-335,867],[-324,866],[-284,858],[-262,853],[-252.5,852],[-227.5,854],[-198,860],[-188,857]];
+export function riverFront(world){const T=(x,z)=>world.terrain(x,z),OX=-300,OZ=840,out=new THREE.Group(),lod=new THREE.LOD();out.name='riverfront';
+  for(const[hi,far]of[[true,0],[false,ENV.quality>1?170:110]]){const K=new Kit(hi,77),{g,r}=K,P=(x,z,h=0)=>[x-OX,T(x,z)+h,z-OZ],GR=hex('#b9b1a4'),PALE=hex('#cbc5b8');
+    // a block that sits on the slope, long side along yaw
+    const block=(x,z,sx,h,sz,yaw,b=.03)=>{const y=T(x,z);g.gy=y;hi?g.bbox(x-OX,y-.35,z-OZ,sx,h+.35,sz,b,yaw):g.bbox(x-OX,y-.35,z-OZ,sx,h+.35,sz,.001,yaw)};
+    const rock=(x,z,s,c,sq=.62)=>{const y=T(x,z);g.gy=y-.3;g.m(L.granite,mul3(c,.78+r()*.45),0,1);const a=r()*6.28,lx=s*(.42+r()*.2),lz=s*(.34+r()*.16),h=s*sq*(.85+r()*.4),n=hi?6:5,V=[[],[],[]];for(let i=0;i<n;i++){const t=a+(i+(r()-.5)*.5)/n*6.28319,m=.86+r()*.28;for(const[k,q,v]of[[0,.95,-.25],[1,1.02,.38+r()*.2],[2,.56+r()*.14,.86+r()*.2]]){const u=Math.cos(t-a)*lx*q*m,w=Math.sin(t-a)*lz*q*m;V[k].push([x-OX+u*Math.cos(a)-w*Math.sin(a),y+h*v,z-OZ+u*Math.sin(a)+w*Math.cos(a)])}}
+      const top=[x-OX,y+h*(1+r()*.12),z-OZ];for(let i=0;i<n;i++){const j=(i+1)%n,p=V[0][i],q=V[0][j],o=[(p[0]+q[0])/2-x+OX,.15,(p[2]+q[2])/2-z+OZ];g.q(p,q,V[1][j],V[1][i],o,0,0,lx,h*.6);g.q(V[1][i],V[1][j],V[2][j],V[2][i],[o[0],lx*.7,o[2]],0,0,lx,h*.5);g.q(V[2][i],V[2][j],top,top,UP,0,0,lx,lx*.6)}};
+    const sheet=(cx,cz,rx,rz,dy,wob=0,n=hi?26:12,yaw=0)=>{const R=hi?4:2,q=(k,i)=>{const a=i/n*6.28319,m=k/R*(1+wob*(Math.sin(a*3+cx)*.6+Math.sin(a*5+cz)*.4)),u=Math.cos(a)*rx*m,v=Math.sin(a)*rz*m,x=cx+u*Math.cos(yaw)-v*Math.sin(yaw),z=cz+u*Math.sin(yaw)+v*Math.cos(yaw);return[P(x,z,dy),u,v]};g.gy=T(cx,cz)-.5;for(let k=0;k<R;k++)for(let i=0;i<n;i++){const a=q(k,i),b=q(k+1,i),c=q(k+1,i+1),d=q(k,i+1);g.q(a[0],b[0],c[0],d[0],UP,a[1],a[2],c[1],c[2])}};
+    const arc=(cx,cz,R,w,h,a0,a1)=>{const n=Math.max(2,Math.round((a1-a0)*R/(hi?1.6:4)));for(let i=0;i<n;i++){const a=a0+(a1-a0)*(i+.5)/n;block(cx+Math.cos(a)*R,cz+Math.sin(a)*R,(a1-a0)*R/n+(hi?.01:.2),h,w,-a-Math.PI/2,.025)}};
+    // along the walk: seat blocks on the river side, a low lit wall on the land side, granite riprap down to the water
+    let L0=0;for(let i=1;i<WALK.length;i++){const[ax,az]=WALK[i-1],[bx,bz]=WALK[i],l=Math.hypot(bx-ax,bz-az),dx=(bx-ax)/l,dz=(bz-az)/l,yaw=-Math.atan2(dz,dx);
+      for(let t=2.5;t<l;t+=5){const x=ax+dx*t-dz*4.3,z=az+dz*t+dx*4.3;if(world.terrain(x,z)<1)continue;K.m(L.concrete,PALE,.88+r()*.12);block(x,z,2.4,.5,.72,yaw,.04)}
+      const x0=Math.min(ax,bx);if(x0>-364&&x0<-195)for(let t=1;t<l;t+=2){const x=ax+dx*t+dz*4.1,z=az+dz*t-dx*4.1;if(x>-296&&x<-279||x>-345&&x<-337||x<-360)continue;K.m(L.concrete,PALE,.92);block(x,z,2.02,.5,.42,yaw,.03);if(hi&&(t|0)%4===1){const p=P(x-dz*.215,z+dx*.215,.26);g.m(L.plain,[1,.86,.62],.35,0);const e=.11;g.q([p[0]-dx*e,p[1]-e,p[2]-dz*e],[p[0]+dx*e,p[1]-e,p[2]+dz*e],[p[0]+dx*e,p[1]+e,p[2]+dz*e],[p[0]-dx*e,p[1]+e,p[2]-dz*e],[-dz,0,dx])}}
+      const st=hi?1.0:2.1;for(let t=st/2;t<l;t+=st)for(let o=5.1;o<24;o+=st*.86){const x=ax+dx*(t+(r()-.5)*st*.7)-dz*(o+(r()-.5)*.5),z=az+dz*t+dx*(o+(r()-.5)*.5),y=world.terrain(x,z);if(y<-.45||y>4.2)break;rock(x,z,st*(1.05+r()*.55),r()<.12?[.50,.37,.30]:[.53,.50,.45],.62)}L0+=l}
+    // tan boulders along the river side of Spadina Crescent
+    for(let x=-284;x<-166;x+=4.6+r()*2.2){const k=(x+287.3)/128.4,z=(x<-213?806.7-(x+287.3)*.012:805.8-(x+213)*.37)+7+r();if(!world.isWater(x,z))rock(x,z,1.0+r()*.7,[.52,.42,.32],.78)}
+    // amphitheatre: pale blue round stage, five rows of concrete seats in the bank, a stair with steel rails up the middle
+    {const cx=-276,cz=841;K.m(L.concrete,PALE,.72);sheet(cx,cz,7.3,7.3,.035);K.m(L.concrete,hex('#8fb0c2'),.72);sheet(cx,cz,6.3,6.3,.05);
+      for(let i=0;i<5;i++)for(const[a,b]of[[3.25,4.71-1.35/(8.2+i*1.55)],[4.71+1.35/(8.2+i*1.55),6.15]]){K.m(L.concrete,PALE,.86+r()*.1);arc(cx,cz,8.2+i*1.55,i<2?1.1:.55,.40,a,b)}
+      K.m(L.concrete,CONC,.95);for(let i=0;i<(hi?20:7);i++){const d=hi?.4:1.15,z=cz-7.4-i*d;block(cx,z,2.3,.07,d+.02,0,.012)}
+      if(hi){g.m(L.plain,[.42,.44,.46],0,.2);for(const s of[-1.1,1.1]){const q=[];for(let i=0;i<=5;i++){const z=cz-7.6-i*1.55;q.push(P(cx+s,z,.95));g.gy=T(cx+s,z);g.tube([P(cx+s,z,-.1),P(cx+s,z,.95)],[.022],7,false)}g.tube(q,[.024],7)}}}
+    // spray park: the river valley in coloured concrete, boulders to sit on, thin spray posts
+    {const cx=-317,cz=840.5;for(const[x,z,a,b,c,y,w]of[[cx,cz,20.5,10,'#a9a596',.03,-.1],[cx-7,cz-1,8.5,5.6,'#7fa394',.042,.35],[cx+2,cz-.5,7,4.6,'#b8936c',.05,-.3],[cx+9.5,cz+.5,6,4.2,'#9a9c98',.046,.5],[cx-1,cz+1.8,4.4,2.4,'#a5634b',.058,.2],[cx-8,cz+.6,3.6,2.1,'#c6b48f',.058,-.4],[cx+10,cz-1,3.0,1.7,'#86a7a8',.058,.4]]){K.m(L.concrete,hex(c),.66);sheet(x,z,a,b,y,a<17?.16:.07,hi?34:14,w)}
+      for(let i=0;i<9;i++){const a=i*.7+.3;rock(cx+Math.cos(a)*(15+r()*2),cz+Math.sin(a)*(7+r()),.7+r()*.5,[.52,.44,.40],.6)}
+      if(hi)for(const[x,z,h]of[[-6,-1,1.25],[-3.5,1.6,1.1],[-.5,-2,1.3],[2.6,.8,1.2],[5.2,-1.4,1.15],[7.8,1.5,1.3],[-9.5,1.2,1.2]]){g.m(L.plain,hex('#c8452a'),0,.2);g.gy=T(cx+x,cz+z);g.tube([P(cx+x,cz+z,-.05),P(cx+x,cz+z,h),P(cx+x+.18,cz+z,h+.13),P(cx+x+.32,cz+z,h+.02)],[.034],8)}}
+    // stacked concrete terraces between the Sugar Shack and the walk
+    for(const[x,z,l,a]of[[-352,858.6,9,-.05],[-306,853,8,.2],[-240,846.5,10,-.03]])for(let i=0;i<3;i++){K.m(L.concrete,PALE,.9+r()*.08);const c=Math.cos(a),s=Math.sin(a);block(x-s*-i*-.9,z-i*.9,l-i*1.2,.42+i*.10,.86,-a,.03)}
+    // two square shade sails, blue, white and yellow, high and low corners in turn
+    for(const[x,z,a]of[[-307,857.5,.35],[-236,849.5,.12]]){const c=[0,1,2,3].map(i=>{const t=a+.785+i*1.5708,q=P(x+Math.cos(t)*3.7,z+Math.sin(t)*3.7,0),h=T(x,z)+(i&1?2.7:4.1);g.gy=q[1];g.m(L.plain,WHITE,0,.2);g.tube([[q[0],q[1]-.2,q[2]],[q[0]+Math.cos(t)*.25,h+.1,q[2]+Math.sin(t)*.25]],[.075,.06],hi?9:5);return[q[0],h,q[2]]}),m=[x-OX,T(x,z)+3.35,z-OZ];c.forEach((p,i)=>{const q=c[(i+1)%4],e=[(p[0]+q[0])/2*.88+m[0]*.12,(p[1]+q[1])/2,(p[2]+q[2])/2*.88+m[2]*.12];for(const[u,v,k]of[[p,e,i&1?'#f0b929':'#1f56a8'],[e,q,i&1?'#1f56a8':'#efeeea']]){g.m(L.plain,hex(k),0,.6);g.q(u,v,m,m,UP);g.q(u,v,m,m,DN)}})}
+    // Market Square: two rows of black lantern lamps, slat benches
+    for(let i=0;i<4;i++)for(const s of[0,1]){const x=-601+i*7,z=657.5+s*6.5,p=P(x,z);g.gy=p[1];g.m(L.plain,[.035,.037,.04],0,.2);g.lathe(p[0],p[1]-.05,p[2],[[.17,0],[.17,.12],[.11,.2],[.09,.6],[.055,.7],[.045,3.1],[.1,3.16],[.1,3.22]],hi?12:5);g.m(L.plain,[.93,.91,.85],.3,.2);g.lathe(p[0],p[1]+3.17,p[2],[[.08,0],[.17,.12],[.19,.26],[.14,.42],[.03,.5]],hi?14:6);if(hi&&(i+s)&1){g.m(L.plain,[.05,.05,.052],0,.6);for(const o of[-.17,-.06,.05,.16])g.bbox(p[0]+2.4,p[1]+.42,p[2]+o,1.8,.035,.085,.008);for(const o of[.18,.27,.36])g.bbox(p[0]+2.4,p[1]+.16+o*1.6+.2,p[2]+.24,1.8,.075,.03,.008);for(const o of[-.8,.8])g.bbox(p[0]+2.4+o,p[1]-.05,p[2]+.03,.05,.48,.42,.008)}}
+    const m=new THREE.Mesh(g.build(),materials().arch);m.name='riverfront'+(hi?'':'-far');m.castShadow=hi;m.receiveShadow=true;lod.addLevel(m,far,.06)}
+  lod.position.set(OX,0,OZ);out.add(lod);return out}
