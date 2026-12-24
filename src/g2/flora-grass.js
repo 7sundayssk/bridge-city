@@ -18,7 +18,7 @@ function turf(fields,xz){
     bad.assign(max(max(max(A.x,A.y),max(A.z,A.w)),max(max(max(B.x,B.y),max(B.z,B.w)),max(max(C.x,C.y),max(C.z,C.w)))));bad.assign(mix(float(9),bad,step(max(abs(q.x),abs(q.y)),.985)));wall.assign(B.w);
     const u=xz.sub(vec2(fields.org.x,fields.org.y)).div(vec2(fields.ext.x,fields.ext.y)).clamp(.001,.999);D.assign(texture(fields.W.texture,vec2(u.x,u.y.add(2).div(3))).level(0).sub(.5).mul(32))}
   const park=smoothstep(-6,6,D.x).toVar(),pitch=smoothstep(-1,1.5,D.w),field=smoothstep(-3,3,D.z);
-  const dry=n0.x.sub(.42).mul(1.7).add(n1.y.sub(.45).mul(1.5)).add(n2.z.sub(.5).mul(.55)).add(.20).sub(park.mul(.16)).sub(pitch.mul(.35)).add(field.mul(.8)).clamp().toVar();
+  const dry=n0.x.sub(.42).mul(1.7).add(n1.y.sub(.45).mul(1.5)).add(n2.z.sub(.5).mul(.55)).sub(.24).sub(park.mul(.06)).sub(pitch.mul(.12)).add(field.mul(1.24)).clamp().toVar();
   const c=mix(vec3(.082,.108,.036),vec3(.090,.108,.038),smoothstep(.42,.58,n2.w)).mul(mix(vec3(.80,.97,.72),vec3(1.22,1.06,.86),n1.x.mul(.6).add(n2.y.mul(.4)))).mul(n2.x.mul(.35).add(.82)).toVar();
   c.assign(mix(c,vec3(.165,.137,.077),smoothstep(-.18,.18,dry.sub(.62)).mul(.8)).mul(mix(vec3(1),vec3(1.10,1.02,.95),dry)));
   const wear=smoothstep(.62,.86,n1.z.mul(.45).add(n2.z.mul(.55))).mul(.75);return{n1,n2,bad,wall,dry,park,pitch,c,wear,wood:smoothstep(-3,5,D.y)}}
