@@ -38,7 +38,7 @@ export function randomLook(rng=Math.random, season='summer') {
   return {...DEFAULT_LOOK, name:pick('Alex Sam Quinn Riley Charlie Taylor Blair Drew Jordan Jules Robin Avery'),
     height:(body==='m'?1.66:1.54)+rng()*.28, build:rng(), body,
     skin:pick('#79442d #b67754 #e6b793 #eec2a2 #cc936a #59372b #a2684c #dda782 #e3ae88'),
-    hairColor, hairStyle:pick(body==='m'?'fade messy short buzz bald curls cowlick short messy fade short':'long bun messy ponytail long curls ponytail'), face:rng(),
+    hairColor, hairStyle:pick(body==='m'?'fade messy short buzz bald curls cowlick short messy fade short':'long long bun messy ponytail long curls long ponytail'), face:rng(),
     beard:body==='f'?'none':pick('none none stubble stubble short full none moustache'), beardColor:hairColor,
     eyes:pick('#4c3328 #755331 #76919a #68856f'), glasses:pick('none none none none clear shades'),
     top:winter?pick('parka parka parka jacket'):pick('hoodie crew jacket tee tee plaid jersey'),

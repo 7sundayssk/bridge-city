@@ -18,8 +18,8 @@ const pickPart=(sx,n,pre='')=>{for(const k of[n,...(NEAR[n]||[])])if(hasPart(sx+
 function heads(l){const s=l.face,hash=k=>{const x=sin(((s??.137)*977.1+k*37.7))*43758.5453;return x-floor(x)},sk=lum(C(l.skin)),h=C(l.hairColor),hl=lum(h),grey=hl>.12&&max(h.r,h.g,h.b)-min(h.r,h.g,h.b)<.12;
  if(s===undefined||s===null)return{a:sk<.12?2:grey?1:0,b:sk<.12?0:3,t:.12,r:()=>0};
  const pool=sk<.12?[2,2,2,3]:sk<.30?[3,0,2,3,1]:hl<.02?[3,0,3,1]:[0,1,0,1,3];const a=grey?1:pool[floor(hash(1)*pool.length)],b=pool[floor(hash(2)*pool.length)];return{a,b,t:hash(3)*.45,r:k=>hash(k+5)*2-1}}
-// light skin tones were picked for the old clay look: a little deeper and warmer reads as skin in sunlight
-const tan=c=>{const k=.20*ss(.25,.60,lum(c));return new THREE.Color(c.r**(1+k),c.g**(1+k*1.15),c.b**(1+k*1.3))};
+// skin tones were picked for the old clay look: light ones a little deeper, all of them less orange, reads as skin in sunlight
+const tan=c=>{const k=.20*ss(.25,.60,lum(c));const r=new THREE.Color(c.r**(1+k),c.g**(1+k*1.15),c.b**(1+k*1.3)),g=lum(r);return r.lerp(new THREE.Color(g,g,g),.15)};
 function plan(l,lod){const F=l.body==='f'?'f':'m',P=[],cells=[],skin=tan(C(l.skin)),hair=C(l.hairColor),beard=C(l.beardColor||l.hairColor),top=C(l.topColor),bot=C(l.bottomColor),shoe=C(l.shoeColor),hatC=C(l.hatColor||'#263b32'),hat=l.hat&&l.hat!=='none'?l.hat:'',rags=!!l.rags,cloth=rags?KIND.rag:KIND.cloth,flesh=rags?KIND.ragskin:KIND.skin,print=printer(cells);
  const add=(name,o)=>{for(const p of part(name,lod))if(p.idx)P.push({p,...o,...(o.sub?.[p.sub]||{})})},own=(n,o)=>add(F+'.'+n,{fit:1,...o});
  const lipc=F==='f'?mul(mixc(skin,C('#8f3a40'),.30),.80,.50,.50):mul(skin,.80,.54,.52);
