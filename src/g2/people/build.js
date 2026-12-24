@@ -1,27 +1,30 @@
+// The child (look.kid), sculpted, and the parts both kinds of people share; grown-ups are put together in dress.js.
 // Puts one person together from the baked parts: fits build and height, paints colours into the vertices, places prints. geometry(look,lod) -> {geo,eye,shoulder,leg}, shared between people who look the same.
 import * as THREE from 'three/webgpu';
 import {part} from './parts.js';
 import {B,NB,JOINTS,HELP,DX,DY,LX,LY} from './rig.js';
 import {FACES,TILES,COLS,TW,TH,FY,CH,CW,TOPR,LEGR,DET,cell,free} from './sheet.js';
 import {KIND} from './mat.js';
+import {dress} from './dress.js';
 const {min,max,abs,exp,hypot,sin,cos,PI,round,sqrt,atan2,pow}=Math,cl=x=>x<0?0:x>1?1:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},gs=(x,m,s)=>exp(-(((x-m)/s)**2));
 const names=JOINTS.map(j=>j[0]).concat(HELP),MIR=names.map((n,i)=>/[LR]$/.test(n)&&n!=='hips'?B[n.slice(0,-1)+(n.endsWith('L')?'R':'L')]??i:i);
 export const KID_HEAD=1.86,KID_TALL=1.596+.262*KID_HEAD;const BIG=1.10;  // grown-up heads are a little large, like the cartoons
 const EYE={m:[.0680,.0165,.05],f:[.0662,.0181,.10],k:[.0640,.0200,.04]};
 const HEM={crew:.905,hoodie:.900,tee:.868,jersey:.828,plaid:.862,jacket:.905,parka:.770};
-const C=c=>new THREE.Color(c),mul=(c,k,g=k,b=k)=>new THREE.Color(min(1,c.r*k),min(1,c.g*g),min(1,c.b*b)),mixc=(a,b,t)=>a.clone().lerp(b,t),lum=c=>c.r*.2126+c.g*.7152+c.b*.0722;
-const WHITE=C('#efe9dc'),INK=C('#17171b');
+export const C=c=>new THREE.Color(c),mul=(c,k,g=k,b=k)=>new THREE.Color(min(1,c.r*k),min(1,c.g*g),min(1,c.b*b)),mixc=(a,b,t)=>a.clone().lerp(b,t),lum=c=>c.r*.2126+c.g*.7152+c.b*.0722;
+export const WHITE=C('#efe9dc'),INK=C('#17171b');
 export const leanOf=l=>{const mass=l.build-.45,f=l.body==='f'&&!l.kid;return{mass,f,shoulder:.189*(1+mass*.26-(f?.085:0)-(l.kid?.05:0))+(l.top==='parka'?.014:0),leg:.094*(1+mass*.27+(f?.05:0)-(l.kid?.04:0))}};
 // ---- lettering
 const fontFor=t=>/^(seven|sundays|seven sundays)$/i.test(t)?'700 {}px Optima, "Gill Sans", Candara, Georgia, serif':'900 {}px "Arial Black", Impact, Arial, sans-serif';
-function letters(g,t,x,y,w,h,ink){g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';const f=fontFor(t);let s=h;g.font=f.replace('{}',s);const m=g.measureText(t).width;if(m>w)s*=w/m;g.font=f.replace('{}',s);g.fillText(t,x,y+s*.04);
+export function letters(g,t,x,y,w,h,ink){g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';const f=fontFor(t);let s=h;g.font=f.replace('{}',s);const m=g.measureText(t).width;if(m>w)s*=w/m;g.font=f.replace('{}',s);g.fillText(t,x,y+s*.04);
  g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.16)';for(let i=0;i<260;i++)g.fillRect(x-w/2+(i*97.13%1)*w+((i*61.7)%w),y-h/2+((i*37.7)%h),1.6,1);g.globalCompositeOperation='source-over';return s}
-function chest(g,w,h,l,ink){const t=l.topText,words=t.trim().split(/\s+/);if(l.topBadge){const pocket=l.top==='tee';g.save();g.translate(w*.745,h*.36);if(pocket){g.strokeStyle='rgba(20,16,14,.42)';g.lineWidth=2.4;g.beginPath();g.moveTo(-52,-62);g.lineTo(52,-62);g.lineTo(52,40);g.lineTo(0,64);g.lineTo(-52,40);g.closePath();g.fillStyle='rgba(0,0,0,.05)';g.fill();g.stroke();g.setLineDash([5,4]);g.lineWidth=1.6;g.strokeStyle='rgba(255,250,240,.6)';g.beginPath();g.moveTo(-46,-50);g.lineTo(46,-50);g.moveTo(-47,-56);g.lineTo(-47,37);g.lineTo(0,58);g.lineTo(47,37);g.lineTo(47,-56);g.stroke();g.setLineDash([])}
+export function chest(g,w,h,l,ink){const t=l.topText,words=t.trim().split(/\s+/);if(l.topBadge){const pocket=l.top==='tee';g.save();g.translate(w*.745,h*.36);if(pocket){g.strokeStyle='rgba(20,16,14,.42)';g.lineWidth=2.4;g.beginPath();g.moveTo(-52,-62);g.lineTo(52,-62);g.lineTo(52,40);g.lineTo(0,64);g.lineTo(-52,40);g.closePath();g.fillStyle='rgba(0,0,0,.05)';g.fill();g.stroke();g.setLineDash([5,4]);g.lineWidth=1.6;g.strokeStyle='rgba(255,250,240,.6)';g.beginPath();g.moveTo(-46,-50);g.lineTo(46,-50);g.moveTo(-47,-56);g.lineTo(-47,37);g.lineTo(0,58);g.lineTo(47,37);g.lineTo(47,-56);g.stroke();g.setLineDash([])}
    g.fillStyle=l.topBadgeColor||'#232a52';g.textAlign='center';g.textBaseline='middle';g.font='900 74px "Arial Black", Arial, sans-serif';g.fillText(l.topBadge,0,2);g.restore()}
  if(!t)return;const two=words.length>1&&t.length>7,box=l.topBadge?.80:.96;if(two){const k=Math.ceil(words.length/2),a=words.slice(0,k).join(' '),b=words.slice(k).join(' ');letters(g,a,w/2,h*.31,w*box,h*.44,ink);letters(g,b,w/2,h*.71,w*box,h*.44,ink)}else letters(g,t,w/2,h*.52,w*box,h*.62,ink)}
+export const printer=cells=>(key,draw,box,zone,tall)=>{if(typeof document==='undefined')return null;const c=cell(key,draw,tall);if(c===255)return null;cells.push(c);return{c,x:box[0],y:box[1],w:box[2],h:box[3],zone}};
 // ---- pieces for a look
 function plan(l,lod){const P=[],cells=[],F=l.kid?'k':l.body==='f'?'f':'m',skin=C(l.skin),hair=C(l.hairColor),beard=C(l.beardColor||l.hairColor),top=C(l.topColor),bot=C(l.bottomColor),shoe=C(l.shoeColor),hatC=C(l.hatColor||'#263b32'),hat=l.hat&&l.hat!=='none'?l.hat:'',rags=!!l.rags,cloth=rags?KIND.rag:KIND.cloth,flesh=rags?KIND.ragskin:KIND.skin;
- const print=(key,draw,box,zone,tall)=>{if(typeof document==='undefined')return null;const c=cell(key,draw,tall);if(c===255)return null;cells.push(c);return{c,x:box[0],y:box[1],w:box[2],h:box[3],zone}};
+ const print=printer(cells);
  const lipc=F==='f'?mul(mixc(skin,C('#a83a44'),.45),.80,.62,.64):mul(skin,.78,.46,.46),add=(name,o)=>{for(const p of part(name,lod))P.push({p,...o,...(o.sub?.[p.sub]||{})})};
  // head
  const lined=['buzz','fade','short'].includes(l.hairStyle)?.80:l.kid?0:l.hairStyle==='bald'?(l.kid||F==='f'?0:.10):.30,photo=l.faceImage?.width?print('face'+(l.faceImage.__id||=(Math.random()*1e9|0)),(g,w,h)=>photoCell(g,w,h,l),[0,1.68,.232,.266],-1,true):null;
@@ -54,14 +57,14 @@ function plan(l,lod){const P=[],cells=[],F=l.kid?'k':l.body==='f'?'f':'m',skin=C
  const sc=boots?{a:shoe,b:mul(mixc(shoe,INK,.8),1),c:mixc(shoe,C('#d9b46a'),.6)}:{a:shoe,b:lum(shoe)>.5?C('#f1ece0'):C('#e9e4d8'),c:lum(shoe)>.4?C('#fbf8f0'):C('#f0ece2')};
  for(const m of[false,true])add(boots?'shoe_boots':'shoe_sneakers',{...sc,kind:KIND.shoe,rough:.62,lay:DET.leather,w:'body',mirror:m,shoe:1,shaft:boots&&L!=='shorts'});
  return{P:P.filter(q=>!q.skip),cells,F}}
-function photoCell(g,w,h,l){const s=document.createElement('canvas');s.width=s.height=512;const c=s.getContext('2d',{willReadFrequently:true});c.drawImage(l.faceImage,0,0,512,512);const I=c.getImageData(0,0,512,512),d=I.data;for(let y=0;y<512;y++)for(let x=0;x<512;x++){const u=(x-256)/(y>315?183-(y-315)*.24:183),v=(y-259)/223,e=1-ss(.80,1.0,hypot(u,v)),o=(y*512+x)*4;d[o+3]*=e}c.putImageData(I,0,0);g.drawImage(s,0,0)}
+export function photoCell(g,w,h,l){const s=document.createElement('canvas');s.width=s.height=512;const c=s.getContext('2d',{willReadFrequently:true});c.drawImage(l.faceImage,0,0,512,512);const I=c.getImageData(0,0,512,512),d=I.data;for(let y=0;y<512;y++)for(let x=0;x<512;x++){const u=(x-256)/(y>315?183-(y-315)*.24:183),v=(y-259)/223,e=1-ss(.80,1.0,hypot(u,v)),o=(y*512+x)*4;d[o+3]*=e}c.putImageData(I,0,0);g.drawImage(s,0,0)}
 // ---- assembly
 const cache=new Map();let tick=0;
 const keyOf=(l,lod)=>[lod,l.kid?1:0,l.rags?1:0,l.body,l.build.toFixed(2),l.skin,l.hairStyle,l.hairColor,l.beard,l.beardColor,l.eyes,l.top,l.topColor,l.topText,l.topBadge,l.topInk,l.topBadgeColor,l.bottom,l.bottomColor,l.shoes,l.shoeColor,l.socks,l.hat,l.hatColor,l.hatText,l.glasses,l.face,l.freckles,l.bare,l.faceImage?.width?(l.faceImage.__id||=(Math.random()*1e9|0)):0].join('~');
 // a player's own photo: hands and neck take the tone of the cheeks
 const tones=new WeakMap();
 function photoSkin(l){let t=tones.get(l.faceImage);if(t===undefined){const s=document.createElement('canvas');s.width=s.height=512;const c=s.getContext('2d',{willReadFrequently:true});c.drawImage(l.faceImage,0,0,512,512);const d=c.getImageData(0,0,512,512).data;let r=0,g=0,b=0,n=0;for(let y=265;y<300;y++)for(let x=148;x<365;x++){if(x>180&&x<332)continue;const i=(y*512+x)*4;if(d[i+3]&&d[i]>35){r+=d[i];g+=d[i+1];b+=d[i+2];n++}}t=n?Math.round(r/n)<<16|Math.round(g/n)<<8|Math.round(b/n):null;tones.set(l.faceImage,t)}if(t!=null)l.skin=t}
-export function take(l,lod){if(l.faceImage?.width)photoSkin(l);const k=keyOf(l,lod);let e=cache.get(k);if(!e){e=make(l,lod);e.key=k;e.n=0;cache.set(k,e)}e.n++;e.t=++tick;return e}
+export function take(l,lod){if(l.faceImage?.width)photoSkin(l);const k=keyOf(l,lod);let e=cache.get(k);if(!e){e=l.kid?make(l,lod):dress(l,lod);e.key=k;e.n=0;cache.set(k,e)}e.n++;e.t=++tick;return e}
 export function drop(e){if(!e)return;e.n--;if(cache.size<70)return;let o=null;for(const q of cache.values())if(q.n<=0&&(!o||q.t<o.t))o=q;if(o){cache.delete(o.key);o.cells.forEach(free);o.geo.dispose()}}
 function make(l,lod){const{P,cells,F}=plan(l,lod),lean=leanOf(l),{mass,f,shoulder,leg}=lean,kid=!!l.kid,fat=max(0,mass),EY=EYE[F],FP=FACES[F];
  let nv=0,ni=0;for(const q of P){if(q.eyes){nv+=lod?120:760;ni+=lod?600:3800}else{nv+=q.p.nv;ni+=q.p.idx.length}}
