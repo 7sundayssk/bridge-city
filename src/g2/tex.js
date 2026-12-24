@@ -4,6 +4,7 @@
 //   galb / gnrm    same for the ground layers G, but ground colour is the REAL colour (no tint needed) and A = height 0..1 for height blending (snow, puddles in low spots).
 //   L.grime masks: r cracks, g streaks running down, b blotch, a fine noise.  G.roadcrack: r cracks, g tar seal, b wear, a blotch.  G.noise: 4 different fbm.
 // Files: assets/<set><id>.webp = colour, assets/<set><id>d.webp = data planes, listed in assets/mat.json (see tools/assets.mjs). Missing ones are made by tex-gen.js.
+import {work} from './pool.js';
 import * as THREE from 'three/webgpu';
 import {texture,int,vec3,float,max,mix} from 'three/tsl';
 import {L,G,NL,NG,NLN,TILE,GTILE,gen} from './tex-gen.js';
@@ -28,8 +29,8 @@ async function load(q,base){
   for(const t of[T.alb,T.nrm,T.galb,T.gnrm]){t.dispose();t.needsUpdate=true;t.onUpdate=()=>{t.image={data:null,width:S,height:S,depth:t.image.depth};t.onUpdate=null}}  // once on the graphics card the CPU copy goes: 440 MB at quality 2
   T.ready=true;return T}
 // an image made of planes side by side or stacked: spec = list of [x,y,w,h, channels] in fractions; channels e.g. 'rgb' or one letter meaning "luma goes to that byte"
-let cv=null,cx=null;
-async function planes(url,S,spec,out,off){const r=await fetch(url);if(!r.ok)throw Error(r.status+' '+url);const bm=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
-  if(!cv){cv=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(S,S):document.createElement('canvas');cv.width=cv.height=S;cx=cv.getContext('2d',{willReadFrequently:true});cx.imageSmoothingQuality='high'}
-  for(const[x,y,w,h,ch]of spec){cx.drawImage(bm,x*bm.width,y*bm.height,w*bm.width,h*bm.height,0,0,S,S);const d=cx.getImageData(0,0,S,S).data;if(ch==='rgb')for(let i=0;i<d.length;i+=4){out[off+i]=d[i];out[off+i+1]=d[i+1];out[off+i+2]=d[i+2]}else{const c='rgba'.indexOf(ch);for(let i=0;i<d.length;i+=4)out[off+i+c]=d[i+1]}}
-  if(!spec.some(s=>s[4]==='rgb'||s[4]==='a')||(spec.length===1&&spec[0][4]==='rgb'))for(let i=3;i<S*S*4;i+=4)out[off+i]=255;bm.close()}
+async function planes(url,S,spec,out,off){const r=await fetch(url);if(!r.ok)throw Error(r.status+' '+url);out.set(await work(unpack,{b:await r.blob(),S,spec}),off)}
+// runs on another core (pool.js): no outside names in here
+async function unpack({b,S,spec}){const bm=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'}),out=new Uint8Array(S*S*4),me=globalThis;let cx=me.unpackCx;if(!cx||cx.canvas.width!==S){let cv;if(typeof OffscreenCanvas!=='undefined')cv=new OffscreenCanvas(S,S);else{cv=document.createElement('canvas');cv.width=cv.height=S}cx=me.unpackCx=cv.getContext('2d',{willReadFrequently:true});cx.imageSmoothingQuality='high'}
+  for(const[x,y,w,h,ch]of spec){cx.drawImage(bm,x*bm.width,y*bm.height,w*bm.width,h*bm.height,0,0,S,S);const d=cx.getImageData(0,0,S,S).data;if(ch==='rgb')for(let i=0;i<d.length;i+=4){out[i]=d[i];out[i+1]=d[i+1];out[i+2]=d[i+2]}else{const c='rgba'.indexOf(ch);for(let i=0;i<d.length;i+=4)out[i+c]=d[i+1]}}
+  if(!spec.some(s=>s[4]==='rgb'||s[4]==='a')||(spec.length===1&&spec[0][4]==='rgb'))for(let i=3;i<out.length;i+=4)out[i]=255;bm.close();return{out,move:[out.buffer]}}

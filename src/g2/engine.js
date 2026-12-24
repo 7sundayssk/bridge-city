@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import {Fn,If,Loop,pass,mrt,output,context,normalView,velocity,vec2,vec3,vec4,mix,uniform,uv,screenUV,screenCoordinate,smoothstep,step,float,int,length,dot,luminance,texture,rtt,exp,log2,pow,max,min,abs,clamp,fract,sin,floor,interleavedGradientNoise,sRGBTransferOETF,time} from 'three/tsl';
 import {ao} from 'three/addons/tsl/display/GTAONode.js';import {sss} from './contact.js';import {traa} from 'three/addons/tsl/display/TRAANode.js';import {bloom} from 'three/addons/tsl/display/BloomNode.js';
-import {StreetShadow} from './shadow.js';import {mainBegin,mainEnd,mergeStatic} from './cull.js';
+import {StreetShadow} from './shadow.js';import {mainBegin,mainEnd,mergeStatic,plainFar} from './cull.js';
 const LW=vec3(.2126,.7152,.0722),V3=()=>new THREE.Vector3();
 export class Engine{
   constructor(opt){this.opt=opt;this.quality=opt.quality;this.scale=1;this.acc=0;this.n=0;this.fps=60;this.views=new Map();this.info={}}
@@ -34,7 +34,7 @@ export class Engine{
       this.hold=(this.hold||0)-1;if(s!==this.scale)this.resize()}}}
 }
 // groups that never move: their little parts are welded together before the first picture
-const STILL=new Set(['bridges','ponds']);
+const STILL={bridges:null,ponds:null,water:'river-mud'};
 const PLAIN={exposure:1,contrast:1.05,sat:1.04,lo:[.97,1,1.05],hi:[1.02,1,.97],bloom:.08,bloomT:2.4,shaft:0,flare:0,key:.3,tint:[1,.9,.8]};
 export class View{
   constructor(e,scene,camera,sun){this.e=e;this.renderer=e.renderer;this.quality=e.quality;this.scene=scene;this.camera=camera;this.sun=sun;this.speedFx=uniform(0);this.flash=uniform(0);this.vig=uniform(1);
@@ -88,7 +88,7 @@ export class View{
       const n=fract(sin(dot(floor(screenCoordinate.xy).add(fract(u.frame.mul(.6180339)).mul(311)),vec2(12.9898,78.233))).mul(43758.5453)).sub(.5),lm=dot(o,LW);
       const s=sRGBTransferOETF(clamp(o,0,1)).add(n.mul(mix(float(.012),float(.026),smoothstep(0,.12,lm).mul(smoothstep(1,.3,lm)))));return vec4(s.add(this.flash),1)})()}
   render(dt){const u=this.u,sd=this.sun&&this.e.sunDir;if(sd){const v=this._v||(this._v=V3()),cam=this.camera;cam.updateMatrixWorld();v.copy(sd).transformDirection(cam.matrixWorldInverse);const z=-v.z;if(z>.05){const e=cam.projectionMatrix.elements,x=v.x*e[0]/z,y=v.y*e[5]/z;u.sunUV.value.set(x*.5+.5,.5-y*.5);const o=Math.max(Math.abs(x),Math.abs(y));u.sunOn.value=Math.max(0,Math.min(1,(1.7-o)/.6))}else u.sunOn.value=0}
-    u.frame.value=(u.frame.value+1)%64;u.blur.value=this.speedFx.value*.8*Math.min(1,.0167/Math.max(dt,.004));if(this.sun){if(!this.packed){this.packed=true;for(const o of this.scene.children)if(STILL.has(o.name))mergeStatic(o)}mainBegin(this.scene,this.camera,2*Math.tan(this.camera.fov*Math.PI/360)/this.renderer.domElement.height)}this.pl.render();if(this.sun)mainEnd();
+    u.frame.value=(u.frame.value+1)%64;u.blur.value=this.speedFx.value*.8*Math.min(1,.0167/Math.max(dt,.004));if(this.sun){if(!this.packed){this.packed=true;for(const o of this.scene.children)if(o.name in STILL)mergeStatic(o,9000,STILL[o.name],o.name==='water'?1600:undefined);else if(o.name==='outskirts')plainFar(o,[250,500,650][this.quality],[2100,4800,1e9][this.quality])}mainBegin(this.scene,this.camera,2*Math.tan(this.camera.fov*Math.PI/360)/this.renderer.domElement.height)}this.pl.render();if(this.sun)mainEnd();
     // meter the finished frame for the next one
     const[a,b]=this.mt;this.mIn.value=this.taa.getTextureNode().value;this.mPrev.value=a.texture;u.dt.value=this.adapt<8?1:1-Math.exp(-dt*1.6);this.adapt=(this.adapt||0)+1;const r=this.renderer,pr=r.getRenderTarget();r.setRenderTarget(b);this.mq.render(r);r.setRenderTarget(pr);this.mOut.value=b.texture;this.mt=[b,a];}
 }

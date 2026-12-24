@@ -16,7 +16,7 @@ export class Ground{
     const h=world.d.bld.find(b=>b.id==='w467673365');let pebble=null; // the Dominion Building: its north half is Seven Sundays, with an exposed-pebble strip along the shop front
     if(h){const[a,b]=h.ring,l=Math.hypot(b[0]-a[0],b[1]-a[1]);pebble=[a[0],a[1],(b[0]-a[0])/l,(b[1]-a[1])/l,l*.56]}
     this.mat=groundMaterial(this.fields,{q:this.q,winter:this.winter,angle:this.angle,pebble});
-    this.K=[.42,.62,.75][this.q];this.live=new Map();this.tick=0;this.roots=[];const b=world.bounds;for(let z=b.minZ;z<b.maxZ;z+=ROOT)for(let x=b.minX;x<b.maxX;x+=ROOT)this.roots.push(this.node(x,z,ROOT));
+    this.K=[.5,.52,.62][this.q];this.live=new Map();this.tick=0;this.roots=[];const b=world.bounds;for(let z=b.minZ;z<b.maxZ;z+=ROOT)for(let x=b.minX;x<b.maxX;x+=ROOT)this.roots.push(this.node(x,z,ROOT));
     for(const n of this.roots)this.make(n);this.show=new Set()}
   // the city map calls everything inside the downtown ring pavement; east of Spadina it is really river park
   river(){const w=this.w,d=w.d;if(d.riverPark)return;d.riverPark=true;const o=[];for(const[a,b]of[[71,1],[70,0],[1105,1],[437,1],[436,0],[209,1],[207,1]]){const s=w.streets.find(s=>s.id===a);if(!s)return;const p=b?[...s.pts].reverse():s.pts;s.river=b?-1:1;for(let i=1;i<p.length;i++){const q=p[i-1],r=p[i],l=Math.hypot(r[0]-q[0],r[1]-q[1])||1,h=s.half+2.6;o.push([(q[0]+r[0])/2-(r[1]-q[1])/l*h,(q[1]+r[1])/2+(r[0]-q[0])/l*h])}}
@@ -33,7 +33,7 @@ export class Ground{
     for(const s of w.streets){if(!s.angle||s.len<60)continue;const M=[];for(const i of w.gC.box(...s.box)){const p=d.cross[i].pts;for(let k=1;k<p.length;k++){let v=0;for(let j=1;j<s.pts.length;j++){const a=s.pts[j-1],b=s.pts[j],c=p[k-1],e=p[k],X=b[0]-a[0],Z=b[1]-a[1],x=e[0]-c[0],z=e[1]-c[1],D=X*z-Z*x,l=Math.hypot(X,Z);if(Math.abs(D)>1e-6){const t=((c[0]-a[0])*z-(c[1]-a[1])*x)/D,u=((c[0]-a[0])*Z-(c[1]-a[1])*X)/D;if(t>=0&&t<1&&u>=0&&u<=1){const m=v+t*l;if(m>(s.tA||0)+26&&m<s.len-(s.tB||0)-26)M.push(m)}}v+=l}}}
       if(M.length){s.bulb=s.bulb||{A:0,B:0,d:4.1};s.bulb.M=M}}}
   node(x,z,s){return{x,z,s,mesh:null,kids:null,split:false,used:0}}
-  make(n){if(n.mesh)return;const g=buildTile(this.road,n.s,n.x,n.z,this.winter),b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(g.P,3));b.setAttribute('normal',new THREE.BufferAttribute(g.N,3));b.setAttribute('rd',new THREE.BufferAttribute(g.R,4));b.setAttribute('ex',new THREE.BufferAttribute(g.X,4,true));b.setIndex(new THREE.BufferAttribute(g.I,1));b.computeBoundingBox();b.computeBoundingSphere();
+  make(n){if(n.mesh)return;const g=buildTile(this.road,n.s,n.x,n.z,this.winter,this.q?64:32),b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(g.P,3));b.setAttribute('normal',new THREE.BufferAttribute(g.N,3));b.setAttribute('rd',new THREE.BufferAttribute(g.R,4));b.setAttribute('ex',new THREE.BufferAttribute(g.X,4,true));b.setIndex(new THREE.BufferAttribute(g.I,1));b.computeBoundingBox();b.computeBoundingSphere();
     const m=n.mesh=new THREE.Mesh(b,this.mat);m.position.set(n.x,0,n.z);m.receiveShadow=true;m.matrixAutoUpdate=false;m.updateMatrix();m.visible=false;m.name='ground '+n.s;this.group.add(m);this.live.set(m,n)}
   drop(n){if(!n.mesh)return;this.group.remove(n.mesh);n.mesh.geometry.dispose();this.live.delete(n.mesh);n.mesh=null}
   dist(n,x,z){return Math.hypot(Math.max(n.x-x,0,x-n.x-n.s),Math.max(n.z-z,0,z-n.z-n.s))}

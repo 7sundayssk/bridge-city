@@ -53,10 +53,9 @@ export class RoadField{
   offset(x,z){const e=this.e(x,z);if(e>=0)return-prof(e);if(e<-2.8)return 0;return-this.drop(this.cutsIn(x-4,x+4,z-4,z+4),x,z)}
 }
 // ---------------------------------------------------------------- one square of ground
-export const N=64;
 const PO=[0,.010,.022,.029,.040],PY=[0,-.0025,-.013,-.030,-.139],PN=[[0,1],[.42,.91],[.87,.5],[1,.10],[1,.06]]; // curb nose: metres in, metres down, normal
 const WO=[-1.45,-1.12,-.78,-.42,-.08,.22,.5],WY=[-.03,.42,.86,1,.82,.42,-.06];
-export function buildTile(F,size,ox,oz,winter){
+export function buildTile(F,size,ox,oz,winter,N=64){
   const w=F.w,d=w.d,B=w.bounds,c=size/N,cut=c<=4.01,M=N+3,A=M*M;const T=w.terrain.bind(w);
   const cx=i=>min(ox+i*c,B.maxX),cz=j=>min(oz+j*c,B.maxZ);
   const W=new Float32Array(A),PK=new Float32Array(A),PV=new Float32Array(A),E=new Float32Array(A),U=new Float32Array(A),V=new Float32Array(A),I=new Float32Array(A),Y=new Float32Array(A),D=new Float32Array(A);
