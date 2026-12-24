@@ -57,7 +57,7 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
       const green=max(max(lot,area),strip).toVar();
       If(green.lessThan(.995),()=>{
         const wood=smoothstep(-2.5,2.5,D.y),park=smoothstep(-3,3,D.x),field=smoothstep(-3,3,D.z),pitch=smoothstep(-1,1.5,D.w);
-        const dry=sat(n0.x.sub(.42).mul(1.7).add(n1.y.sub(.45).mul(1.5)).add(n2.z.sub(.5).mul(.55)).add(crest.mul(.55)).sub(.24).sub(park.mul(.06)).sub(pitch.mul(.12)).add(field.mul(1.24))).toVar();
+        const dry=sat(n0.x.sub(.42).mul(1.7).add(n1.y.sub(.45).mul(1.5)).add(n2.z.sub(.5).mul(.55)).add(crest.mul(.55)).mul(field.mul(.55).add(.45)).sub(.08).sub(pitch.mul(.12)).add(field.mul(1.08))).toVar();
         const a=ton(lay(G.grass,{a:.4}),G.grass,vec3(.080,.094,.034),.95),ga=vec3(a.c).toVar(),gh=float(a.h).toVar(),gg=vec2(a.g).toVar(),gr=float(a.r).toVar(),go=float(a.o).toVar();
         const pick=smoothstep(.42,.58,n2.w.add(gh.sub(.5).mul(.2)));if(hq){const b=ton(lay(G.grass,{k:1.31,a:2.1}),G.grass,vec3(.092,.098,.038),.95);ga.assign(mix(ga,b.c,pick));gh.assign(mix(gh,b.h,pick));gg.assign(mix(gg,b.g,pick))}
         const s=ton(lay(G.grass_dry,{k:1.1,a:1.2}),G.grass_dry,vec3(.215,.178,.098),.8),wd=smoothstep(-.30,.30,dry.sub(.66).add(s.h.sub(gh).mul(.4)).add(n3.w.sub(.5).mul(.3)));
