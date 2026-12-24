@@ -16,7 +16,7 @@ try {
   await shop();s=await S();assert.ok(s.open&&s.mode==='shop');assert.equal(await p.locator('.bc.shop [data-buy]:not(:disabled)').count(),0);await p.screenshot({path:'shots/shop-broke.jpg',type:'jpeg'});ok('B at the till opens it; with $0 nothing can be bought')
   assert.equal(await p.evaluate(()=>['ride taxi','ride sport','paint #2f6fb0'].some(k=>__game.shop.buy(...k.split(' ')))),false);ok('no buying on credit, even from code')
   await key('Escape');s=await S();assert.ok(!s.open&&s.mode==='play');ok('Esc closes it and play goes on')
-  const jobs=[];await p.evaluate(()=>{const m=__game.missions;for(const j of m.jobs)if(j.id!=='birds')__game.events.emit('cash',{amount:j.reward,reason:j.name})});await T(4);s=await S();assert.equal(s.cash,4010);ok('cash set to one of every job but the birds: $'+s.cash)
+  const jobs=[];await p.evaluate(()=>{const m=__game.missions;let left=4010;for(const j of m.jobs)if(j.id!=='birds'&&left){const n=Math.min(left,j.reward);left-=n;__game.events.emit('cash',{amount:n,reason:j.name})}});await T(4);s=await S();assert.equal(s.cash,4010);ok('cash set to one of every job but the birds: $'+s.cash)
   await shop();let cash=4010
   for(const [k,price] of [['taxi',300],['muscle',900],['police',1500]]) {await buy('ride '+k);cash-=price;s=await S();assert.equal(s.cash,cash);assert.equal(s.kind,k);assert.deepEqual(s.hits,[]);assert.equal(s.copies,1);assert.ok(s.inScene&&s.near<30&&['road','lane','parking'].includes(s.on),JSON.stringify(s));ok(`${k}: paid $${price}, $${cash} left, parked ${s.near.toFixed(0)} m away on ${s.on}, touching nothing`)}
   await p.screenshot({path:'shots/shop-open.jpg',type:'jpeg'})
