@@ -28,7 +28,7 @@ export class Engine{
   // the size of the 3D passes and how much the shading helpers may cost (ease 0, 1, 2)
   inner(){const s=this.scale;MIP.value=Math.log2(s);GRAD.value=s;for(const v of this.views.values())v.inner(s,this.ease);if(this.csm)this.csm.C.forEach((c,i)=>{c.rhythm??=c.every;c.every=this.ease>1&&i>=this.quality?c.rhythm*2:c.rhythm})}
   // waits, without holding the page, until the graphics card has done all it was given: a big upload right behind a pile of work would block instead
-  calm(){return this.isGPU?this.renderer.backend.device.queue.onSubmittedWorkDone():null}
+  idle(){return this.isGPU?this.renderer.backend.device.queue.onSubmittedWorkDone():null}
   // sun or moon. Safe to call every frame: only the first call builds the shadow cascades.
   sunLight(dir,color,intensity){
     const L=this.sun;L.color.set(color);L.intensity=intensity;L.position.copy(dir).multiplyScalar(300);(this.sunDir||(this.sunDir=V3())).copy(dir).normalize();if(this.csm)return;
@@ -51,7 +51,7 @@ export class Engine{
     M.render=dt=>{if(dry)return;city=true;try{View.prototype.render.call(M,dt)}finally{city=false}};
     // the first turn is dry: the city gets ready, nothing is drawn
     const turn=async()=>{left=t0=0;r._nodes.nodeFrame.update();frame();await new Promise(q=>setTimeout(q))};
-    try{await turn();dry=false;await this.calm();do{this.warmed=false;await turn()}while(left);for(let k=0,from=-1;k<3&&from<all.length;k++){from=all.length;do await turn();while(left);await Promise.all(all)}}
+    try{await turn();dry=false;await this.idle();do{this.warmed=false;await turn()}while(left);for(let k=0,from=-1;k<3&&from<all.length;k++){from=all.length;do await turn();while(left);await Promise.all(all)}}
     finally{delete D.createRenderPipelineAsync;delete P.updateForRender;delete r._renderObjectDirect;delete M.render}}
   // behind the loading screen: one picture with every kind of thing in it, in every shadow map too, so that shaders and pipelines are ready before the first drive
   warm(dt){const seen=new Set(),undo=[],set=(o,k,v)=>{if(o[k]!==v){undo.push([o,k,o[k]]);o[k]=v}},lamp=o=>{let l=false;o.traverse(q=>{if(q.isLight)l=true});return l};
