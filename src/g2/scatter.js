@@ -43,7 +43,7 @@ export class Scatter{
   constructor(world,opt={}){
     const q=this.q=opt.q??({low:0,medium:1,high:2}[opt.quality]??ENV.quality??1);this.w=world;this.opt=opt;this.season=opt.season||ENV.season;this.group=new THREE.Group();this.group.name='scatter';this.last=new THREE.Vector2(1e9,1e9);const win=this.season==='winter';this.scale=[.42,.74,1][q];
     this.M=materials();this.art=this.M.signMat(artTexture());this.own=[this.art];this.S={...spec(this.season),...town(this.season,CELL,world)};this.rf=new RoadField(world);this.types={};this.debris=[];this.lamps=[];
-    for(const k in D){if(!this.S[k])continue;const d=D[k];this.types[k]={k,items:[],near:d[0]*(q===2?1:q?.75:.42),far:d[1]*this.scale,r:d[2],h:d[3],brk:!!d[4],shadow:!!d[5]&&(q>0||d[1]>250),cap:q===2?d[6]:Math.ceil(d[6]*(q?.75:.4)),grid:null,lights:this.S[k].lights||null,parts:null}}
+    for(const k in D){if(!this.S[k])continue;const d=D[k];this.types[k]={k,items:[],near:d[0]*(q===2?1:q?.75:.30),far:d[1]*this.scale,r:d[2],h:d[3],brk:!!d[4],shadow:!!d[5]&&(q>0||d[1]>250),cap:q===2?d[6]:Math.ceil(d[6]*(q?.75:.4)),grid:null,lights:this.S[k].lights||null,parts:null}}
     // plants: recorded here, drawn by flora.js. `forest` keeps the old shape for code that clears building sites
     this.plants=[];this.forest={group:new THREE.Group(),items:this.plants,mx:new Float32Array(1),at:[0,0],fa:[0,0]};
     const t0=performance.now();this.done=[];this.real(win);this.place(win);const t1=performance.now();this.dress(win);this.spadina();const t2=performance.now();this.w.pitGrid=new Grid(32);this.w.pits.forEach((p,i)=>this.w.pitGrid.add(i,p[0],p[0],p[1],p[1]));for(const p of this.w.pits)this.add('grate',p[0],p[1],p[2]+PI/2,.83);
