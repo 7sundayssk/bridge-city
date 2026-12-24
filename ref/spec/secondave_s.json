@@ -5577,7 +5577,7 @@
   ],
   "notes": "Red billboard panel on the tan west wall, facing the parking lot; street number not legible."
  },
- "w481927203": {
+ "w481927203": {"steps":[{"wi":4,"s":[-2,6],"h":4.9},{"wi":4,"s":[6,43],"h":8.4,"roof":{"units":["hvac","hvac","vent"]}},{"wi":4,"s":[6.6,12.6],"d":[0,6.5],"y":8.3,"h":11,"wall":{"mat":"panel","col":"#e2e3e1"},"faces":[{"dir":"S","ground":{"h":0.4,"low":true,"mat":"panel","col":"#e2e3e1","bays":[{"type":"blank","w":10}]},"upper":[],"signs":[]}]}],
   "name": "227 20th Street office building",
   "addr": "227 20th St E",
   "seen": true,
@@ -5694,7 +5694,7 @@
   ],
   "notes": "Sep 2024 view: white metal panel box, bronze glass behind upright bronze fins; blank white stair box about 6 m wide rises to 11 m near the left; the first 6 m at the left is one storey lower."
  },
- "w266899092": {
+ "w266899092": {"steps":[{"h":4.3},{"wi":4,"s":[-1,20.1],"y":4.2,"h":17.7,"roof":{"units":["hvac","hvac","vent","stairs"]}}],
   "name": "The Mustard Seed (former hotel)",
   "addr": "20th St E at 2nd Ave S",
   "seen": true,

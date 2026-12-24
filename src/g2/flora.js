@@ -18,11 +18,10 @@ export const F={eye:uniform(new THREE.Vector3()),t:uniform(0),t0:uniform(0),fram
 // last frame's view: frustum side planes, camera, picture height. Grass culls with it too
 export const VIEW={cam:null,n:0,pl:new Float32Array(16),h:900};
 export const dither=()=>interleavedGradientNoise(screenCoordinate.xy.add(F.frame.mul(5.588238)));
-const Q=globalThis.__leaf={a:uniform(2.0),b:uniform(1.5),c:uniform(1),d:uniform(1.15),e:uniform(.42),f:uniform(.48),g:uniform(.24)};
 export class LeafLight extends THREE.PhysicalLightingModel{
   constructor(tr,leaf){super();this.tr=tr;this.sheen=leaf.mul(-.72).add(1)}
   direct(d,b){const{lightDirection:L,lightColor:C,reflectedLight:R}=d;const back=normalView.dot(L).negate().mul(.62).add(.38).clamp(),fw=positionViewDirection.dot(L).negate().clamp().pow(5);
-    R.directDiffuse.addAssign(C.mul(diffuseColor.rgb).mul(vec3(1.30,1.16,.42)).mul(this.tr).mul(back.mul(.34).mul(Q.a).add(fw.mul(.95).mul(Q.b))).mul(1/PI));const s=R.directSpecular.toVar();super.direct(d,b);R.directSpecular.assign(mix(s,R.directSpecular,this.sheen))}
+    R.directDiffuse.addAssign(C.mul(diffuseColor.rgb).mul(vec3(1.30,1.16,.42)).mul(this.tr).mul(back.mul(.68).add(fw.mul(1.42))).mul(1/PI));const s=R.directSpecular.toVar();super.direct(d,b);R.directSpecular.assign(mix(s,R.directSpecular,this.sheen))}
   indirect(b){super.indirect(b);b.context.reflectedLight.indirectSpecular.mulAssign(this.sheen)} // a crown is rough: it never mirrors the sky
 }
 export class PlantMaterial extends THREE.MeshStandardNodeMaterial{static get type(){return'PlantMaterial'}constructor(p){super(p);this.trans=float(0);this.leaf=float(1)}setupLightingModel(){return new LeafLight(this.trans,this.leaf)}}
@@ -56,8 +55,8 @@ function modelNodes(T,sheet,W,lod){
   const cu=vec2(V.uv.x.mul(19).add(V.uv.y.mul(9)),V.uv.y.mul(20).sub(V.uv.x.mul(8))).floor().add(V.k.z.mul(211).floor()),h1=fract(sin(dot(cu,vec2(12.9898,78.233))).mul(43758.5453)),h2=fract(h1.mul(57.31)),h3=fract(h1.mul(131.7));
   const gl=leaf.mul(lt.sub(.8).mul(.6).clamp()).mul(float(1).sub(smoothstep(4.4,6,lm))).mul(edge).mul(T.win?.35:1);
   // light finds its way between leaves: the shadow is cast by fewer of them, so it lands in flecks
-  const maskS=max(smp.a.mul(step(h1,T.win?float(.9):Q.e)),max(solid,leaf.oneMinus())).greaterThan(T.win?.44:.58).and(n.lessThan(V.fade.y));
-  return{pos,smp,leaf,mask,maskS,L,tone:h1.sub(.46).mul(gl).mul(.75).add(1),fleck:step(.72,h2),tilt:vec2(h2,h3).sub(.5).mul(gl).mul(1.5)}
+  const maskS=max(smp.a.mul(step(h1,T.win?.9:.42)),max(solid,leaf.oneMinus())).greaterThan(T.win?.44:.58).and(n.lessThan(V.fade.y));
+  return{pos,smp,leaf,mask,maskS,L,air:T.win?soft.mul(leaf).mul(float(1).sub(smoothstep(.0,.035,smp.g.sub(smp.r)))):float(0),tone:h1.sub(.46).mul(gl).mul(.75).add(1),fleck:step(.72,h2),tilt:vec2(h2,h3).sub(.5).mul(gl).mul(1.5)}
 }
 export const viewN=n=>normalize(cameraViewMatrix.mul(vec4(n,0)).xyz);
 // tilt a normal by a map without stored tangents
@@ -65,18 +64,21 @@ export const bend=(N,map,uvn,k)=>{const dx=dFdx(positionView),dy=dFdy(positionVi
 // leaves are thin: a crown normal that points away from the eye would only mirror the sky, so turn it back toward us
 export const facing=(N,k)=>{const v=positionViewDirection,d=dot(N,v);return normalize(N.add(v.mul(max(float(.42).sub(d),0).mul(k))))};
 const SNOW=vec3(.80,.86,.95);
+// a low sun reaches fewer leaves from above
+const HIGH=smoothstep(.0,.55,U.sunDir.y).mul(.6).add(.4);
 function treeMaterial(T,sheet,W,lod){
   const m=new PlantMaterial({side:THREE.DoubleSide});const N=modelNodes(T,sheet,W,lod),{leaf}=N;m.positionNode=N.pos(false);if(lod){m.castShadowPositionNode=N.pos(true);m.maskShadowNode=N.maskS}m.maskNode=N.mask;
   const nm=lod===0||ENV.quality>1?texture(T.nor,V.uv).depth(N.L):vec4(.5,.5,.9,1);const nxy=nm.xy.mul(2).sub(1);
   const nw=normalize(V.n);const up=nw.y;const snow=T.win?smoothstep(.26,.60,up.add(nm.b.sub(.7).mul(.5))).mul(leaf.oneMinus()).mul(U.snow):float(0);
   const hue=V.k.z,ao=V.k.y;const red=step(.9,hue).mul(leaf.oneMinus());
   const leafC=N.smp.rgb.mul(mix(vec3(.84,.93,.92),vec3(1.20,1.09,.96),hue)).mul(V.tint).mul(ao.mul(.45).add(.55)).mul(nm.b.mul(.5).add(.55)).mul(N.tone).mul(T.win?V.k.x.greaterThan(Y.dogwood+.5).select(float(1),float(.62)):1);
+  const tip=mix(vec3(1.18),vec3(1.52,1.40,1.12),smoothstep(.4,.95,ao).mul(up.mul(.5).add(.5)).mul(T.win?.3:1)); // the outer, upper leaves are the young, light ones
   const barkC=N.smp.rgb.mul(mix(vec3(1),vec3(1.25,.34,.26),red)).mul(ao.mul(.6).add(.4)).mul(nm.b.mul(.75).add(.25)).mul(U.wet.mul(-.35).add(1));
-  m.colorNode=vec4(mix(mix(barkC,leafC.mul(Q.d),leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.66),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.b,float(1),leaf));
+  m.colorNode=vec4(mix(mix(barkC,T.win?mix(leafC.mul(tip),vec3(.30,.31,.35),N.air.mul(.6)):leafC.mul(tip),leaf),SNOW,snow),1);m.roughnessNode=mix(U.wet.mul(-.32).add(.94),float(.66),leaf);m.aoNode=ao.mul(.65).add(.35).mul(mix(nm.b,float(1),leaf));
   m.normalNode=facing(bend(viewN(nw),nxy.mul(snow.oneMinus()).add(N.tilt),V.uv,mix(float(1.05),float(1.0),leaf)),leaf);m.leaf=leaf;m.trans=leaf.mul(max(V.k.w,0)).mul(nm.b).mul(T.win?.25:1);
-  // sunlight that came down through the leaves above: a crown seen from below glows, most of all toward the sun
+  // sunlight that came down through the leaves above: a crown seen from below glows, most of all toward the sun, and one leaf in four catches a fleck
   const sd=normalize(cameraViewMatrix.mul(vec4(U.sunDir,0)).xyz),into=positionViewDirection.dot(sd).negate().clamp().pow(3),thin=max(V.k.w,0);
-  m.emissiveNode=leafC.mul(vec3(1.10,1.10,.40)).mul(Q.c).mul(U.sunCol).mul(ao.mul(.26).add(thin.mul(.50)).add(into.mul(thin.mul(1.0).add(.2))).add(smoothstep(.02,.4,thin).mul(N.fleck.mul(Q.f).add(Q.g))).add(.055)).mul(leaf).mul(T.win?.12:1);
+  m.emissiveNode=leafC.mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(HIGH).mul(ao.mul(.26).add(thin.mul(.50)).add(into.mul(thin.mul(1.0).add(.2))).add(smoothstep(.02,.4,thin).mul(N.fleck.mul(.50).add(.30))).add(.055)).mul(leaf).mul(T.win?.12:1);if(T.win)m.emissiveNode=m.emissiveNode.add(vec3(.20,.25,.33).mul(U.sunCol).mul(N.air).mul(.55));
   return m}
 // ---------- far portraits, rasterised here from the street-distance models
 function portraits(set,T,TW,TH,VW){
@@ -117,8 +119,8 @@ function farMaterial(T,I){
   const twig=T.win?float(1).sub(smoothstep(.02,.09,c.g.sub(c.r))).mul(smoothstep(.3,2.0,lm)):float(0);
   const cut=al.greaterThan(T.win?mix(n2.mul(.62).add(.14),n2.mul(1.75).add(.04),twig):n2.mul(.40).add(.28));
   m.maskNode=cut.and(n.greaterThanEqual(V.fade.x.oneMinus())).and(n.lessThan(V.fade.y));m.maskShadowNode=al.greaterThan(.4).and(n.greaterThanEqual(V.fade.x.oneMinus()));
-  m.colorNode=vec4(mix(c.rgb,c.rgb.mul(vec3(1.25,1.32,1.5)).add(.035),twig).mul(V.tint),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);
-  m.emissiveNode=c.rgb.mul(V.tint).mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(q.a.mul(.45).add(smoothstep(.02,.3,q.a).mul(.26)).add(.055)).mul(T.win?.12:1);return m}
+  m.colorNode=vec4(mix(c.rgb,c.rgb.mul(vec3(1.25,1.32,1.5)).add(.035),twig).mul(V.tint).mul(T.win?1:1.25),1);m.roughnessNode=float(.85);const w=q.xyz.mul(2).sub(1);m.normalNode=facing(viewN(normalize(rt.mul(w.x).add(vec3(0,1,0).mul(w.y)).add(fr.mul(w.z)))),float(1));m.trans=q.a.mul(T.win?.2:.9);
+  m.emissiveNode=c.rgb.mul(V.tint).mul(vec3(1.10,1.10,.40)).mul(U.sunCol).mul(HIGH).mul(q.a.mul(.55).add(smoothstep(.0,.2,q.a).mul(.42)).add(.07)).mul(T.win?.12:1);return m}
 // ---------- the forest
 let LIB=null;
 export function library(season,q){ // textures and models are kept between rebuilds of the same season

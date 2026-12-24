@@ -1,5 +1,5 @@
 {
- "w292386982": {
+ "w292386982": {"steps":[{"h":10.3,"roof":{"units":["hvac","hvac","vent","vent"]}},{"wi":1,"s":[1.5,11.5],"d":[1.3,2.1],"y":10.1,"h":13,"wall":{"mat":"panel","col":"#b3afa8"},"roof":{"parapet":0.15,"corniceCol":"#b3afa8"},"faces":[{"dir":"E","ground":{"h":0.4,"low":true,"mat":"panel","col":"#b3afa8","bays":[{"type":"blank","w":10}]},"upper":[{"storeys":1,"h":2.4,"mat":"panel","col":"#b3afa8","win":{"type":"none","n":0}}],"signs":[{"text":"REMAI ARTS CENTRE","x":0.5,"w":8.6,"y":1.75,"h":0.8,"style":"channel","font":"flare","col":"#8d8a86"}]}]},{"wi":9,"s":[-7,9],"d":[0,17],"y":10.1,"h":17,"wall":{"mat":"panel","col":"#6f6b70"},"faces":[{"dir":"N","ground":{"h":0.4,"low":true,"mat":"panel","col":"#6f6b70","bays":[{"type":"blank","w":10}]},"upper":[{"storeys":1,"h":6,"mat":"panel","col":"#6f6b70","win":{"type":"none","n":0}}],"signs":[]}],"roof":{"units":["hvac","vent"]}},{"wi":9,"s":[9,21],"d":[2,17],"y":10.1,"h":13.2,"wall":{"mat":"panel","col":"#8b8680"},"faces":[{"dir":"N","ground":{"h":0.4,"low":true,"mat":"panel","col":"#8b8680","bays":[{"type":"blank","w":10}]},"upper":[],"signs":[]}]}],
   "name": "Remai Arts Centre (Persephone Theatre)",
   "addr": "100 Spadina Cres E / 2nd Ave S",
   "seen": true,
@@ -107,7 +107,7 @@
        },
        {
         "storeys": 1,
-        "h": 3.4,
+        "h": 1.1,
         "mat": "panel",
         "col": "#a7a19a",
         "win": {
@@ -219,7 +219,7 @@
        },
        {
         "storeys": 1,
-        "h": 3.4,
+        "h": 1.1,
         "mat": "panel",
         "col": "#a7a19a",
         "win": {
@@ -329,7 +329,7 @@
      },
      {
       "storeys": 1,
-      "h": 3.4,
+      "h": 1.1,
       "mat": "panel",
       "col": "#a7a19a",
       "win": {
@@ -449,7 +449,7 @@
      },
      {
       "storeys": 1,
-      "h": 3.4,
+      "h": 1.1,
       "mat": "panel",
       "col": "#a7a19a",
       "win": {
@@ -524,7 +524,7 @@
      },
      {
       "storeys": 1,
-      "h": 3.4,
+      "h": 1.1,
       "mat": "panel",
       "col": "#a7a19a",
       "win": {
@@ -696,7 +696,7 @@
      },
      {
       "storeys": 1,
-      "h": 3.4,
+      "h": 1.1,
       "mat": "panel",
       "col": "#a7a19a",
       "win": {
@@ -3529,7 +3529,7 @@
   ],
   "notes": "Red-brown brick, sign is a white triangle with green letters; street door side only seen at an angle, bays there are a guess."
  },
- "w481927222": {
+ "w481927222": {"steps":[{"h":4.7,"storeys":1,"roof":{"type":"flat","mat":"membrane","parapet":0.25,"cornice":"metalcap","corniceCol":"#2a2b2d","units":["hvac","vent"]}},{"wi":5,"s":[3,18.5],"d":[7,31],"y":4.4,"h":13.4,"eave":4.7,"shape":"aframe","front":"E","cross":[3,4.2],"wall":{"mat":"wood","col":"#a8683a"},"roof":{"mat":"shingle","col":"#7c7e81"}},{"wi":5,"s":[-0.5,4.5],"d":[4.5,10.5],"y":4.4,"h":7.4,"eave":4.7,"shape":"aframe","front":"E","wall":{"mat":"wood","col":"#a8683a"},"roof":{"mat":"shingle","col":"#7c7e81"}}],
   "name": "Zion Evangelical Lutheran Church",
   "addr": "323 4th Ave S",
   "seen": true,
@@ -3548,7 +3548,7 @@
   },
   "wall": {
    "mat": "stone_rough",
-   "col": "#857566"
+   "col": "#a8937b"
   },
   "faces": [
    {
@@ -3557,7 +3557,7 @@
     "ground": {
      "h": 4.3,
      "mat": "stone_rough",
-     "col": "#857566",
+     "col": "#a8937b",
      "bays": [
       {
        "type": "blank",

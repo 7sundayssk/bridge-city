@@ -52,3 +52,8 @@ rep('src/g2/fx.js',"  // ---------- what floats in summer:","""  // snow off a w
 rep('src/g2/mx/gfx/fx.js',"let al=smoothstep(er,er.add(.42),dn).mul(smoothstep(1,.45,length(q)));","const thk=smoothstep(.31,.42,vC.w);let al=smoothstep(er,er.add(mix(1.5,.42,thk)),dn).mul(smoothstep(1,mix(0,.45,thk),length(q)));",'thin puffs have no hard edge')
 _p=os.path.join(T,'src/g2/arch/commercial.js');_s=open(_p).read()
 if 'spec,b,y0}=E;' in _s and 'const E={g,F,spec,' in _s:open(_p,'w').write(_s.replace('const E={g,F,spec,','const E={g,F,b,spec,',1));print('ok roof knows its building')
+# bare winter twigs far off take the sky's tone, so they read as mist and not as black dots
+rep('src/g2/flora.js',"return{pos,smp,leaf,mask,maskS,L,","return{pos,smp,leaf,mask,maskS,L,air:T.win?soft.mul(leaf).mul(float(1).sub(smoothstep(.0,.035,smp.g.sub(smp.r)))):float(0),",'how far off a bare twig is')
+_p=os.path.join(T,'src/g2/flora.js');_s=open(_p).read();_n=_re.sub(r"mix\(mix\(barkC,(leafC\.mul\([\w.]+\)),leaf\),SNOW,snow\)",r"mix(mix(barkC,T.win?mix(\1,vec3(.30,.31,.35),N.air.mul(.6)):\1,leaf),SNOW,snow)",_s)
+print('ok frosted distant twigs' if _n!=_s else 'DOES NOT FIT frosted distant twigs');open(_p,'w').write(_n)
+rep('src/g2/flora.js',".add(.055)).mul(leaf).mul(T.win?.12:1);\n  return m}",".add(.055)).mul(leaf).mul(T.win?.12:1);if(T.win)m.emissiveNode=m.emissiveNode.add(vec3(.20,.25,.33).mul(U.sunCol).mul(N.air).mul(.55));\n  return m}",'frosted distant twigs, daylight')
