@@ -27,6 +27,8 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
     // noise drawn out along the street: tyre and plough marks, water runs
     const sv=vec2(rd.y.div(5.5),rd.z.div(70)).toVar(),sx=clamp(dFdx(sv),vec2(-.2),vec2(.2)).toVar(),sy=clamp(dFdy(sv),vec2(-.2),vec2(.2)).toVar();
     const vl=vec2(age.mul(7.3),rd.z.div(190)).toVar(),lng=raw(texture(T.galb,vl).depth(int(G.noise)).grad(vec2(0,sx.y.mul(.37)),vec2(0,sy.y.mul(.37)))).toVar(); // one value per stretch of street
+    // where the two halves of a street meet, "metres along" jumps inside one square of the grid: 1 there
+    const jump=max(step(length(dFdx(xz)).mul(1.5).add(1e-4),abs(dFdx(rd.z))),step(length(dFdy(xz)).mul(1.5).add(1e-4),abs(dFdy(rd.z)))).toVar();
     // ---- fields
     const A=vec4(-3).toVar(),B=vec4(-3).toVar(),C=vec4(-3).toVar(),D=vec4(-16).toVar(),Pt=vec4(-.5,-.5,0,-.5).toVar();
     const S1=F.S1,S0=F.S0,h0=S0*F.t0/2,hh1=S1*F.t1/2,dz=interleavedGradientNoise(screenCoordinate.xy).mul(.05);
@@ -179,7 +181,7 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null}={}){
     if(winter){const sA=lay(G.snow,{a:.3}),sP=lay(G.snow_packed,{a:.9}),wr=kind.sub(5).abs().step(.5).oneMinus();
       const road=hard.mul(max(inR.mul(farT.oneMinus()),cov(e).mul(farT))).toVar(),lc=abs(fract(us.div(3.4)).sub(.5)).mul(3.4),drv=smoothstep(.5,1.8,e),st=it.oneMinus();
       const wob=n2.y.sub(.5).mul(.40).add(n1.x.sub(.5).mul(.9)),rut=smoothstep(.80,.08,abs(lc.sub(.82).add(wob.mul(.6))).add(n3.y.sub(.5).mul(.22))).mul(drv).mul(st).add(it.mul(drv).mul(n2.x.mul(.9).add(.1))).toVar();
-      const plow=smoothstep(.30,.72,mix(lng.x.mul(.7).add(n2.w.mul(.3)),n1.y,max(it,farT)).add(core.mul(.24))).toVar(); // how bare this stretch has been scraped
+      const plow=smoothstep(.30,.72,mix(lng.x.mul(.7).add(n2.w.mul(.3)),n1.y,max(max(it,farT),jump)).add(core.mul(.24))).toVar(); // how bare this stretch has been scraped
       const bare=sat(rut.mul(plow.mul(.55).add(.62)).add(plow.sub(.45).mul(1.1).mul(drv))).mul(mix(float(1),float(.7),farT)).toVar();
       const walk=hard.mul(road.oneMinus()).mul(is(5).oneMinus()).toVar();const kept=smoothstep(.30,.75,n1.z.mul(.55).add(n2.x.mul(.45)).add(core.mul(.24))).mul(walk);
       c.assign(mix(c,vec3(.235,.23,.225),hard.mul(.32)));const cover=sat(float(1).sub(road.mul(bare)).sub(kept.mul(.85))).toVar(),k=smoothstep(.22,.78,cover.add(n3.x.sub(.5).mul(.55)).add(n2.w.sub(.5).mul(.4)).sub(h.sub(.5).mul(.25))).mul(max(step(kind,.5),max(max(is(1).mul(.7),is(5)),is(7).mul(.55)))).mul(cov(C.z).mul(core).mul(n2.x.mul(.5).add(.1)).oneMinus()).toVar();
