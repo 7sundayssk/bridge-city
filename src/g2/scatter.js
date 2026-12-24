@@ -12,7 +12,7 @@ import {CELL,artTexture,ledIcon} from './props-art.js';
 import {buildFlora,Grass} from './flora.js';
 import {cityPlants} from './flora-city.js';
 import {RoadField} from './ground-geo.js';import {Batch} from './cull.js';
-import {town} from './props-town.js';
+import {town,C24,GARDEN,CAIRNS} from './props-town.js';
 export const windU={uT:{value:0}};
 // set real=false if another module owns the point lights near the player
 export const LAMPS={real:true};
@@ -35,18 +35,18 @@ const D={
   cone:[60,120,.14,.7,1,1,40],barr:[70,160,.5,1.1,1,1,12],snow:[60,200,0,0,0,1,60],snow1:[60,200,0,0,0,1,60],snow2:[60,200,0,0,0,1,60],plug:[50,90,.1,1,1,1,20],
   wavy:[110,420,0,5,0,1,2],tweezer:[110,420,.6,5,0,1,2],bust:[90,260,.95,2.5,0,1,2],stones:[90,260,1.2,2.5,0,1,2],sheaf:[90,380,.8,4.5,0,1,2],flower:[80,220,.4,2.4,0,1,2],
   lampt:[110,480,.16,8.5,1,1,30],twinban:[240,240,0,0,0,1,20],twinban1:[240,240,0,0,0,1,20],scoot:[50,150,.3,1.1,1,1,40],globes:[70,260,.12,2.9,1,1,12],seat:[90,90,0,0,0,1,60],slab:[90,90,.7,.5,0,1,12],sqlamp:[80,420,.12,5,1,1,20],arch:[90,300,0,2.7,0,1,4],
-  shade:[70,400,.1,4.5,1,1,40],disc:[70,400,.09,4.5,1,1,40],heart:[60,60,.1,1,1,1,30],flagc:[260,260,.1,8,0,1,4],flags:[260,260,.1,8,0,1,4],fstone:[48,240,0,0,0,1,40],fstone1:[48,240,0,0,0,1,40],med:[60,260,0,0,0,1,60],med1:[60,260,0,0,0,1,60],medend:[120,260,0,0,0,1,4],isle:[120,120,0,0,0,1,4],fountain:[120,420,0,2,0,1,1],ringart:[120,400,1.3,3.6,0,1,1],igate:[120,120,0,0,0,1,1],
+  shade:[70,400,.1,4.5,1,1,40],disc:[70,400,.09,4.5,1,1,40],heart:[60,60,.1,1,1,1,30],flagc:[260,260,.1,8,0,1,4],flags:[260,260,.1,8,0,1,4],fstone:[48,240,0,0,0,1,40],fstone1:[48,240,0,0,0,1,40],med:[60,260,0,0,0,1,60],med1:[60,260,0,0,0,1,60],medend:[120,260,0,0,0,1,4],isle:[120,120,0,0,0,1,4],fountain:[120,420,0,2,0,1,1],ringart:[120,400,1.3,3.6,0,1,1],igate:[120,120,0,0,0,1,1],corner24:[200,200,0,3.5,0,1,1],garden:[230,230,0,3.5,0,0,1],cairns:[220,220,0,4.6,0,1,1],lanes:[120,120,0,3.5,0,0,2],
   ban0:[240,240,0,0,0,1,40],ban1:[240,240,0,0,0,1,40],ban2:[240,240,0,0,0,1,40],ban3:[240,240,0,0,0,1,40],bladeCore:[120,240,0,0,0,1,40],blade:[70,240,0,0,0,1,50]
 };
 const _Q=new THREE.Quaternion(),_V=new THREE.Vector3(),_S=new THREE.Vector3(),_Y=new THREE.Vector3(0,1,0),_M=new THREE.Matrix4();
 export class Scatter{
   constructor(world,opt={}){
     const q=this.q=opt.q??({low:0,medium:1,high:2}[opt.quality]??ENV.quality??1);this.w=world;this.opt=opt;this.season=opt.season||ENV.season;this.group=new THREE.Group();this.group.name='scatter';this.last=new THREE.Vector2(1e9,1e9);const win=this.season==='winter';this.scale=[.55,.8,1][q];
-    this.M=materials();this.art=this.M.signMat(artTexture());this.own=[this.art];this.S={...spec(this.season),...town(this.season,CELL)};this.rf=new RoadField(world);this.types={};this.debris=[];this.lamps=[];
+    this.M=materials();this.art=this.M.signMat(artTexture());this.own=[this.art];this.S={...spec(this.season),...town(this.season,CELL,world)};this.rf=new RoadField(world);this.types={};this.debris=[];this.lamps=[];
     for(const k in D){if(!this.S[k])continue;const d=D[k];this.types[k]={k,items:[],near:d[0]*(q===2?1:q?.8:.55),far:d[1]*this.scale,r:d[2],h:d[3],brk:!!d[4],shadow:!!d[5]&&(q>0||d[1]>250),cap:q===2?d[6]:Math.ceil(d[6]*(q?.75:.45)),grid:null,lights:this.S[k].lights||null,parts:null}}
     // plants: recorded here, drawn by flora.js. `forest` keeps the old shape for code that clears building sites
     this.plants=[];this.forest={group:new THREE.Group(),items:this.plants,mx:new Float32Array(1),at:[0,0],fa:[0,0]};
-    const t0=performance.now();this.done=[];this.real(win);this.place(win);const t1=performance.now();this.dress(win);const t2=performance.now();this.w.pitGrid=new Grid(32);this.w.pits.forEach((p,i)=>this.w.pitGrid.add(i,p[0],p[0],p[1],p[1]));for(const p of this.w.pits)this.add('grate',p[0],p[1],p[2]+PI/2,.83);
+    const t0=performance.now();this.done=[];this.real(win);this.place(win);const t1=performance.now();this.dress(win);this.spadina();const t2=performance.now();this.w.pitGrid=new Grid(32);this.w.pits.forEach((p,i)=>this.w.pitGrid.add(i,p[0],p[0],p[1],p[1]));for(const p of this.w.pits)this.add('grate',p[0],p[1],p[2]+PI/2,.83);
     this.flora=buildFlora({trees:this.plants,world,season:this.season,quality:q});this.forest.group=this.flora.group;this.group.add(this.flora.group);
     this.grass=new Grass(world,{...opt,season:this.season,q,quality:q});this.group.add(this.grass.group);
     this.buildSigns();this.buildWires();this.buildLenses();this.buildPools();this.index();this.ms=[t1-t0,t2-t1,performance.now()-t2].map(Math.round);
@@ -111,6 +111,11 @@ export class Scatter{
     row(7,253.6,334.6,E+.35,...[-.55,.83],.42);for(const[x,z]of[[405,117],[477,51]])put('hydrant',x,z,W,null,.7);
     if(put('fountain',329,328,0))for(let i=0;i<16;i++){const a=i*PI/8;w.addProp(329+cos(a)*4.4,328+sin(a)*4.4,.9,.9)}{const q=put('ringart',415,138,E+.5);if(q)for(let i=0;i<14;i++){const a=i*TAU/14;w.addProp(q.x+cos(a)*2.9,q.z+sin(a)*2.9,.62,.4)}}
     this.trail(win);if(miss.length&&globalThis.location?.search?.includes('dbg'))console.warn('scatter: no room for',miss.join(' | '));this.miss=miss}
+  // 24th and Spadina: green signals with curved arms (the crossing is too skewed for the general rule), its signs and bronze; the hotel garden; Hugh Cairns.
+  // Looks only: a new pole stands where a corner bollard stood and keeps that bollard's solid spot, the map stand keeps the kiosk's
+  spadina(){const w=this.w,n=w.graph.nodes.find(n=>n.signal&&hypot(n.x-C24[0],n.z-C24[1])<6),c=[.020,.115,.058],T=this.types,near=(k,x,z,r)=>T[k].items.filter(o=>!o.dead&&hypot(o.x-x,o.z-z)<r);
+    if(n)for(const[px,pz,dx,dz,lane]of[[577.5,-40.7,-.96,-.28,1],[586.2,-25,.96,.28,0],[605.4,-46.2,.72,-.69,0],[568.7,-29.3,-.72,.69,0]]){const h=atan2(dx,-dz),x=px+dz*3.65,z=pz-dx*3.65;for(const b of near('bollard',px,pz,.6))b.dead=true;for(const b of near('chain',px,pz,1.5))b.dead=true;const o={dy:0,c},it=this.add('signal',x,z,h+PI,1,o);it.y=w.terrain(px,pz);it.node=n.id;it.hd=h;if(lane)this.add('lanes',x,z,h+PI,1,{}).y=it.y}
+    for(const k of near('kiosk',581,-21.8,2))k.dead=true;this.add('corner24',...C24);this.add('garden',...GARDEN);this.add('cairns',...CAIRNS,.5)}
   // the fieldstone wall at the foot of the park slope, and the iron fence of the hotel garden, both follow the lower trail
   trail(){const w=this.w;for(const s of w.d.paths){if(s.half<1.6)continue;const L=[];let run=0;for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.01)continue;const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l;for(;run<l;run+=2.3)L.push([a[0]+dx*run,a[1]+dz*run,dx,dz]);run-=l}
       let k=0;for(const[x,z,dx,dz]of L){let g=0;if(x>392&&x<552&&z>50&&z<196)g=1.15;else if(x>312&&x<345&&z>404&&z<484)g=-2.2;else continue;const nx=-dz,nz=dx,sd=nx<0?1:-1/* toward the city */,o=s.half+mabs(g),px=x+nx*sd*o,pz=z+nz*sd*o;if(this.onWalk(px,pz,.3)||!this.free(px,pz,.5))continue;k++;if(g<0&&mabs(pz-452)<3.4){if(mabs(pz-452)<1.2&&!this.types.igate.items.length)this.add('igate',px,pz,atan2(-nx*sd,nz*sd));continue}
