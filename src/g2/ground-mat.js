@@ -100,16 +100,18 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null,engine=nu
         jd.assign(min(ge.x,ge.y));id.assign(floor(gq));
         jd.assign(mix(jd,max(saw.sub(.022),0),strp));id.assign(mix(id,vec2(floor(Pt.x.add(.5).mul(200)),3),strp));
         jd.addAssign(step(core.add(strp),.5).mul(9));
-        const r1=h2(id),r2=h2(id.add(17.3)),fade=near(90,30);t.mulAssign(mix(1,r1.mul(.17).add(.915),fade));t.assign(mix(t,t.mul(vec3(1.16,1.14,1.12)),step(.90,r2).mul(fade)));t.assign(mix(t,t.mul(vec3(.80,.79,.77)),step(r2,.07).mul(fade)));
+        const r1=h2(id),r2=h2(id.add(17.3)),fade=near(90,30);t.mulAssign(mix(1,r1.mul(.27).add(.865),fade));t.assign(mix(t,t.mul(vec3(1.16,1.14,1.12)),step(.90,r2).mul(fade)));t.assign(mix(t,t.mul(vec3(.80,.79,.77)),step(r2,.07).mul(fade)));
         const jl=joint(jd,.006),bev=smoothstep(.030,.008,jd).mul(near(22,6));
+        t.mulAssign(smoothstep(.16,.0,jd.add(n3.y.sub(.5).mul(.14))).mul(n2.w.mul(.9).add(.1)).mul(near(45,18)).mul(.34).oneMinus()); // dirt that sits along the joints
         // stains: drips by the walls, tyre-black near the curb, gum, leaves of rust
         t.mulAssign(n1.w.sub(.5).mul(.16).add(n2.x.sub(.5).mul(.16)).add(n3.z.sub(.5).mul(.12)).add(1));
         t.assign(mix(t,t.mul(vec3(.62,.57,.50)),smoothstep(.60,.80,n2.y.mul(.7).add(n3.x.mul(.3))).mul(.38)));
         const wall=smoothstep(-.55,-.02,B.w);t.mulAssign(wall.mul(n3.x.mul(.5).add(.25)).oneMinus());t.assign(mix(t,vec3(.26,.225,.175),smoothstep(-.7,-.1,e).mul(n2.z).mul(.30).mul(farT.oneMinus())));
         if(hq){const gc=xz.div(.62),gi=floor(gc),gp=fract(gc).sub(.5).sub(vec2(h2(gi),h2(gi.add(9))).sub(.5).mul(.7)),gum=smoothstep(.034,.020,length(gp).mul(.62).add(n3.w.mul(.012))).mul(step(.90,h2(gi.add(31)))).mul(core).mul(near(20,8));t.assign(mix(t,t.mul(.5),gum.mul(.6)))}
         const ck=raw(tap(T.galb,G.roadcrack,1/6.3,.7)),cr=ck.x.mul(smoothstep(.50,.68,n1.y.mul(.5).add(n2.w.mul(.5)))).mul(near(70,18)).mul(core.mul(.5).add(.5)).toVar();t.assign(mix(t,vec3(.055,.050,.044),cr.mul(.8)));
-        t.assign(mix(t,vec3(.060,.054,.046),jl.mul(.86)));t.mulAssign(bev.mul(.10).oneMinus());
-        put(w,{...l,c:t,g:l.g,r:sat(l.r.sub(.03)),o:l.o.mul(bev.mul(.35).oneMinus())});hard.assign(mix(hard,float(1),w))};
+        t.assign(mix(t,vec3(.375,.360,.335),smoothstep(.55,.72,n2.z.mul(.45).add(n3.z.mul(.35)).add(smoothstep(-1.5,-.2,e).mul(.14))).mul(farT.oneMinus()).mul(.42))); // road salt dried white
+        t.assign(mix(t,mix(vec3(.060,.054,.046),vec3(.052,.080,.024),winter?float(0):smoothstep(.54,.62,n2.y.mul(.7).add(n3.w.mul(.3))).mul(core.oneMinus())),jl.mul(.86)));t.mulAssign(bev.mul(.10).oneMinus());
+        put(w,{...l,c:t,g:l.g.add(vec2(r1,r2).sub(.5).mul(.055).mul(near(60,25))),r:sat(l.r.sub(.03).sub(r2.mul(.08))),o:l.o.mul(bev.mul(.35).oneMinus())});hard.assign(mix(hard,float(1),w))};
       If(cw.greaterThan(.004),()=>{slabs(cw,1)});
       if(pebble){const[ax,az,ux,uz,L]=pebble,r=xz.sub(vec2(ax,az)),s=dot(r,vec2(ux,uz)),o=dot(r,vec2(uz,-ux)),d=min(min(s,float(L).sub(s)),min(o.add(.3),float(1.35).sub(o))).toVar(),inside=step(0,d);If(d.greaterThan(-.02),()=>{const p=ton(lay(G.gravel,{k:.42,a:.6}),G.gravel,vec3(.225,.200,.165),.9),k=cov(d.sub(.13)).mul(cw);put(k,{...p,g:p.g.mul(.7)});c.mulAssign(joint(abs(d),.006).max(joint(abs(d.sub(.13)),.004).mul(.5)).mul(.7).oneMinus())})}
       // ---- parking lots and paved service roads
@@ -137,7 +139,7 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null,engine=nu
       const pl=cov(C.y).toVar();If(pl.greaterThan(.004),()=>{const a=lay(G.concrete_smooth,{a:.2});const ct=step(0,A.y),ln=cov(Pt.x).mul(step(-.35,Pt.x)).mul(clamp(float(.08).div(aa.mul(1.4)),0,1)).mul(ct),col=mix(winter?vec3(.62,.70,.78):vec3(.20,.36,.44),mix(vec3(.040,.095,.062),vec3(.045,.085,.14),step(.5,h2(floor(xz.div(160))))),ct),t=mix(a.c.div(avg(G.concrete_smooth)).mul(col).mul(n1.x.mul(.3).add(.85)),vec3(.62,.62,.60),ln.mul(.85));put(pl,{...a,c:t});hard.assign(mix(hard,float(1),pl))});
       // curb: its own pour of concrete, 17 cm wide, with a tooled line behind it
       const cb=smoothstep(aa.negate(),aa,e.add(.17)).mul(farT.oneMinus()).mul(clamp(float(.17).div(aa),0,1)).toVar();
-      If(cb.greaterThan(.004),()=>{const l=conc(null,.93),t=vec3(l.c).mul(n2.w.mul(.2).add(n3.x.mul(.16)).add(.82)).toVar();const j=joint(abs(fract(v.div(3.05)).sub(.5)).sub(.5).abs().mul(3.05),.006);t.assign(mix(t,vec3(.06,.055,.048),j.mul(.8)));t.assign(mix(t,vec3(.085,.08,.075),smoothstep(.52,.75,n3.y.mul(.6).add(n2.x.mul(.4))).mul(smoothstep(-.1,0,e)).mul(.5)));t.assign(mix(t,vec3(.06,.055,.048),joint(abs(e.add(.17)),.005).mul(.8)));put(cb,{...l,c:t});hard.assign(mix(hard,float(1),cb))});
+      If(cb.greaterThan(.004),()=>{const l=conc(null,.93),t=vec3(l.c).mul(n2.w.mul(.2).add(n3.x.mul(.16)).add(.82)).toVar();const j=joint(abs(fract(v.div(3.05)).sub(.5)).sub(.5).abs().mul(3.05),.006);t.assign(mix(t,vec3(.06,.055,.048),j.mul(.8)));t.assign(mix(t,vec3(.085,.08,.075),smoothstep(.52,.75,n3.y.mul(.6).add(n2.x.mul(.4))).mul(smoothstep(-.1,0,e)).mul(.5)));t.assign(mix(t,vec3(.150,.125,.098),smoothstep(.57,.63,n3.w.mul(.7).add(n3.z.mul(.3)).add(smoothstep(-.10,0,e).mul(.10))).mul(smoothstep(-.10,-.02,e)).mul(near(60,25)).mul(.8)));t.assign(mix(t,vec3(.06,.055,.048),joint(abs(e.add(.17)),.005).mul(.8)));put(cb,{...l,c:t});hard.assign(mix(hard,float(1),cb))});
       hard.mulAssign(float(1))});
     ro.assign(max(ro,hard.oneMinus().mul(.93)));
     // ==================================================== the road
@@ -197,7 +199,12 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null,engine=nu
     // ==================================================== curb face, iron, tactile plates
     If(kind.greaterThan(.5).and(kind.lessThan(4.5)),()=>{const y=rd.y,z=rd.z;
       If(kind.lessThan(1.5),()=>{const p=vec2(z,y.mul(1.4).add(xz.x.mul(.2))),l=ton(lay(G.concrete_walk,{p}),G.concrete_walk,vec3(.33,.31,.275),.75),t=l.c.mul(n2.w.mul(.2).add(n3.x.mul(.2)).add(.8)).toVar();
-        const low=smoothstep(-.035,-.12,y);t.assign(mix(t,t.mul(vec3(.62,.56,.47)),low.mul(.8)));t.assign(mix(t,vec3(.085,.078,.070),smoothstep(.52,.78,n3.y.mul(.5).add(n2.x.mul(.5))).mul(.45)));t.assign(mix(t,vec3(.055,.05,.045),joint(abs(fract(z.div(3.05)).sub(.5)).sub(.5).abs().mul(3.05),.007).mul(.85)));put(float(1),{...l,c:t});ao.mulAssign(low.mul(.2).oneMinus());hard.assign(1)})
+        const low=smoothstep(-.035,-.12,y);t.assign(mix(t,t.mul(vec3(.62,.56,.47)),low.mul(.8)));t.assign(mix(t,vec3(.085,.078,.070),smoothstep(.52,.78,n3.y.mul(.5).add(n2.x.mul(.5))).mul(.45)));t.assign(mix(t,vec3(.055,.05,.045),joint(abs(fract(z.div(3.05)).sub(.5)).sub(.5).abs().mul(3.05),.007).mul(.85)));
+        // broken corners show the stones; tyres leave black streaks along the face
+        If(dist.lessThan(60),()=>{const nt=(u,k)=>raw(texture(T.galb,u).depth(int(G.noise)).grad(vec2(dFdx(z),dFdx(y)).mul(k),vec2(dFdy(z),dFdy(y)).mul(k))),a=nt(vec2(z.div(1.9),y.div(1.9)),vec2(1/1.9)),b=nt(vec2(z.div(7),y.div(.55)),vec2(1/7,1/.55)),k=near(60,25);
+          const chip=smoothstep(.55,.60,a.x.mul(.7).add(a.y.mul(.3)).add(smoothstep(-.075,-.005,y).mul(.17)).sub(.09)).mul(smoothstep(-.085,-.03,y)).mul(k);t.assign(mix(t,vec3(.155,.128,.100).mul(a.z.mul(.9).add(.55)),chip.mul(.85)));
+          const scuff=smoothstep(.56,.70,b.x.mul(.6).add(b.z.mul(.4))).mul(smoothstep(-.13,-.09,y)).mul(smoothstep(-.005,-.03,y)).mul(smoothstep(.42,.58,n2.z)).mul(k);t.assign(mix(t,vec3(.040,.038,.036),scuff.mul(.75)))});
+        t.assign(mix(t,vec3(.150,.120,.082),smoothstep(-.095,-.135,y.add(n3.x.sub(.5).mul(.05))).mul(.6)));put(float(1),{...l,c:t});ao.mulAssign(low.mul(.2).oneMinus());hard.assign(1)})
       .ElseIf(kind.lessThan(2.5),()=>{ // cast truncated domes, 60 mm apart
         const u=vec2(rd.x,rd.y),f=fract(u.div(.0605)).sub(.5),r=length(f).mul(.0605),k=near(14,5),dome=smoothstep(.0135,.0085,r),rm=smoothstep(.0085,.0125,r).mul(smoothstep(.0155,.0125,r));const rim=smoothstep(.292,.300,abs(u.y)).max(smoothstep(.595,.603,abs(u.x)));
         const col=vec3(.235,.105,.060).mul(n2.x.mul(.5).add(n3.x.mul(.3)).add(.65));c.assign(mix(col,vec3(.33,.30,.27),dome.mul(.45).mul(k).add(n3.y.mul(.12))));c.mulAssign(rim.mul(.5).oneMinus());const dir=f.div(max(length(f),.001));g.assign(vec2(cos(float(0)),0).mul(0).add(dir.mul(rm.mul(k).mul(-1.1))));ro.assign(.62);met.assign(.25);ao.assign(float(1).sub(k.mul(smoothstep(.02,.013,r).sub(dome)).mul(.35)));hard.assign(1)})
@@ -216,18 +223,20 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null,engine=nu
     if(winter){const sA=lay(G.snow,{a:.3}),sP=lay(G.snow_packed,{a:.9}),wr=kind.sub(5).abs().step(.5).oneMinus();
       const road=hard.mul(max(inR.mul(farT.oneMinus()),cov(e).mul(farT))).toVar(),lc=abs(fract(us.div(3.4)).sub(.5)).mul(3.4),drv=smoothstep(.5,1.8,e),st=it.oneMinus();
       const wob=n2.y.sub(.5).mul(.40).add(n1.x.sub(.5).mul(.9)),rut=smoothstep(.80,.08,abs(lc.sub(.82).add(wob.mul(.6))).add(n3.y.sub(.5).mul(.22))).mul(drv).mul(st).add(it.mul(drv).mul(n2.x.mul(.9).add(.1))).toVar();
-      const plow=smoothstep(.30,.72,mix(lng.x.mul(.7).add(n2.w.mul(.3)),n1.y,max(max(it,farT),jump)).add(core.mul(.24))).toVar(); // how bare this stretch has been scraped
+      const plow=smoothstep(.30,.72,mix(lng.x.mul(.7).add(n2.w.mul(.3)),n1.y,max(max(it,farT),jump)).add(core.mul(.24)).add(ST.z.sub(.45).mul(.30).mul(farT.oneMinus()))).toVar(); // how bare this stretch has been scraped
       const bare=sat(rut.mul(plow.mul(.55).add(.62)).add(plow.sub(.45).mul(1.1).mul(drv))).mul(mix(float(1),float(.7),farT)).toVar();
       const walk=hard.mul(road.oneMinus()).mul(is(5).oneMinus()).toVar();const kept=smoothstep(.30,.75,n1.z.mul(.55).add(n2.x.mul(.45)).add(core.mul(.24))).mul(walk);
-      c.assign(mix(c,vec3(.235,.23,.225),hard.mul(.32)));const cover=sat(float(1).sub(road.mul(bare)).sub(kept.mul(.85))).toVar(),k=smoothstep(.22,.78,cover.add(n3.x.sub(.5).mul(.55)).add(n2.w.sub(.5).mul(.4)).sub(h.sub(.5).mul(.25))).mul(max(step(kind,.5),max(max(is(1).mul(.7),is(5)),is(7).mul(.55)))).mul(cov(C.z).mul(core).mul(n2.x.mul(.5).add(.1)).oneMinus()).toVar();
+      c.assign(mix(c,vec3(.235,.23,.225),hard.mul(.32)));const cover=sat(float(1).sub(road.mul(bare)).sub(kept.mul(.85))).toVar(),k=smoothstep(.22,.78,cover.add(n3.x.sub(.5).mul(.55)).add(n2.w.sub(.5).mul(.4)).sub(h.sub(.5).mul(.25))).mul(max(step(kind,.5),max(max(is(1).mul(.7),is(5)),max(is(7).mul(.55),is(3).mul(step(.378,length(rd.xy))))))).mul(cov(C.z).mul(core).mul(n2.x.mul(.5).add(.1)).oneMinus()).toVar();
       const trod=sat(max(road,walk).add(smoothstep(-.6,-.1,B.z).mul(.5)).add(is(5).mul(.25))).toVar(),dirtk=sat(road.mul(.55).add(rut.mul(.3)).mul(n2.z.mul(.9).add(.3)).add(is(5).mul(n3.y.mul(.5).add(.05)).mul(.55)).add(is(5).mul(smoothstep(.0,.5,rd.x)).mul(.4))).toVar();
-      const deep=n1.w.sub(.5).mul(.10).add(1),sc=mix(sA.c.mul(vec3(.90,.93,.97)),sP.c.mul(vec3(.88,.89,.91)),trod).mul(deep).toVar();sc.assign(mix(sc,vec3(.30,.27,.235).mul(n3.x.mul(.5).add(.75)),dirtk.mul(.62)));
+      const deep=n1.w.sub(.5).mul(.10).add(1),sc=mix(sA.c.mul(vec3(.90,.93,.97)),sP.c.mul(vec3(.88,.89,.91)),trod).mul(deep).toVar();sc.assign(mix(sc,vec3(.30,.27,.235).mul(n3.x.mul(.5).add(.75)),dirtk.mul(.62)));sc.mulAssign(rut.mul(road).mul(.26).oneMinus()); // pressed grey and smooth where the wheels run
       // straw pokes through where the lawn is thin
       const poke=smoothstep(.70,.86,n2.x.mul(.45).add(h.mul(.45)).add(ng.y.oneMinus().mul(1.3))).mul(hard.oneMinus()).mul(is(5).oneMinus());const kk=k.mul(poke.mul(.75).oneMinus()).toVar();
-      const icy=smoothstep(.58,.78,n2.y.mul(.5).add(rut.mul(.28)).add(n1.x.mul(.25))).mul(trod).toVar();
+      const icy=smoothstep(.58,.78,n2.y.mul(.5).add(rut.mul(.42)).add(n1.x.mul(.25))).mul(trod).toVar();
       // salt-damp asphalt between the snow
       const damp=road.mul(kk.oneMinus());c.assign(mix(c,mix(c.mul(.62),vec3(.33,.325,.32),n2.w.mul(.34).add(.06)),damp));ro.assign(mix(ro,ro.mul(.62),damp.mul(plow)));
       c.assign(mix(c,sc,kk));g.assign(mix(g.mul(kk.mul(.8).oneMinus()),mix(sA.g.mul(1.1),sP.g.mul(.9),trod).mul(icy.mul(.6).oneMinus()),kk));ro.assign(mix(ro,mix(mix(sA.r,sP.r,trod),float(.26),icy.mul(.7)),kk));ao.assign(mix(ao,mix(sA.o,sP.o,trod),kk));met.mulAssign(kk.oneMinus());
+      // sand from the city truck at crossings and stop lines
+      const sand=road.mul(farT.oneMinus()).mul(max(smoothstep(.05,.7,it),ST.w)).mul(smoothstep(.40,.66,n3.y.mul(.55).add(n2.x.mul(.45)))).mul(.62).toVar();c.assign(mix(c,vec3(.185,.142,.094).mul(n3.z.mul(.6).add(.7)),sand));ro.assign(mix(ro,float(.94),sand));
       // sparkle: single grains that catch the sun
       if(hq){const gq=xz.mul(140).toVar(),gi=floor(gq).mod(4096),gf=fract(gq).sub(.5),gh=h2(gi);const gl=step(.985,gh).mul(smoothstep(.45,.2,length(gf))).mul(near(9,3)).mul(kk).mul(trod.oneMinus());g.addAssign(vec2(h2(gi.add(3)),h2(gi.add(7))).sub(.5).mul(gl.mul(1.8)));ro.assign(mix(ro,float(.2),gl))}
       hard.mulAssign(kk.mul(.9).oneMinus())}
