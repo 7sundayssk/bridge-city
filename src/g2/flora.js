@@ -125,39 +125,43 @@ function instanced(name,quads,cap,mat,shadow,billboard){
   for(const k of['iA','iB','iC']){const a=new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a)}g.instanceCount=0;g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e6);
   const m=new THREE.Mesh(g,mat);m.name=name;m.frustumCulled=false;m.castShadow=shadow;m.receiveShadow=true;m.visible=false;m.userData.cap=cap;m.matrixAutoUpdate=false;return m}
 const COLD={cedar:[.66,.66,.60],juniper:[.72,.70,.62],spruce:[.86,.86,.84],blue:[.82,1.0,1.2],pine:[.85,.82,.76]};
+import {Batch,MAPS,hits} from './cull.js';
 const TINT={elm:[1,1,1],ash:[1.04,1.02,.95],blue:[.98,1.16,1.42],spruce:[1,1,.94],pine:[1.04,1,.92]};
 export function buildFlora({trees=[],shrubs=[],beds=[],world=null,season=ENV.season,quality=ENV.quality}={}){
   const lib=library(season,quality),group=new THREE.Group();group.name='flora';const q=quality;F.R0.value=[26,46,58][q];F.R1.value=[95,150,176][q];
   const max3=(f)=>Math.max(1,...lib.set.filter(f).map(t=>t.nq)),c0=max3(t=>t.nq<=1130),c1=max3(t=>t.nq<=2120),c2=max3(()=>true),lim=[1130,2120,1e9];
   const nears=[instanced('plants small near',c0,q?150:50,lib.near,false),instanced('trees slim near',c1,q?70:20,lib.near,false),instanced('trees large near',c2,q?56:14,lib.near,false)];
   const mid=instanced('trees street',Math.max(...lib.set.map(t=>t.mq)),q?900:320,lib.mid,q>0);let far=null;group.add(...nears,mid);
+  // which maps the street trees go into: [near maps' trees, + trees in the picture, all]
+  const shades=[mid,...nears].map(m=>new Batch([m],1));let c0n=0,c1n=0,seeN=0,farB=null;shades[0].main=()=>seeN;shades[0].shade=c=>!MAPS.C?shades[0].n:c.R<30?c0n:c.R<100?c1n:shades[0].n;for(const b of shades.slice(1)){b.main=()=>b.n;b.shade=()=>0}
   const budget=[240e3,460e3,620e3][q],midBudget=[90e3,190e3,250e3][q];
   let n=0,X,A,B,C,Ty,Dead,LK,items=[],bedGroup=null;
   const api={group,kinds:KINDS,stats:{},lib,F};
   // one record per plant; shared by all distances
   function load(){n=items.length;A=new Float32Array(n*4);B=new Float32Array(n*4);C=new Float32Array(n*4);Ty=new Uint16Array(n);LK=new Float32Array(n);Dead=new Uint8Array(n);
-    if(far){group.remove(far);far.geometry.dispose()}far=instanced('trees far',0,Math.max(1,n),lib.far,q>0,true);group.add(far);const a=far.geometry.attributes;
+    if(far){group.remove(far);far.geometry.dispose();farB.dispose()}far=instanced('trees far',0,Math.max(1,n),lib.far,q>0,true);group.add(far);farB=new Batch([far],1);farB.main=()=>farB.n;farB.shade=c=>c.R<100?0:farB.n;const a=far.geometry.attributes;
     items.forEach((o,i)=>{let k=String(o.kind??'elm'),v=null;const m=/^([a-z]+)(\d)$/.exec(k);if(m){k=m[1];v=+m[2]}k=lib.by[k]?k:ALIAS[k]||'elm';if(k==='elm'&&(o.s??1)<.3)k='youngelm';const l=lib.by[k],h=hash(i*7+(o.x*13|0)*31+(o.z*17|0)),h2=hash(i*11+(o.z*29|0)),h3=hash(i*17+(o.x*7|0)),t=l[(v??(h*97|0))%l.length];Ty[i]=lib.set.indexOf(t);
       const s=(o.s??1)*(.94+.12*h2),y=o.y??world?.terrain?.(o.x,o.z)??0,b=.88+.26*h2,w=(h3-.5)*.20,c=(season==='winter'&&COLD[k])||TINT[k]||[1,1,1],e=o.tint||[1,1,1];
       A.set([o.x,y-.03,o.z,s],i*4);B.set([-(o.rot??h3*TAU),0,0,t.H],i*4);LK[i]=cl(t.H*s/13,.26,1);C.set([b*(1+w)*c[0]*e[0],b*c[1]*e[1],b*(1-w)*c[2]*e[2],LK[i]],i*4);
       a.iB.array.set([B[i*4],t.tile,t.fw,t.fh],i*4)});
-    a.iA.array.set(A);a.iC.array.set(C);far.geometry.instanceCount=n;far.visible=n>0;for(const k of['iA','iB','iC'])a[k].needsUpdate=true}
+    a.iA.array.set(A);a.iC.array.set(C);farB.size(n);for(const k of['iA','iB','iC'])a[k].needsUpdate=true}
   api.setTrees=(t,s)=>{trees=t||[];if(s)shrubs=s;items=[...trees,...shrubs];load()};api.setShrubs=s=>api.setTrees(trees,s);
   api.setBeds=b=>{if(bedGroup){group.remove(bedGroup.group);bedGroup.dispose()}bedGroup=b?.length?buildBeds(b,world,lib,{season,quality}):null;if(bedGroup)group.add(bedGroup.group)};
   // take single plants out (knocked down, building site); hit(x,z,i) -> true removes
   api.removeWhere=f=>{let k=0;for(let i=0;i<n;i++)if(!Dead[i]&&f(A[i*4],A[i*4+2],i)){Dead[i]=1;far.geometry.attributes.iA.array[i*4+3]=0;k++}if(k)far.geometry.attributes.iA.needsUpdate=true;return k};
-  api.items=()=>items;api.dispose=()=>{for(const m of[...nears,mid,far])m?.geometry.dispose();bedGroup?.dispose()};
-  let cam=null;const grab=(r,s,c)=>{if(c.isPerspectiveCamera){cam=c;VIEW.h=r.domElement?.height||900}};mid.onBeforeRender=grab;const pm=new THREE.Matrix4(),fr=new THREE.Frustum(),pl=VIEW.pl,hist=new Float32Array(64),hist2=new Float32Array(64);let k0=1,k1=1,first=true;const R00=F.R0.value,R10=F.R1.value;
+  api.items=()=>items;api.dispose=()=>{for(const b of[...shades,farB])b?.dispose();for(const m of[...nears,mid,far])m?.geometry.dispose();bedGroup?.dispose()};
+  const row=[0,1,2,3].map(()=>new Int32Array(mid.userData.cap)),rn=[0,0,0,0];let cam=null;const grab=(r,s,c)=>{if(c.isPerspectiveCamera){cam=c;VIEW.h=r.domElement?.height||900}};mid.onBeforeRender=grab;const pm=new THREE.Matrix4(),fr=new THREE.Frustum(),pl=VIEW.pl,hist=new Float32Array(64),hist2=new Float32Array(64);let k0=1,k1=1,first=true;const R00=F.R0.value,R10=F.R1.value;
   api.update=(dt=0,eye,camera)=>{
     F.t0.value=F.t.value;F.t.value+=Math.min(dt,.1);F.frame.value=(F.frame.value+1)%64;const c=camera||cam;if(!eye){if(!c)return;eye=c.position}F.eye.value.copy(eye);bedGroup?.update(dt,eye);
     let np=0;if(c){c.updateMatrixWorld();pm.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);fr.setFromProjectionMatrix(pm,c.coordinateSystem,c.reversedDepth);for(let i=0;i<4;i++){const p=fr.planes[i];pl[i*4]=p.normal.x;pl[i*4+1]=p.normal.y;pl[i*4+2]=p.normal.z;pl[i*4+3]=p.constant}VIEW.n=np=4;VIEW.cam=c}
     if(!n)return;const ex=eye.x,ey=eye.y,ez=eye.z,set=lib.set;hist.fill(0);hist2.fill(0);const inside=(i,x,y,z,r)=>{for(let k=0;k<np;k++)if(pl[k*4]*x+pl[k*4+1]*y+pl[k*4+2]*z+pl[k*4+3]<-r)return false;return true};
     // how much there is to draw at each distance decides how far the good models reach; the reach eases, never jumps
-    const cn=[0,0,0];let cm=0,r0=R00*k0,r1=R10*k1;const nA=nears.map(m=>m.geometry.attributes),mA=mid.geometry.attributes;
+    const cn=[0,0,0];let cm=0,r0=R00*k0,r1=R10*k1;const M=MAPS.C,S0=M&&M[0].R<30?M[0]:null,S1=M&&M[1]?.R<100?M[1]:null;let both=0;rn.fill(0);const nA=nears.map(m=>m.geometry.attributes),mA=mid.geometry.attributes;
     for(let i=0;i<n;i++){const o=i*4,x=A[o],z=A[o+2],dx=x-ex,dz=z-ez,lk=LK[i],R=R10*lk,q2=dx*dx+dz*dz;if(q2>R*R||Dead[i])continue;const y=A[o+1],d=Math.sqrt(q2+(y-ey)*(y-ey));if(d>R)continue;const t=set[Ty[i]],s=A[o+3],h=t.H*s,rad=Math.max(h*.55,t.R*s*1.2);const see=inside(i,x,y+h*.5,z,rad);
       if(see&&d<R00*lk)hist[d/(R00*lk)*63.9|0]+=t.nq*2;const cast=see||inside(i,x,y+h*.5,z,rad+h*1.7);if(!cast)continue;hist2[d/R*63.9|0]+=t.mq*2;
       if(see&&d<r0*lk){const g=t.nq<=lim[0]?0:t.nq<=lim[1]?1:2,a=nA[g],e=cn[g]*4;if(cn[g]<nears[g].userData.cap){for(let k=0;k<4;k++){a.iA.array[e+k]=A[o+k];a.iB.array[e+k]=B[o+k];a.iC.array[e+k]=C[o+k]}a.iB.array[e+1]=t.b0;a.iB.array[e+2]=t.nq;cn[g]++}}
-      if(d<r1*lk&&cm<mid.userData.cap){const e=cm*4;for(let k=0;k<4;k++){mA.iA.array[e+k]=A[o+k];mA.iB.array[e+k]=B[o+k];mA.iC.array[e+k]=C[o+k]}mA.iB.array[e+1]=t.b1;mA.iB.array[e+2]=t.mq;cm++}}
+      if(d<r1*lk&&cm<mid.userData.cap){const v=see&&d>r0*lk*.8,k=S0&&hits(S0,x,y+h*.5,z,rad+7)?0:S1&&hits(S1,x,y+h*.5,z,rad+11)?1:v?2:3;row[k][rn[k]++]=i;if(v&&k<2)both=1;cm++}}
+    let w=0;for(let r=0;r<4;r++){for(let j=0;j<rn[r];j++){const i=row[r][j],o=i*4,e=w++*4,t=set[Ty[i]];for(let k=0;k<4;k++){mA.iA.array[e+k]=A[o+k];mA.iB.array[e+k]=B[o+k];mA.iC.array[e+k]=C[o+k]}mA.iB.array[e+1]=t.b1;mA.iB.array[e+2]=t.mq}if(r===0)c0n=w;if(r===1)c1n=w;if(r===2)seeN=rn[2]?w:both?c1n:0}
     const reach=(H,lim)=>{let s=0;for(let i=0;i<64;i++){s+=H[i];if(s>lim)return Math.max(.3,i/64)}return 1};const g0=reach(hist,budget),g1=reach(hist2,midBudget),ez2=first?1:1-Math.exp(-dt*1.2);k0+=(g0-k0)*ez2;k1+=(g1-k1)*ez2;F.R0.value=R00*k0;F.R1.value=R10*k1;if(first&&(g0<1||g1<1)){first=false;return api.update(0,eye,camera)}first=false;
-    const up=(m,k)=>{const g=m.geometry;g.instanceCount=k;m.visible=k>0;if(k)for(const u of['iA','iB','iC']){const a=g.attributes[u];a.clearUpdateRanges();a.addUpdateRange(0,k*4);a.needsUpdate=true}};nears.forEach((m,i)=>up(m,cn[i]));up(mid,cm);api.stats.near=cn;api.stats.mid=cm;api.stats.reach=[F.R0.value|0,F.R1.value|0]};
+    const up=(m,k)=>{const g=m.geometry;g.instanceCount=k;m.visible=k>0;if(k)for(const u of['iA','iB','iC']){const a=g.attributes[u];a.clearUpdateRanges();a.addUpdateRange(0,k*4);a.needsUpdate=true}};nears.forEach((m,i)=>up(m,cn[i]));up(mid,cm);shades[0].n=cm;shades.forEach((b,i)=>{if(i)b.n=cn[i-1]});api.stats.near=cn;api.stats.mid=cm;api.stats.reach=[F.R0.value|0,F.R1.value|0]};
   api.setTrees(trees,shrubs);api.setBeds(beds);return api}

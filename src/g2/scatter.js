@@ -11,7 +11,7 @@ import {spec,make,LENS,WIRES} from './props.js';
 import {CELL,artTexture,ledIcon} from './props-art.js';
 import {buildFlora,Grass} from './flora.js';
 import {cityPlants} from './flora-city.js';
-import {RoadField} from './ground-geo.js';
+import {RoadField} from './ground-geo.js';import {Batch} from './cull.js';
 import {town} from './props-town.js';
 export const windU={uT:{value:0}};
 // set real=false if another module owns the point lights near the player
@@ -205,18 +205,18 @@ export class Scatter{
   parts(t,room){if(t.parts&&t.parts.farCap>=room)return t.parts;const M=this.M,old=t.parts,p=old?.p||make(this.S[t.k]),near=[],far=[];const cap=p.lo?t.cap:Math.max(t.cap,room),fc=Math.max(8,Math.ceil(room*1.25));const tint=(g,n)=>{const q=g.clone?Object.assign(new THREE.BufferGeometry(),{}):g;for(const a in g.attributes)if(a!=='icol')q.setAttribute(a,g.attributes[a]);q.setIndex(g.index);q.boundingSphere=g.boundingSphere;const c=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);c.setUsage(THREE.DynamicDrawUsage);q.setAttribute('icol',c);return q};
     if(old&&p.lo){near.push(...old.near)}else{if(old)for(const m of old.near)this.drop(m);const b=this.mesh(tint(p.base,cap),M.inst,cap,null,t.shadow);b.name=t.k;near.push(b);for(const[g,m]of[[p.glow,M.emit],[p.dec,this.art],[p.glass,M.glassClear]])if(g){const q=this.mesh(g,m,cap,b);q.name=t.k+'+';near.push(q)}}
     if(p.lo){if(old)for(const m of old.far)this.drop(m);const b=this.mesh(tint(p.lo,fc),M.inst,fc,null,this.q>1&&t.h>5);b.name=t.k+' far';far.push(b);if(p.glowLo){const q=this.mesh(p.glowLo,M.emit,fc,b);q.name=t.k+' far+';far.push(q)}}
-    return t.parts={p,near,far,cap,farCap:p.lo?fc:cap}}
+    old?.nb.dispose();old?.fb?.dispose();const bs=p.base.boundingSphere||(p.base.computeBoundingSphere(),p.base.boundingSphere);const tiny=t.h<1.6?.1:t.h<3.2?.3:1;return t.parts={p,cy:bs.center.y,cr:bs.radius+hypot(bs.center.x,bs.center.z),near,far,cap,farCap:p.lo?fc:cap,nb:new Batch(near,cap,tiny),fb:far.length?new Batch(far,fc,tiny):null}}
   drop(m){this.group.remove(m);if(m.geometry.attributes.icol)m.geometry.deleteAttribute('icol');m.dispose()}
   static at(o,out){_Q.setFromAxisAngle(_Y,-o.h);const s=o.s||1;return out.compose(_V.set(o.x,o.y,o.z),_Q,_S.set(s*(o.sx||1),s,s))}
   fill(px,pz){
     const f=this.forest;if(f.at[0]>1e8){f.at=[px,pz];this.flora.removeWhere((x,z,i)=>this.plants[i]?.dead)}
     this.lamps.length=0;const buf=this._b||(this._b=[]),c=this._c||(this._c=[]);
     for(const k in this.types){const t=this.types[k];if(!t.items.length)continue;buf.length=0;c.length=0;for(const i of t.grid.box(px-t.far,px+t.far,pz-t.far,pz+t.far,buf)){const o=t.items[i];if(o.dead)continue;const d=hypot(o.x-px,o.z-pz);if(d<t.far){o.d=d;c.push(o)}}
-      if(!c.length){if(t.parts)for(const m of[...t.parts.near,...t.parts.far]){m.count=0;m.visible=false}if(k==='signal')this.vis=[];continue}
-      c.sort((a,b)=>a.d-b.d);const P=this.parts(t,c.length),nb=P.near[0],fb=P.far[0];let n=0,m=0;const N=nb.instanceMatrix.array,NC=nb.geometry.attributes.icol.array,FM=fb?.instanceMatrix.array,FC=fb?.geometry.attributes.icol.array;
-      for(const o of c){Scatter.at(o,_M);const col=o.c||PAINT.galv;if(n<P.cap&&(!fb||o.d<t.near)){_M.toArray(N,n*16);NC[n*4]=col[0];NC[n*4+1]=col[1];NC[n*4+2]=col[2];NC[n*4+3]=1;n++}else if(fb&&m<P.farCap){_M.toArray(FM,m*16);FC[m*4]=col[0];FC[m*4+1]=col[1];FC[m*4+2]=col[2];FC[m*4+3]=1;m++}
+      if(!c.length){if(t.parts){t.parts.nb.size(0);t.parts.fb?.size(0)}if(k==='signal')this.vis=[];continue}
+      c.sort((a,b)=>a.d-b.d);const P=this.parts(t,c.length),nb=P.near[0],fb=P.far[0];let n=0,m=0;const hh=P.cy,hr=P.cr;const N=nb.instanceMatrix.array,NC=nb.geometry.attributes.icol.array,FM=fb?.instanceMatrix.array,FC=fb?.geometry.attributes.icol.array;
+      for(const o of c){Scatter.at(o,_M);const col=o.c||PAINT.galv;if(n<P.cap&&(!fb||o.d<t.near)){_M.toArray(N,n*16);NC[n*4]=col[0];NC[n*4+1]=col[1];NC[n*4+2]=col[2];NC[n*4+3]=1;P.nb.set(n++,o.x,o.y+hh,o.z,hr*(o.s||1)*(o.sx||1))}else if(fb&&m<P.farCap){_M.toArray(FM,m*16);FC[m*4]=col[0];FC[m*4+1]=col[1];FC[m*4+2]=col[2];FC[m*4+3]=1;P.fb.set(m++,o.x,o.y+hh,o.z,hr*(o.s||1)*(o.sx||1))}
         if(t.lights&&o.d<280)for(const l of t.lights){const a=-o.h,x=o.x+l[0]*cos(a)+l[2]*sin(a),z=o.z-l[0]*sin(a)+l[2]*cos(a);this.lamps.push({x,y:o.y+l[1],z,g:o.y,r:l[3],d:o.d,cool:k==='lamp',it:o})}}
-      const up=(l,n)=>{for(const q of l){q.count=n;q.visible=n>0}if(n){l[0].instanceMatrix.needsUpdate=true;l[0].geometry.attributes.icol.needsUpdate=true}};up(P.near,n);if(fb)up(P.far,m);if(k==='signal')this.vis=c.slice()}
+      const up=(l,n)=>{(l===P.near?P.nb:P.fb).size(n);if(n){l[0].instanceMatrix.needsUpdate=true;l[0].geometry.attributes.icol.needsUpdate=true}};up(P.near,n);if(fb)up(P.far,m);if(k==='signal')this.vis=c.slice()}
     this.fillPools();this.fillWires(px,pz)}
   // ---------- signals: one instanced quad per lit lens; the shader draws LED dots up close and an even disc far away
   buildLenses(){const cap=this.lensCap=[160,360,640][this.q],g=new THREE.PlaneGeometry(2,2);g.rotateY(PI);this.lensCol=new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4);this.lensCol.setUsage(THREE.DynamicDrawUsage);g.setAttribute('lc',this.lensCol);const m=new THREE.MeshBasicNodeMaterial({alphaTest:.5});this.own.push(m);const H=texture(ledIcon('hand')),W=texture(ledIcon('walk'));
@@ -269,5 +269,5 @@ export class Scatter{
       m.position.set(o.x,o.y,o.z);m.rotation.y=-o.h;m.scale.set((o.s||1)*(o.sx||1),o.s||1,o.s||1);this.group.add(m);const sp=Math.min(16,hypot(vx,vz));this.debris.push({m,vx:vx*.75,vy:1.6+sp*.16,vz:vz*.75,ax:new THREE.Vector3(vz,0,-vx).normalize(),w:sp*.32+1,a:0,t:0,q0:m.quaternion.clone()});if(this.debris.length>26){const q=this.debris.shift();this.group.remove(q.m);for(const e of q.m.children)e.dispose()}}
     for(const q of this.debris){if(q.t>6)continue;q.t+=dt;q.vy-=11*dt;const m=q.m;m.position.x+=q.vx*dt;m.position.z+=q.vz*dt;m.position.y+=q.vy*dt;const g=this.w.terrain(m.position.x,m.position.z)+.12;if(m.position.y<g){m.position.y=g;q.vy*=-.25;q.vx*=.82;q.vz*=.82;q.w*=.8}q.a=Math.min(1.52,q.a+q.w*dt);m.quaternion.setFromAxisAngle(q.ax,-q.a).multiply(q.q0)}
   }
-  dispose(){for(const t of Object.values(this.types))if(t.parts){const p=t.parts.p;for(const m of[...t.parts.near,...t.parts.far]){m.geometry.dispose();m.dispose()}for(const g of[p.base,p.lo,p.glow,p.glowLo,p.dec,p.glass])g?.dispose()}this.flora.dispose();this.grass.dispose?.();this.lens.geometry.dispose();this.pools.geometry.dispose();this.wireMesh.geometry.dispose();this.signMesh.geometry.dispose();for(const o of this.own)o.dispose?.();for(const b of this.bulbs)b.dispose?.();this.group.removeFromParent()}
+  dispose(){for(const t of Object.values(this.types))if(t.parts){t.parts.nb.dispose();t.parts.fb?.dispose();const p=t.parts.p;for(const m of[...t.parts.near,...t.parts.far]){m.geometry.dispose();m.dispose()}for(const g of[p.base,p.lo,p.glow,p.glowLo,p.dec,p.glass])g?.dispose()}this.flora.dispose();this.grass.dispose?.();this.lens.geometry.dispose();this.pools.geometry.dispose();this.wireMesh.geometry.dispose();this.signMesh.geometry.dispose();for(const o of this.own)o.dispose?.();for(const b of this.bulbs)b.dispose?.();this.group.removeFromParent()}
 }
