@@ -1,6 +1,6 @@
 // Bridge City Royale: the facts both sides share. Pure data and small pure functions: no DOM, no three.js, runs in Node, the browser and the lobby server.
 // Units: metres, x east, z SOUTH, y up. yaw is compass radians (0 north, PI/2 east), pitch is POSITIVE UP.
-export const RV = 1, MAX_HUMANS = 16, FILL = 18 // players in a match, bots fill the rest
+export const RV = 2, MAX_HUMANS = 16, FILL = 18 // players in a match, bots fill the rest
 export const forward = (yaw, pitch = 0, o = [0, 0, 0]) => { const c = Math.cos(pitch); o[0] = Math.sin(yaw) * c; o[1] = Math.sin(pitch); o[2] = -Math.cos(yaw) * c; return o }
 
 // ---- licences: the ladder. Everybody starts with a PAL.

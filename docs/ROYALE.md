@@ -45,25 +45,26 @@ Events: 'msg'(from,msg) 'pose'(from,arr) 'snap'(obj) 'chat'(from,text) 'join'(pe
 `actors: Map(id -> actor)`; actor = `{id,name,look,bot,alive,phase:'wait'|'plane'|'air'|'ground',pose:[...9],hp,shield,lic,slots:[null|{key,n,mag}] (6),sel,ammo:{},mats:[w,b,s],kills,use,reload}`
 Slot 0 is always the stick (`{key:'',n:1}`). Guns: n 1, mag rounds loaded. Food: n in stack.
 Phases: 'warmup' (20 s, or 'start' from the host; 6 s in solo) -> 'plane' -> 'play' -> 'over' (14 s, then a new round by itself). roam: straight to 'play', everybody respawns 4 s after going down, keeps licence, loot refills, no storm, no winner.
+Squads (`squad: 3`, royale only, numbers in `shared/royale-squads.js`): dealt when the plane leaves, people in the order they joined, bots fill up. Nobody hurts their own squad. Who goes down drops back in by glider after `SQUAD.wait` s while a squadmate stands, until storm phase `SQUAD.last` begins; licence and kills stay, the bag does not. Places count squads, the last squad wins.
 
 Player to host (`handle`):
-- `{k:'fire',w,o:[x,y,z],d:[x,y,z],hits:[[id,part,dist,n]],b:[[pieceId,n]]}` one trigger pull. The shooter's game does the hit test; part 1 = head; n = pellets that hit. The host checks: alive, w is in the selected slot, licence, magazine, rate (allow 20% lag), distance, and that the target was within 3 m of the ray. Shell weapons send no hits, then `{k:'boom',p:[x,y,z]}` where it burst.
+- `{k:'fire',w,o:[x,y,z],d:[x,y,z],hits:[[id,part,dist,n,at]],b:[[pieceId,n]]}` one trigger pull. The shooter's game does the hit test; part 1 = head; n = pellets that hit. The host checks: alive, w is in the selected slot, licence, magazine, rate (allow 20% lag), distance, and that the ray passes the target's body (or head) where the shooter saw it: `at` = that moment on the host's clock (`samplePose` writes it to `s.at`), at most 0.35 s ago; missing, NaN or in the future = now. Room for error: 0.7 m + the gun's spread at that distance + 0.03 s of the target's speed. Shell weapons send no hits, then `{k:'boom',p:[x,y,z]}` where it burst.
 - `{k:'swing',hit:null|{p:id}|{b:pieceId}|{m:0|1|2,at:[x,y,z]}}` hockey stick: hurts, breaks a piece, or harvests material m
 - `{k:'build',type,cx,cz,y,r,mat}` · `{k:'take',id}` · `{k:'open',id}` · `{k:'sel',i}` · `{k:'drop',i}` · `{k:'swap',a,b}` · `{k:'reload'}` · `{k:'use'}` (eat the selected food: takes its secs, firing or switching stops it)
 - `{k:'jump'}` leave the plane · `{k:'land',v}` touched down at v m/s (over 17: (v-17)*6 damage; 0 after gliding) · `{k:'range',a:'start',id}` · `{k:'range',a:'hit',i}` · `{k:'react',e}` · `{k:'start'}` · office kiosks need no message: standing in the radius is enough
 
 Host to players (`drain`, `full`):
-- `{k:'match',mode,seed,phase,t,plane:{x0,z0,x1,z1,y,secs}|null,centres:[[x,z]..],storm:seconds since it armed or -1,left:seconds in this phase}` on join and every phase change
-- `{k:'who',list:[{id,name,look,bot}]}` · `{k:'gone',id}` · `{k:'spawn',id,x,y,z}` put yourself here (id = you)
+- `{k:'match',mode,squad:1|3,seed,phase,t,plane:{x0,z0,x1,z1,y,secs}|null,centres:[[x,z]..],storm:seconds since it armed or -1,left:seconds in this phase}` on join and every phase change
+- `{k:'who',list:[{id,name,look,bot}]}`, in squads also `team` (-1 = not dealt yet) and `out` · `{k:'gone',id}` · `{k:'spawn',id,x,y,z}` put yourself here (id = you), or in squads `{k:'spawn',id,x,y,z,yaw,air:1}` to all: that player drops back in by glider
 - `{k:'loot',add:[[id,key,n,x,y,z,mag]],del:[id]}` key: a weapon, an item, `ammo:<type>`, `mat:<0|1|2>`, `card:1` (a found RPAL, rare)
 - `{k:'chests',list:[[id,kind,x,y,z,yaw]]}` kind 'chest'|'ammo'|'drop' · `{k:'opened',id,by}` · `{k:'airdrop',id,x,y,z,secs}` a supply crate on its way down
 - `{k:'stands',list:[[id,'range'|'office',x,y,z,yaw]]}`
 - `{k:'build',add:[[id,typeIndex,cx,cz,y,r,mat,hp,by]],del:[id],hp:[[id,hp]]}`
-- `{k:'me',hp,shield,alive,phase,lic,slots,sel,ammo,mats,kills,use:null|{key,left,secs},reload:seconds left,place}` to one player, whenever something changed (at most 10 a second)
-- `{k:'shot',by,w,o,d}` to all · `{k:'swung',by,hit}` · `{k:'boom',by,x,y,z}` · `{k:'hit',id,by,n,head,shield,x,y,z}` (to the shooter and the target) · `{k:'down',id,by,w,place,left}` (by '' = the Blizzard, w 'fall' = a fall)
+- `{k:'me',hp,shield,alive,phase,lic,slots,sel,ammo,mats,kills,use:null|{key,left,secs},reload:seconds left,place,back:seconds until I drop back in, or 0}` to one player, whenever something changed (at most 10 a second)
+- `{k:'shot',by,w,o,d}` to all · `{k:'swung',by,hit}` · `{k:'boom',by,x,y,z}` · `{k:'hit',id,by,n,head,shield,x,y,z}` (to the shooter and the target) · `{k:'down',id,by,w,place,left}` (by '' = the Blizzard, w 'fall' = a fall; in squads place is 0 while a squadmate stands, and back = seconds until they return) · `{k:'wiped',team,place,left}` a whole squad is out
 - `{k:'range',id,by,s:'start'|'hit'|'pass'|'fail',n,left,targets:[[x,y,z]..],i}` · `{k:'office',id,by,f}` f 0..1, -1 stopped · `{k:'lic',id,lic}`
-- `{k:'feed',text,kind:'info'|'good'|'bad'}` · `{k:'say',id,text}` a bot talks · `{k:'react',id,e}` · `{k:'over',winner,name,secs}`
-snap: `{t,ph,n:alive,storm,b:[[id,...pose 9,hp,shield]..],h:[[id,hp,shield]..]}` b = bots, h = humans
+- `{k:'feed',text,kind:'info'|'good'|'bad'}` · `{k:'say',id,text}` a bot talks · `{k:'react',id,e}` · `{k:'over',winner,name,secs}`, in squads also `team` and `names`, and name is the squad's
+snap: `{t,ph,n:alive,storm,b:[[id,...pose 9,hp,shield]..],h:[[id,hp,shield,at,x,z]..]}` b = bots, h = humans; at, x, z = when the host last heard where that person is, and what it heard (`heardAt` in smooth.js turns that into the host's clock)
 
 ### bots.js
 `brain(match, actor, skill 0..1) -> {think(dt)}`; `BOT_NAMES`, `botLook(rng)`. A brain moves its own actor (writes actor.pose, simple physics through match.arena) and acts only through `match.handle(actor.id, msg)`, exactly like a person. 17 brains must cost under 2 ms a frame together: think in turns, cheap checks first. They drop, loot, keep inside the storm, fight with human-like aim error and reaction time, build a wall when shot, heal, take the range test sometimes, chat a prairie one-liner now and then. Beatable: a new player should win a fight against most of them.
