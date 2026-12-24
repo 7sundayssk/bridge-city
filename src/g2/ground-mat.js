@@ -166,9 +166,9 @@ export function groundMaterial(F,{q=2,winter=false,angle=0,pebble=null,engine=nu
       const t=mix(vec3(.131,.122,.109),vec3(.066,.065,.064),fresh).mul(mix(vec3(dot(rel,LW)),rel,.55)).toVar();
       t.mulAssign(mix(float(1),sec.mul(7.31).fract().mul(.34).add(.83),st.mul(ageF)));
       t.mulAssign(str.x.sub(.5).mul(.46).add(n1.x.sub(.5).mul(.20)).add(n2.x.sub(.5).mul(.16)).add(n0.z.sub(.5).mul(.24)).add(1));
-      const dst=vec3(.205,.182,.149).mul(rel).toVar();
+      const dst=vec3(.222,.196,.158).mul(rel).toVar();
       t.assign(mix(t,dst,max(pkz.mul(n2.w.mul(.55).add(n1.x.mul(.35)).add(str.y.mul(.25))),gap.mul(str.z.mul(.55).add(.06))).mul(fresh.mul(.7).oneMinus()).clamp(0,.8)));
-      t.mulAssign(drv.mul(.10).oneMinus());t.mulAssign(wheel.mul(.25).oneMinus());t.mulAssign(clamp(oil.mul(.42),0,.55).oneMinus());t.assign(mix(t,vec3(.030,.028,.026),drops.mul(.62)));
+      t.mulAssign(drv.mul(.13).oneMinus());t.mulAssign(wheel.mul(.33).oneMinus());t.mulAssign(clamp(oil.mul(.42),0,.55).oneMinus());t.assign(mix(t,vec3(.030,.028,.026),drops.mul(.62)));
       sr.subAssign(wheel.mul(.20).add(oil.mul(.16)).add(drops.mul(.30)));sr.addAssign(pkz.mul(.06));sg.mulAssign(wheel.mul(.35).oneMinus());shine.assign(sat(wheel.mul(1.1).add(oil.mul(.4))));
       // ---- repairs, tar and rubber
       const md=mk.sub(.5).mul(cutT).toVar(),pat=cov(md.add(n3.z.sub(.5).mul(.012))).mul(step(.485,mk)).toVar(),rub=smoothstep(.355,.405,mk.add(n3.z.sub(.5).mul(.03))).mul(smoothstep(.515,.475,mk)).mul(clamp(float(.10).div(aa),0,1)).toVar(),pk1=smoothstep(.40,.60,n1.z).toVar();
