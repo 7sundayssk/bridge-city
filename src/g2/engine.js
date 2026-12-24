@@ -42,7 +42,7 @@ export class Engine{
   // 1. short turns: after 120 ms of new shaders and uploads the rest of the city is left out of that picture and comes in the next turn.
   // 2. a line for the pipelines: the browser draws the page itself with the same few threads. With all 190 in front of it, it stood still until the last one was done (8 s).
   // frame() draws one frame, tell(done, all) moves the bar. Only main.render is cut into turns: other pictures (ground, sky light) are drawn once and must be whole.
-  async prepare(frame,tell){if(!this.isGPU)return frame();const r=this.renderer,P=r._pipelines,D=r.backend.device,M=this.main,make=D.createRenderPipelineAsync,draw=r._renderObjectDirect,room=Math.max(2,(navigator.hardwareConcurrency||4)-4),all=[],line=[];let dry=true,city=false,t0=0,left=0,busy=0,n=0;
+  async prepare(frame,tell){if(!this.isGPU)return frame();const r=this.renderer,P=r._pipelines,D=r.backend.device,M=this.main,make=D.createRenderPipelineAsync,draw=r._renderObjectDirect,room=Math.max(2,(navigator.hardwareConcurrency||4)-2),all=[],line=[];let dry=true,city=false,t0=0,left=0,busy=0,n=0;
     const next=()=>{while(busy<room&&line.length){const[d,ok,no]=line.shift();busy++;make.call(D,d).then(ok,no).finally(()=>{busy--;next()})}};
     D.createRenderPipelineAsync=d=>new Promise((ok,no)=>{line.push([{...d,multisample:{...d.multisample}},ok,no]);next()}); // a copy: three uses one description for all
     P.updateForRender=o=>{const k=all.length;P.getForRender(o,city?all:null);for(const q of all.slice(k))q.then(()=>tell(++n,all.length))};
@@ -57,7 +57,7 @@ export class Engine{
   warm(dt){const seen=new Set(),undo=[],set=(o,k,v)=>{if(o[k]!==v){undo.push([o,k,o[k]]);o[k]=v}},lamp=o=>{let l=false;o.traverse(q=>{if(q.isLight)l=true});return l};
     this.scene.traverse(o=>{const g=o.geometry,m=o.material;if(!g||!m)return;const k=[[m].flat().map(q=>q.uuid),Object.keys(g.attributes),o.isInstancedMesh?1+!!o.instanceColor:0,!!o.isSkinnedMesh,o.castShadow,o.receiveShadow].join();if(seen.has(k))return;const up=[];for(let p=o;p&&p!==this.scene;p=p.parent)if(!p.visible)up.push(p);
       if(up.some(lamp))return; // a hidden lamp would change every shader
-      seen.add(k);for(const p of up)set(p,'visible',true);set(o,'frustumCulled',false)});
+      seen.add(k);for(const p of up)set(p,'visible',true);if(o.userData.ly)set(o.layers,'mask',o.userData.ly);/* hidden by skyline.js */set(o,'frustumCulled',false)});
     WARM.on=true;if(this.csm)this.csm.force=true;try{this.main.render(dt)}finally{WARM.on=false;for(const[o,k,v]of undo.reverse())o[k]=v;if(this.csm)this.csm.force=true}}
   drop(scene){const v=this.views.get(scene);if(v&&v!==this.main){v.dispose();this.views.delete(scene)}}
   // Once a second: too slow, then first cheaper contact shadows, AO and far shadow maps, only after that a smaller inner picture. Never under 0.6.

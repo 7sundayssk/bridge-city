@@ -91,7 +91,7 @@ async function boot(){
   ctx.home=new Home(ctx); // HOUSE
   ctx.meewasin=new Meewasin(ctx);ctx.royale=new Royale(ctx); // ROYALE
   const head=new THREE.SpotLight(0xfff0d2,0,70,.52,.55,1.1);head.target.position.set(0,0,-20);scene.add(head,head.target);
-  await step('Painting your block',96);{const{x,z}=ctx.player.pos;vis.ground.update(x,z,30);await rest();vis.scatter.fill(x,z);vis.scatter.nearSigns(x,z);do{await rest();vis.buildings.stream(x,z,9)}while(vis.buildings.todo)} // settle(), in pieces
+  await step('Painting your block',96);{const{x,z}=ctx.player.pos;vis.ground.update(x,z,30);await rest();vis.scatter.fill(x,z);vis.scatter.nearSigns(x,z);do{await rest();vis.buildings.stream(x,z,9)}while(vis.buildings.todo);updateProbe(ctx,ctx.player.pos,0)} // settle(), in pieces, and one look at the parked cars for the reflections
   // --- events
   const ev=ctx.events;let ko=null;
   ev.on('settings',s=>{store.set('bridge.city.settings',{...settings,look:undefined})});
