@@ -184,7 +184,7 @@ export class Match {
   }
   snap() {
     const b = [], h = []; let n = 0
-    for (const a of this.actors.values()) { if (a.alive) n++; if (!a.bot) h.push([a.id, a.hp, a.shield, r2(a.poseAt), a.pose[0], a.pose[2]]); else if (a.alive) { const p = a.pose; b.push([a.id, r2(p[0]), r2(p[1]), r2(p[2]), r2(p[3]), r2(p[4]), r1(p[5]), r1(p[6]), p[7], a.slots[a.sel]?.key || '', a.hp, a.shield]) } }
+    for (const a of this.actors.values()) { if (a.alive) n++; if (!a.bot) h.push([a.id, a.hp, a.shield, r2(a.poseAt), r2(a.pose[0]), r2(a.pose[2])]); else if (a.alive) { const p = a.pose; b.push([a.id, r2(p[0]), r2(p[1]), r2(p[2]), r2(p[3]), r2(p[4]), r1(p[5]), r1(p[6]), p[7], a.slots[a.sel]?.key || '', a.hp, a.shield]) } }
     return { t: r2(this.t), ph: this.phase, n, storm: this.storm ? r2(this.armed()) : -1, b, h }
   }
   // ---- people
