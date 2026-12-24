@@ -53,7 +53,7 @@ async function boot(){
   const ctx=window.__game={THREE,engine,post,scene,camera,renderer,world,events:new Events(),rng:mulberry(306),settings,time:0,night:0,hour:settings.hour,timeOfDay:settings.hour,lines:{peds:PEDS,dj:DJ},paused:false,menuOpen:false};
   let vis={};const soft=(n,f,d)=>{try{return f()}catch(e){console.error('g2 '+n,e);return d}};const idle=()=>({group:new THREE.Group(),fill(){},nearSigns(){},update(){},stream(){},wet(){},link(){},dispose(){},todo:0});
   const buildVisuals=async()=>{
-    for(const o of vis.objs||[])scene.remove(o);vis.buildings?.dispose();vis.ground?.dispose();vis.shop?.userData.dispose();vis.club?.userData.dispose?.();vis.scatter?.dispose?.();vis.lights?.dispose?.();vis.fx?.dispose?.();if(vis.sky?.dispose)vis.sky.dispose();else if(vis.sky){scene.remove(vis.sky.sun,vis.sky.sun.target,vis.sky.hemi,vis.sky.dome)}
+    for(const o of vis.objs||[])scene.remove(o);vis.buildings?.dispose();vis.ground?.dispose();vis.shop?.userData.dispose();vis.water?.dispose?.();vis.club?.userData.dispose?.();vis.scatter?.dispose?.();vis.lights?.dispose?.();vis.fx?.dispose?.();if(vis.sky?.dispose)vis.sky.dispose();else if(vis.sky){scene.remove(vis.sky.sun,vis.sky.sun.target,vis.sky.hemi,vis.sky.dome)}
     world.props.length=0;world.pgrid.m.clear();for(const b of city.bld)b.hero=false;world.broken=[];
     ENV.season=settings.season;U.snow.value=settings.season==='winter'?1:0;const opt={season:settings.season,quality:settings.quality,q:ENV.quality,renderer,engine};
     await step('Hanging the prairie sky',24);const sky=new(gSky.Sky||Sky)(scene,renderer,opt,engine);sky.set(settings.hour);const water=soft('water',()=>new(gWater.Water||Water)(world,sky,opt),{mesh:new THREE.Group(),update(){}});

@@ -58,7 +58,10 @@ function photoCell(g,w,h,l){const s=document.createElement('canvas');s.width=s.h
 // ---- assembly
 const cache=new Map();let tick=0;
 const keyOf=(l,lod)=>[lod,l.kid?1:0,l.rags?1:0,l.body,l.build.toFixed(2),l.skin,l.hairStyle,l.hairColor,l.beard,l.beardColor,l.eyes,l.top,l.topColor,l.topText,l.topBadge,l.topInk,l.topBadgeColor,l.bottom,l.bottomColor,l.shoes,l.shoeColor,l.socks,l.hat,l.hatColor,l.hatText,l.glasses,l.face,l.freckles,l.bare,l.faceImage?.width?(l.faceImage.__id||=(Math.random()*1e9|0)):0].join('~');
-export function take(l,lod){const k=keyOf(l,lod);let e=cache.get(k);if(!e){e=make(l,lod);e.key=k;e.n=0;cache.set(k,e)}e.n++;e.t=++tick;return e}
+// a player's own photo: hands and neck take the tone of the cheeks
+const tones=new WeakMap();
+function photoSkin(l){let t=tones.get(l.faceImage);if(t===undefined){const s=document.createElement('canvas');s.width=s.height=512;const c=s.getContext('2d',{willReadFrequently:true});c.drawImage(l.faceImage,0,0,512,512);const d=c.getImageData(0,0,512,512).data;let r=0,g=0,b=0,n=0;for(let y=265;y<300;y++)for(let x=148;x<365;x++){if(x>180&&x<332)continue;const i=(y*512+x)*4;if(d[i+3]&&d[i]>35){r+=d[i];g+=d[i+1];b+=d[i+2];n++}}t=n?Math.round(r/n)<<16|Math.round(g/n)<<8|Math.round(b/n):null;tones.set(l.faceImage,t)}if(t!=null)l.skin=t}
+export function take(l,lod){if(l.faceImage?.width)photoSkin(l);const k=keyOf(l,lod);let e=cache.get(k);if(!e){e=make(l,lod);e.key=k;e.n=0;cache.set(k,e)}e.n++;e.t=++tick;return e}
 export function drop(e){if(!e)return;e.n--;if(cache.size<70)return;let o=null;for(const q of cache.values())if(q.n<=0&&(!o||q.t<o.t))o=q;if(o){cache.delete(o.key);o.cells.forEach(free);o.geo.dispose()}}
 function make(l,lod){const{P,cells,F}=plan(l,lod),lean=leanOf(l),{mass,f,shoulder,leg}=lean,kid=!!l.kid,fat=max(0,mass),EY=EYE[F],FP=FACES[F];
  let nv=0,ni=0;for(const q of P){if(q.eyes){nv+=lod?120:760;ni+=lod?600:3800}else{nv+=q.p.nv;ni+=q.p.idx.length}}
