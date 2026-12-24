@@ -14,7 +14,7 @@ import { Builds } from './builds.js'
 import { Avatar } from './avatar.js'
 import { Sound } from './sound.js'
 import { sharpMap } from './ui.js'
-import { pushPose, samplePose } from './smooth.js'
+import { pushPose, samplePose, heardAt } from './smooth.js'
 
 const MATES = ['#5cc8ff', '#9be564', '#ff9ad5', '#ffb35c'] // my squad on my screen: marker, map and panel; I am gold
 const DELAY = .14 // seconds other players are drawn in the past, so their movement is smooth
@@ -170,20 +170,20 @@ export class Play {
     this.ui.end({ won, place: won ? 1 : this.me.place || 0, winner: cleanText(m.name, 24), by: won || !this.beat ? undefined : this.beat.by, weapon: this.beat?.w, kills: this.me.kills, lic: this.me.lic, left: m.secs || 14, total: S ? new Set([...this.players.values()].map(p => p.team).filter(t => t >= 0)).size : this.players.size + (this.players.has(this.myId) ? 0 : 1), mode: this.m.mode, squad: S ? squadName(m.team) : '', names: S && Array.isArray(m.names) ? m.names.slice(0, 6).map(n => cleanText(n, 20)).filter(Boolean) : null }); this.controls.disable()
   }
   // ---- poses from others
-  pose(from, arr) { if (from === this.myId) return; const p = this.players.get(from), q = cleanPose(arr); if (p && q) this.push(p, q) }
-  push(p, q) { pushPose(p.buf, this.t, q) }
+  pose(from, arr) { if (from === this.myId) return; const p = this.players.get(from), q = cleanPose(arr); if (p && q) this.push(p, q, this.r.match?.t) }
+  push(p, q, at) { pushPose(p.buf, this.t, q, at) } // at: the host's clock, when it is known
   snap(s) {
     if (!s || typeof s !== 'object') return
     if (Number.isFinite(s.storm)) this.m.storm = s.storm; if (Number.isFinite(s.n)) this.alive = s.n
-    for (const b of Array.isArray(s.b) ? s.b : []) { const p = this.players.get(b?.[0]); if (!p) continue; const q = cleanPose(b.slice(1, 10)); if (q) this.push(p, q); p.hp = +b[10] || 0; p.shield = +b[11] || 0 }
-    for (const h of Array.isArray(s.h) ? s.h : []) { const p = this.players.get(h?.[0]); if (p) { p.hp = +h[1] || 0; p.shield = +h[2] || 0 } }
+    for (const b of Array.isArray(s.b) ? s.b : []) { const p = this.players.get(b?.[0]); if (!p) continue; const q = cleanPose(b.slice(1, 10)); if (q) this.push(p, q, Number.isFinite(s.t) ? s.t : undefined); p.hp = +b[10] || 0; p.shield = +b[11] || 0 }
+    for (const h of Array.isArray(s.h) ? s.h : []) { const p = this.players.get(h?.[0]); if (p) { p.hp = +h[1] || 0; p.shield = +h[2] || 0; heardAt(p.buf, h[3], h[4], h[5]) } }
   }
   near(x, y, z, r) { const c = this.ctx.camera.position; return (x - c.x) ** 2 + (y - c.y) ** 2 + (z - c.z) ** 2 < r * r }
   // smooth position of somebody else at this frame
   settleOther(p, dt) {
     const s = p.s, M = this.r.match; let q = null
     if (M && p.bot) q = M.actors.get(p.id)?.pose // the host has the real thing
-    if (q) { const k = 1 - Math.exp(-dt * 22), far = Math.hypot(q[0] - s.x, q[2] - s.z) > 12; s.x += (q[0] - s.x) * (far ? 1 : k); s.y += (q[1] - s.y) * (far ? 1 : k); s.z += (q[2] - s.z) * (far ? 1 : k); s.yaw += wrap(q[3] - s.yaw) * k; s.pitch += (q[4] - s.pitch) * k; s.speed = q[5]; s.vy = q[6]; s.flags = q[7]; s.held = q[8]; return }
+    if (q) { const k = 1 - Math.exp(-dt * 22), far = Math.hypot(q[0] - s.x, q[2] - s.z) > 12; s.x += (q[0] - s.x) * (far ? 1 : k); s.y += (q[1] - s.y) * (far ? 1 : k); s.z += (q[2] - s.z) * (far ? 1 : k); s.yaw += wrap(q[3] - s.yaw) * k; s.pitch += (q[4] - s.pitch) * k; s.speed = q[5]; s.vy = q[6]; s.flags = q[7]; s.held = q[8]; s.at = M.t; return }
     samplePose(p.buf, this.t - DELAY, s)
   }
   // ---- my hands
@@ -230,7 +230,7 @@ export class Play {
       const d = this.aimDir(spread, V()), h = this.arena.trace(o.x, o.y, o.z, o.x + d.x * w.range, o.y + d.y * w.range, o.z + d.z * w.range), wall = h.t * w.range, kind = h.kind, id = h.id, nx = h.nx, ny = h.ny, nz = h.nz, to = V().set(h.x, h.y, h.z)
       let gopher = null; if (this.range) { gopher = this.stands.rayTargets(o, d, wall); if (gopher && !(gopher.t < wall)) gopher = null }
       const b = this.body(o, d, gopher ? gopher.t : wall)
-      if (b) { const k = b.id + b.part, e = hits.get(k); if (e) e[3]++; else hits.set(k, [b.id, b.part, Math.round(b.t * 10) / 10, 1]); to.copy(o).addScaledVector(d, b.t) }
+      if (b) { const k = b.id + b.part, e = hits.get(k); if (e) e[3]++; else { const at = this.players.get(b.id).s.at, h = [b.id, b.part, Math.round(b.t * 10) / 10, 1]; if (Number.isFinite(at)) h.push(Math.round(at * 1e3) / 1e3); hits.set(k, h) } to.copy(o).addScaledVector(d, b.t) }
       else if (gopher) { this.r.send({ k: 'range', a: 'hit', i: gopher.i }); to.copy(o).addScaledVector(d, gopher.t); this.fx.impact(to, this._n.copy(d).negate(), 'wood') }
       else if (kind) { if (kind === 'build') bs.set(id, (bs.get(id) || 0) + 1); if (i < 5) this.fx.impact(to, this._n.set(nx, ny, nz), kind === 'build' ? ['wood', 'brick', 'steel'][this.arena.pieces.get(id)?.mat] || 'wood' : kind) }
       if (i < 6) this.fx.tracer(from, to, this.held)

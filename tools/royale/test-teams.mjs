@@ -22,6 +22,7 @@ function table(o = {}) {
   return g
 }
 const spots = (M, a) => { const s = M.spot(M.storm.nx, M.storm.nz, 0, M.storm.nr * .5); a.pose = [...s, 0, 0, 0, 0, F.ground, '']; a.poseAt = M.t }
+const spots2 = (M, a) => { a.pose = [...M.spot(60, 130, 0, 200), 0, 0, 0, 0, F.ground, '']; a.poseAt = M.t }
 const shot = (a, b, w, part = 0) => { const o = [a.pose[0], a.pose[1] + 1.6, a.pose[2]], d = [b.pose[0] - o[0], b.pose[1] + 1 - o[1], b.pose[2] - o[2]], l = Math.hypot(...d); return { k: 'fire', w, o, d: d.map(v => v / l), hits: [[b.id, part, l, 1]], b: [] } }
 
 { // solo and roam know nothing of squads
@@ -50,6 +51,10 @@ const shot = (a, b, w, part = 0) => { const o = [a.pose[0], a.pose[1] + 1.6, a.p
   assert.equal(REDEPLOY, STORM.slice(0, SQUAD.last).reduce((n, s) => n + s.wait + s.move, 0)); while (M.armed() < REDEPLOY - 1) { safe(); g.run(1, .1) } assert.equal(M.open, true); g.clear(); g.kill('b'); assert.ok(g.a('b').back > 0); safe(); g.run(2, .1); assert.equal(M.open, false); assert.equal(g.got('feed').filter(m => /Redeploy is closed/.test(m.text)).length, 1, 'said once')
   g.clear(); g.kill('c'); assert.deepEqual([g.got('down')[0].back, g.a('c').back, g.a('c').place], [0, 0, 0]); for (let i = 0; i < 12; i++) { safe(); g.run(1, .1) } assert.equal(g.a('b').alive, true, 'who fell before it shut still comes back'); assert.equal(g.a('c').alive, false, 'who fell after does not')
   g.clear(); g.kill('x'); M.leave('y'); g.pull(); assert.deepEqual([g.got('wiped')[0].team, g.got('wiped')[0].place, g.a('x').place], [1, 3, 3], 'the last one standing left'); g.kill('z'); g.kill('q'); assert.equal(M.phase, 'over'); assert.deepEqual(['a', 'b', 'c'].map(i => g.a(i).place), [1, 1, 1], 'the whole squad wins'); assert.deepEqual(g.got('over')[0].names, ['A', 'B', 'C'])
+}
+{ // beaten while the plane still flies: the same rule, and it waits for a squadmate to jump
+  const g = table(), M = g.M; for (const id of ['a', 'b', 'c', 'x', 'y', 'z']) M.join(id, {}); g.say('a', { k: 'start' }); g.run(6); g.say('a', { k: 'jump' }); const a = g.a('a'), down = () => { a.phase = 'ground'; spots2(M, a); g.kill('a', 'x') }; down(); assert.equal(M.phase, 'plane'); assert.ok(a.back > 0, 'not out for good'); g.run(SQUAD.wait + 2); assert.equal(a.alive, false, 'nobody to drop to yet'); assert.ok(a.back > 0)
+  g.say('b', { k: 'jump' }); g.run(1.2); assert.equal(M.phase, 'plane'); assert.equal(a.alive, true, 'over the first one who jumped'); assert.equal(a.phase, 'air'); assert.ok(a.pose.slice(0, 3).every(Number.isFinite)); g.clear(); for (const i of ['x', 'y', 'z']) { g.say(i, { k: 'jump' }); g.a(i).phase = 'ground'; g.kill(i, 'a') } assert.deepEqual(g.got('wiped').map(w => [w.team, w.place]), [[1, 2]])
 }
 { // people who come late: a bot's seat beside their friends on the plane, an empty place by glider after it, else a squad of their own
   const g = table({ fill: 6 }), M = g.M; M.join('a', {}); g.say('a', { k: 'start' }); const mates = M.squadOf(0); assert.deepEqual(mates.map(q => q.bot).sort(), [false, true, true]); M.join('b', {}); assert.equal(g.a('b').team, 0, 'beside a friend'); assert.equal(M.actors.size, 6); assert.equal(M.squadOf(0).length, 3); g.run(M.plane.secs + .2); assert.equal(M.phase, 'play')

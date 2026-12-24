@@ -127,6 +127,19 @@ const _q = { type: '', cx: 0, cz: 0, y: 0, r: 0 }
 // do they carry each other? touches(), and also a piece set down up to .7 m over another, which Arena.holds allows
 const linked = (a, b) => { if (touches(a, b)) return true; _q.type = a.type; _q.cx = a.cx; _q.cz = a.cz; _q.r = a.r; _q.y = a.y - .4; if (touches(_q, b)) return true; _q.y = a.y + .4; return touches(_q, b) }
 
+// ---- fair hits: where everybody was in the last half second or so, so that a shot meets its target where the shooter saw it. No more than REWIND seconds back, whatever the shot says
+const REWIND = .35, PAST = 20, STEP = .035, SLACK = .7, DRIFT = .03 // PAST places at least STEP apart; SLACK m round the body; DRIFT s of running for uneven news
+// A place younger than STEP is written over, so nobody can flush their own past by sending a thousand poses
+function past(a, t) { const p = a.pose, h = a.past; if (t - a.pastAt >= STEP || !a.pastN) { a.pastN++; a.pastAt = t } const i = (a.pastN - 1) % PAST * 4; h[i] = t; h[i + 1] = p[0]; h[i + 2] = p[1]; h[i + 3] = p[2] }
+const forget = a => { a.pastN = 0; past(a, a.poseAt) }
+// -> [x, y, z, speed] at the moment `at`. Anything that is not a time, or lies ahead, is now
+const seen = [0, 0, 0, 0], clamp = (v, a, b) => v < a ? a : v > b ? b : v
+function back(a, at, now) {
+  const h = a.past, n = Math.min(a.pastN, PAST), p = a.pose, t = typeof at === 'number' && at < now ? Math.max(at, now - REWIND) : now; let x = p[0], y = p[1], z = p[2], T = now, v = 0 // from the newest back; NaN is not smaller than now
+  for (let k = 1; k <= n; k++) { const i = (a.pastN - k) % PAST * 4, dt = T - h[i]; if (dt > 0) v = Math.min(45, Math.hypot(x - h[i + 1], z - h[i + 3]) / Math.max(dt, STEP)); if (h[i] <= t) { const f = dt > 0 ? (t - h[i]) / dt : 1; x = h[i + 1] + (x - h[i + 1]) * f; y = h[i + 2] + (y - h[i + 2]) * f; z = h[i + 3] + (z - h[i + 3]) * f; break } x = h[i + 1]; y = h[i + 2]; z = h[i + 3]; T = h[i] }
+  seen[0] = x; seen[1] = y; seen[2] = z; seen[3] = v; return seen
+}
+
 export class Match {
   // squad: 3 deals squads of three (royale only), 1 is everybody for themselves. solo: true gives the short warm-up. names, botLook: BOT_NAMES and botLook from bots.js (plain ones are used without them)
   constructor({ arena, seed = 1, mode = 'royale', squad = 1, fill = FILL, brains = null, solo = false, names = FOLK, botLook = null } = {}) {
@@ -171,7 +184,7 @@ export class Match {
   }
   snap() {
     const b = [], h = []; let n = 0
-    for (const a of this.actors.values()) { if (a.alive) n++; if (!a.bot) h.push([a.id, a.hp, a.shield]); else if (a.alive) { const p = a.pose; b.push([a.id, r2(p[0]), r2(p[1]), r2(p[2]), r2(p[3]), r2(p[4]), r1(p[5]), r1(p[6]), p[7], a.slots[a.sel]?.key || '', a.hp, a.shield]) } }
+    for (const a of this.actors.values()) { if (a.alive) n++; if (!a.bot) h.push([a.id, a.hp, a.shield, r2(a.poseAt), a.pose[0], a.pose[2]]); else if (a.alive) { const p = a.pose; b.push([a.id, r2(p[0]), r2(p[1]), r2(p[2]), r2(p[3]), r2(p[4]), r1(p[5]), r1(p[6]), p[7], a.slots[a.sel]?.key || '', a.hp, a.shield]) } }
     return { t: r2(this.t), ph: this.phase, n, storm: this.storm ? r2(this.armed()) : -1, b, h }
   }
   // ---- people
@@ -186,10 +199,10 @@ export class Match {
     const n = new Map(); let next = 0, best = null; for (const b of this.actors.values()) if (b !== a && b.team >= 0) { let s = n.get(b.team); if (!s) n.set(b.team, s = { team: b.team, n: 0, up: 0, real: 0 }); s.n++; if (b.alive) s.up++; if (!b.bot) s.real++; next = Math.max(next, b.team + 1) }
     for (const s of n.values()) if (s.n < this.squad && s.up && (!best || s.real > best.real)) best = s; a.team = best ? best.team : next
   }
-  wiped(team) { if (this.phase !== 'play') return; const place = this.sides() + 1; for (const a of this.squadOf(team)) { a.place = place; a.back = 0; a.dirty = true } this.all({ k: 'wiped', team, place, left: place - 1 }) }
-  get open() { return this.squad > 1 && this.phase === 'play' && !!this.storm && this.storm.phase < SQUAD.last } // may the beaten still come back?
+  wiped(team) { if (!this.live) return; const place = this.sides() + 1; for (const a of this.squadOf(team)) { a.place = place; a.back = 0; a.dirty = true } this.all({ k: 'wiped', team, place, left: place - 1 }) }
+  get open() { return this.squad > 1 && (this.phase === 'plane' || this.phase === 'play' && !!this.storm && this.storm.phase < SQUAD.last) } // may the beaten still come back? Early jumpers fight while the plane still flies
   get live() { return this.phase === 'plane' || this.phase === 'play' }
-  actor(id, name, look, bot) { const a = { id, name, look, bot, alive: true, phase: 'wait', pose: [AREA.x, 0, AREA.z, 0, 0, 0, 0, F.ground, ''], hp: HP, shield: 0, lic: 0, slots: [], sel: 0, ammo: {}, mats: [0, 0, 0], kills: 0, use: null, reload: 0, place: 0, team: -1, dirty: true, meAt: -1, brain: null, skill: .5 }; this.fresh(a); a.kills = 0; return a }
+  actor(id, name, look, bot) { const a = { id, name, look, bot, alive: true, phase: 'wait', pose: [AREA.x, 0, AREA.z, 0, 0, 0, 0, F.ground, ''], hp: HP, shield: 0, lic: 0, slots: [], sel: 0, ammo: {}, mats: [0, 0, 0], kills: 0, use: null, reload: 0, place: 0, team: -1, bloom: 0, bloomAt: 0, past: new Float64Array(PAST * 4), pastN: 0, pastAt: -9, dirty: true, meAt: -1, brain: null, skill: .5 }; this.fresh(a); a.kills = 0; return a }
   strip(a) { a.slots = [{ key: '', n: 1 }, null, null, null, null, null]; a.sel = 0; for (const k in AMMO) a.ammo[k] = 0; a.mats[0] = a.mats[1] = a.mats[2] = 0; a.use = null; a.reload = 0; a.dirty = true }
   fresh(a) { this.strip(a); a.alive = true; a.hp = HP; a.shield = 0; a.place = 0; a.cool = Object.create(null); a.shells = []; a.test = null; a.office = null; a.hurtBy = ''; a.hurtAt = -99; a.nagAt = -99; a.hintAt = -99; a.reactAt = -99; a.buildAt = -99; a.stormT = 0; a.back = 0; a.poseAt = this.t }
   join(id, { name = '', look = {}, bot = false } = {}) {
@@ -224,7 +237,7 @@ export class Match {
     if (this.actors.size <= this.fill) return; let b = null, k = 0; for (const a of this.actors.values()) if (a.bot && (this.mode === 'roam' || a.phase === 'wait' && this.phase === 'warmup' || a.phase === 'plane')) { const n = this.squad > 1 && this.squadOf(a.team).some(q => !q.bot) ? 1 : 0; if (n >= k) { k = n; b = a } }
     if (b) { p.team = b.team; this.actors.delete(b.id); this.all({ k: 'gone', id: b.id }) }
   }
-  put(a, s) { const p = a.pose; p[0] = s[0]; p[1] = s[1]; p[2] = s[2]; p[5] = p[6] = 0; p[7] = F.ground; a.poseAt = this.t; a.dirty = true; this.tell(a.id, { k: 'spawn', id: a.id, x: s[0], y: s[1], z: s[2] }) }
+  put(a, s) { const p = a.pose; p[0] = s[0]; p[1] = s[1]; p[2] = s[2]; p[5] = p[6] = 0; p[7] = F.ground; a.poseAt = this.t; a.dirty = true; forget(a); this.tell(a.id, { k: 'spawn', id: a.id, x: s[0], y: s[1], z: s[2] }) }
   // open ground between r0 and r1 metres from a point
   spot(x, z, r0, r1) { const A = this.arena; for (let i = 0; i < 160; i++) { const a = this.rng() * TAU, r = r0 + Math.sqrt(this.rng()) * Math.max(4, r1 - r0) * (1 + i / 80), X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r; if (open(A, X, Z) && airy(A, X, Z)) return [r2(X), r2(A.ground(X, Z, A.terrain(X, Z) + .3)), r2(Z)] } const s = this.places.floor[this.rng() * this.places.floor.length | 0]; return s ? [s.x, s.y, s.z] : [x, r2(this.arena.terrain(x, z)), z] }
   gather(a) { a.phase = 'wait'; this.put(a, this.spot(this.camp[1], this.camp[2], 0, 26)) }
@@ -280,6 +293,7 @@ export class Match {
         if (a.phase === 'ground' && this.live) this.kiosk(a, dt)
         if (S && a.phase !== 'plane') { const p = a.pose; if (Math.hypot(p[0] - S.x, p[2] - S.z) > S.r) { if ((a.stormT += dt) >= 1) { a.stormT -= 1; this.hurt(a, S.dps, '', 'storm') } } else a.stormT = Math.max(0, a.stormT - dt) }
         if (a.brain && a.alive) try { a.brain.think(dt) } catch (e) { console.warn('royale: bot ' + a.id + ' stopped thinking', e); a.brain = null }
+        if (a.bot && a.alive) past(a, this.t)
       }
       if (a.dirty && !a.bot && this.t - a.meAt >= .1) { a.dirty = false; a.meAt = this.t; this.q.push([a.id, this.me(a)]) }
     }
@@ -295,11 +309,11 @@ export class Match {
   }
   // back into the round, high over a squadmate and never over the Blizzard, with a small gun and the licence they had. false: nobody left to drop to
   redeploy(a) {
-    const l = this.squadOf(a.team).filter(b => b !== a && b.alive && b.phase !== 'plane'), m = l.find(b => !b.bot) || l[0], S = this.storm; a.back = 0; if (!m) return false
+    const l = this.squadOf(a.team).filter(b => b !== a && b.alive && b.phase !== 'plane'), m = l.find(b => !b.bot) || l[0], S = this.storm || AREA; a.back = 0; if (!m) { if (this.squadOf(a.team).some(b => b.alive)) a.back = this.t + 1; return false } // they are all still on the plane: ask again
     const q = m.pose, t = this.rng() * TAU; let x = q[0] + Math.sin(t) * SQUAD.near, z = q[2] - Math.cos(t) * SQUAD.near; const d = Math.hypot(x - S.x, z - S.z), R = S.r * .88; if (d > R) { x = S.x + (x - S.x) * R / d; z = S.z + (z - S.z) * R / d }
     const W = WEAPONS[SQUAD.kit], y = Math.max(this.arena.terrain(x, z), this.arena.roofAt(x, z)?.top ?? 0, q[1]) + SQUAD.up, yaw = Math.atan2(q[0] - x, z - q[2]), p = a.pose
     this.fresh(a); a.phase = 'air'; a.slots[1] = { key: SQUAD.kit, n: 1, mag: W.mag }; a.sel = 1; a.ammo[W.ammo] = AMMO[W.ammo].give; p[0] = r2(x); p[1] = r2(y); p[2] = r2(z); p[3] = r2(yaw); p[4] = p[5] = p[6] = 0; p[7] = F.dive; p[8] = SQUAD.kit
-    a.brain?.reset?.(); this.all({ k: 'spawn', id: a.id, x: p[0], y: p[1], z: p[2], yaw: p[3], air: 1 }); return true
+    a.poseAt = this.t; forget(a); a.brain?.reset?.(); this.all({ k: 'spawn', id: a.id, x: p[0], y: p[1], z: p[2], yaw: p[3], air: 1 }); return true
   }
   revive(a) { if (this.squad > 1) return this.redeploy(a); const p = a.pose; this.fresh(a); a.phase = 'ground'; this.put(a, this.spot(p[0], p[2], 40, 110)) }
   // ---- loot
@@ -391,7 +405,7 @@ export class Match {
     const a = this.actors.get(id); if (!a || !a.alive || a.phase === 'plane') return; const p = cleanPose(arr); if (!p) return
     // nobody covers ground faster than a dive: a jump further than that has to wait its time out
     if (Math.hypot(p[0] - a.pose[0], p[2] - a.pose[2]) > 14 + 45 * (this.t - a.poseAt)) return
-    a.poseAt = this.t; p[7] &= ~F.plane; a.pose = p; if (a.phase === 'air' && p[7] & (F.ground | F.swim)) { a.phase = 'ground'; a.dirty = true }
+    a.poseAt = this.t; p[7] &= ~F.plane; a.pose = p; past(a, this.t); if (a.phase === 'air' && p[7] & (F.ground | F.swim)) { a.phase = 'ground'; a.dirty = true }
   }
   handle(id, m) {
     const a = this.actors.get(id); if (!a || !m || typeof m !== 'object' || typeof m.k !== 'string') return; const f = DO[m.k]
@@ -419,16 +433,20 @@ const DO = { __proto__: null,
   fire(M, a, m) {
     const s = hold(a), W = s && own(WEAPONS, s.key); if (!W || m.w !== s.key || !vec(m.o) || !vec(m.d)) return
     const hits = m.hits ?? NONE, b = m.b ?? NONE, L = Math.hypot(...m.d), P = W.pellets || 1; if (!Array.isArray(hits) || !Array.isArray(b) || hits.length > P || b.length > P || !(L > .5 && L < 2)) return
+    // a hit: [who, part, distance, pellets, the moment the shooter saw them]
     for (const h of hits) if (!Array.isArray(h) || typeof h[0] !== 'string' || !int(h[1], 0, 9) || !num(h[2], 0, 2e3) || !int(h[3], 1, P)) return
     for (const h of b) if (!Array.isArray(h) || !int(h[0], 1, 1e9) || !int(h[1], 1, P)) return
     const p = a.pose, [ox, oy, oz] = m.o, dx = m.d[0] / L, dy = m.d[1] / L, dz = m.d[2] / L; if (Math.hypot(ox - p[0], oy - p[1] - 1.4, oz - p[2]) > 7) return // the camera's line starts by the shoulder; the rest is lag
     if (a.lic < W.lic) return M.nag(a, 'You need your ' + LICENCES[W.lic].name + (W.lic === 2 ? ' papers' : '') + ' to fire this.')
     if (!(s.mag > 0) || !ready(M, a, s.key, W.rate)) return
+    // how wide this gun can spread right now, as the shooter's own game counts it (play.js, shoot): walking, in the air, not looking through the scope, and the kick of the last shots
+    a.bloom = Math.max(0, a.bloom - (M.t - a.bloomAt) * .09); a.bloomAt = M.t; const cone = W.spread * (1 + Math.min(1, p[5] / 8) * .8) * (p[7] & F.ground ? 1 : 1.6) + (W.pellets ? 0 : a.bloom) + (W.scope && !(p[7] & F.aim) ? .045 : 0); a.bloom = Math.min(.05, a.bloom + W.kick * .3)
     s.mag--; a.dirty = true; M.quit(a); M.all({ k: 'shot', by: a.id, w: s.key, o: [r2(ox), r2(oy), r2(oz)], d: [r3(dx), r3(dy), r3(dz)] })
     if (W.shell) { a.shells.push({ x: ox, y: oy, z: oz, t: M.t }); if (a.shells.length > 8) a.shells.shift(); return }
-    // how far a point lies from the line of fire, and how far along it; more than 3 m off or out of range = no hit
+    // how far a point lies from the line of fire. The target is where the shooter saw it (back), and the line has to pass its body, or its head, by no more than SLACK plus what the spread and late news can explain
     const along = (x, y, z) => { const vx = x - ox, vy = y - oy, vz = z - oz, t = Math.max(0, vx * dx + vy * dy + vz * dz); return Math.hypot(vx - dx * t, vy - dy * t, vz - dz * t) }; let left = P
-    for (const [id, part, , n] of hits) { const t = M.actors.get(id); if (!t || t === a || !t.alive || n > left || M.ally(a, t)) continue; const q = t.pose, D = Math.hypot(q[0] - ox, q[1] + 1 - oy, q[2] - oz); if (D > W.range * 1.05 + 3 || along(q[0], q[1] + (part === 1 ? EYE : 1), q[2]) > 3) continue; left -= n; M.hurt(t, damageAt(W, D, part === 1) * n, a.id, s.key, part === 1) }
+    for (const [id, part, , n, h4] of hits) { const t = M.actors.get(id); if (!t || t === a || !t.alive || n > left || M.ally(a, t)) continue; const q = back(t, h4, M.t), D = Math.hypot(q[0] - ox, q[1] + 1 - oy, q[2] - oz), fl = t.pose[7], low = fl & F.crouch, flat = fl & (F.dive | F.swim), top = part === 1 ? low ? 1.12 : flat ? .5 : EYE : low ? 1 : flat ? .75 : 1.45, H2 = dx * dx + dz * dz, T = H2 > 1e-4 ? Math.max(0, ((q[0] - ox) * dx + (q[2] - oz) * dz) / H2) : 0
+      if (D > W.range * 1.05 + 3 || along(q[0], q[1] + clamp(oy + dy * T - q[1], part === 1 ? top : 0, top), q[2]) > SLACK + D * cone + q[3] * DRIFT) continue; left -= n; M.hurt(t, damageAt(W, D, part === 1) * n, a.id, s.key, part === 1) }
     for (const [id, n] of b) { const q = M.arena.pieces.get(id); if (!q || n > left) continue; const X = (q.cx + (q.type === 'wall' && q.r === 3 ? 0 : .5)) * CELL, Z = (q.cz + (q.type === 'wall' && q.r === 0 ? 0 : .5)) * CELL, Y = q.y + (q.type === 'floor' ? 0 : H / 2), D = Math.max(0, Math.hypot(X - ox, Y - oy, Z - oz) - 2); if (D > W.range * 1.05 || along(X, Y, Z) > 4) continue; left -= n; M.dent(q, damageAt(W, D, false) * n) }
   },
   boom(M, a, m) {
