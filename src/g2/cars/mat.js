@@ -1,11 +1,12 @@
 // Vehicle materials (TSL). Every car shares a handful: paint, parts, glass, once for single cars and once for the instanced parked ones.
 // A single car keeps its state in mesh.userData.vs: a = colour rgb + seed, b = dirt, snow, crush, wheel spin, c = head, drl, tail, brake, d = red, blue, signal, steer, e = wheel radius, front axle z, rear axle z, half track.
+import {phonePic} from '../cull.js';
 import * as THREE from 'three/webgpu';
 import {attribute, uniform, texture, uv, vec2, vec3, vec4, float, mix, smoothstep, clamp, abs, max, min, normalize, positionGeometry, normalGeometry, positionPrevious, positionView, normalView, floor, fract, sin, cos, dot, hash, step, mod, sign, length, select, Fn} from 'three/tsl';
 import {U} from '../env.js';
 import {drawAtlas, PLATE_STEP} from './atlas.js';
 
-const tex = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; };
+const tex = (c, srgb = true) => { const t = new THREE.CanvasTexture(phonePic(c)); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; };
 let _atlas, _noise;
 const NODOM = typeof document === 'undefined', atlas = () => _atlas ||= NODOM ? new THREE.Texture() : tex(drawAtlas()); // the smoke tests run without a page
 // tiling noise: r soft cloud, g blotches, b grit, a runs (long in v)
