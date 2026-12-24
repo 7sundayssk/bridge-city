@@ -26,7 +26,7 @@ export class Shape{
   geometry(){const g=new THREE.InstancedBufferGeometry();const f=(n,a,k)=>g.setAttribute(n,new THREE.Float32BufferAttribute(a,k));f('position',this.p,3);f('aBind',this.s,3);f('aPart',this.q,2);g.setIndex(this.i);g.computeVertexNormals();return g}
 }
 // The bone table is `bones*3 + vecs` texels wide, one row per animal; a second table keeps last frame's row so the temporal AA knows how every hair moved.
-// paint({p,part,I,nv}) returns vec4(linear colour, gloss). fur:{len(p,part,I0), lean:[x,y,z], keep(part), freq, layers, near} grows real strands on the animals close to the camera.
+// paint({p,part,I,nv}) returns vec4(linear colour, gloss). fur:{len(p,part,I0), lean:[x,y,z], keep(part), freq, layers, near} grows real strands on the animals close to the camera; fur.extra is geometry drawn only on those (toes, claws).
 export class Herd{
   constructor(scene,geo,bones,max,{paint,rough=.86,vecs=1,shadow=true,hide=null,grain=.35,fur=null}){
     this.max=max;this.bones=bones;this.S=(bones*3+vecs)*4;const mk=()=>{const d=new Float32Array(max*this.S),t=new THREE.DataTexture(d,bones*3+vecs,max,THREE.RGBAFormat,THREE.FloatType);t.needsUpdate=true;return t};
@@ -34,19 +34,19 @@ export class Herd{
     const material=shell=>{const m=new THREE.MeshStandardNodeMaterial(),aB=attribute('aBind','vec3'),aP=attribute('aPart','vec2'),row=shell?int(attribute('aRow','vec2').x.add(.5)):int(instanceIndex),lay=shell?attribute('aLayer','float'):float(0);
       const at=(t,c)=>textureLoad(t,ivec2(c,row)),bend=(t,v)=>{const one=b=>{const c=int(b.add(.5)).mul(3).toVar();return vec3(dot(at(t,c),v),dot(at(t,c.add(1)),v),dot(at(t,c.add(2)),v))};return mix(one(aB.x),one(aB.y),aB.z)};
       const own=Array.from({length:vecs},(_,k)=>at(this.tex,int(bones*3+k))),I=own.map(v=>varying(v)),rest=varying(positionGeometry),part=varying(aP),h=varying(lay),long=varyingProperty('float','vFur');
-      m.positionNode=Fn(()=>{const q=positionGeometry.toVar();if(shell){const l=fur.len(q,aP,own[0]).mul(attribute('aRow','vec2').y).toVar();long.assign(l);q.addAssign(normalGeometry.mul(l.mul(lay)).add(vec3(...fur.lean).mul(l.mul(lay).mul(lay))))}
+      m.positionNode=Fn(()=>{const q=positionGeometry.toVar();if(shell){const l=fur.len(q,aP,own[0]).mul(attribute('aRow','vec2').y).toVar();long.assign(lay.lessThan(.001).select(1,l));q.addAssign(normalGeometry.mul(l.mul(lay)).add(vec3(...fur.lean).mul(l.mul(lay).mul(lay))))}
         const v=vec4(q,1).toVar(),o=bend(this.tex,v).toVar(),w=bend(this.old,v).toVar();if(hide){const k=hide(aP,own).toVar();o.y.subAssign(k.mul(9000));w.y.subAssign(k.mul(9000))}
         normalLocal.assign(normalize(bend(this.tex,vec4(normalGeometry,0)).add(1e-6)));positionPrevious.assign(w);return o})();
       const gl=property('float','hG'),cell=rest.mul(shell?fur.freq:1);
-      m.colorNode=Fn(()=>{const nv=clampN(dot(normalView,positionViewDirection),0,1),c=vec4(paint({p:rest,part,I,nv})).toVar();gl.assign(c.w);if(shell)c.mulAssign(mix(float(.60),float(1.16),h).mul(kh(floor(cell).add(7)).mul(.42).add(.79)));return vec4(c.rgb,1)})();
+      m.colorNode=Fn(()=>{const nv=clampN(dot(normalView,positionViewDirection),0,1),c=vec4(paint({p:rest,part,I,nv})).toVar();gl.assign(c.w);if(shell)c.mulAssign(h.lessThan(.001).select(1,mix(float(.62),float(1.13),h).mul(kh(floor(cell).add(7)).mul(.30).add(.85))));return vec4(c.rgb,1)})();
       m.roughnessNode=mix(float(rough),float(.1),gl);
-      if(shell)m.maskNode=Fn(()=>{const d=length(fract(cell).sub(.5));return long.greaterThan(.0006).and(kh(floor(cell)).greaterThan(h.mul(.86))).and(d.lessThan(h.mul(-.42).add(.80)))})();
+      if(shell)m.maskNode=Fn(()=>{const d=length(fract(cell).sub(.5));return h.lessThan(.001).or(long.greaterThan(.0006).and(kh(floor(cell)).greaterThan(h.mul(.86))).and(d.lessThan(h.mul(-.42).add(.80))))})();
       else if(grain)m.normalNode=Fn(()=>{const q=rest.mul(vec3(330,330,110)),k=smoothstep(9,2,positionView.z.negate()).mul(grain).mul(gl.oneMinus());return normalize(normalView.add(vec3(kn(q).sub(.5),kn(q.add(17)).sub(.5),0).mul(k)))})();
       return m};
     this.mesh=new THREE.Mesh(geo,material(false));this.mesh.frustumCulled=false;this.mesh.castShadow=shadow;this.mesh.receiveShadow=true;this.geo=geo;geo.instanceCount=0;scene.add(this.mesh);this.o=this.mesh.position;geo.computeBoundingSphere();this.ball=geo.boundingSphere;this.cull=new Batch([this.mesh],max);
-    this.fur=null;if(fur&&ENV.quality>0){const N=(fur.layers||12)-(ENV.quality>1?0:4),A=geo.attributes,n=A.position.count,g=new THREE.InstancedBufferGeometry(),F=this.fur={max:fur.max||6,near:fur.near||9};
-      for(const k of['position','normal','aBind','aPart']){const a=A[k],o=new Float32Array(a.array.length*N);for(let i=0;i<N;i++)o.set(a.array,i*a.array.length);g.setAttribute(k,new THREE.BufferAttribute(o,a.itemSize))}
-      const L=new Float32Array(n*N),I=[];for(let i=0;i<N;i++)L.fill((i+1)/N,i*n,(i+1)*n);g.setAttribute('aLayer',new THREE.BufferAttribute(L,1));const X=geo.index.array;for(let i=0;i<N;i++)for(let k=0;k<X.length;k+=3)if(fur.keep(A.aPart.getX(X[k])))I.push(X[k]+i*n,X[k+1]+i*n,X[k+2]+i*n);g.setIndex(I);
+    this.fur=null;if(fur&&ENV.quality>0){const N=(fur.layers||12)-(ENV.quality>1?0:4),A=geo.attributes,n=A.position.count,E=fur.extra,m0=E?E.attributes.position.count:0,g=new THREE.InstancedBufferGeometry(),F=this.fur={max:fur.max||6,near:fur.near||9};
+      for(const k of['position','normal','aBind','aPart']){const a=A[k],o=new Float32Array(a.array.length*N+m0*a.itemSize);for(let i=0;i<N;i++)o.set(a.array,i*a.array.length);if(E)o.set(E.attributes[k].array,a.array.length*N);g.setAttribute(k,new THREE.BufferAttribute(o,a.itemSize))}
+      const L=new Float32Array(n*N+m0),I=[];for(let i=0;i<N;i++)L.fill((i+1)/N,i*n,(i+1)*n);g.setAttribute('aLayer',new THREE.BufferAttribute(L,1));const X=geo.index.array;for(let i=0;i<N;i++)for(let k=0;k<X.length;k+=3)if(fur.keep(A.aPart.getX(X[k])))I.push(X[k]+i*n,X[k+1]+i*n,X[k+2]+i*n);if(E)for(const v of E.index.array)I.push(v+n*N);g.setIndex(I);
       F.row=new THREE.InstancedBufferAttribute(new Float32Array(F.max*2),2);F.row.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aRow',F.row);g.instanceCount=0;const m=F.mesh=new THREE.Mesh(g,material(true));m.frustumCulled=false;m.receiveShadow=true;m.visible=false;this.mesh.add(m)}
   }
   // Coordinates seven kilometres out lose millimetres in 32 bits, so bones are stored relative to an anchor near the camera.

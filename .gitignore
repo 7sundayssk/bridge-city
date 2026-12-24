@@ -4,3 +4,9 @@ shots/
 .wrangler/
 ref/photos/
 .slots/
+.*.log
+.tmp*/
+from-digimini/
+NOTE-FROM-DIGIMINI.md
+tools/.*.mjs
+play/
