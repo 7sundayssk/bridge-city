@@ -45,7 +45,7 @@ const style=`
 const html=`
 <section class="title">
 <h1><span>BRIDGE</span><span>CITY</span></h1><h2>SASKATOON</h2>
-<div class="actions"><button class="primary online">Play online</button><button class="playgame">Play solo</button><button class="custom">Create character</button></div>
+<div class="actions"><button class="primary online">Play online</button><button class="royale">Battle royale</button><button class="playgame">Play solo</button><button class="custom">Create character</button></div>
 <p class="keys"><span><kbd>WASD</kbd>Move</span><span><kbd>Mouse</kbd>Look</span><span><kbd>Shift</kbd>Run</span><span><kbd>E</kbd>Get in / out</span><span><kbd>G</kbd>Start a job</span><span><kbd>K</kbd>Fight</span><span><kbd>M</kbd>Map</span><span><kbd>Esc</kbd>Pause</span></p>
 <p class="credit">Map data © OpenStreetMap contributors</p>
 </section>
@@ -85,7 +85,7 @@ function square(image) {
   c.getContext('2d').drawImage(image,0,0,384,384)
   return c
 }
-export function showMenu(ctx,{onStart,onLook,wardrobe=false,look:initial}={}) {
+export function showMenu(ctx,{onStart,onLook,onRoyale,wardrobe=false,look:initial}={}) {
   const saved=loadLook(), look={...BECKETT,...ctx.settings?.look,...saved,...initial}
   const data=typeof look.faceImage==='string'?look.faceImage:null
   if(data) look.faceImage=null
@@ -158,6 +158,7 @@ export function showMenu(ctx,{onStart,onLook,wardrobe=false,look:initial}={}) {
   function edit(net) {online=net;$('.accept').textContent=net?'Save and pick a lobby':'Start playing';toggle(true)}
   $('.online').onclick=()=>{if(loadLook().name) {online=true;openLobby()} else {look.name='';$('[name=name]').value='';edit(true)}}
   if(new URLSearchParams(location.search).has('crew')) $('.online').textContent='Join your crew'
+  $('.royale').onclick=()=>{const l={...look};close();onRoyale?.(l)}
   $('.custom').onclick=()=>edit(false)
   if(ctx.player?.mauled) {$('.custom').disabled=true;$('.custom').textContent='Look locked by the cats'}
   $('.cancel').onclick=()=>wardrobe?start(true):online&&loadLook().name?openLobby():(online=false,toggle(false))
