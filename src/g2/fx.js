@@ -26,7 +26,7 @@ export class FX extends Particles{
     const an=T.mul(q.x.mul(1.6).add(1.1)).add(sin(T.mul(1.9)).mul(.9)),bn=T.mul(q.y.sub(.5).mul(2.4)).add(q.z.mul(6.3));
     m.positionNode=Fn(()=>{const fall=fract(q.y.sub(T.mul(q.z.mul(.05).add(.075)))),sw=sin(T.mul(1.7).add(q.x.mul(40)));
       const drift=vec2(U.wind.x,U.wind.z).mul(T.mul(1.1)).add(vec2(sw,cos(T.mul(1.3).add(q.z.mul(30)))).mul(.55)),h=q.xz.mul(38).add(drift).sub(cameraPosition.xz).div(38).add(.5);const c=fract(h).sub(.5).mul(38).add(cameraPosition.xz);
-      const p=vec3(c.x,gy.add(fall.mul(box.y)).add(.03),c.y),d=length(p.sub(cameraPosition)),size=max(q.w.mul(.02).add(.034),d.mul(.0011)).mul(step(q.w,am)).mul(smoothstep(19,14,d)).mul(smoothstep(.5,1.2,d));
+      const p=vec3(c.x,gy.add(fall.mul(box.y)).add(.03),c.y),d=length(p.sub(cameraPosition)),size=max(q.w.mul(.02).add(.042),d.mul(.0011)).mul(step(q.w,am)).mul(smoothstep(19,14,d)).mul(smoothstep(.5,1.2,d));
       return p.add(roll(positionGeometry,an,bn).mul(size))})();
     m.normalNode=normalize(cameraViewMatrix.mul(vec4(roll(vec3(positionGeometry.x.sign().mul(-.27),1,0),an,bn),0)).xyz).mul(faceDirection);
     m.colorNode=mix(mix(vec3(.075,.13,.028),vec3(.30,.24,.045),smoothstep(.35,.8,q.x)),vec3(.23,.11,.035),smoothstep(.82,.95,q.x));m.emissiveNode=m.colorNode.mul(U.sunCol).mul(.22).mul(U.night.oneMinus());
@@ -47,7 +47,7 @@ export class FX extends Particles{
     if(this.leaf&&(this.scan-=dt)<0){this.scan=.7;const c=this.cam.position,i=Math.floor(c.x/24),j=Math.floor(c.z/24);let q=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)q+=this.tg.get((i+a)+','+(j+b))||0;this.trees=min(1,q/9+(ELMS.has(this.w.placeName(c.x,c.z))?.7:0));this.gyT=this.w.terrain(c.x,c.z)}
     if(this.leaf){this.leafAmt.value+=(this.trees*.75-this.leafAmt.value)*min(1,dt*.8);this.gy.value=this.gyT||0;this.leaf.visible=this.leafAmt.value>.02&&this.cam.position.y<(this.gyT||0)+30}
     this.moth.visible=n>.5&&NEAR.length>0;if(this.moth.visible)for(let i=0;i<8;i++){const l=NEAR[i];l?this.lampPos[i].set(l[0],l[1]-.1,l[2],1):this.lampPos[i].set(0,-999,0,0)}
-    super.update(dt)}
+    super.update(dt);if(this.lightT===1)u.sunC.value.multiplyScalar(.42)} // nothing in the air casts or takes shadow, so it gets the light of a half-shaded street
   // ---------- called once a frame with every live car: breath of cold exhaust, dust off the road, powder, water
   cars(dt,list,own){
     const c=this.cam.position,w=ENV.season==='winter';const one=v=>{if(!v?.pos||!v.spec||v.wrecked)return;const dx=v.pos.x-c.x,dz=v.pos.z-c.z,d=dx*dx+dz*dz;if(d>3600)return;const sp=v.speed||0,s=ms(v.heading),k=mc(v.heading),L=v.spec.length*.5,a=this.acc.get(v)||[0,0,99];this.acc.set(v,a);a[2]=v===own||abs_(sp)>.3?0:a[2]+dt; /* parked cars are cold: an engine runs on for 40 s after it last moved */const bike=v.spec.track<.5;
@@ -55,7 +55,9 @@ export class FX extends Particles{
       if(abs_(sp)>5&&v.grounded!==false){a[1]+=dt*min(26,abs_(sp)*1.1);if(a[1]>1){a[1]=0;const f=this.w.surfaceAt(v.pos.x,v.pos.z,v.pos.y),kind=f==='water'?'splash':w?(f==='road'?abs_(sp)>11?'powder':null:'powder'):f==='road'||f==='sidewalk'||f==='lane'||f==='parking'?null:'dust';
         if(kind){const q=(R()-.5)*v.spec.track;P.set(v.pos.x-s*L*.8+k*q,v.pos.y+.08,v.pos.z+k*L*.8+s*q);W.set(v.vel.x*.28,.35,v.vel.z*.28);O.size=kind==='splash'?.8:kind==='powder'?.42:.6;O.life=.8;O.spread=undefined;O.color=undefined;this.emit(kind,P,W,kind==='splash'?3:1,O)}}}};
     if(own)one(own);if(list)for(let i=0;i<list.length;i++)if(list[i]!==own)one(list[i])}
-  tyre(x,y,z,dx,dy,dz){P.set(x,y,z);W.set(dx,dy*.7,dz);O.size=.52;O.life=.75;O.spread=.35;O.color=ENV.season==='winter'?0xdfe6ee:undefined;this.emit(ENV.season==='winter'?'powder':'smoke',P,W,1,O)}
-  spark(x,y,z,dx,dy,dz){P.set(x,y,z);W.set(dx,dy,dz);O.size=.011;O.life=.8;O.spread=1.6;O.color=undefined;this.emit('spark',P,W,1,O)}
+  tyre(x,y,z,dx,dy,dz){P.set(x,y,z);W.set(dx,dy*.7,dz);O.size=.5;O.life=.7;O.spread=.35;O.color=ENV.season==='winter'?0xc3cad3:0x8d8d92;this.emit(ENV.season==='winter'?'powder':'smoke',P,W,1,O)}
+  spark(x,y,z,dx,dy,dz){this.level(y);this._ground(x,y,z);this.ox=x;this.oz=z;
+    for(let i=0;i<2;i++){const a=dx+(R()-.5)*2.4,b=Math.abs(dy+(R()-.3)*2.4),c=dz+(R()-.5)*2.4,l=.25+R()*.6,h=R();this.sparks.put(x,y+.02,z,this.t,a,b,c,l,1,.52,.16,1,.007+.006*R(),0,.5,9.8,this._hit(x,y+.02,z,a,b,c,.5,9.8,l),0,9+R()*17,.026+.02*h,0,0,0)}
+    if(R()<.08)this.sparks.put(x,y,z,this.t,0,0,0,.08,1,.6,.25,1,.12,.26,1,0,1e3,2,4,0,0,0,0)}
 }
 const abs_=Math.abs,ELMS=new Set(['City Park','Nutana','Varsity View','Caswell Hill','North Park','Buena Vista']);
