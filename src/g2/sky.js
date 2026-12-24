@@ -17,7 +17,7 @@ const LOOK={summer:{
   lowT:[[1,.4,.4],[1,.4,.4],[1,.40,.42],[1,.38,.36],[1,.42,.22],[1,.52,.26],[1,.67,.40],[1,.83,.64],[1,.93,.82],[1,.96,.90]],
   high:[0,0,.12,2.1,4.6,6.6,7.8,8.6,8.4,8],
   highT:[[1,.4,.5],[.9,.38,.52],[1,.36,.46],[1,.40,.36],[1,.46,.28],[1,.60,.36],[1,.73,.50],[1,.87,.72],[1,.96,.90],[1,.98,.94]],
-  env:[2.1,2.0,1.95,1.55,1.40,1.25,1.08,.90,.80,.78],
+  env:[2.1,2.0,1.95,1.55,1.40,1.25,1.10,1.0,.97,.96],
   exposure:[1.55,1.55,1.48,1.32,1.16,1.0,.93,.89,.86,.84],
   contrast:[1.07,1.06,1.05,1.05,1.05,1.06,1.06,1.06,1.06,1.06],
   sat:[1.06,1.10,1.14,1.15,1.15,1.14,1.10,1.05,1.03,1.03],
@@ -175,7 +175,7 @@ export class Sky{
     // light on the ground for the sky-light picture
     const sy=Math.max(0,L.y),al=W?[.78,.81,.87]:[.16,.16,.11],G=g.gnd.value;G.setRGB(al[0]*(I*sy*this.key.r/Math.PI*.7+avg[0]*.7),al[1]*(I*sy*this.key.g/Math.PI*.7+avg[1]*.7),al[2]*(I*sy*this.key.b/Math.PI*.7+avg[2]*.7));
     const wl=I/Math.PI*.42;g.wall.value.setRGB(wl*this.key.r,wl*this.key.g*.86,wl*this.key.b*.72);g.shade.value.setRGB(avg[0]*.42+.012*ns,avg[1]*.38+.007*ns,avg[2]*.34+.003*ns);
-    g.envS.value=1-.42*ss(2,16,e);this.lumN=Math.max(lum(avg),.004);this.scene.environmentIntensity=K.env*this.lumN;
+    g.envS.value=1-.52*ss(2,16,e);this.lumN=Math.max(lum(avg),.004);this.scene.environmentIntensity=K.env*this.lumN;
     g.aur.value=ns*(W?1:.42)*(.55+.45*Math.sin(h*2.1+1))*ss(-7,-12,e);
     // weather through the day: high feathers in the morning, fair-weather cumulus after noon, clearing at dusk
     const cu=this.cu,pm=ss(9.5,14.5,h)*(1-ss(18.5,22,h));this.cov=W?.18+.06*pm-.10*ns:.17+.10*pm-.09*ns;this.cir=W?.62+.2*this.gold:.50+.4*this.gold;this.alt=W?.2+.3*this.gold:.14+.38*this.gold;
