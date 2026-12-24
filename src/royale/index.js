@@ -1,5 +1,6 @@
 // Bridge City Royale: the way in and out, the lobby, and the wire between players. The game itself is in play.js, the rules in match.js.
 // One player's game is the host: it runs the Match (rules and bots). Everybody, the host too, talks to it with the messages in docs/ROYALE.md.
+import { SQUAD } from '../../shared/royale-squads.js'
 import { FILL, newCode, CODE, cleanText } from '../../shared/royale.js'
 import { cleanLook, COLORS } from '../../shared/online.js'
 import { Arena } from './arena.js'
@@ -105,8 +106,8 @@ export class Royale {
   }
   // I run the rules now. After the old host left, that means a fresh round for everybody.
   hostNew(takeover) {
-    const link = this.link; this.waiting = !this.solo && !takeover
-    this.match = new Match({ arena: this.hostArena ||= new Arena(this.ctx.world, this.cars), seed: Math.random() * 2 ** 31 | 0, mode: this.lobby?.mode || this.play.m.mode || 'royale', fill: FILL, solo: !!this.solo, names: BOT_NAMES, botLook, brains: (m, a, skill) => brain(m, a, skill) })
+    const link = this.link, y = this.play.m, mode = takeover && y.seed ? y.squad > 1 ? 'squads' : y.mode : this.lobby?.mode || 'royale'; this.waiting = !this.solo && !takeover
+    this.match = new Match({ arena: this.hostArena ||= new Arena(this.ctx.world, this.cars), seed: Math.random() * 2 ** 31 | 0, mode: mode === 'roam' ? 'roam' : 'royale', squad: mode === 'squads' ? SQUAD.size : 1, fill: FILL, solo: !!this.solo, names: BOT_NAMES, botLook, brains: (m, a, skill) => brain(m, a, skill) })
     const seat = p => this.match.join(p.id, { name: p.name, look: p.look }); seat(link.peers.get(link.me)); for (const p of link.peers.values()) if (p.id !== link.me) seat(p) // the first one in may press Start
     for (const p of link.peers.values()) for (const m of this.match.full(p.id)) if (p.id === link.me) this.apply(m); else link.send(p.id, m)
     if (takeover) { this.ui.toast('The host left', 'You run the game now. A new round is starting.', 'info'); this.send({ k: 'start' }) }

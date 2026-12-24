@@ -122,9 +122,9 @@ class Brain {
     this.m = match; this.a = actor; this.arena = match.arena; this.hub = hubOf(match); this.nav = this.hub.nav; this.hub.brains = this.hub.brains.filter(b => match.actors?.get?.(b.a.id) === b.a && b.a !== actor); this.hub.brains.push(this)
     let h = 7; for (const c of String(actor.id)) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; this.rng = mulberry(h ^ (match.seed | 0)); this.s = temper(Number.isFinite(skill) ? skill : .4); const r = this.rng, s = this.s
     this.react = .9 - .55 * s; this.sight = 62 + 75 * s; this.nerve = r(); this.late = r() * 9; this.wants = r() < .38 + s * .25 ? 1 + (r() < .45) : 0; this.chatty = .35 + r() * .65
-    this.pos = { x: 0, z: 0 }; this.o = [0, 0, 0]; this.d = [0, 0, 0]; this.msg = { k: 'fire', w: '', o: this.o, d: this.d, hits: [], b: [] }; this.bad = new Map(); this.reset()
+    this.slot = (h >>> 0) % 628 / 100; this.pos = { x: 0, z: 0 }; this.o = [0, 0, 0]; this.d = [0, 0, 0]; this.msg = { k: 'fire', w: '', o: this.o, d: this.d, hits: [], b: [] }; this.bad = new Map(); this.reset()
   }
-  reset() { this.live = false; this.mode = ''; this.path = null; this.pi = 0; this.job = null; this.lost = false; this.foe = null; this.see = false; this.since = this.seenAt = -99; this.fx = this.fy = this.fz = 0; this.vx = this.vz = this.vy = 0; this.feet = true; this.hops = 0; this.wx = this.wz = 0; this.wv = 0; this.aimW = 0; this.next = 0; this.shotAt = 0; this.nextSwing = 0; this.vit = 1e9; this.hurtAt = -99; this.by = null; this.side = 1; this.sideT = 0; this.ex = this.ey = this.tx = this.ty = 0; this.errT = 0; this.cover = 0; this.wallT = 0; this.goalX = this.goalZ = NaN; this.want = null; this.site = null; this.air = ''; this.tgt = null; this.rideT = 0
+  reset() { this.live = false; this.mode = ''; this.path = null; this.pi = 0; this.job = null; this.lost = false; this.foe = null; this.see = false; this.since = this.seenAt = -99; this.fx = this.fy = this.fz = 0; this.vx = this.vz = this.vy = 0; this.feet = true; this.hops = 0; this.wx = this.wz = 0; this.wv = 0; this.aimW = 0; this.next = 0; this.shotAt = 0; this.nextSwing = 0; this.vit = 1e9; this.hurtAt = -99; this.by = null; this.side = 1; this.sideT = 0; this.ex = this.ey = this.tx = this.ty = 0; this.errT = 0; this.cover = 0; this.wallT = 0; this.goalX = this.goalZ = NaN; this.want = null; this.site = null; this.air = ''; this.tgt = null; this.rideT = 0; this.offT = 0; this.trailT = 0; this.cx = this.cz = 0
     this.stuckT = 0; this.stuckN = 0; this.mx = this.mz = 0; this.free = 0; this.look = 0; this.lookT = 0; this.restT = 0; this.wet = false; this.kills = 0; this.burst = 0; this.sent = {}; this.haven = null; this.hkey = NaN; this.duck = false; this.yaw = this.a.pose?.[3] || 0; this.pitch = 0; this.boom = null; this.lootT = 0; this.stand = null; this.chop = null; this.going = false; this.fresh = false; this.fleeT = 0; this.lx = NaN; this.lz = 0; this.fled = 0; this.landT = 0; this.jumpT = 0; this.askT = 0; this.crowd = 0 }
   tell(msg, gap = 0) { const t = this.hub.t; if (gap) { if (t < (this.sent[msg.k] ?? -9) + gap) return false; this.sent[msg.k] = t } this.m.handle(this.a.id, msg); return true }
   // a line of chat now and then; never two bots at once
@@ -139,7 +139,7 @@ class Brain {
   step(dt, p, a) {
     if (a.phase === 'wait' || this.m.phase === 'over') return this.idle(dt, p)
     if (a.phase === 'plane') return this.ride(dt, p)
-    if (!this.live) { this.live = true; this.vit = a.hp + a.shield; this.kills = a.kills; this.air = a.phase === 'air' ? 'dive' : ''; this.yaw = p[3]; this.mx = p[0]; this.mz = p[2]; this.next = this.t + this.rng() * .12; this.landT = this.t; if (this.air) this.aimDrop(p, true) }
+    if (!this.live) { this.live = true; this.vit = a.hp + a.shield; this.kills = a.kills; this.air = a.phase === 'air' ? 'dive' : ''; this.yaw = p[3]; this.mx = p[0]; this.mz = p[2]; this.next = this.t + this.rng() * .12; this.landT = this.t; if (this.air) { const c = this.captain(); c && c.phase !== 'plane' ? this.trail(c) : this.aimDrop(p, true) } }
     if (this.air) return this.fly(dt, p)
     if (this.t >= this.next) { this.next = this.t + .09 + this.rng() * .05; this.sense(p); this.decide(p); this.elbow(p); this.unstick(p) }
     this.face(dt, p); this.walk(dt, p); this.write(p)
@@ -166,13 +166,27 @@ class Brain {
     let k = n.nearest(x, z, NaN, 16, true); if (k < 0) k = n.nearest(x, z, NaN, 60); this.tgt = k < 0 ? { x, z, y: 12 } : { x: n.x(k), z: n.z(k), y: n.h[k] }
     if (l) { const L = hyp(l.x1 - l.x0, l.z1 - l.z0) || 1; this.jumpF = clamp(this.jumpF - (25 + r() * 60) / L, .03, .95) }
   }
-  ride(dt, p) { const l = this.m.plane; if (!this.site && !this.tgt) { this.rideT = 0; this.aimDrop(p, !l) } this.rideT += dt; if (!l || this.rideT >= this.jumpF * (l.secs || PLANE.secs)) { this.tell({ k: 'jump' }, .4); this.talk('drop', .35) } }
+  ride(dt, p) { const l = this.m.plane, c = this.captain(); if (c && l) { this.rideT += dt; if (c.phase !== 'plane') this.offT ||= this.rideT + .3 + this.rng() * 1.3; if (this.offT && this.rideT >= this.offT || this.rideT >= .93 * (l.secs || PLANE.secs)) this.tell({ k: 'jump' }, .4); return } // out of the door right after the captain
+    if (!this.site && !this.tgt) { this.rideT = 0; this.aimDrop(p, !l) } this.rideT += dt; if (!l || this.rideT >= this.jumpF * (l.secs || PLANE.secs)) { this.tell({ k: 'jump' }, .4); this.talk('drop', .35) } }
   fly(dt, p) {
+    if (this.t > this.trailT) { this.trailT = this.t + 1; const c = this.captain(); if (c && c.phase !== 'plane' && p[1] - this.tgt.y > 40) this.trail(c) }
     const A = this.arena, g = this.tgt, gx = g.x - p[0], gz = g.z - p[2], d = hyp(gx, gz), under = A.ground(p[0], p[2], p[1], .6), h = p[1] - under, high = p[1] - g.y; if (this.air === 'dive' && (h < 45 || d > Math.max(10, (high - 12) * 2.1))) this.air = 'glide'
     const glide = this.air === 'glide', want = Math.atan2(gx, -gz), v = glide ? d > 14 ? 13 : Math.max(2.5, d * .85) : Math.min(17, d / Math.max(.6, (h - 45) / 30)); if (d > 1.5) this.yaw = wrap(this.yaw + clamp(wrap(want - this.yaw), -2.6 * dt, 2.6 * dt))
     const f = 1 - Math.exp(-2.5 * dt), k = d > .5 ? 1 / d : 0; this.vx += (gx * k * v - this.vx) * f; this.vz += (gz * k * v - this.vz) * f; this.vy += ((glide ? -5.5 : -30) - this.vy) * (1 - Math.exp(-3 * dt)); const q = this.pos; q.x = p[0] + this.vx * dt; q.z = p[2] + this.vz * dt; if (h < 90) A.collide(q, RADIUS, p[1]); p[0] = q.x; p[2] = q.z; p[1] += this.vy * dt
     this.pitch = glide ? -.1 : -.9; const y = A.ground(p[0], p[2], p[1], .6); this.write(p); p[5] = hyp(this.vx, this.vz); p[6] = this.vy; p[7] = glide ? F.glide : F.dive
     if (p[1] <= y + .03) { p[1] = y; this.air = ''; this.feet = true; this.vy = 0; this.vx *= .4; this.vz *= .4; this.pitch = 0; p[6] = 0; p[7] = F.ground; this.landT = this.t; this.mx = p[0]; this.mz = p[2]; this.stuckT = this.t; this.tell({ k: 'land', v: 0 }); this.talk('land', .3) }
+  }
+
+  // ---- the squad. A bot stays with somebody: a real player first, else the first of its squad. null: nobody, or that is me
+  captain() { const a = this.a, m = this.m; if (!(m.squad > 1)) return null; let c = null; for (const o of m.actors.values()) { if (!o.alive || o.team !== a.team || o.team < 0) continue; if (!o.bot) return o; c ??= o } return c === a ? null : c }
+  pal(o) { return !!o && !!this.m.ally?.(this.a, o) }
+  // come down near the captain: where they are heading if that is known, else under where they are now
+  trail(c) { const n = this.nav, g = c.phase !== 'ground' && c.brain?.tgt || null, q = c.pose, x = (g ? g.x : q[0]) + Math.sin(this.slot) * 13, z = (g ? g.z : q[2]) - Math.cos(this.slot) * 13; let k = n.nearest(x, z, NaN, 16, true); if (k < 0) k = n.nearest(x, z, NaN, 60); this.tgt = k < 0 ? { x, z, y: 12 } : { x: n.x(k), z: n.z(k), y: n.h[k] } }
+  // walk along with the captain, a few steps to the side. -> true while there is ground to make up
+  follow(p, c) {
+    const q = c.pose, d = hyp(q[0] - p[0], q[2] - p[2]); if (c.phase !== 'ground' || d < (this.mode === 'follow' ? 9 : 20)) return false
+    if (this.t > this.trailT || hyp(this.cx - p[0], this.cz - p[2]) < 4) { this.trailT = this.t + 2.5; const k = this.nav.nearest(q[0] + Math.sin(this.slot) * 6, q[2] - Math.cos(this.slot) * 6, NaN, 12); this.cx = k < 0 ? q[0] : this.nav.x(k); this.cz = k < 0 ? q[2] : this.nav.z(k) }
+    this.mode = 'follow'; this.want = null; this.chop = null; this.go(p, this.cx, this.cz, d > 28 ? SPRINT : RUN); return true
   }
 
   // ---- eyes and ears
@@ -183,14 +197,14 @@ class Brain {
     let f = this.foe; if (f && (!f.alive || f.phase === 'plane' || this.m.actors.get(f.id) !== f || t - this.seenAt > 9)) f = this.foe = null, this.see = false
     let cur = 1e9; if (f) { const q = f.pose; cur = hyp(q[0] - p[0], q[2] - p[2]); const s = cur < this.sight * 1.7 && this.spot(f); if (s) { if (!this.see) this.since = t - (t - this.seenAt < 2.5 ? this.react * .55 : 0); this.seenAt = t; this.fx = q[0]; this.fy = q[1]; this.fz = q[2] } else cur *= 2.2; this.see = s }
     // the most interesting other person in view
-    let best = null, bs = cur * .62; for (const o of this.m.actors.values()) { if (o === a || o === f || !o.alive || !o.pose || o.phase !== 'ground' && o.phase !== 'air') continue; const q = o.pose, dx = q[0] - p[0], dz = q[2] - p[2], d = hyp(dx, dz); if (d > this.sight || d > bs) continue
+    let best = null, bs = cur * .62; for (const o of this.m.actors.values()) { if (o === a || o === f || !o.alive || !o.pose || this.pal(o) || o.phase !== 'ground' && o.phase !== 'air') continue; const q = o.pose, dx = q[0] - p[0], dz = q[2] - p[2], d = hyp(dx, dz); if (d > this.sight || d > bs) continue
       const sneak = q[7] & F.crouch, hear = sneak ? 4 : q[7] & F.sprint ? 17 : 10, off = Math.abs(wrap(Math.atan2(dx, -dz) - this.yaw)); if (off > 1.08 && d > hear || sneak && d > this.sight * .55) continue; const score = d * (off < .5 ? 1 : 1.3) * (o === this.by ? .5 : 1); if (score < bs) { bs = score; best = o } }
     // not everybody on one real person at once: two are plenty until the end
     if (best && best !== this.by && (this.m.mode === 'roam' && this.nerve < .75 || t - (h.info.get(best.id)?.down ?? 0) < (best.bot ? 2 : 6))) best = null // roam is mostly friendly, and everybody gets a moment after landing
     if (best && !best.bot && h.after(best.id, this) >= (this.alive() < 6 ? 3 : 2) && bs > 9) best = null
     if (best && this.spot(best)) this.adopt(best, true)
     // shots nearby turn heads, and sometimes bring company
-    if (!this.foe) for (const n of h.noise) { if (n.t < t - .3 || n.id === a.id) continue; const d = hyp(n.x - p[0], n.z - p[2]); if (d > 125 || d < 1) continue; if (this.lookT < t) { this.look = Math.atan2(n.x - p[0], -(n.z - p[2])) + (this.rng() - .5) * .5; this.lookT = t + 1.6 } if (this.armed && d < 90 && t > this.crowd && this.vit > 70) { this.crowd = t + 14; if (this.rng() < .2 + this.nerve * .4) this.want = { kind: 'ear', x: n.x + (this.rng() - .5) * 16, z: n.z + (this.rng() - .5) * 16, till: t + 14 } } }
+    if (!this.foe) for (const n of h.noise) { if (n.t < t - .3 || n.id === a.id || this.pal(this.m.actors.get(n.id))) continue; const d = hyp(n.x - p[0], n.z - p[2]); if (d > 125 || d < 1) continue; if (this.lookT < t) { this.look = Math.atan2(n.x - p[0], -(n.z - p[2])) + (this.rng() - .5) * .5; this.lookT = t + 1.6 } if (this.armed && d < 90 && t > this.crowd && this.vit > 70) { this.crowd = t + 14; if (this.rng() < .2 + this.nerve * .4) this.want = { kind: 'ear', x: n.x + (this.rng() - .5) * 16, z: n.z + (this.rng() - .5) * 16, till: t + 14 } } }
   }
   adopt(f, seen) { const q = f.pose; this.foe = f; this.see = seen; this.since = this.t + (this.rng() - .5) * .16; this.seenAt = this.t; this.fx = q[0]; this.fy = q[1]; this.fz = q[2]; this.ex = (this.rng() - .5) * .2; this.ey = (this.rng() - .5) * .12; this.errT = 0 }
   // who did that? the freshest shot that pointed my way
@@ -231,9 +245,11 @@ class Brain {
       const g = this.want?.gun && this.still(this.want) ? this.want : this.pickLoot(p, 70, true); if (g && (d > 9 || hyp(g.x - p[0], g.z - p[2]) < d)) { this.want = g; return this.fetch(p, g) } if (d < 11 || this.see && d < 16 && this.nerve > .6) { this.hold(0); this.mode = 'stick'; this.go(p, this.fx, this.fz, SPRINT); return } if (this.see && d < 40 && t > this.fled) { if (this.mode !== 'flee') this.fleeT = t + 3; else if (t > this.fleeT) this.fled = t + 6; this.mode = 'flee'; this.away(p); return }
     }
     if (t - this.seenAt > 2.5 && t - this.hurtAt > 2.5) { const e = this.food(); if (e > 0 && t > this.noEat) return this.eat(e) }
+    const c = this.captain(), off = c ? hyp(c.pose[0] - p[0], c.pose[2] - p[2]) : 0; if (c && off > (this.armed ? 45 : 130) && this.follow(p, c)) return
     if (this.stand && this.papers(p)) return
-    if (t > this.lootT || this.want?.kind === 'loot' || this.want?.kind === 'chest') { if (!this.want?.id || !this.still(this.want) || t > this.want.till) { if (this.want?.id && t > this.want.till) this.bad.set(this.want.id, t + 60); this.lootT = t + .5 + this.rng() * .4; const g = this.pickLoot(p, this.armed ? 75 : 260); if (g) this.want = g; else if (this.want?.id) this.want = null } if (this.want?.id) return this.fetch(p, this.want) }
-    if (this.wants > (a.lic | 0) && this.armed && this.vit > 70 && t - this.landT > 15 && this.queue(p) && this.papers(p)) return
+    if (t > this.lootT || this.want?.kind === 'loot' || this.want?.kind === 'chest') { if (!this.want?.id || !this.still(this.want) || t > this.want.till) { if (this.want?.id && t > this.want.till) this.bad.set(this.want.id, t + 60); this.lootT = t + .5 + this.rng() * .4; const g = this.pickLoot(p, c ? this.armed ? 30 : 110 : this.armed ? 75 : 260); if (g) this.want = g; else if (this.want?.id) this.want = null } if (this.want?.id) return this.fetch(p, this.want) }
+    if (!c && this.wants > (a.lic | 0) && this.armed && this.vit > 70 && t - this.landT > 15 && this.queue(p) && this.papers(p)) return
+    if (c && this.follow(p, c)) return
     this.roam(p)
   }
   noEat = 0
@@ -244,7 +260,7 @@ class Brain {
     const t = this.t, r = this.rng; this.mode = 'roam'; let w = this.want; if (w && !w.id && (t > w.till || hyp(w.x - p[0], w.z - p[2]) < 3 || !this.inside(w.x, w.z) || this.lost && !this.path)) { this.want = w = null; if (r() < .5) this.restT = t + .8 + r() * 2.4; if (this.woods() < 40 && r() < .75) this.chop = this.wood(p) }
     if (this.chop) { const c = this.chop, x = c.x - p[0], z = c.z - p[2]; if (c.n <= 0 || t > c.till) { this.chop = null; return } this.look = Math.atan2(x, -z); this.lookT = t + .3; if (hyp(x, z) > 2.2) this.head(x, z, RUN); else { this.hold(0); if (this.a.sel === 0 && t > this.nextSwing) { this.nextSwing = t + STICK.rate * 1.25; c.n--; this.tell({ k: 'swing', hit: { m: c.m, at: [c.x, p[1] + 1, c.z] } }) } } return }
     if (t < this.restT) { this.duck = this.nerve < .3; if (r() < .02) this.look = this.yaw + (r() - .5) * 2.5; if (r() < .004) this.talk('idle', .5); return }
-    if (!w) { let x, z; const s = this.m.storm, n = this.alive(); if (n <= 6 || r() < .35) { let o = null, bd = 1e9; for (const q of this.m.actors.values()) if (q !== this.a && q.alive && q.phase === 'ground') { const d = hyp(q.pose[0] - p[0], q.pose[2] - p[2]) * (.6 + r()) * (q.bot ? 1 : .55); if (d < bd) { bd = d; o = q } } if (o && this.armed) { x = o.pose[0] + (r() - .5) * 60; z = o.pose[2] + (r() - .5) * 60 } }
+    if (!w) { let x, z; const s = this.m.storm, n = this.alive(); if (n <= 6 || r() < .35) { let o = null, bd = 1e9; for (const q of this.m.actors.values()) if (q !== this.a && q.alive && q.phase === 'ground' && !this.pal(q)) { const d = hyp(q.pose[0] - p[0], q.pose[2] - p[2]) * (.6 + r()) * (q.bot ? 1 : .55); if (d < bd) { bd = d; o = q } } if (o && this.armed) { x = o.pose[0] + (r() - .5) * 60; z = o.pose[2] + (r() - .5) * 60 } }
       if (x === undefined && r() < .6) { const q = SITES[r() * SITES.length | 0]; if (hyp(q[1] - p[0], q[2] - p[2]) < 480) { x = q[1] + (r() - .5) * 50; z = q[2] + (r() - .5) * 50 } }
       if (x === undefined) { const a = r() * TAU, d = 30 + r() * 90; x = p[0] + Math.cos(a) * d; z = p[2] + Math.sin(a) * d } if (!this.inside(x, z)) { const a = r() * TAU, R = s && Number.isFinite(s.nr) ? Math.max(4, s.nr * .7) : 200; x = (s?.nx ?? AREA.x) + Math.cos(a) * R * r(); z = (s?.nz ?? AREA.z) + Math.sin(a) * R * r() }
       const k = this.nav.nearest(x, z, NaN, 16); if (k < 0) return; this.want = w = { kind: 'walk', x: this.nav.x(k), z: this.nav.z(k), till: t + 70 }; if (r() < .12) this.talk('idle', .5) }
@@ -371,12 +387,12 @@ class Brain {
     msg.w = key; const hits = [], b = []; msg.hits = hits; msg.b = b; if (w.shell) { aim((r() - .5) * sp, (r() - .5) * sp); this.lob(o, d, w); this.m.handle(this.a.id, { k: 'fire', w: key, o: [...o], d: [...d], hits, b }); return }
     aim(0, 0); const T = A.trace(o[0], o[1], o[2], o[0] + d[0] * w.range, o[1] + d[1] * w.range, o[2] + d[2] * w.range), stop = T.t * w.range, piece = T.kind === 'build' ? T.id : 0, n = w.pellets || 1; let gone = 0
     for (let i = 0; i < n; i++) { const g = r() * TAU, k = sp * (n > 1 ? Math.sqrt(r()) : r()); aim(Math.cos(g) * k, Math.sin(g) * k); let bt = stop, who = null, part = 0
-      for (const f of this.m.actors.values()) { if (f === this.a || !f.alive || f.phase === 'plane' || f.phase === 'wait') continue; const q = f.pose, x = q[0] - o[0], z = q[2] - o[2], al = x * d[0] + z * d[2]; if (al < 0 || al > bt + 1) continue; const h = body(o, d, q); if (h.t < bt) { bt = h.t; who = f; part = h.head } }
+      for (const f of this.m.actors.values()) { if (f === this.a || !f.alive || f.phase === 'plane' || f.phase === 'wait' || this.pal(f)) continue; const q = f.pose, x = q[0] - o[0], z = q[2] - o[2], al = x * d[0] + z * d[2]; if (al < 0 || al > bt + 1) continue; const h = body(o, d, q); if (h.t < bt) { bt = h.t; who = f; part = h.head } }
       if (who) { const e = hits.find(e => e[0] === who.id && e[1] === part); if (e) e[3]++; else hits.push([who.id, part, bt, 1]) } else gone++ }
     if (piece && gone) b.push([piece, gone]); aim(0, 0); this.m.handle(this.a.id, { k: 'fire', w: key, o: [...o], d: [...d], hits, b }); this.pitch += w.kick * .5; this.ey += w.kick * .3 * (1 - this.s)
   }
   // the flying goose: walk its arc now, honk when it would have landed
-  lob(o, d, w) { let x = o[0], y = o[1], z = o[2], vx = d[0] * w.shell.speed, vy = d[1] * w.shell.speed, vz = d[2] * w.shell.speed, t = 0; const e = .06; for (let i = 0; i < 110; i++) { const nx = x + vx * e, ny = y + vy * e, nz = z + vz * e, T = this.arena.trace(x, y, z, nx, ny, nz); t += e; if (T.t < 1) { x = T.x; y = T.y; z = T.z; break } x = nx; y = ny; z = nz; vy -= w.shell.gravity * e; let near = false; for (const f of this.m.actors.values()) if (f !== this.a && f.alive && hyp(f.pose[0] - x, f.pose[1] + 1 - y, f.pose[2] - z) < 1.1) near = true; if (near) break } this.boom = { t: this.t + t, p: [x, y, z] } }
+  lob(o, d, w) { let x = o[0], y = o[1], z = o[2], vx = d[0] * w.shell.speed, vy = d[1] * w.shell.speed, vz = d[2] * w.shell.speed, t = 0; const e = .06; for (let i = 0; i < 110; i++) { const nx = x + vx * e, ny = y + vy * e, nz = z + vz * e, T = this.arena.trace(x, y, z, nx, ny, nz); t += e; if (T.t < 1) { x = T.x; y = T.y; z = T.z; break } x = nx; y = ny; z = nz; vy -= w.shell.gravity * e; let near = false; for (const f of this.m.actors.values()) if (f !== this.a && f.alive && !this.pal(f) && hyp(f.pose[0] - x, f.pose[1] + 1 - y, f.pose[2] - z) < 1.1) near = true; if (near) break } this.boom = { t: this.t + t, p: [x, y, z] } }
 }
 // ray against one standing body: an upright cylinder and a ball for the head. -> shared {t, head}
 const HIT = { t: 1e9, head: 0 }

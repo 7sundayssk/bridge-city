@@ -9,7 +9,8 @@
 //   events 'ping'(x,z) from the map, 'closed'(panel). 'play' also says create:true when the code is a new one made here
 //   sharpMap(world) -> {map,mapScale,mapBounds}: the same map, sharp, for v
 //   optional in v: plane {x0,z0,x1,z1}, stands [[id,'range'|'office',x,y,z]], drops [{x,z}], fov, phaseLeft, color (own)
-//   end state: {place,total,won,winner,by,weapon,kills,lic,left,mode}
+//   squad {name,left,closes,list:[{name,color,hp,shield,alive,back,dist,on,edge,sx,sy}]}: my squadmates; sx, sy = where on the screen, 0 to 1; back = seconds until they return, and v.back the same for me
+//   end state: {place,total,won,winner,by,weapon,kills,lic,left,mode,squad,names}
 import css, { SPRITES, POSTER, TITLE, HAS, ic } from './ui-style.js'
 import { WEAPONS, ITEMS, MATS, LICENCES, RARITY, AMMO, STICK, SITES, AREA, RANGES, OFFICES, RANGE, REACTS, SLOTS, CODE, BUILD_COST, SHIELD, HP, newCode, cleanText, mulberry } from '../../shared/royale.js'
 
@@ -33,6 +34,7 @@ const markup = `${SPRITES}
 ${`<svg class="arc" viewBox="-180 -180 360 360"><path d="M-62-146Q0-172 62-146L44-128Q0-146-44-128z" fill="${RED}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></svg>`.repeat(4)}
 <svg class="ring" viewBox="-52 -52 104 104" hidden><circle r="44" stroke="#0b1511b0" stroke-width="12"/><circle class="p" r="44" stroke="${GOLD}" stroke-width="7" pathLength="100" stroke-dasharray="0 100"/></svg><span class="busy" hidden></span><div class="needs" hidden>${ic('lock')}<span></span></div></div>
 <div class="meter"><span class="roam" hidden>Roam</span><span class="fps"></span><span class="ms"></span></div>
+<div class="marks" aria-hidden="true" hidden></div><div class="squad" hidden><div class="cap"></div><ul></ul><div class="re"></div></div>
 <div class="top"><div class="test range" hidden><div class="cap">Range test</div><strong></strong><div class="pips">${'<u></u>'.repeat(RANGE.hits)}</div><span class="bar"><u></u></span></div>
 <div class="test office" hidden><div class="cap">Firearms Office</div><strong>Stay on the spot</strong><span class="bar"><u></u></span></div><div class="test cold" style="border-color:${ICE}" hidden><div class="cap" style="color:${ICE}">In the Blizzard</div><strong></strong></div><div class="test soon" hidden><div class="cap">Warm-up</div><strong></strong></div><div class="toast" role="status" hidden><strong></strong><span></span></div></div>
 <div class="taps">${[['menu', 'menu', 'Menu'], ['inv', 'bag', 'Bag'], ['chat', 'talk', 'Chat'], ['react', 'r-wave', 'React']].map(([p, i, t]) => `<button data-open="${p}" aria-label="${t}">${ic(i)}</button>`).join('')}</div>
@@ -61,8 +63,8 @@ ${`<svg class="arc" viewBox="-180 -180 360 360"><path d="M-62-146Q0-172 62-146L4
 
 <div class="lobby" hidden>${POSTER}<div class="in"><div class="mast"><h1 style="margin:0">${TITLE}</h1><p class="tagline">Drop into Saskatoon. Loot, build, be the last one standing.</p></div>
 <div class="form"><div class="who"><label class="cap" for="rg-name">Your name</label><input type="text" id="rg-name" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Name on your licence"></div>
-<div class="modes" role="radiogroup" aria-label="Game"><button role="radio" data-mode="royale"><strong>Royale</strong>A Blizzard closes in. Last one standing wins.</button><button role="radio" data-mode="roam"><strong>Roam</strong>No storm, no winner. Loot, build and come back.</button></div>
-<button class="go solo">Play solo with bots</button>
+<div class="modes" role="radiogroup" aria-label="Game"><button role="radio" data-mode="royale"><strong>Solo</strong>Everybody for themselves. Last one standing wins.</button><button role="radio" data-mode="squads"><strong>Squads</strong>Teams of three. Go down, and your squad brings you back.</button><button role="radio" data-mode="roam"><strong>Roam</strong>No storm, no winner. Loot, build and come back.</button></div>
+<button class="go solo">Play now with bots</button>
 <div class="cap rule friends">Play with friends</div><button class="make friends">Create a crew code</button><form class="join friends"><input type="text" maxlength="8" placeholder="Type a code" aria-label="Crew code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button>Join</button></form>
 <div class="crewbox" hidden style="display:grid;gap:inherit"><div class="code"><div><div class="cap">Crew code</div><b></b></div><button data-copy="code">Copy code</button></div><button data-copy="link">Copy link</button><div class="cap rule crewhead"></div><ul class="crew"></ul></div>
 <button class="go start" hidden>Start now</button><p class="status" role="status"></p><p class="why" role="alert"></p><div class="foot"><button data-do="leave" class="back">Back to Bridge City</button><span>Map © OpenStreetMap</span></div></div>
@@ -80,7 +82,7 @@ export class UI {
     const el = this.root = document.createElement('div'); el.className = 'rg'; el.innerHTML = '<style>' + css + '</style>' + markup; root.append(el)
     const $ = this.$ = q => el.querySelector(q), $$ = q => [...el.querySelectorAll(q)]
     this.touch = !!globalThis.matchMedia?.('(pointer:coarse)').matches; this.still = !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    const u = this.u = { hud: $('.hud'), frost: $('.frost'), low: $('.low'), scope: $('.scope'), aimer: $('.aimer'), mark: $('.mark'), arcs: $$('.arc'), ring: $('.ring'), ringP: $('.ring .p'), busy: $('.busy'), needs: $('.needs'), needsT: $('.needs span'), roam: $('.meter .roam'), fps: $('.meter .fps'), ms: $('.meter .ms'), range: $('.test.range'), rangeT: $('.range strong'), pips: $$('.pips u'), rangeB: $('.range .bar u'), office: $('.test.office'), officeB: $('.office .bar u'), cold: $('.cold'), coldT: $('.cold strong'), soon: $('.soon'), soonT: $('.soon strong'), radar: $('.radar'), bz: $('.bz'), bzT: $('.bz b'), left: $('.left'), kills: $('.kills'), feed: $('.feed'), toast: $('.toast'), prompt: $('.prompt'), pk: $('.prompt kbd'), pt: $('.prompt strong'), ps: $('.prompt span'), bl: $('.bl'), chat: $('.chat'), say: $('.say'), sayI: $('.say input'), card: $('.card'), lics: $$('.card>div'), h: $('.vit .h'), hb: $$('.vit .h u'), ht: $('.vit .h b'), sb: $$('.vit .s u'), st: $('.vit .s b'), watch: $('.watch'), watchT: $('.watch strong'), build: $('.build'), pieces: $$('.build>div'), held: $('.held b'), heldS: $('.held span'), slots: $$('.slot').map(b => ({ b, use: b.querySelector('use'), n: b.querySelector('.n'), no: b.querySelector('.no span'), em: b.querySelector('.no em') })), mats: $$('.mats>div').map(b => ({ b, n: b.querySelector('b') })), ammo: $('.ammo'), am: $('.ammo b'), ar: $('.ammo small'), kind: $('.kind'), shots: $('.shots'), lobby: $('.lobby'), fin: $('.fin'), when: $('.when'), stormy: $$('.stormy'), name: $('#rg-name'), join: $('.join input') }
+    const u = this.u = { hud: $('.hud'), frost: $('.frost'), low: $('.low'), scope: $('.scope'), aimer: $('.aimer'), mark: $('.mark'), arcs: $$('.arc'), ring: $('.ring'), ringP: $('.ring .p'), busy: $('.busy'), needs: $('.needs'), needsT: $('.needs span'), roam: $('.meter .roam'), fps: $('.meter .fps'), ms: $('.meter .ms'), range: $('.test.range'), rangeT: $('.range strong'), pips: $$('.pips u'), rangeB: $('.range .bar u'), office: $('.test.office'), officeB: $('.office .bar u'), cold: $('.cold'), coldT: $('.cold strong'), soon: $('.soon'), soonT: $('.soon strong'), radar: $('.radar'), bz: $('.bz'), bzT: $('.bz b'), left: $('.left'), kills: $('.kills'), feed: $('.feed'), toast: $('.toast'), prompt: $('.prompt'), pk: $('.prompt kbd'), pt: $('.prompt strong'), ps: $('.prompt span'), bl: $('.bl'), chat: $('.chat'), say: $('.say'), sayI: $('.say input'), card: $('.card'), lics: $$('.card>div'), h: $('.vit .h'), hb: $$('.vit .h u'), ht: $('.vit .h b'), sb: $$('.vit .s u'), st: $('.vit .s b'), watch: $('.watch'), watchT: $('.watch strong'), watchC: $('.watch .cap'), squad: $('.squad'), squadH: $('.squad .cap'), squadL: $('.squad ul'), squadR: $('.squad .re'), marks: $('.marks'), build: $('.build'), pieces: $$('.build>div'), held: $('.held b'), heldS: $('.held span'), slots: $$('.slot').map(b => ({ b, use: b.querySelector('use'), n: b.querySelector('.n'), no: b.querySelector('.no span'), em: b.querySelector('.no em') })), mats: $$('.mats>div').map(b => ({ b, n: b.querySelector('b') })), ammo: $('.ammo'), am: $('.ammo b'), ar: $('.ammo small'), kind: $('.kind'), shots: $('.shots'), lobby: $('.lobby'), fin: $('.fin'), when: $('.when'), stormy: $$('.stormy'), name: $('#rg-name'), join: $('.join input') }
     this.rc = $('.radar canvas'); this.rg = this.rc.getContext('2d'); this.mc = $('.paper canvas'); this.mg = this.mc.getContext('2d'); this.panels = Object.fromEntries($$('[data-panel]').map(p => [p.dataset.panel, p])); this.cells = $$('.cell').map(b => ({ b, use: b.querySelector('use'), n: b.querySelector('.n'), t: b.querySelector('strong'), s: b.querySelector('em') }))
     $('.legend.thumbs').hidden = !this.touch; if (this.touch) $('.keys').parentNode.hidden = true
     this.bind($, $$); this.size()
@@ -141,7 +143,7 @@ export class UI {
     // the lobby
     $('.solo').onclick = () => this.play('solo', ''); $('.start').onclick = () => this.emit('start'); $('.make').onclick = () => this.play(this.lob.canLobby ? 'lobby' : 'room', newCode(), true)
     $('.join').addEventListener('submit', e => { e.preventDefault(); const c = u.join.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!CODE.test(c)) return this.why('A crew code is 6 letters and numbers, like K7M2PX.', true); this.play(this.lob.canLobby ? 'lobby' : 'room', c, false) })
-    u.join.addEventListener('input', () => this.why('')); this.lob = {}; this.mode = 'royale'
+    u.join.addEventListener('input', () => this.why('')); this.lob = {}; this.sq = []; this.mode = 'royale'
   }
   key(e) {
     if (this.panel === 'chat') { if (e.code === 'Escape' || e.code === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); if (e.isComposing || e.repeat) return; e.code === 'Enter' ? this.send() : this.open('chat', false) } return }
@@ -229,9 +231,24 @@ export class UI {
     const soon = v.phase === 'warmup' ? Math.ceil(num(v.phaseLeft)) : 0; if (this.is('soon', soon)) { u.soon.hidden = soon <= 0; u.soonT.textContent = 'Plane leaves in ' + soon }
     this.hide('office', u.office, !v.office); if (v.office) { const f = Math.round(clamp(num(v.office.f), 0, 1) * 200) / 200; if (this.is('of', f)) u.officeB.style.transform = `scaleX(${f})` }
     const q = alive || v.prompt?.always ? v.prompt : null; this.hide('prompt', u.prompt, !q); if (q) { this.text('pk', u.pk, this.touch ? 'Use' : String(q.key ?? 'E')); this.text('pt', u.pt, String(q.text ?? '')); this.text('ps', u.ps, String(q.sub ?? '')); this.cls('pb', u.prompt, 'bad', !!q.bad) }
-    this.hide('watch', u.watch, !v.spectate); if (v.spectate && this.is('watchS', v.spectate)) u.watchT.textContent = cleanText(v.spectate, 24)
+    this.hide('watch', u.watch, !v.spectate); if (v.spectate && this.is('watchS', v.spectate)) u.watchT.textContent = cleanText(v.spectate, 24); const bk = Math.ceil(num(v.back)); if (v.spectate !== undefined && this.is('watchB', bk)) u.watchC.textContent = bk > 0 ? 'Back in ' + bk + ', watching' : 'Watching'
+    this.squad(v)
     if (this.panel === 'inv') this.bag(v, lic); if (this.panel === 'menu' && this.is('view', v.view)) for (const b of this.root.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === v.view)
     if (now >= this.nextMap) { this.nextMap = now + .05; if (v.map) { if (this.resized) this.fit(); this.base(v); if (this.panel === 'map') this.atlas(v, st); else this.radar(v, st) } }
+  }
+  // my squad: who they are, how they are, where they are
+  squad(v) {
+    const q = v.squad, u = this.u; this.hide('sq', u.squad, !q); this.hide('sqm', u.marks, !q); if (!q) return
+    if (this.is('sqH', q.name + q.left)) u.squadH.textContent = `${q.name}, ${q.left} ${q.left === 1 ? 'squad' : 'squads'} left`
+    const c = Math.ceil(num(q.closes)); if (this.is('sqR', c)) { u.squadR.textContent = c > 0 ? 'Redeploy closes in ' + clock(c) : 'Redeploy is closed'; u.squadR.classList.toggle('shut', c <= 0) }
+    while (this.sq.length < q.list.length) { const li = document.createElement('li'), m = document.createElement('div'); li.innerHTML = '<b></b><em></em><span class="s"><u></u></span><span class="h"><u></u></span>'; m.innerHTML = '<b></b><span></span><i></i>'; u.squadL.append(li); u.marks.append(m); this.sq.push({ li, n: li.children[0], e: li.children[1], s: li.querySelector('.s u'), h: li.querySelector('.h u'), m, mn: m.children[0], md: m.children[1] }) }
+    for (let i = 0; i < this.sq.length; i++) {
+      const r = this.sq[i], e = q.list[i]; this.hide('sl' + i, r.li, !e); this.hide('sm' + i, r.m, !e?.on); if (!e) continue
+      if (this.is('sn' + i, e.name)) r.n.textContent = r.mn.textContent = cleanText(e.name, 20); if (this.is('sc' + i, e.color)) { r.li.style.setProperty('--c', tint(e.color, GOLD)); r.m.style.setProperty('--c', tint(e.color, GOLD)) }
+      const hp = e.alive ? clamp(Math.ceil(num(e.hp)), 0, HP) : 0, sh = e.alive ? clamp(Math.ceil(num(e.shield)), 0, SHIELD) : 0; if (this.is('sh' + i, hp)) r.h.style.transform = `scaleX(${hp / HP})`; if (this.is('ss' + i, sh)) r.s.style.transform = `scaleX(${sh / SHIELD})`
+      const b = Math.ceil(num(e.back)); this.text('se' + i, r.e, e.alive ? hp + (sh ? ' + ' + sh : '') : b > 0 ? 'Back in ' + b : 'Out'); this.cls('so' + i, r.li, 'out', !e.alive)
+      if (e.on) { this.text('sd' + i, r.md, Math.round(num(e.dist)) + ' m'); this.cls('sg' + i, r.m, 'edge', !!e.edge); r.m.style.transform = `translate(${(num(e.sx) * this.W).toFixed(1)}px,${(num(e.sy) * this.H).toFixed(1)}px)` }
+    }
   }
   // a number the game refreshes a few times a second, counted down smoothly in between
   count(k, x, dt) { const e = this.ease[k]; if (e[0] !== x) { e[0] = x; e[1] = x } else e[1] = Math.max(0, e[1] - dt); return e[1] }
@@ -312,7 +329,7 @@ export class UI {
 
   over() { this.root.classList.toggle('over', this.inLobby || this.inEnd) }
   // ---- lobby
-  setMode(m) { this.mode = m === 'roam' ? 'roam' : 'royale'; for (const b of this.root.querySelectorAll('[data-mode]')) b.setAttribute('aria-checked', b.dataset.mode === this.mode) }
+  setMode(m) { this.mode = m === 'roam' || m === 'squads' ? m : 'royale'; for (const b of this.root.querySelectorAll('[data-mode]')) b.setAttribute('aria-checked', b.dataset.mode === this.mode) }
   why(t, bad) { const w = this.$('.form .why'); w.textContent = t; w.classList.toggle('bad', !!bad) }
   play(kind, code, create) {
     const t = performance.now(), n = this.u.name, name = cleanText(n.value, 20); if (t - (this.sent ?? -1e4) < 700) return
@@ -333,7 +350,7 @@ export class UI {
     this.hide('lc', $('.crewbox'), !code); $('.crewbox').style.display = code ? 'grid' : 'none'; this.hide('ls', $('.start'), !code || !me?.host)
     if (this.is('net', net + '|' + !!code + !!s.checking)) this.why(net || code ? '' : s.checking ? 'Looking for the crew server…' : 'Crew codes are off: this copy of the game cannot reach the crew server. Solo with bots works fine.')
     this.text('back', $('.back'), code ? 'Leave this crew' : 'Back to Bridge City')
-    if (code) { this.text('code', $('.code b'), code); $('[data-copy=link]').hidden = !/^https?:\/\//i.test(s.invite ?? ''); this.text('crewhead', $('.crewhead'), `${list.length ? list.length + ' in the crew' : 'Your crew'}, ${this.mode === 'roam' ? 'Roam' : 'Royale'}`)
+    if (code) { this.text('code', $('.code b'), code); $('[data-copy=link]').hidden = !/^https?:\/\//i.test(s.invite ?? ''); this.text('crewhead', $('.crewhead'), `${list.length ? list.length + ' in the crew' : 'Your crew'}, ${{ roam: 'Roam', squads: 'Squads of three', royale: 'Solo' }[this.mode]}`)
       if (this.is('crew', JSON.stringify(list))) $('.crew').replaceChildren(...list.map(p => { const li = document.createElement('li'), i = document.createElement('i'), n = document.createElement('span'); i.style.setProperty('--c', tint(p.color, GOLD)); n.textContent = cleanText(p.name, 20) || 'Player'; li.append(i, n); const e = document.createElement('em'); e.textContent = [p.host && 'Host', p.me && 'You'].filter(Boolean).join(', '); if (e.textContent) li.append(e); return li })) }
     const left = Math.ceil(num(s.left)); this.text('status', $('.form .status'), cleanText(s.status, 160) || (code ? left > 0 ? `Round starts in ${left}` : me?.host ? 'Send the code to your friends. Bots fill the empty places.' : host ? `Waiting for ${cleanText(host.name, 20)} to start.` : '' : ''))
   }
@@ -341,9 +358,10 @@ export class UI {
   end(s) {
     if (!this.root) return; const u = this.u, $ = q => u.fin.querySelector(q); if (!s) { if (this.inEnd) { this.inEnd = false; u.fin.hidden = true; this.over() } return }
     const first = !this.inEnd; if (first && this.panel) this.open(this.panel, false); this.inEnd = true; this.over(); this.fin = s; const place = Math.max(1, num(s.place, 1) | 0), won = s.won ?? place === 1, lic = clamp(s.lic | 0, 0, 2)
-    if (this.is('fin', JSON.stringify([place, s.total, won, s.winner, s.by, s.weapon, s.kills, lic]))) {
-      u.fin.classList.toggle('won', !!won); $('.cap').textContent = won ? 'Saskatoon is yours' : 'You finished'; const no = $('.no'); no.textContent = won ? 'Last one standing' : '#' + place; if (!won && s.total) { const t = document.createElement('small'); t.textContent = 'of ' + (num(s.total) | 0); no.append(t) }
-      $('h2').textContent = won ? '' : s.winner ? `${cleanText(s.winner, 24)} won the round` : ''; const by = $('.by'); by.replaceChildren()
+    if (this.is('fin', JSON.stringify([place, s.total, won, s.winner, s.by, s.weapon, s.kills, lic, s.names]))) {
+      const names = Array.isArray(s.names) ? s.names.map(n => cleanText(n, 20)) : [], who = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0] ?? ''
+      u.fin.classList.toggle('won', !!won); $('.cap').textContent = won ? 'Saskatoon is yours' : s.squad ? 'Your squad finished' : 'You finished'; const no = $('.no'); no.textContent = won ? s.squad ? 'Last squad standing' : 'Last one standing' : '#' + place; if (!won && s.total) { const t = document.createElement('small'); t.textContent = 'of ' + (num(s.total) | 0); no.append(t) }
+      $('h2').textContent = s.squad ? `${cleanText(s.squad, 24)}${won ? '' : ' won the round'}${who ? ': ' + who : ''}` : won ? '' : s.winner ? `${cleanText(s.winner, 24)} won the round` : ''; const by = $('.by'); by.replaceChildren()
       if (!won && s.by !== undefined) { const b = document.createElement('b'); if (s.by) { b.textContent = cleanText(s.by, 24); by.append(b, ' got you'); const w = own(WEAPONS, s.weapon); if (w || s.weapon === '') { by.append(' with the ' + (w?.name ?? STICK.name)); by.insertAdjacentHTML('beforeend', ic(s.weapon || 'stick')) } } else by.append(s.weapon === 'fall' ? 'You landed too hard' : 'The Blizzard got you') }
       $('.k').textContent = num(s.kills) | 0; $('.l').textContent = LIC[lic]; $('.lic').style.setProperty('--c', LICENCES[lic].color)
     }

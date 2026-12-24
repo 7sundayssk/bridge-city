@@ -1,6 +1,7 @@
 // One player's side of the match: moving, looking, shooting, building, looting, and drawing what the host says happened.
 import * as THREE from 'three'
 import { WEAPONS, ITEMS, STICK, AMMO, MATS, RARITY, LICENCES, RANGE, OFFICE, BUILD_COST, MAT_MAX, SLOTS, AREA, EYE, HEIGHT, F, REACTS, forward, stormAt, cleanPose, cleanText } from '../../shared/royale.js'
+import { SQUAD, REDEPLOY, squadName } from '../../shared/royale-squads.js'
 import { TYPES, CELL, H } from '../../shared/royale-build.js'
 import { Arena } from './arena.js'
 import { Mover } from './mover.js'
@@ -15,6 +16,7 @@ import { Sound } from './sound.js'
 import { sharpMap } from './ui.js'
 import { pushPose, samplePose } from './smooth.js'
 
+const MATES = ['#5cc8ff', '#9be564', '#ff9ad5', '#ffb35c'] // my squad on my screen: marker, map and panel; I am gold
 const DELAY = .14 // seconds other players are drawn in the past, so their movement is smooth
 const V = () => new THREE.Vector3(), clamp = (v, a, b) => v < a ? a : v > b ? b : v, wrap = a => a - Math.PI * 2 * Math.round(a / (Math.PI * 2))
 const fresh = () => ({ hp: 100, shield: 0, alive: true, phase: 'wait', lic: 0, slots: [{ key: '', n: 1, mag: 0 }, null, null, null, null, null], sel: 0, ammo: {}, mats: [0, 0, 0], kills: 0, use: null, reload: 0, place: 0 })
@@ -34,8 +36,8 @@ export class Play {
     this.sound = new Sound(ctx); this.fx = new Fx(scene, camera); this.gun = new ViewGun(camera); this.lootField = new LootField(scene); this.chestField = new Chests(scene); this.stands = new Stands(scene); this.duster = new Duster(scene); this.blizzard = new Blizzard(scene); this.builds = new Builds(scene)
     this.parts = scene.children.filter(o => !had.has(o)); for (const o of this.parts) o.userData.royale = true
     this.players = new Map(); this.loot = new Map(); this.chests = new Map(); this.standList = new Map(); this.spare = []
-    this.m = { mode: 'royale', phase: 'warmup', left: 0, seed: 0, plane: null, centres: [], storm: -1 }; this.me = fresh(); this.storm = {}
-    this.o = [0, 0, 0]; this.d = [0, 0, 1]; this._a = V(); this._b = V(); this._n = V(); this.shells = []; this.bloom = 0; this.next = 0; this.t = 0; this.pings = []; this.others = []; this.v = {}; this.drops = []; this.pins = []
+    this.m = { mode: 'royale', squad: 1, phase: 'warmup', left: 0, seed: 0, plane: null, centres: [], storm: -1 }; this.me = fresh(); this.storm = {}
+    this.o = [0, 0, 0]; this.d = [0, 0, 1]; this._a = V(); this._b = V(); this._n = V(); this.shells = []; this.bloom = 0; this.next = 0; this.t = 0; this.pings = []; this.others = []; this.v = {}; this.drops = []; this.pins = []; this.mates = []; this.backAt = 0
     warmGuns(); this.setting('sensitivity', royale.saved.sensitivity); this.setting('volume', royale.saved.volume); this.cam.mode = royale.saved.view === 'first' ? 'first' : 'third'; this.showAll(false)
   }
   get ui() { return this.r.ui }
@@ -50,7 +52,7 @@ export class Play {
   stop() { if (this.on) { this.on = false; this.showAll(false) } this.controls.disable(); this.gun.visible = false; this.builds.ghost(null); this.sound.storm(0); this.sound.plane(0); this.sound.glide(false); document.exitPointerLock?.() }
   reset() { // a new round or a new table: nothing of the old one stays
     this.arena.clear(); this.builds.clear(); for (const id of this.loot.keys()) this.lootField.remove(id); this.loot.clear(); for (const id of [...this.chests.keys()]) this.dropChest(id); for (const id of [...this.standList.keys()]) this.stands.remove?.(id); this.standList.clear()
-    for (const p of this.players.values()) p.av?.dispose(); this.players.clear(); this.me = fresh(); this.m.phase = 'warmup'; this.m.seed = 0; this.m.plane = null; this.shells.length = 0; this.range = null; this.office = null; this.watch = null; this.building = false; this.beatenBy = ''; this.beat = null; this.drops = []; this.pings.length = 0; this.duster.visible = false; this.sentPose = 0; this.planeSeen = false
+    for (const p of this.players.values()) p.av?.dispose(); this.players.clear(); this.me = fresh(); this.m.phase = 'warmup'; this.m.seed = 0; this.m.plane = null; this.shells.length = 0; this.range = null; this.office = null; this.watch = null; this.building = false; this.mates = []; this.backAt = 0; this.beatenBy = ''; this.beat = null; this.drops = []; this.pings.length = 0; this.duster.visible = false; this.sentPose = 0; this.planeSeen = false
   }
   dropChest(id) { this.chests.delete(id); this.chestField.remove?.(id) }
   // ---- what the host tells us
@@ -59,16 +61,29 @@ export class Play {
   }
   on_match(m) {
     const was = this.m.phase, seed = this.m.seed
-    if (m.seed !== seed && seed) { const keep = this.players; this.players = new Map(); this.reset(); this.players = keep; for (const p of keep.values()) { p.alive = true; p.buf.length = 0 } }
-    Object.assign(this.m, { mode: m.mode === 'roam' ? 'roam' : 'royale', seed: m.seed, phase: String(m.phase), left: +m.left || 0, plane: m.plane || null, centres: Array.isArray(m.centres) ? m.centres : [], storm: +m.storm })
-    if (this.m.phase === 'warmup') { if (this.on) { this.stop(); this.ui.end(null); this.ui.show(false) } this.r.lobby ||= {}; Object.assign(this.r.lobby, { phase: this.r.waiting ? 'wait' : 'soon', left: Math.ceil(this.m.left), mode: this.m.mode }); this.r.people(); return }
+    if (m.seed !== seed && seed) { const keep = this.players; this.players = new Map(); this.reset(); this.players = keep; for (const p of keep.values()) { p.alive = true; p.back = 0; p.buf.length = 0 } }
+    Object.assign(this.m, { mode: m.mode === 'roam' ? 'roam' : 'royale', squad: m.mode !== 'roam' && m.squad > 1 ? SQUAD.size : 1, seed: m.seed, phase: String(m.phase), left: +m.left || 0, plane: m.plane || null, centres: Array.isArray(m.centres) ? m.centres : [], storm: +m.storm })
+    if (this.m.phase === 'warmup') { if (this.on) { this.stop(); this.ui.end(null); this.ui.show(false) } this.r.lobby ||= {}; Object.assign(this.r.lobby, { phase: this.r.waiting ? 'wait' : 'soon', left: Math.ceil(this.m.left), mode: this.m.squad > 1 ? 'squads' : this.m.mode }); this.r.people(); return }
     this.begin()
-    if (this.m.phase === 'plane' && was !== 'plane') { this.mover.board(); const p = this.m.plane; if (p) { this.mover.yaw = this.controls.yaw = Math.atan2(p.x1 - p.x0, -(p.z1 - p.z0)); this.controls.pitch = -.25 } this.ui.toast('Saskatoon is below you', 'Pick a spot, then jump', 'info') }
+    if (this.m.phase === 'plane' && was !== 'plane') { this.mover.board(); const p = this.m.plane; if (p) { this.mover.yaw = this.controls.yaw = Math.atan2(p.x1 - p.x0, -(p.z1 - p.z0)); this.controls.pitch = -.25 } this.mates.length ? this.ui.toast(squadName(this.team), `You are with ${this.names()}. Drop together.`, 'info') : this.ui.toast('Saskatoon is below you', 'Pick a spot, then jump', 'info') }
     if (this.m.phase === 'play' && was !== 'play' && this.m.mode === 'roam') this.ui.toast('Roam', 'No Blizzard, no winner. Build, explore, bother your friends.', 'info')
   }
-  on_who(m) { for (const w of m.list || []) { if (typeof w?.id !== 'string') continue; const id = w.id; let p = this.players.get(id); if (p) { p.name = cleanText(w.name, 20); continue } p = { id, name: cleanText(w.name, 20) || 'Somebody', look: w.look, bot: !!w.bot, av: null, buf: [], hp: 100, shield: 0, alive: true, s: { x: 0, y: -999, z: 0, yaw: 0, pitch: 0, speed: 0, vy: 0, flags: 0, held: '', alive: true }, map: { x: 0, z: 0, yaw: 0, color: '', friend: !w.bot, name: '' } }; p.map.name = p.name; p.map.color = p.bot ? '#d9d9d9' : this.r.color(id); this.players.set(id, p) } }
-  on_gone(m) { const p = this.players.get(m.id); if (p) { p.av?.dispose(); this.players.delete(m.id) } if (this.watch === m.id) this.watch = null }
+  on_who(m) { for (const w of m.list || []) { if (typeof w?.id !== 'string') continue; const id = w.id; let p = this.players.get(id); const team = Number.isInteger(w.team) && w.team >= 0 && w.team < 99 ? w.team : -1; if (p) { p.name = cleanText(w.name, 20); p.team = team; continue } p = { id, name: cleanText(w.name, 20) || 'Somebody', look: w.look, bot: !!w.bot, team, back: 0, mate: false, av: null, buf: [], hp: 100, shield: 0, alive: w.out !== true, s: { x: 0, y: -999, z: 0, yaw: 0, pitch: 0, speed: 0, vy: 0, flags: 0, held: '', alive: true }, map: { x: 0, z: 0, yaw: 0, color: '', friend: !w.bot, name: '' } }; p.map.name = p.name; p.map.color = p.bot ? '#d9d9d9' : this.r.color(id); this.players.set(id, p) } this.regroup() }
+  // ---- my squad
+  get team() { return this.players.get(this.myId)?.team ?? -1 }
+  regroup() {
+    const t = this.m.squad > 1 ? this.team : -1; this.mates = []
+    for (const p of this.players.values()) { const was = p.mate; p.mate = t >= 0 && p.team === t && p.id !== this.myId; if (p.mate) { p.map.color = MATES[this.mates.length % MATES.length]; p.map.friend = true; p.map.name = p.name; this.mates.push(p) } else if (was) { p.map.color = p.bot ? '#d9d9d9' : this.r.color(p.id); p.map.friend = !p.bot } }
+  }
+  names(l = this.mates) { return l.map(p => p.name).join(' and ') }
+  sides() { const s = new Set(); for (const p of this.players.values()) if (p.alive && p.team >= 0) s.add(p.team); return s.size }
+  on_gone(m) { const p = this.players.get(m.id); if (p) { p.av?.dispose(); this.players.delete(m.id); if (p.mate) this.regroup() } if (this.watch === m.id) this.watch = null }
   on_spawn(m) {
+    if (m.air) { // back by glider
+      const p = this.players.get(m.id); if (![m.x, m.y, m.z, m.yaw].every(Number.isFinite)) return; if (p) { p.alive = true; p.back = 0; p.hp = 100; p.shield = 0; p.buf.length = 0; Object.assign(p.s, { x: m.x, y: m.y, z: m.z, yaw: m.yaw, flags: F.dive }) }
+      if (m.id !== this.myId) { if (p?.mate) { this.ui.feed([{ text: p.name, color: p.map.color }, { text: 'is dropping back in' }], 'good') } return }
+      this.mover.leavePlane(m.x, m.y, m.z, m.yaw); this.controls.yaw = m.yaw; this.controls.pitch = -.45; this.me.alive = true; this.me.phase = 'air'; this.watch = null; this.backAt = 0; if (this.on) { this.ctx.settle?.(m.x, m.z); this.controls.enable(); this.ui.toast('Back in it', 'Press Space for your glider. Your loot is where you fell.', 'good') } return
+    }
     if (m.id === this.myId) { const p = this.mover.pos, far = Math.hypot(m.x - p.x, m.z - p.z) > 150; this.mover.teleport(m.x, m.y, m.z); this.me.alive = true; this.watch = null; if (this.on) { if (far) this.ctx.settle?.(m.x, m.z); this.controls.enable() } }
     else { const p = this.players.get(m.id); if (p) { p.alive = true; p.buf.length = 0; p.s.x = m.x; p.s.y = m.y; p.s.z = m.z } }
   }
@@ -80,7 +95,8 @@ export class Play {
   on_opened(m) { const c = this.chests.get(m.id); if (c?.kind === 'drop') this.drops = this.drops.filter(d => d.id !== m.id); if (c) { c.opened = true; this.chestField.open(m.id); this.sound.open(c.x, c.y, c.z) } }
   on_airdrop(m) { this.ui.toast('Supply drop', 'A crate is coming down. Look for the orange smoke.', 'info'); this.drops.push({ id: m.id, x: m.x, z: m.z }); this.chests.set(m.id, { id: m.id, kind: 'drop', x: m.x, y: m.y, z: m.z, opened: false, at: this.t + (m.secs || 0) }); this.chestField.add(m.id, 'drop', m.x, m.y, m.z, 0, m.secs || 0) }
   on_stands(m) { for (const [id, type, x, y, z, yaw] of m.list || []) { if (this.standList.has(id)) continue; this.standList.set(id, { id, type, x, y, z }); this.stands.add(id, type, x, y, z, yaw) } this.pins = [...this.standList.values()].map(s => [s.id, s.type, s.x, s.y, s.z]) }
-  on_mark(m) { if (!Number.isFinite(m.x + m.z)) return; const p = this.players.get(m.by); this.pings = this.pings.filter(q => q.by !== m.by); this.pings.push({ by: m.by, x: m.x, z: m.z, color: m.by === this.myId ? '#f3b94f' : this.r.color(m.by), until: this.t + 45 }); this.sound.tick(); if (p && m.by !== this.myId) this.ui.feed([{ text: p.name, color: this.r.color(m.by) }, { text: 'marked a spot on the map' }]) }
+  on_mark(m) { if (!Number.isFinite(m.x + m.z)) return; const p = this.players.get(m.by); if (this.m.squad > 1 && this.m.phase !== 'warmup' && m.by !== this.myId && !p?.mate) return; // another squad's plans are none of my business
+    this.pings = this.pings.filter(q => q.by !== m.by); this.pings.push({ by: m.by, x: m.x, z: m.z, color: m.by === this.myId ? '#f3b94f' : this.r.color(m.by), until: this.t + 45 }); this.sound.tick(); if (p && m.by !== this.myId) this.ui.feed([{ text: p.name, color: this.r.color(m.by) }, { text: 'marked a spot on the map' }]) }
   on_build(m) {
     for (const id of m.del || []) { const p = this.arena.remove(id); if (p) { this.builds.remove(id); if (this.near(p.cx * CELL, p.y, p.cz * CELL, 60)) this.sound.broke(p.mat, p.cx * CELL, p.y + 1.5, p.cz * CELL) } }
     for (const a of m.add || []) { const [id, ti, cx, cz, y, r, mat, hp, by] = a; if (this.arena.pieces.has(id)) continue; const p = this.arena.add({ id, type: TYPES[ti], cx, cz, y, r, mat, hp, by }); this.builds.add(p); if (by !== this.myId && this.near(cx * CELL, y, cz * CELL, 45)) this.sound.build(mat, cx * CELL, y + 1.5, cz * CELL) }
@@ -89,6 +105,7 @@ export class Play {
   on_me(m) {
     const me = this.me, old = me.lic, hadShield = me.shield, busy = this.t < (this.localUntil || 0), sel = me.sel, mag = me.slots[sel]?.mag
     for (const k of ['hp', 'shield', 'alive', 'phase', 'lic', 'slots', 'sel', 'ammo', 'mats', 'kills', 'use', 'reload', 'place']) if (m[k] !== undefined) me[k] = m[k]
+    if (m.back !== undefined) this.backAt = m.back > 0 ? this.t + m.back : 0
     // my own trigger is ahead of the host by one trip: keep my count until it catches up
     if (busy) { if (this.selAt > this.t - .6) me.sel = sel; const s = me.slots[me.sel]; if (s && me.sel === sel && this.shotAt > this.t - .5 && mag < s.mag && !this.reloading) s.mag = mag }
     if (me.reload > 0 && !this.reloading) this.mine?.av?.reload(me.reload)
@@ -120,15 +137,21 @@ export class Play {
   on_down(m) {
     const p = m.id === this.myId ? null : this.players.get(m.id), by = m.by === this.myId ? { name: this.r.name, me: true } : this.players.get(m.by), who = p?.name || (m.id === this.myId ? this.r.name : 'Somebody'), at = p ? p.s : this.mover.pos
     if (typeof m.left === 'number') this.alive = m.left
-    this.fx.pop(V().set(at.x, at.y + 1, at.z)); if (p) { p.alive = false; if (p.av) p.av.visible = false }
+    this.fx.pop(V().set(at.x, at.y + 1, at.z)); if (p) { p.alive = false; p.hp = p.shield = 0; p.back = m.back > 0 ? this.t + m.back : 0; if (p.av) p.av.visible = false }
+    const S = this.m.squad > 1, up = S && this.mates.some(q => q.alive); if (S && p?.mate) { this.sound.down(true); this.ui.toast(`${p.name} is down`, p.back ? `Stay up ${Math.round(m.back)} seconds and they drop back in` : up || this.me.alive ? 'Redeploy is closed' : '', 'bad') }
     const how = m.by === m.id || !by ? (m.w === 'fall' ? 'forgot the glider' : m.w === 'swim' ? 'went for a cold swim' : 'got lost in the Blizzard') : ''
     const tone = q => !q || q.me ? '#f3b94f' : q.bot ? '#d9e2dc' : this.r.color(q.id)
     this.ui.feed(how ? [{ text: who, color: tone(p) }, { text: how }, { icon: 'flake' }] : [{ text: by.name, color: tone(by) }, { w: m.w || '' }, { text: who, color: tone(p) }], m.id === this.myId ? 'bad' : by?.me ? 'good' : '')
     if (m.by === this.myId && m.id !== this.myId) { this.sound.down(); this.ui.toast(`You beat ${who}`, `${this.me.kills + (this.killT === this.t ? 0 : 1)} beaten`, 'good') }
     if (m.id === this.myId) {
-      this.me.alive = false; this.outAt = this.t; this.beatenBy = how ? (m.w === 'fall' ? 'a long fall' : 'the Blizzard') : by?.name || ''; this.beat = { by: how ? '' : by?.name || 'Somebody', w: m.w }; this.building = false; this.range = this.office = null; this.watch = this.players.get(m.by)?.alive ? m.by : null; this.sound.down(true)
-      this.ui.toast(this.m.mode === 'roam' ? 'Back in a moment' : `You placed #${m.place || '?'}`, this.beatenBy ? `Beaten by ${this.beatenBy}` : '', 'bad')
+      this.me.alive = false; this.outAt = this.t; this.beatenBy = how ? (m.w === 'fall' ? 'a long fall' : 'the Blizzard') : by?.name || ''; this.beat = { by: how ? '' : by?.name || 'Somebody', w: m.w }; this.building = false; this.range = this.office = null; this.watch = up ? this.mates.find(q => q.alive).id : this.players.get(m.by)?.alive ? m.by : null; this.sound.down(true); this.backAt = m.back > 0 ? this.t + m.back : 0
+      if (up) this.ui.toast(this.backAt ? `Back in ${Math.round(m.back)} seconds` : 'You are out', this.backAt ? `if ${this.names(this.mates.filter(q => q.alive))} can stay up` : 'Redeploy is closed. Your squad can still win it.', 'bad')
+      else this.ui.toast(this.m.mode === 'roam' ? 'Back in a moment' : `${S ? 'Your squad' : 'You'} placed #${m.place || '?'}`, this.beatenBy ? `Beaten by ${this.beatenBy}` : '', 'bad')
     }
+  }
+  on_wiped(m) { // a whole squad is out of the round
+    if (!Number.isInteger(m.team)) return; for (const p of this.players.values()) if (p.team === m.team) p.back = 0
+    if (m.team === this.team) { this.backAt = 0; this.me.place = m.place | 0; if (this.t - (this.outAt ?? -9) > .5) this.ui.toast(`Your squad placed #${m.place | 0}`, 'Nobody is left to bring you back', 'bad') } else this.ui.feed([{ text: squadName(m.team) }, { text: `are out, ${m.left | 0} ${m.left === 1 ? 'squad' : 'squads'} left` }])
   }
   on_range(m) {
     const S = this.standList.get(m.id); if (m.targets) this.stands.targets(m.id, m.targets)
@@ -143,8 +166,8 @@ export class Play {
   on_say(m) { const p = this.players.get(m.id); if (p) this.ui.chat(p.name, cleanText(m.text, 140), 'chat', '#b9c4bd') }
   on_react(m) { const e = typeof m.e === 'number' ? REACTS[m.e] : m.e; if (m.id === this.myId) { this.mineReact = e; this.mine?.av?.react(e) } else this.players.get(m.id)?.av?.react(e) }
   on_over(m) {
-    const won = m.winner === this.myId; if (won) { this.sound.win(); this.me.place = 1 }
-    this.ui.end({ won, place: won ? 1 : this.me.place || 0, winner: cleanText(m.name, 24), by: won || !this.beat ? undefined : this.beat.by, weapon: this.beat?.w, kills: this.me.kills, lic: this.me.lic, left: m.secs || 14, total: this.players.size + (this.players.has(this.myId) ? 0 : 1), mode: this.m.mode }); this.controls.disable()
+    const S = this.m.squad > 1 && Number.isInteger(m.team), won = S ? m.team === this.team : m.winner === this.myId; this.backAt = 0; if (won) { this.sound.win(); this.me.place = 1 }
+    this.ui.end({ won, place: won ? 1 : this.me.place || 0, winner: cleanText(m.name, 24), by: won || !this.beat ? undefined : this.beat.by, weapon: this.beat?.w, kills: this.me.kills, lic: this.me.lic, left: m.secs || 14, total: S ? new Set([...this.players.values()].map(p => p.team).filter(t => t >= 0)).size : this.players.size + (this.players.has(this.myId) ? 0 : 1), mode: this.m.mode, squad: S ? squadName(m.team) : '', names: S && Array.isArray(m.names) ? m.names.slice(0, 6).map(n => cleanText(n, 20)).filter(Boolean) : null }); this.controls.disable()
   }
   // ---- poses from others
   pose(from, arr) { if (from === this.myId) return; const p = this.players.get(from), q = cleanPose(arr); if (p && q) this.push(p, q) }
@@ -179,7 +202,7 @@ export class Play {
   // the first body on a ray: -> {id, part, t} or null
   body(o, d, max, skip) {
     let best = null; for (const p of this.players.values()) {
-      if (!p.alive || p.id === skip || p.id === this.myId || p.s.flags & F.plane) continue
+      if (!p.alive || p.mate || p.id === skip || p.id === this.myId || p.s.flags & F.plane) continue
       const s = p.s, low = s.flags & F.crouch, px = s.x - o.x, py = s.y - o.y, pz = s.z - o.z; if (px * px + pz * pz > (max + 2) ** 2) continue
       const flat = s.flags & (F.dive | F.swim), hy = low ? 1.12 : flat ? .5 : EYE, along = px * d.x + (py + hy) * d.y + pz * d.z // head
       if (along > 0 && along < max) { const cx = d.x * along - px, cy = d.y * along - py - hy, cz = d.z * along - pz, q = cx * cx + cy * cy + cz * cz; if (q < .0529 && (!best || along < best.t)) { best = { id: p.id, part: 1, t: along - .15 }; continue } }
@@ -299,7 +322,7 @@ export class Play {
       if (can) prompt = this.reach(cmd)
       if (this.autoReload && this.t > this.autoReload) { this.autoReload = 0; if (w && !(this.slot?.mag > 0)) this.reload() }
     } else this.builds.ghost(null)
-    if (!alive && !quiet && this.r.match && m.phase === 'play' && m.mode === 'royale' && this.t > (this.outAt || 0) + 2.5) { let real = false; for (const p of this.players.values()) if (!p.bot && p.alive && p.id !== this.myId) real = true; if (!real) { prompt = this.again ||= { key: 'R', text: 'Start a new round', sub: 'Or stay and watch the bots finish', always: true }; if (cmd.reload || cmd.use) { this.outAt = this.t; this.r.send({ k: 'start' }) } } } // nobody real is left in the game
+    if (!alive && !quiet && this.r.match && m.phase === 'play' && m.mode === 'royale' && !this.backAt && this.t > (this.outAt || 0) + 2.5) { let real = false; for (const p of this.players.values()) if (!p.bot && (p.alive || p.back) && p.id !== this.myId) real = true; if (!real) { prompt = this.again ||= { key: 'R', text: 'Start a new round', sub: 'Or stay and watch the bots finish', always: true }; if (cmd.reload || cmd.use) { this.outAt = this.t; this.r.send({ k: 'start' }) } } } // nobody real is left in the game
     if (me.use) { me.use.left = Math.max(0, me.use.left - dt) } if (me.reload > 0) { me.reload = Math.max(0, me.reload - dt) } if (this.range) this.range.left = Math.max(0, this.range.left - dt)
     this.controls.building = this.building; this.controls.prompt = !!prompt && !prompt.bad && !!prompt.key
     // tell the others where I am, 12 times a second
@@ -330,7 +353,8 @@ export class Play {
   fly() { const p = this.m.plane; if (!p) return; this.planeT = clamp((p.secs || 34) - this.m.left, 0, p.secs || 34); const a = this.planeAt(); this.duster.visible = true; this.duster.set(a.x, a.y, a.z, a.yaw); this.planeSeen = true }
   spectating() {
     if (this.me.alive !== false) { this.watchState = null; return }
-    let p = this.players.get(this.watch); if (!p?.alive || p.id === this.myId) { p = null; for (const q of this.players.values()) if (q.alive && q.id !== this.myId && (!p || !q.bot && p.bot)) p = q; this.watch = p?.id || null }
+    let p = this.players.get(this.watch); if (!p?.mate && this.mates.length) p = this.mates.find(q => q.alive) || p; if (p?.alive) this.watch = p.id // my own squad first
+    if (!p?.alive || p.id === this.myId) { p = null; for (const q of this.players.values()) if (q.alive && q.id !== this.myId && (!p || !q.bot && p.bot)) p = q; this.watch = p?.id || null }
     const o = this._ws ||= { id: '', x: 0, y: 0, z: 0 }; if (p) { o.id = p.id; o.x = p.s.x; o.y = p.s.y; o.z = p.s.z } this.watchState = p ? o : null; this.watchName = p?.name || ''
   }
   drawPlayers(dt, extra, alive) {
@@ -340,7 +364,7 @@ export class Play {
       if (mine) { this.mine = p; s.x = m.pos.x; s.y = m.pos.y; s.z = m.pos.z; s.yaw = m.yaw; s.pitch = m.pitch; s.speed = m.speed; s.vy = m.vel.y; s.flags = m.flags(extra); s.held = this.building ? '' : this.held; p.alive = alive; s.heading = m.heading } else this.settleOther(p, dt)
       s.alive = p.alive; const d = Math.hypot(s.x - c.x, s.y - c.y, s.z - c.z)
       if (!p.av) { if (made || !p.alive || s.y < -500) continue; made++; p.av = new Avatar(ctx, { id: p.id, name: p.name, look: p.look, me: mine, bot: p.bot, color: this.r.color(p.id) }); const g = p.av.group; if (g) g.userData.royale = true }
-      p.av.setHeld(s.held); p.av.visible = p.alive && !(s.flags & F.plane) && !(mine && !this.cam.body); p.av.update(dt, s, d)
+      p.av.setHeld(s.held); p.av.visible = p.alive && !(s.flags & F.plane) && !(mine && !this.cam.body); p.av.update(dt, s, d); if (p.mate && p.av.tag) p.av.tag.visible = false // the squad marker says it already
     }
     if (this.m.phase !== 'plane' && this.duster.visible) { const p = this.planeAt(); this.planeT = (this.planeT || 0) + dt; if (p) { p.x += Math.sin(p.yaw) * 62 * (this.gone = (this.gone || 0) + dt); p.z -= Math.cos(p.yaw) * 62 * this.gone; this.duster.set(p.x, p.y + this.gone * 3, p.z, p.yaw) } if (this.gone > 14 || !p) { this.duster.visible = false; this.gone = 0 } }
     if (this.bannerT && this.t > this.bannerT) { this.bannerT = 0; this.duster.banner.visible = true }
@@ -353,9 +377,22 @@ export class Play {
     v.hp = me.hp; v.shield = me.shield; v.alive = alive; v.phase = this.m.phase; v.lic = me.lic; v.slots = me.slots; v.sel = me.sel; v.ammo = me.ammo; v.mats = me.mats; v.mat = this.mat || 0; v.kills = me.kills; v.left = this.r.match ? n : this.alive ?? n; v.place = me.place; v.use = me.use; v.reload = me.reload > 0 ? me.reload : 0; v.reloadOf = w?.reload || 1; v.building = this.building; v.piece = this.piece || 0
     v.x = at.x; v.z = at.z; v.yaw = m.yaw; v.storm = this.m.mode === 'royale' && this.m.centres.length && this.m.storm >= 0 ? this.storm : null; v.stormLeft = this.storm.left || 0; v.stormMoving = !!this.storm.moving; v.outside = this.outside; v.prompt = prompt; v.aim = aim; v.scope = aim && !!w?.scope; v.mode = this.m.mode; v.view = this.cam.mode
     v.spread = w ? (w.spread * (aim ? .5 : 1) * (1 + clamp(m.speed / 8, 0, 1) * .7) * (m.grounded ? 1 : 1.6) + (w.pellets ? 0 : this.bloom) + (w.scope && !aim ? .045 : 0)) : .01
-    this.others.length = 0; for (const p of this.players.values()) if (!p.bot && p.alive && p.id !== this.myId) { p.map.x = p.s.x; p.map.z = p.s.z; p.map.yaw = p.s.yaw; this.others.push(p.map) } v.others = this.others
+    this.others.length = 0; for (const p of this.players.values()) if ((this.m.squad > 1 ? p.mate : !p.bot) && p.alive && p.id !== this.myId) { p.map.x = p.s.x; p.map.z = p.s.z; p.map.yaw = p.s.yaw; this.others.push(p.map) } v.others = this.others
     for (let i = this.pings.length - 1; i >= 0; i--) if (this.pings[i].until < this.t) this.pings.splice(i, 1)
     v.pings = this.pings; v.fps = this.ctx.fps; v.ping = this.r.link?.ping || 0; v.range = this.range; v.office = this.office; v.spectate = alive ? null : this.watchName || ''; if (!v.map) Object.assign(v, sharpMap(W)); v.plane = this.m.phase === 'plane' ? this.m.plane : null; v.planeLeft = this.m.left; v.mover = m.mode; v.stands = this.pins; v.drops = this.drops; v.fov = this.ctx.camera.fov; v.phaseLeft = this.m.left; v.color = this.r.color(this.myId); v.solo = !!this.r.solo; v.host = !!this.r.match
+    v.back = alive ? 0 : Math.max(0, this.backAt - this.t); v.squad = this.squadView()
     this.ui.update(dt, v)
+  }
+  // the squad panel and the markers over their heads. The host reads its bots' health from the rules, the others from the wire
+  squadView() {
+    if (this.m.squad < 2 || this.team < 0) return null
+    const o = this._sq ||= { name: '', left: 0, closes: 0, list: [] }, c = this.ctx.camera, p = this._n; o.name = squadName(this.team); o.left = this.sides(); o.closes = this.m.storm < 0 ? this.m.phase === 'over' ? 0 : REDEPLOY : Math.max(0, REDEPLOY - this.m.storm); c.updateMatrixWorld()
+    o.list.length = this.mates.length; for (let i = 0; i < this.mates.length; i++) {
+      const q = this.mates[i], a = this.r.match?.actors.get(q.id), e = o.list[i] ||= {}, s = q.s, d = Math.hypot(s.x - c.position.x, s.y + 1 - c.position.y, s.z - c.position.z)
+      e.name = q.name; e.color = q.map.color; e.hp = a ? a.hp : q.hp; e.shield = a ? a.shield : q.shield; e.alive = q.alive; e.back = q.alive ? 0 : Math.max(0, q.back - this.t); e.dist = d; e.on = q.alive && !(s.flags & F.plane) && s.y > -500 && this.watchState?.id !== q.id
+      if (!e.on) continue; p.set(s.x, s.y + 2.25, s.z).applyMatrix4(c.matrixWorldInverse); const back = p.z > -.1; p.applyMatrix4(c.projectionMatrix); let x = p.x, y = p.y; if (back) { x = -x; y = -y } // behind me: show it on the edge I have to turn to
+      const k = Math.max(Math.abs(x) / .94, Math.abs(y) / .86); e.edge = back || k > 1; if (e.edge) { const f = Math.max(k, 1e-3); x /= f; y /= f } e.sx = (x + 1) / 2; e.sy = (1 - y) / 2
+    }
+    return o
   }
 }

@@ -4,6 +4,7 @@
 // stands Map(id->{id,type,x,y,z,yaw,targets}), storm (stormAt result, null until it arms), centres, plane, arena, rng. An actor also has hurtBy, hurtAt (last attacker), test, office, place.
 // A `match` message with a new seed means a new round: forget all loot, chests, builds and stands; the new lists follow it.
 import { AREA, SITES, RANGES, OFFICES, STORM, PLANE, HP, SHIELD, EYE, F, FILL, MAX_HUMANS, REACTS, LICENCES, RANGE, OFFICE, WEAPONS, STICK, AMMO, ITEMS, MATS, MAT_MAX, BUILD_COST, SLOTS, damageAt, mulberry, cleanText, cleanPose, stormAt } from '../../shared/royale.js'
+import { SQUAD, dealSquads, squadName } from '../../shared/royale-squads.js'
 import { CELL, H, TYPES, keyOf, canon, topAt, touches, grounded } from '../../shared/royale-build.js'
 import { cleanLook, COLORS, NAME_MAX, CHAT_MAX } from '../../shared/online.js'
 import { inRing } from '../core/data.js'
@@ -127,9 +128,9 @@ const _q = { type: '', cx: 0, cz: 0, y: 0, r: 0 }
 const linked = (a, b) => { if (touches(a, b)) return true; _q.type = a.type; _q.cx = a.cx; _q.cz = a.cz; _q.r = a.r; _q.y = a.y - .4; if (touches(_q, b)) return true; _q.y = a.y + .4; return touches(_q, b) }
 
 export class Match {
-  // solo: true gives the short warm-up. names, botLook: BOT_NAMES and botLook from bots.js (plain ones are used without them)
-  constructor({ arena, seed = 1, mode = 'royale', fill = FILL, brains = null, solo = false, names = FOLK, botLook = null } = {}) {
-    this.arena = arena; this.mode = mode === 'roam' ? 'roam' : 'royale'; this.seed0 = Number.isFinite(+seed) ? +seed | 0 : 1; this.fill = int(fill, 0, 40) ? fill : FILL; this.brains = typeof brains === 'function' ? brains : null; this.solo = !!solo; this.names = Array.isArray(names) && names.length ? names : FOLK; this.botLook = typeof botLook === 'function' ? botLook : null
+  // squad: 3 deals squads of three (royale only), 1 is everybody for themselves. solo: true gives the short warm-up. names, botLook: BOT_NAMES and botLook from bots.js (plain ones are used without them)
+  constructor({ arena, seed = 1, mode = 'royale', squad = 1, fill = FILL, brains = null, solo = false, names = FOLK, botLook = null } = {}) {
+    this.arena = arena; this.mode = mode === 'roam' ? 'roam' : 'royale'; this.squad = this.mode === 'royale' && squad > 1 ? SQUAD.size : 1; this.seed0 = Number.isFinite(+seed) ? +seed | 0 : 1; this.fill = int(fill, 0, 40) ? fill : FILL; this.brains = typeof brains === 'function' ? brains : null; this.solo = !!solo; this.names = Array.isArray(names) && names.length ? names : FOLK; this.botLook = typeof botLook === 'function' ? botLook : null
     this.actors = new Map(); this.loot = new Map(); this.chests = new Map(); this.stands = new Map(); this.perched = new Set(); this.refill = []
     this.t = 0; this.round = 0; this.nid = 1; this.nbot = 1; this.host = ''; this.q = []; this.addL = []; this.delL = []; this.addB = []; this.delB = []; this.hpB = new Map(); this._s = {}
     this.newRound(); this.q.length = 0 // nobody has joined: full() tells the first player
@@ -149,11 +150,11 @@ export class Match {
   }
   lootRow(l) { return [l.id, l.key, l.n, l.x, l.y, l.z, l.mag] }
   pieceRow(p) { return [p.id, TYPES.indexOf(p.type), p.cx, p.cz, p.y, p.r, p.mat, p.hp, p.by] }
-  whoRow(a) { return { id: a.id, name: a.name, look: a.look, bot: a.bot } }
-  matchMsg() { return { k: 'match', mode: this.mode, seed: this.seed, phase: this.phase, t: r2(this.t), plane: this.plane, centres: this.centres, storm: this.storm ? r2(this.armed()) : -1, left: r2(this.left()) } }
+  whoRow(a) { const r = { id: a.id, name: a.name, look: a.look, bot: a.bot }; if (this.squad > 1) { r.team = a.team; r.out = !a.alive } return r }
+  matchMsg() { return { k: 'match', mode: this.mode, squad: this.squad, seed: this.seed, phase: this.phase, t: r2(this.t), plane: this.plane, centres: this.centres, storm: this.storm ? r2(this.armed()) : -1, left: r2(this.left()) } }
   armed() { return this.t - this.armedAt }
   left() { return this.phase === 'warmup' ? Math.max(0, this.warm - this.pt) : this.phase === 'plane' ? Math.max(0, this.plane.secs - this.pt) : this.phase === 'over' ? Math.max(0, OVER - this.pt) : 0 }
-  me(a) { return { k: 'me', hp: a.hp, shield: a.shield, alive: a.alive, phase: a.phase, lic: a.lic, slots: a.slots.map(s => s && { key: s.key, n: s.n, mag: s.mag }), sel: a.sel, ammo: { ...a.ammo }, mats: a.mats.slice(), kills: a.kills, use: a.use && { key: a.use.key, left: r2(a.use.left), secs: a.use.secs }, reload: r2(a.reload), place: a.place } }
+  me(a) { return { k: 'me', hp: a.hp, shield: a.shield, alive: a.alive, phase: a.phase, lic: a.lic, slots: a.slots.map(s => s && { key: s.key, n: s.n, mag: s.mag }), sel: a.sel, ammo: { ...a.ammo }, mats: a.mats.slice(), kills: a.kills, use: a.use && { key: a.use.key, left: r2(a.use.left), secs: a.use.secs }, reload: r2(a.reload), place: a.place, back: this.squad > 1 && a.back ? r2(Math.max(0, a.back - this.t)) : 0 } }
   worldMsgs(out, skip) { // stands, chests, crates in the air, loot and builds
     const ch = [], fall = []; for (const c of this.chests.values()) if (!c.opened) c.land > this.t ? fall.push(c) : ch.push([c.id, c.kind, c.x, c.y, c.z, c.yaw])
     split('stands', 'list', [...this.stands.values()].map(s => [s.id, s.type, s.x, s.y, s.z, s.yaw]), out); split('chests', 'list', ch, out)
@@ -164,7 +165,7 @@ export class Match {
     return out
   }
   full(id) {
-    const out = [this.matchMsg()], a = this.actors.get(id); split('who', 'list', [...this.actors.values()].map(this.whoRow), out); this.worldMsgs(out, true)
+    const out = [this.matchMsg()], a = this.actors.get(id); split('who', 'list', [...this.actors.values()].map(this.whoRow, this), out); this.worldMsgs(out, true)
     for (const b of this.actors.values()) if (b.lic) out.push({ k: 'lic', id: b.id, lic: b.lic })
     if (a) out.push(this.me(a)); return out
   }
@@ -175,8 +176,20 @@ export class Match {
   }
   // ---- people
   alive() { let n = 0; for (const a of this.actors.values()) if (a.alive) n++; return n }
+  // ---- squads. Without them everybody is a side of their own
+  ally(a, b) { return this.squad > 1 && a !== b && a.team >= 0 && a.team === b.team }
+  squadOf(team) { const l = []; if (team >= 0) for (const a of this.actors.values()) if (a.team === team) l.push(a); return l }
+  sides() { if (this.squad < 2) return this.alive(); const s = new Set(); for (const a of this.actors.values()) if (a.alive) s.add(a.team < 0 ? a.id : a.team); return s.size }
+  deal() { const l = [...this.actors.values()], ids = bot => l.filter(a => a.bot === bot).map(a => a.id), to = dealSquads(ids(false), ids(true), this.squad), out = []; for (const a of l) a.team = to.get(a.id); split('who', 'list', l.map(this.whoRow, this), out); for (const m of out) this.all(m) }
+  // somebody who comes late takes an empty place in a squad that still stands, with people first; else a squad of their own
+  seat(a) {
+    const n = new Map(); let next = 0, best = null; for (const b of this.actors.values()) if (b !== a && b.team >= 0) { let s = n.get(b.team); if (!s) n.set(b.team, s = { team: b.team, n: 0, up: 0, real: 0 }); s.n++; if (b.alive) s.up++; if (!b.bot) s.real++; next = Math.max(next, b.team + 1) }
+    for (const s of n.values()) if (s.n < this.squad && s.up && (!best || s.real > best.real)) best = s; a.team = best ? best.team : next
+  }
+  wiped(team) { if (this.phase !== 'play') return; const place = this.sides() + 1; for (const a of this.squadOf(team)) { a.place = place; a.back = 0; a.dirty = true } this.all({ k: 'wiped', team, place, left: place - 1 }) }
+  get open() { return this.squad > 1 && this.phase === 'play' && !!this.storm && this.storm.phase < SQUAD.last } // may the beaten still come back?
   get live() { return this.phase === 'plane' || this.phase === 'play' }
-  actor(id, name, look, bot) { const a = { id, name, look, bot, alive: true, phase: 'wait', pose: [AREA.x, 0, AREA.z, 0, 0, 0, 0, F.ground, ''], hp: HP, shield: 0, lic: 0, slots: [], sel: 0, ammo: {}, mats: [0, 0, 0], kills: 0, use: null, reload: 0, place: 0, dirty: true, meAt: -1, brain: null, skill: .5 }; this.fresh(a); a.kills = 0; return a }
+  actor(id, name, look, bot) { const a = { id, name, look, bot, alive: true, phase: 'wait', pose: [AREA.x, 0, AREA.z, 0, 0, 0, 0, F.ground, ''], hp: HP, shield: 0, lic: 0, slots: [], sel: 0, ammo: {}, mats: [0, 0, 0], kills: 0, use: null, reload: 0, place: 0, team: -1, dirty: true, meAt: -1, brain: null, skill: .5 }; this.fresh(a); a.kills = 0; return a }
   strip(a) { a.slots = [{ key: '', n: 1 }, null, null, null, null, null]; a.sel = 0; for (const k in AMMO) a.ammo[k] = 0; a.mats[0] = a.mats[1] = a.mats[2] = 0; a.use = null; a.reload = 0; a.dirty = true }
   fresh(a) { this.strip(a); a.alive = true; a.hp = HP; a.shield = 0; a.place = 0; a.cool = Object.create(null); a.shells = []; a.test = null; a.office = null; a.hurtBy = ''; a.hurtAt = -99; a.nagAt = -99; a.hintAt = -99; a.reactAt = -99; a.buildAt = -99; a.stormT = 0; a.back = 0; a.poseAt = this.t }
   join(id, { name = '', look = {}, bot = false } = {}) {
@@ -185,17 +198,17 @@ export class Match {
     let a = this.actors.get(id); if (a) { a.name = name; a.look = look; this.all({ k: 'who', list: [this.whoRow(a)] }); return a }
     let n = 0; for (const b of this.actors.values()) if (b.bot === !!bot) n++
     if (!bot) { if (n >= MAX_HUMANS) return null; if (!this.host) this.host = id }
-    a = this.actor(id, name, look, !!bot); this.actors.set(id, a); if (!bot) this.trim(); this.all({ k: 'who', list: [this.whoRow(a)] })
+    a = this.actor(id, name, look, !!bot); this.actors.set(id, a); if (!bot) this.trim(a); const soon = this.phase === 'play' && this.mode === 'royale' && this.armed() < STORM[0].wait; if (this.squad > 1 && a.team < 0 && (soon || this.phase === 'plane')) this.seat(a); this.all({ k: 'who', list: [this.whoRow(a)] })
     if (bot) { const u = this.rng(); a.skill = [.85, .6][n] === undefined ? .05 + u * u * .5 : [.85, .6][n] + u * .12; this.wake(a) }
     if (this.phase === 'warmup') this.gather(a)
     else if (this.phase === 'plane') { a.phase = 'plane'; this.ride(a) }
     else if (this.mode === 'roam') this.enter(a)
-    else if (this.phase === 'play' && this.armed() < STORM[0].wait) { const s = this.spot(this.storm.nx, this.storm.nz, 0, this.storm.nr); a.phase = 'ground'; this.put(a, s); this.total = Math.max(this.total, this.alive()) } // early enough: still in the round
+    else if (soon) { if (!this.redeploy(a)) { const s = this.spot(this.storm.nx, this.storm.nz, 0, this.storm.nr); a.phase = 'ground'; this.put(a, s) } this.total = Math.max(this.total, this.sides()) } // early enough: still in the round
     else { a.alive = false; a.hp = 0; a.phase = 'wait'; this.feed('This round is under way. You are in the next one.', 'info', id) }
     return a
   }
   leave(id) {
-    const a = this.actors.get(id); if (!a) return; if (a.alive && this.live && a.phase === 'ground') this.spill(a); this.quit(a, true); this.actors.delete(id); this.all({ k: 'gone', id })
+    const a = this.actors.get(id); if (!a) return; if (a.alive && this.live && a.phase === 'ground') this.spill(a); this.quit(a, true); this.actors.delete(id); this.all({ k: 'gone', id }); if (this.squad > 1 && a.alive && !this.squadOf(a.team).some(b => b.alive)) this.wiped(a.team)
     if (this.host === id) { this.host = ''; for (const b of this.actors.values()) if (!b.bot) { this.host = b.id; break } }
     if (this.phase === 'warmup') this.fillUp(); this.judge()
   }
@@ -207,9 +220,9 @@ export class Match {
       this.join(id, { name, look: this.botLook ? this.botLook(this.rng) : { body: this.rng() < .5 ? 'm' : 'f', topColor: c(), bottomColor: c(), hat: ['none', 'cap', 'toque', 'trucker'][this.rng() * 4 | 0], hatColor: c() }, bot: true })
     }
   }
-  trim() { // a person takes a bot's seat, as long as the bot is not in the game yet
-    if (this.actors.size <= this.fill) return; let b = null; for (const a of this.actors.values()) if (a.bot && (this.mode === 'roam' || a.phase === 'wait' && this.phase === 'warmup' || a.phase === 'plane')) b = a
-    if (b) { this.actors.delete(b.id); this.all({ k: 'gone', id: b.id }) }
+  trim(p) { // a person takes a bot's seat, as long as the bot is not in the game yet
+    if (this.actors.size <= this.fill) return; let b = null, k = 0; for (const a of this.actors.values()) if (a.bot && (this.mode === 'roam' || a.phase === 'wait' && this.phase === 'warmup' || a.phase === 'plane')) { const n = this.squad > 1 && this.squadOf(a.team).some(q => !q.bot) ? 1 : 0; if (n >= k) { k = n; b = a } }
+    if (b) { p.team = b.team; this.actors.delete(b.id); this.all({ k: 'gone', id: b.id }) }
   }
   put(a, s) { const p = a.pose; p[0] = s[0]; p[1] = s[1]; p[2] = s[2]; p[5] = p[6] = 0; p[7] = F.ground; a.poseAt = this.t; a.dirty = true; this.tell(a.id, { k: 'spawn', id: a.id, x: s[0], y: s[1], z: s[2] }) }
   // open ground between r0 and r1 metres from a point
@@ -228,21 +241,22 @@ export class Match {
     for (const s of this.places.floor) this.stock(s)
     this.addL.length = 0 // the whole list goes out below
     this.phase = this.mode === 'roam' ? 'play' : 'warmup'; this.pt = 0; this.dropAt = this.t + (this.mode === 'roam' ? 60 : 1e9)
-    for (const a of [...this.actors.values()]) { if (a.bot && this.actors.size > this.fill) { this.actors.delete(a.id); this.all({ k: 'gone', id: a.id }); continue } this.fresh(a); a.kills = 0; if (this.mode === 'royale') a.lic = 0; if (a.bot) this.wake(a) }
-    this.all(this.matchMsg()); const out = []; if (this.actors.size) split('who', 'list', [...this.actors.values()].map(this.whoRow), out); for (const m of this.worldMsgs(out, false)) this.all(m)
+    for (const a of [...this.actors.values()]) { if (a.bot && this.actors.size > this.fill) { this.actors.delete(a.id); this.all({ k: 'gone', id: a.id }); continue } this.fresh(a); a.kills = 0; a.team = -1; if (this.mode === 'royale') a.lic = 0; if (a.bot) this.wake(a) }
+    this.all(this.matchMsg()); const out = []; if (this.actors.size) split('who', 'list', [...this.actors.values()].map(this.whoRow, this), out); for (const m of this.worldMsgs(out, false)) this.all(m)
     for (const a of this.actors.values()) this.mode === 'roam' ? this.enter(a) : this.gather(a)
     this.fillUp()
   }
   setPhase(p) { this.phase = p; this.pt = 0; this.all(this.matchMsg()) }
-  board() { for (const a of this.actors.values()) { this.fresh(a); a.phase = 'plane'; this.ride(a) } this.setPhase('plane'); this.feed('All aboard the crop duster. Mind the smell.') }
+  board() { for (const a of this.actors.values()) { this.fresh(a); a.phase = 'plane'; this.ride(a) } if (this.squad > 1) this.deal(); this.setPhase('plane'); this.feed('All aboard the crop duster. Mind the smell.') }
   play() {
     for (const a of this.actors.values()) if (a.phase === 'plane' && a.alive) { a.phase = 'air'; a.dirty = true; if (a.bot && !a.brain) { a.phase = 'ground'; this.put(a, this.spot(AREA.x, AREA.z, 0, 600)) } }
-    this.total = this.alive(); this.armedAt = this.playAt = this.t; this.storm = stormAt(0, this.centres, this._s); this.dropAt = this.t + 35; this.setPhase('play'); this.judge()
+    this.total = this.sides(); this.armedAt = this.playAt = this.t; this.storm = stormAt(0, this.centres, this._s); this.dropAt = this.t + 35; this.setPhase('play'); this.judge()
   }
   judge() { // last one standing?
-    if (this.phase !== 'play' || this.mode === 'roam') return; const n = this.alive(); if (n > 1 || n === 1 && this.total < 2) return
+    if (this.phase !== 'play' || this.mode === 'roam') return; const n = this.sides(); if (n > 1 || n === 1 && this.total < 2) return
     let w = null; for (const a of this.actors.values()) if (a.alive) w = a
-    if (w) { w.place = 1; w.dirty = true; this.quit(w, true) } this.setPhase('over'); this.all({ k: 'over', winner: w ? w.id : '', name: w ? w.name : '', secs: OVER, time: r1(this.t - this.playAt) })
+    const won = w ? this.squad > 1 ? this.squadOf(w.team) : [w] : [], m = { k: 'over', winner: w ? w.id : '', name: w ? w.name : '', secs: OVER, time: r1(this.t - this.playAt) }; if (w && this.squad > 1) { m.team = w.team; m.name = squadName(w.team); m.names = won.map(a => a.name) }
+    for (const a of won) { a.place = 1; a.back = 0; a.dirty = true; this.quit(a, true) } this.setPhase('over'); this.all(m)
   }
   ride(a) { const p = this.plane, f = Math.min(1, this.phase === 'plane' ? this.pt / p.secs : 0), o = a.pose; o[0] = p.x0 + (p.x1 - p.x0) * f; o[1] = p.y; o[2] = p.z0 + (p.z1 - p.z0) * f; o[3] = Math.atan2(p.x1 - p.x0, p.z0 - p.z1); o[4] = 0; o[5] = PLANE.speed; o[6] = 0; o[7] = F.plane; a.poseAt = this.t }
   step(dt) { if (!(dt > 0)) return; dt = Math.min(dt, 5); while (dt > 1e-6) { const h = Math.min(dt, .1); this.tick(h); dt -= h } }
@@ -253,7 +267,7 @@ export class Match {
     else if (this.phase === 'over') { if (this.pt >= OVER) return this.newRound() }
     if (this.phase === 'play' && this.mode === 'royale') {
       const s = stormAt(this.armed(), this.centres, this._s); this.storm = s
-      if (s.moving !== this.wasMoving || s.phase !== this.stormI) { this.stormI = s.phase; this.wasMoving = s.moving; if (s.moving) this.feed(s.nr ? 'The Blizzard is moving in.' : 'Last call. The Blizzard is taking the lot.', 'bad') }
+      if (s.moving !== this.wasMoving || s.phase !== this.stormI) { this.stormI = s.phase; this.wasMoving = s.moving; if (s.moving) this.feed(s.nr ? 'The Blizzard is moving in.' : 'Last call. The Blizzard is taking the lot.', 'bad'); else if (this.squad > 1 && s.phase === SQUAD.last) this.feed('Redeploy is closed. From here on, out is out.', 'bad') }
     }
     const S = this.phase === 'play' && this.mode === 'royale' ? this.storm : null
     for (const a of this.actors.values()) {
@@ -279,7 +293,15 @@ export class Match {
     for (const c of this.chests.values()) if (c.back && this.t >= c.back && quiet(c)) { c.back = 0; c.opened = false; this.all({ k: 'chests', list: [[c.id, c.kind, c.x, c.y, c.z, c.yaw]] }) } // the same id again = closed again
     if (this.loot.size > MAX_LOOT) for (const l of this.loot.values()) { if (!l.s) this.unloot(l); if (this.loot.size <= MAX_LOOT) break }
   }
-  revive(a) { const p = a.pose; this.fresh(a); a.phase = 'ground'; this.put(a, this.spot(p[0], p[2], 40, 110)) }
+  // back into the round, high over a squadmate and never over the Blizzard, with a small gun and the licence they had. false: nobody left to drop to
+  redeploy(a) {
+    const l = this.squadOf(a.team).filter(b => b !== a && b.alive && b.phase !== 'plane'), m = l.find(b => !b.bot) || l[0], S = this.storm; a.back = 0; if (!m) return false
+    const q = m.pose, t = this.rng() * TAU; let x = q[0] + Math.sin(t) * SQUAD.near, z = q[2] - Math.cos(t) * SQUAD.near; const d = Math.hypot(x - S.x, z - S.z), R = S.r * .88; if (d > R) { x = S.x + (x - S.x) * R / d; z = S.z + (z - S.z) * R / d }
+    const W = WEAPONS[SQUAD.kit], y = Math.max(this.arena.terrain(x, z), this.arena.roofAt(x, z)?.top ?? 0, q[1]) + SQUAD.up, yaw = Math.atan2(q[0] - x, z - q[2]), p = a.pose
+    this.fresh(a); a.phase = 'air'; a.slots[1] = { key: SQUAD.kit, n: 1, mag: W.mag }; a.sel = 1; a.ammo[W.ammo] = AMMO[W.ammo].give; p[0] = r2(x); p[1] = r2(y); p[2] = r2(z); p[3] = r2(yaw); p[4] = p[5] = p[6] = 0; p[7] = F.dive; p[8] = SQUAD.kit
+    a.brain?.reset?.(); this.all({ k: 'spawn', id: a.id, x: p[0], y: p[1], z: p[2], yaw: p[3], air: 1 }); return true
+  }
+  revive(a) { if (this.squad > 1) return this.redeploy(a); const p = a.pose; this.fresh(a); a.phase = 'ground'; this.put(a, this.spot(p[0], p[2], 40, 110)) }
   // ---- loot
   lay(key, n, x, y, z, mag = 0, s = null) { const l = { id: this.nid++, key, n, x: r2(x), y: r2(y), z: r2(z), mag, s }; this.loot.set(l.id, l); this.addL.push(l); return l }
   unloot(l) { this.loot.delete(l.id); this.perched.delete(l); const i = this.addL.indexOf(l); if (i >= 0) this.addL.splice(i, 1); else this.delL.push(l.id); if (l.s && this.mode === 'roam') this.refill.push({ at: this.t + 45 + this.rng() * 30, s: l.s }) }
@@ -317,7 +339,7 @@ export class Match {
   // ---- hurting
   // shield first; the Blizzard and falls go straight through it. The hit message's shield: 0 none, 1 it took some, 2 it just broke
   hurt(a, n, by, w, head = false) {
-    n = Math.round(n); if (!(n > 0) || !a.alive || !this.live || a.phase === 'wait' || a.phase === 'plane') return
+    n = Math.round(n); if (!(n > 0) || !a.alive || !this.live || a.phase === 'wait' || a.phase === 'plane') return; const from = by && this.actors.get(by); if (from && this.ally(a, from)) return // nobody hurts their own squad
     const s = w === 'storm' || w === 'fall' ? 0 : Math.min(a.shield, n), p = a.pose; a.shield -= s; a.hp = Math.max(0, a.hp - (n - s)); a.dirty = true
     if (by && by !== a.id) { a.hurtBy = by; a.hurtAt = this.t }
     if (w !== 'storm') { const m = { k: 'hit', id: a.id, by, n, head, shield: s ? a.shield ? 1 : 2 : 0, x: r2(p[0]), y: r2(p[1] + (head ? EYE : 1.1)), z: r2(p[2]) }; this.tell(a.id, m); if (by && by !== a.id) this.tell(by, m) }
@@ -325,8 +347,8 @@ export class Match {
   }
   down(a, by, w) {
     a.alive = false; this.quit(a, true); const k = by && by !== a.id ? this.actors.get(by) : null; if (k) { k.kills++; k.dirty = true }
-    const left = this.alive(); a.place = this.mode === 'roam' ? 0 : left + 1; this.spill(a); this.strip(a); a.hp = a.shield = 0; if (this.mode === 'roam') a.back = this.t + RESPAWN
-    this.all({ k: 'down', id: a.id, by, w, place: a.place, left }); this.judge()
+    const left = this.alive(), up = this.squad > 1 && this.squadOf(a.team).some(b => b.alive); a.place = this.mode === 'roam' || up ? 0 : this.sides() + 1; this.spill(a); this.strip(a); a.hp = a.shield = 0; if (this.mode === 'roam') a.back = this.t + RESPAWN; const m = { k: 'down', id: a.id, by, w, place: a.place, left }
+    if (this.squad > 1) { if (up && this.open) a.back = this.t + SQUAD.wait; m.back = a.back ? SQUAD.wait : 0 } this.all(m); if (this.squad > 1 && !up) this.wiped(a.team); this.judge()
   }
   // stop what the hands are doing; gone: also leave the range and the kiosk
   quit(a, gone) { if (a.use || a.reload) { a.use = null; a.reload = 0; a.dirty = true } if (!gone) return; if (a.test) this.endTest(a, 'fail'); if (a.office) { this.all({ k: 'office', id: a.office.id, by: a.id, f: -1 }); a.office = null } }
@@ -384,7 +406,7 @@ const IDLE = new Set(['react', 'start', 'say', 'swing']), HANDS = new Set(['fire
 const ready = (M, a, key, rate) => { const c = a.cool[key] ?? -9; if (M.t + .1 < c) return false; a.cool[key] = Math.max(c, M.t) + rate * .8; return true }
 const hold = a => a.slots[a.sel]
 const DO = { __proto__: null,
-  start(M, a) { if (a.id !== M.host || M.mode === 'roam') return; if (M.phase === 'warmup') return M.board(); if (M.phase === 'over') return M.newRound(); if (M.phase === 'play') { for (const b of M.actors.values()) if (!b.bot && b.alive) return; M.newRound() } }, // everybody real is out: no need to watch the bots finish
+  start(M, a) { if (a.id !== M.host || M.mode === 'roam') return; if (M.phase === 'warmup') return M.board(); if (M.phase === 'over') return M.newRound(); if (M.phase === 'play') { for (const b of M.actors.values()) if (!b.bot && (b.alive || b.back)) return; M.newRound() } }, // everybody real is out: no need to watch the bots finish
   react(M, a, m) { if (!(int(m.e, 0, REACTS.length - 1) || REACTS.includes(m.e)) || M.t - a.reactAt < .4) return; a.reactAt = M.t; M.all({ k: 'react', id: a.id, e: m.e }) },
   say(M, a, m) { if (!a.bot || typeof m.text !== 'string') return; const text = cleanText(m.text, CHAT_MAX); if (text) M.all({ k: 'say', id: a.id, text }) }, // people chat through the link
   jump(M, a) { if (a.phase !== 'plane' || M.phase !== 'plane') return; M.ride(a); a.phase = 'air'; a.pose[7] = F.dive; a.dirty = true },
@@ -406,7 +428,7 @@ const DO = { __proto__: null,
     if (W.shell) { a.shells.push({ x: ox, y: oy, z: oz, t: M.t }); if (a.shells.length > 8) a.shells.shift(); return }
     // how far a point lies from the line of fire, and how far along it; more than 3 m off or out of range = no hit
     const along = (x, y, z) => { const vx = x - ox, vy = y - oy, vz = z - oz, t = Math.max(0, vx * dx + vy * dy + vz * dz); return Math.hypot(vx - dx * t, vy - dy * t, vz - dz * t) }; let left = P
-    for (const [id, part, , n] of hits) { const t = M.actors.get(id); if (!t || t === a || !t.alive || n > left) continue; const q = t.pose, D = Math.hypot(q[0] - ox, q[1] + 1 - oy, q[2] - oz); if (D > W.range * 1.05 + 3 || along(q[0], q[1] + (part === 1 ? EYE : 1), q[2]) > 3) continue; left -= n; M.hurt(t, damageAt(W, D, part === 1) * n, a.id, s.key, part === 1) }
+    for (const [id, part, , n] of hits) { const t = M.actors.get(id); if (!t || t === a || !t.alive || n > left || M.ally(a, t)) continue; const q = t.pose, D = Math.hypot(q[0] - ox, q[1] + 1 - oy, q[2] - oz); if (D > W.range * 1.05 + 3 || along(q[0], q[1] + (part === 1 ? EYE : 1), q[2]) > 3) continue; left -= n; M.hurt(t, damageAt(W, D, part === 1) * n, a.id, s.key, part === 1) }
     for (const [id, n] of b) { const q = M.arena.pieces.get(id); if (!q || n > left) continue; const X = (q.cx + (q.type === 'wall' && q.r === 3 ? 0 : .5)) * CELL, Z = (q.cz + (q.type === 'wall' && q.r === 0 ? 0 : .5)) * CELL, Y = q.y + (q.type === 'floor' ? 0 : H / 2), D = Math.max(0, Math.hypot(X - ox, Y - oy, Z - oz) - 2); if (D > W.range * 1.05 || along(X, Y, Z) > 4) continue; left -= n; M.dent(q, damageAt(W, D, false) * n) }
   },
   boom(M, a, m) {
@@ -419,7 +441,7 @@ const DO = { __proto__: null,
   },
   swing(M, a, m) {
     if (a.sel !== 0) return; const h = m.hit ?? null, p = a.pose; let out = null, act = null; if (h !== null && (typeof h !== 'object' || Array.isArray(h))) return
-    if (h && 'p' in h) { const t = typeof h.p === 'string' && M.actors.get(h.p); if (!t) return; const q = t.pose; if (t !== a && t.alive && Math.hypot(q[0] - p[0], q[2] - p[2]) <= STICK.reach + 1.6 && Math.abs(q[1] - p[1]) < 3) { out = { p: t.id }; act = () => M.hurt(t, STICK.dmg, a.id, '') } }
+    if (h && 'p' in h) { const t = typeof h.p === 'string' && M.actors.get(h.p); if (!t) return; const q = t.pose; if (t !== a && t.alive && !M.ally(a, t) && Math.hypot(q[0] - p[0], q[2] - p[2]) <= STICK.reach + 1.6 && Math.abs(q[1] - p[1]) < 3) { out = { p: t.id }; act = () => M.hurt(t, STICK.dmg, a.id, '') } }
     else if (h && 'b' in h) { if (!int(h.b, 1, 1e9)) return; const q = M.arena.pieces.get(h.b); if (q && box(q, p[0], p[2]) <= STICK.reach + 1 && p[1] < q.y + H + 2.5 && p[1] + 4 > q.y) { out = { b: q.id }; act = () => M.dent(q, STICK.build) } }
     else if (h) { if (!int(h.m, 0, 2) || !vec(h.at)) return; if (Math.hypot(h.at[0] - p[0], h.at[2] - p[2]) <= STICK.reach + 2 && Math.abs(h.at[1] - p[1]) < 5) { out = { m: h.m, at: h.at.map(r2) }; act = () => { if (a.mats[h.m] < MAT_MAX) { a.mats[h.m] = Math.min(MAT_MAX, a.mats[h.m] + STICK.mats); a.dirty = true } } } }
     if (!ready(M, a, '', STICK.rate)) return; M.quit(a); M.all({ k: 'swung', by: a.id, hit: out }); if (act && M.live) act()
