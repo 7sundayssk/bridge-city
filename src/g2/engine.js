@@ -55,9 +55,9 @@ export class Engine{
     finally{delete D.createRenderPipelineAsync;delete P.updateForRender;delete r._renderObjectDirect;delete M.render}}
   // behind the loading screen: one picture with every kind of thing in it, in every shadow map too, so that shaders and pipelines are ready before the first drive
   warm(dt){const seen=new Set(),undo=[],set=(o,k,v)=>{if(o[k]!==v){undo.push([o,k,o[k]]);o[k]=v}},lamp=o=>{let l=false;o.traverse(q=>{if(q.isLight)l=true});return l};
-    this.scene.traverse(o=>{const g=o.geometry,m=o.material;if(!g||!m)return;const k=[[m].flat().map(q=>q.uuid),Object.keys(g.attributes),o.isInstancedMesh?1+!!o.instanceColor:0,!!o.isSkinnedMesh,o.castShadow,o.receiveShadow].join();if(seen.has(k))return;const up=[];for(let p=o;p&&p!==this.scene;p=p.parent)if(!p.visible)up.push(p);
+    this.scene.traverse(o=>{const g=o.geometry,m=o.material;if(!g||!m)return;const k=[[m].flat().map(q=>q.uuid),Object.keys(g.attributes),o.isInstancedMesh?1+!!o.instanceColor:0,!!o.isSkinnedMesh,o.castShadow,o.receiveShadow].join();if(seen.has(k))return;const up=[];let lod=null;for(let p=o;p&&p!==this.scene;p=p.parent){if(!p.visible)up.push(p);if(p.isLOD)lod=p}
       if(up.some(lamp))return; // a hidden lamp would change every shader
-      seen.add(k);for(const p of up)set(p,'visible',true);if(o.userData.ly)set(o.layers,'mask',o.userData.ly);/* hidden by skyline.js */set(o,'frustumCulled',false)});
+      seen.add(k);for(const p of up)set(p,'visible',true);if(lod)set(lod,'autoUpdate',false);/* or three hides it again */set(o,'frustumCulled',false)});
     WARM.on=true;if(this.csm)this.csm.force=true;try{this.main.render(dt)}finally{WARM.on=false;for(const[o,k,v]of undo.reverse())o[k]=v;if(this.csm)this.csm.force=true}}
   drop(scene){const v=this.views.get(scene);if(v&&v!==this.main){v.dispose();this.views.delete(scene)}}
   // Once a second: too slow, then first cheaper contact shadows, AO and far shadow maps, only after that a smaller inner picture. Never under 0.6.

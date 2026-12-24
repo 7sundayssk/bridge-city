@@ -35,7 +35,7 @@ export function mainBegin(scene,cam,px){if(tick--<=0){survey(scene);tick=45}cam.
 export function mainEnd(){for(const b of ALL)if(b.n||WARM.on)for(const m of b.m)put(m,b.n);for(const o of hid)o.visible=true;hid.length=0}
 // around one shadow map c (nested in the main picture or alone)
 export function shadeBegin(c){for(const b of ALL){if(WARM.on){for(const m of b.m)put(m,m.castShadow?1:0);continue}if(!b.n)continue;const k=c.texel>b.tiny?0:b.shade?b.shade(c):lit(b,c);for(const m of b.m)put(m,m.castShadow?k:0)}
-  if(wide(c))for(const[a,b]of SWAP.values()){for(const m of a)m.visible=WARM.on;for(const m of b)m.visible=true} // warm: things of the same kind that have no plain twin do reach the wide maps
+  if(wide(c))for(const[a,b]of SWAP.values()){for(const m of a)m.visible=false;for(const m of b)m.visible=true}
   c.hid=hid.length;const lim=c.texel*2.2;if(!WARM.on)for(const q of small)if(q.r<lim&&q.o.castShadow&&q.o.visible)hide(q.o)}
 export function shadeEnd(c){if(wide(c))for(const[a,b]of SWAP.values()){for(const m of a)m.visible=true;for(const m of b)m.visible=false}
   for(const b of ALL)if(WARM.on)for(const m of b.m)put(m,Math.max(1,b.k??0));else if(b.n)for(const m of b.m)put(m,b.k??b.n);while(hid.length>c.hid)hid.pop().visible=true}
