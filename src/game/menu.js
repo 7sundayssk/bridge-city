@@ -20,13 +20,13 @@ const style=`
 @media(pointer:coarse){.bc .keys{display:none}}
 .bc .creator{position:absolute;right:clamp(10px,2.4vw,40px);top:clamp(10px,3vh,34px);bottom:clamp(10px,3vh,34px);width:min(430px,46vw);max-height:none;padding:22px 22px 18px;display:flex;flex-direction:column;background:linear-gradient(180deg,#12211bdb,#0b1612ee);backdrop-filter:blur(18px) saturate(1.2);animation:bcSide .4s var(--ease)}@keyframes bcSide{from{opacity:0;transform:translateX(30px)}}
 .bc .creator h2{margin:3px 0 14px;font-size:clamp(34px,3.6vw,52px)}.bc .creator label{grid-template-columns:1fr 56%;min-height:42px;font-size:14px}
-.bc .fields{flex:1;overflow:auto;overscroll-behavior:contain;padding-right:10px;scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
+.bc .fields{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 10px 14px 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#000 calc(100% - 26px),#0000);scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
 .bc .fields input[type=text]{width:100%;border:0;border-bottom:2px solid #ffffff3d;color:var(--paper);background:#ffffff12;border-radius:3px 3px 0 0;padding:8px 10px;user-select:text;-webkit-user-select:text;font-weight:600}
 .bc .fields input[type=text]:focus{border-color:var(--gold);outline:0}
 .bc .fields input[type=color]{appearance:none;-webkit-appearance:none;width:100%;padding:0;border:0;background:none;height:28px;cursor:pointer}
 .bc .fields input[type=color]::-webkit-color-swatch-wrapper{padding:0}.bc .fields input[type=color]::-webkit-color-swatch{border:0;border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff52}.bc .fields input[type=color]::-moz-color-swatch{border:0;border-radius:3px}
 .bc .fields fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
-.bc .fields legend{padding:0 0 7px;font-size:15px}.bc .fields .actions{padding:4px 0}.bc .fields .actions button{padding:9px 14px;font-size:16px;flex:1}
+.bc .fields legend{padding:0 0 7px;font-size:15px}.bc .fields .actions{padding:4px 0}.bc .fields .actions button{padding:9px 6px;font-size:15px;flex:1 1 auto}
 .bc .creator footer{display:flex;gap:8px;padding-top:14px}.bc .creator footer button{padding:14px 20px;font-size:20px}.bc .creator footer .primary{flex:1}
 .bc .small{font-size:12px;color:var(--dim);margin:8px 0}
 .bc .crop{width:min(400px,94vw);overflow:auto;text-align:center;max-height:95dvh}

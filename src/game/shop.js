@@ -19,7 +19,7 @@ const DOOR=[21.8,20,24,17,27,13,11,31,8,36,0,44,-14,52]
 const money=n=>'$'+n.toLocaleString('en-CA')
 const css=`
 .bc.shop .panel{width:min(94vw,680px);padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;overflow:hidden}
-.bc.shop .goods{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;padding:0 12px 6px 4px;scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
+.bc.shop .goods{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;padding:0 12px 18px 4px;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#000 calc(100% - 26px),#0000);scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
 .bc.shop header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px}.bc.shop h2{margin:3px 0 0}
 .bc.shop .wallet{font:900 clamp(32px,4vw,48px)/.95 var(--disp);color:var(--gold)}
 .bc.shop h3{margin:18px 0 7px;font-size:15px}.bc.shop h3:first-child{margin-top:2px}

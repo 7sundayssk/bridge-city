@@ -34,7 +34,7 @@ export class MapTiles {
     for(const e of st) {const w=Math.max(e.half*2,(e.cls>=5?2.6:e.cls>=3?1.7:1.1)/S),m=e.cls>=5;(by[(m?1:0)+'|'+Math.round(w*2)/2]??=[]).push(e.pts)}
     const set=Object.entries(by).sort((a,b)=>a[0]<b[0]?-1:1).map(([k,l])=>[+k[0],+k.slice(2),l])
     for(const [,w,l] of set) line(l,w+Math.max(3.2,1.6/S),'#111b16')
-    for(const [m,w,l] of set) line(l,w,m?'#e2cd9b':S<.3?'#5f6c64':'#8b978e')
+    for(const [m,w,l] of set) line(l,w,m?'#d6d8c9':S<.3?'#5a675f':'#7d8a81')
     return c
   }
   // Draw the squares between these world edges at about `scale` device pixels per metre. Paints for at most `ms`; true = some squares are still to come.

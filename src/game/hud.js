@@ -347,7 +347,7 @@ export class HUD {
         const X=(q.x-x)*scale+w/2+12,Y=(q.z-z)*scale+H/2+5
         if(X<0||X>w||Y<0||Y>H) continue
         const right=X+g.measureText(q.name).width
-        if(right>w-4 || Y<16 || labels.some(l=>Math.abs(l.y-Y)<19 && X<l.right+10 && right>l.x-10)) continue
+        if(right>w-4 || Y<16 || labels.some(l=>Math.abs(l.y-Y)<(big?19:26) && X<l.right+(big?10:24) && right>l.x-(big?10:24))) continue
         labels.push({x:X,y:Y,right})
         g.fillStyle=q.job?gold:big?'#fffaf0':'#d3dcd2'
         g.strokeText(q.name,X,Y);g.fillText(q.name,X,Y)

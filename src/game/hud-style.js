@@ -35,7 +35,7 @@ color:var(--paper);font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Te
 
 .bc .stats{position:absolute;right:var(--gap);top:var(--gap);display:grid;justify-items:end;gap:5px;text-shadow:0 1px 2px #000a,0 2px 14px #0009}
 .bc .stats .cash{font:900 clamp(30px,2.9vw,44px)/.9 var(--disp);letter-spacing:.005em}
-.bc .stats .clock{font:700 18px/1 var(--lab);letter-spacing:.07em;color:var(--gold)}
+.bc .stats .clock{font:700 19px/1 var(--lab);letter-spacing:.07em}.bc .stats:before{content:"";position:absolute;z-index:-1;inset:-70px -70px -40px -130px;background:radial-gradient(closest-side at 62% 44%,#07100c8c,#07100c00)}
 .bc .stars{display:flex;gap:4px;align-items:center;margin-top:5px;transition:opacity .4s,transform .4s var(--ease);filter:drop-shadow(0 1px 4px #000a)}
 .bc .stars.calm{opacity:0;transform:translateX(14px)}
 .bc .stars span{font:700 13px/1 var(--lab);letter-spacing:.13em;text-transform:uppercase;margin-right:6px}
@@ -121,7 +121,7 @@ color:var(--paper);font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Te
 .bc .touch .bank [data-control=interact]{box-shadow:inset 0 0 0 2px var(--gold)}
 .bc .nav{bottom:158px;width:158px}.bc .speed{bottom:240px;width:112px;right:14px}.bc .speed b{font-size:40px}.bc .speed .unit{font-size:10px}.bc .speed .gear{font-size:15px}
 .bc .prompt{bottom:34%;max-width:62vw}.bc .say{bottom:44%}
-.bc .touchmenu{position:absolute;right:12px;top:98px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#0b1511a8}
+.bc .touchmenu{position:absolute;right:12px;top:122px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#0b1511a8}
 .bc .touchmenu i{width:14px;height:16px;border-inline:5px solid currentColor}
 }
 @media(max-width:680px),(max-height:510px){
@@ -130,10 +130,11 @@ color:var(--paper);font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Te
 .bc .maptitle{max-width:60vw;padding:10px 13px}.bc .tag{font-size:12px}.bc .mapkeys{font-size:13px;padding:10px 13px}
 .bc .street{font-size:24px}
 }
+@media(any-pointer:coarse) and (max-width:680px){.bc .prompt{bottom:352px;max-width:88vw}.bc .say{bottom:414px}.bc .speed{bottom:238px}}
 @media(max-width:760px){.bc .panel.paused{display:block;padding:18px}.bc .paused .controls{margin-top:16px}.bc .paused .actions{position:sticky;bottom:-18px;padding:12px 0 14px;margin-top:8px;background:linear-gradient(#0b151100,#0b1511 30%)}.bc .paused .actions button{flex:1;padding:14px 10px;font-size:18px}}
 @media(any-pointer:coarse) and (max-height:520px){
 .bc .nav{width:132px;bottom:152px}.bc .place{display:none}.bc .speed{bottom:142px;right:12px;width:92px}.bc .speed b{font-size:32px}
-.bc .stick{width:108px;height:108px}.bc .touchmenu{top:78px}.bc .say{bottom:30%;max-width:50vw}.bc .prompt{bottom:12%;left:46%;max-width:36vw;font-size:15px;padding:7px 14px}
+.bc .stick{width:108px;height:108px}.bc .touchmenu{top:106px;width:40px;height:40px}.bc .objective{width:37vw}.bc .toast{left:52%}.bc .say{bottom:30%;max-width:50vw}.bc .prompt{bottom:12%;left:46%;max-width:36vw;font-size:15px;padding:7px 14px}
 .bc .bank{width:264px}.bc .touch .bank button{width:56px;height:56px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.bc *{animation-duration:.01s!important;transition-duration:.01s!important}}

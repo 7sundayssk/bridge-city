@@ -25,14 +25,14 @@ const css=`
 .net .emotes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #ffffff38;padding-top:14px}
 .net .invite{position:absolute;right:var(--gap);top:calc(var(--gap) + 118px);padding:12px 18px;max-width:290px;pointer-events:auto;font-size:14px;font-weight:600;box-shadow:inset 4px 0 var(--mint);animation:bcSideIn .4s}@keyframes bcSideIn{from{opacity:0;transform:translateX(24px)}}.net .invite button{margin-top:9px;padding:8px 16px}
 .net .touchchat{display:none}
-.net .lobby{width:min(600px,96vw);max-height:94dvh;overflow:auto;padding:clamp(16px,3.4vw,34px);scrollbar-width:thin;scrollbar-color:#ffffff40 #0000;animation:bcSideL .4s}@keyframes bcSideL{from{opacity:0;transform:translateX(-24px)}}.net .lobby h2{margin:4px 0 16px}
+.net .lobby{width:min(600px,100%);max-height:94dvh;overflow:auto;padding:clamp(16px,3.4vw,34px);scrollbar-width:thin;scrollbar-color:#ffffff40 #0000;animation:bcSideL .4s}@keyframes bcSideL{from{opacity:0;transform:translateX(-24px)}}.net .lobby h2{margin:4px 0 16px}
 .net .lobby .row{min-height:52px;font-size:16px}.net .lobby .row button{min-width:84px;padding:9px 14px;font-size:17px}.net .lobby .row .tag{color:var(--dim);letter-spacing:.05em;font-size:15px}
 .net .lobby .err{color:#ffb09f;min-height:1.3em;margin:8px 0;font-size:14px;font-weight:600}.net .lobby .note{font-size:12px;color:var(--dim);margin:14px 0 0;line-height:1.5}
 .net .lobby .field{display:flex;gap:8px;margin:9px 0;align-items:stretch}.net .lobby .field button{font-size:18px;padding:12px 18px}.net .lobby .field .primary{flex:1}.net .lobby h3{margin:20px 0 6px;font:700 15px/1.2 var(--lab);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
 @media(any-pointer:coarse){.net .touchchat{display:inline-block}.net kbd{display:none}.net .chatbox{bottom:338px;width:min(300px,60vw)}.net .invite{top:154px}.net .touchchat{padding:6px 12px;font-size:13px}}
-@media(any-pointer:coarse) and (max-width:680px){body.online .bc .say{bottom:62%}}
-@media(max-width:680px),(max-height:510px){.net .pill{left:auto;right:calc(var(--gap) + 54px);transform:none;top:calc(var(--gap) + 88px);font-size:13px;padding:6px 11px}.net .crewpanel{grid-template-columns:1fr;top:10px;max-height:94dvh;z-index:3}.net .log{font-size:13px;max-height:20vh}.net .lobby .field{flex-wrap:wrap}.net .lobby .field input{min-width:60%}}
-@media(any-pointer:coarse) and (max-height:520px){.net .chatbox{bottom:auto;top:76px;width:38vw}.net .log{max-height:24vh}}
+@media(any-pointer:coarse) and (max-width:680px){body.online .bc .say{bottom:64%}.net .chatbox{bottom:404px}.net .log{max-height:15vh}}
+@media(max-width:680px),(max-height:510px){.net .pill{left:auto;right:calc(var(--gap) + 54px);transform:none;top:calc(var(--gap) + 116px);font-size:13px;padding:6px 11px}.net .crewpanel{grid-template-columns:1fr;top:10px;max-height:94dvh;z-index:3}.net .log{font-size:13px;max-height:20vh}.net .lobby .field{flex-wrap:wrap}.net .lobby .field input{min-width:60%}}
+@media(any-pointer:coarse) and (max-height:520px){.net .pill{top:106px}.net .chatbox{bottom:auto;top:96px;width:38vw}.net .log{max-height:24vh}}
 body.online .bc label:has([name=hour]){display:none}
 `
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls) e.className=cls;if(text!==undefined) e.textContent=text;return e}
