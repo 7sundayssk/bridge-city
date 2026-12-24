@@ -24,7 +24,7 @@ const glows = []; let glowTree, glowPlain; { const cvs = cv(256, 200, g => { con
   const tA = toTex(cvs), tB = toTex(plainC); glowTree = tA; glowPlain = tB; const pane = (t, x, y, z, w, h, ry) => { const m = new THREE.MeshBasicMaterial({ map: t }), q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(x, y, z); q.rotation.y = ry; glows.push(m); city.add(q); };
   pane(tA, 1.35, F + 1.58, -7.62, 1.75, 1.5, 0); pane(tB, 4.12, F + 1.06, -8.2, 1.42, 2.14, 0); pane(tB, 12, F + 1.55, -9.9, 1.45, 1.45, PI / 2); pane(tB, 1.3, F + 1.62, -17.6, 1.55, 1.4, PI); pane(tB, 3.89, F + 1.05, -17.6, .96, 2.1, PI); pane(tB, 10.2, F + 1.52, -17.6, 1.85, 1.5, PI); pane(tB, 6.3, F + 1.8, -17.6, .85, .85, PI); }
 // the yard is modelled under snow; in summer the same ground is grass
-const grass = new THREE.MeshStandardMaterial({ color: 0x86a552, map: M.snow.map, roughness: 1, vertexColors: true }), yardSnow = [];
+const grass = scanned(GND.grass, { ground: true, size: M.snow.userData.size, bump: 1.3, rough: 1.8, envMapIntensity: .35, mul: [1.0, 1.0, .74] }), yardSnow = []; grass.maskNode = positionGeometry.z.greaterThan(8.6).and(positionGeometry.z.lessThan(19.8)).not(); // no ploughed banks on the road in summer
 for (const g of [groups.yard, groups.far]) g?.traverse(o => { if (o.material === M.snow) yardSnow.push(o); });
 function yard(winter) { for (const o of yardSnow) o.material = winter ? M.snow : grass; }
 function toCity(winter) { glows[0].map = winter ? glowTree : glowPlain; glows[0].needsUpdate = true; for (const g of shellParts) { g.visible = true; city.add(g); g.traverse(o => { if (o.material === M.snow) o.visible = winter; }); } for (const d of doors) { d.t = 0; if (d.g) d.g.rotation.y = d.r0; } }

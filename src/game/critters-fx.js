@@ -1,4 +1,6 @@
-import * as THREE from 'three';
+import * as THREE from 'three/webgpu';
+import {abs,dot,smoothstep,normalView,positionViewDirection,positionWorld} from 'three/tsl';
+import {kn} from './critters-paint.js';
 import {Shape} from './critters-rig.js';
 const {sin,cos,PI,random,max,min}=Math;
 // Cartoon effects: dust puffs, stars, fists and feathers, each one instanced draw, plus the big comic banner.
@@ -12,10 +14,12 @@ const css=`.cr{position:fixed;inset:0;z-index:31;pointer-events:none;font-family
 .cr .fade{position:absolute;inset:0;background:#0c0b14;opacity:0;transition:opacity .28s}`;
 function star(){const s=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*2*PI+PI/2,r=i%2?.42:1;s[i?'lineTo':'moveTo'](cos(a)*r,sin(a)*r)}s.closePath();return new THREE.ExtrudeGeometry(s,{depth:.28,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:1}).translate(0,0,-.14)}
 function fist(){const s=new Shape();s.ball(0,0,0,.5,.44,.46,0,0,12,8);for(let i=0;i<4;i++)s.ball(-.33+i*.22,-.05,-.40,.13,.2,.16,0,0,7,5);s.ball(-.45,.05,-.1,.16,.18,.28,0,0,7,5);s.loft([{c:[0,0,.35],r:[.32,.30],b:[0]},{c:[0,0,.95],r:[.36,.34],b:[0]}],10,0);const g=s.geometry(),o=new THREE.BufferGeometry();o.setAttribute('position',g.attributes.position);o.setAttribute('normal',g.attributes.normal);o.setIndex(g.index);return o}
+// dust as a soft ball: thin at the rim, broken up by noise, lit like everything else
+function smoke(){const m=new THREE.MeshStandardNodeMaterial({color:0xffffff,roughness:1,transparent:true,depthWrite:false,emissive:0x5a5148,emissiveIntensity:.18}),n=kn(positionWorld.mul(5.5)).mul(.6).add(kn(positionWorld.mul(13)).mul(.4));m.opacityNode=smoothstep(.12,.95,abs(dot(normalView,positionViewDirection)).mul(n.mul(.7).add(.62))).mul(.82);return m}
 export class Fx{
   constructor(ctx){this.ctx=ctx;this.t=0;this.shakeT=0;
     const pool=(geo,mat,max,shadow)=>{const m=new THREE.InstancedMesh(geo,mat,max);m.frustumCulled=false;m.count=0;m.castShadow=!!shadow;m.visible=false;m.setColorAt(0,new THREE.Color(1,1,1));ctx.scene.add(m);return{m,max,list:[]}};
-    this.puff=pool(new THREE.IcosahedronGeometry(1,2),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,emissive:0x5a5148,emissiveIntensity:.35}),170,true);
+    this.puff=pool(new THREE.IcosahedronGeometry(1,2),smoke(),170,false);
     this.star=pool(star(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5,emissive:0xb87a00,emissiveIntensity:.55}),70);
     this.fist=pool(fist(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8}),14,true);
     this.plume=pool(new THREE.SphereGeometry(1,7,5),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}),90);

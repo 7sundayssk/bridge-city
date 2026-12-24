@@ -1,5 +1,5 @@
 vec4 dogPaint(vec3 p,vec2 part,vec4 a,float nv){float pt=floor(part.x+.5);float k=floor(a.x+.5);float gloss=0.;float n=kn(p*17.+a.y*9.);float f=kn(p*vec3(170.,170.,56.));vec3 c=vec3(.5);
-  if(pt==4.){gloss=1.;c=vec3(.016,.008,.004)+vec3(.7)*step(length(p.xy-vec2(sign(p.x)*.052-.006,.612)),.0035);}
+  if(pt==4.){gloss=1.;c=vec3(.016,.008,.004)+vec3(.7)*step(length(p.xy-vec2(sign(p.x)*.041-.004,.632)),.0032);}
   else if(pt==5.){gloss=.6;c=vec3(.012);}
   else if(pt==8.){c=vec3(.45,.05,.04)*(.8+.4*step(.5,fract(p.y*200.)));gloss=.2;}
   else if(pt==9.){c=vec3(.60,.20,.20);gloss=.5;}
